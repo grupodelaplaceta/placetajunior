@@ -49,7 +49,7 @@
         "Referrer-Policy": "strict-origin-when-cross-origin",
         "X-Frame-Options": "DENY",
         "Cross-Origin-Opener-Policy": "same-origin-allow-popups",
-        "Content-Security-Policy": "default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' https://accounts.google.com/gsi/style 'unsafe-hashes' 'sha256-RU4sU0AaS8IBGZx8XrGt/pa9A5SLA3dQszGeqT5L3Kw='; img-src 'self' data:; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+        "Content-Security-Policy": "default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' https://accounts.google.com/gsi/style 'unsafe-hashes' 'sha256-RU4sU0AaS8IBGZx8XrGt/pa9A5SLA3dQszGeqT5L3Kw='; img-src 'self' data:; connect-src 'self' https://accounts.google.com/gsi/; frame-src 'self' https://accounts.google.com/gsi/; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
       },
       "continue": true
     },
@@ -92,6 +92,30 @@
     {
       "src": "/api/creadores/actividades",
       "dest": "/api/centros.js?ruta=crear-actividad"
+    },
+    {
+      "src": "/api/code/retos/([^/]+)/entregas",
+      "dest": "/api/centros.js?ruta=code-entrega&codigo=$1"
+    },
+    {
+      "src": "/api/code/retos/([^/]+)",
+      "dest": "/api/centros.js?ruta=code-reto&codigo=$1"
+    },
+    {
+      "src": "/api/centros/([^/]+)/retos/verificar",
+      "dest": "/api/centros.js?ruta=retos-verificar&orgId=$1"
+    },
+    {
+      "src": "/api/centros/([^/]+)/retos/([^/]+)/publicar",
+      "dest": "/api/centros.js?ruta=retos-publicar&orgId=$1&id=$2"
+    },
+    {
+      "src": "/api/centros/([^/]+)/retos/([^/]+)/resultados",
+      "dest": "/api/centros.js?ruta=retos-resultados&orgId=$1&id=$2"
+    },
+    {
+      "src": "/api/centros/([^/]+)/retos",
+      "dest": "/api/centros.js?ruta=retos&orgId=$1"
     },
     {
       "src": "/api/centros/([^/]+)/dispositivos/configuracion",
@@ -191,6 +215,21 @@
     {
       "src": "/edu/alta/?$",
       "dest": "/public/education/centers/index.html"
+    },
+    {
+      "src": "/code/retos/([^/]+)/?$",
+      "dest": "/public/code/reto.html"
+    },
+    {
+      "src": "/code/retos/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/code#retos"
+      }
+    },
+    {
+      "src": "/edu/centros/retos/?$",
+      "dest": "/public/education/centers/retos.html"
     },
     {
       "src": "/edu/centros/?$",

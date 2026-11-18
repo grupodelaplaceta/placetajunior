@@ -10,12 +10,9 @@ const CACHE = 'placetajunior-assets-v25';
 
 const ASSETS = [
   '/css/styles.css',
-  '/css/pj-shell.css',
-  '/fonts/fredoka-400.woff2',
-  '/fonts/fredoka-500.woff2',
-  '/fonts/fredoka-600.woff2',
-  '/fonts/fredoka-700.woff2',
-  '/fonts/fredoka_one.woff2',
+  '/css/pj-system.css',
+  '/js/pj-shell.js',
+  '/code/web-engine.js',
   '/code/responsive.css',
   '/code/visual.css',
   '/js/pj-icons-ready.js',

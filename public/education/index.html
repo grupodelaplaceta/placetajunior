@@ -2,88 +2,81 @@
 <html lang="es">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#4d0db3" />
-  <meta name="description" content="Gestiona Placeta Junior en tu centro: actividades, dispositivos y recursos para docentes." />
+  <meta name="description" content="Placeta Junior Centros: la única zona con cuentas. Crea retos de programación con requisitos, publícalos y consulta los resultados. El alumnado no necesita cuenta." />
   <link rel="canonical" href="https://junior.laplaceta.org/edu" />
-  <title>Placeta Junior Education</title>
+  <title>Placeta Junior Centros</title>
   <link rel="icon" href="/favijunior.png" />
   <link rel="stylesheet" href="/css/accesibilidad.css" />
+  <link rel="stylesheet" href="/css/pj-system.css?v=6" />
+  <link rel="stylesheet" href="/education/assets/hub-v6.css?v=6" />
   <script src="/js/accesibilidad.js" defer></script>
-  <script src="/education/assets/hub.js" defer></script>
-      <link rel="stylesheet" href="/css/pj-shell.css?v=shell-2" />
-  <link rel="stylesheet" href="/education/assets/edu-system.css?v=edu-system-1" />
-  <link rel="stylesheet" href="/css/pj-header.css?v=hdr-1" />
-  <script src="/js/pj-header.js?v=hdr-1" defer></script>
 </head>
-<body class="pj-shell pj-flat">
-  <header class="education-topbar" data-pj-header data-active="edu"></header>
-<nav class="pj-subnav" aria-label="Secciones de Code y Studio"><div class="wrap"><a class="pj-chip" href="/code">Misiones</a><a class="pj-chip" href="/edu/code">Retos Code</a><a class="pj-chip" href="/edu/studio">Studio</a><span class="sep" aria-hidden="true"></span><a class="pj-chip" href="/edu/alta" data-nav-register>Alta de centro</a><span class="pj-centros"><a class="pj-chip" href="/edu/centros" data-requiere-sesion>Mis centros</a><a class="pj-add" href="/edu/alta?tipo=centro" data-nav-add-center hidden aria-label="Añadir otro centro" title="Añadir otro centro">+</a></span><button type="button" class="pj-chip out" id="cerrar" data-nav-signout hidden>Salir</button></div></nav>
-<main>
-    <section class="edu-hero" aria-labelledby="edu-title">
-      <div class="edu-hero-copy">
-        <p class="edu-eyebrow"><span aria-hidden="true">✦</span> Placeta Junior Education</p>
-        <h1 id="edu-title"><span class="edu-title-intro" data-i18n="titleIntro">Todo lo que tu centro necesita para</span> <span data-i18n="titleFocus">aprender jugando.</span></h1>
-        <p class="edu-lead" data-i18n="lead">Crea actividades para el aula, gestiona tus centros y configura Placeta Junior IO desde un espacio sencillo y seguro.</p>
-        <div class="edu-hero-actions">
-          <a class="edu-button edu-button-primary" href="/edu/studio"><span aria-hidden="true">✎</span><span data-i18n="createActivity">Crear una actividad</span></a>
-          <a class="edu-button edu-button-secondary" href="/edu/alta"><span aria-hidden="true">＋</span><span data-i18n="registerCenter">Dar de alta un centro</span></a>
+<body class="pjs" data-activo="centros" data-sub="inicio">
+  <script src="/js/pj-shell.js?v=6"></script>
+  <main id="principal" class="pjs-main" tabindex="-1">
+    <section class="pjs-hero">
+      <span class="pjs-blob hb1"></span><span class="pjs-blob hb2"></span>
+      <div class="pjs-wrap">
+        <div>
+          <span class="pjs-kicker">Placeta Junior Centros</span>
+          <h1>Retos de programación para <em>tu aula</em></h1>
+          <p class="pjs-lead">Crea retos con requisitos que se comprueban solos, publícalos con un enlace o un código y mira cómo va tu clase. Tú tienes cuenta; tu alumnado, no la necesita.</p>
+          <div class="pjs-acciones">
+            <a class="pjs-btn or" href="/edu/centros/retos">Crear un reto</a>
+            <a class="pjs-btn ol" href="/edu/alta">Dar de alta un centro</a>
+          </div>
+          <p class="hub-nota">¿Ya tienes cuenta? <a href="/edu/centros">Entra en tus centros</a></p>
         </div>
-        <p class="edu-footnote"><span data-i18n="alreadyAccount">¿Ya tienes una cuenta?</span> <a href="/edu/centros"><span data-i18n="goCenters">Entra en tus centros</span> <span aria-hidden="true">→</span></a></p>
-      </div>
-      <div class="edu-hero-art" aria-hidden="true">
-        <div class="edu-orbit edu-orbit-one"></div>
-        <div class="edu-orbit edu-orbit-two"></div>
-        <div class="edu-dashboard">
-          <div class="edu-dashboard-top"><span></span><span></span><span></span><b>Tu espacio educativo</b></div>
-          <div class="edu-dashboard-card"><span class="edu-dashboard-icon">✦</span><div><strong>Aprender haciendo</strong><small>Actividades para cada aula</small></div><span class="edu-check">✓</span></div>
-          <div class="edu-dashboard-stats"><div><strong>01</strong><span>CREA</span></div><div><strong>02</strong><span>ORGANIZA</span></div><div><strong>03</strong><span>APRENDE</span></div></div>
-          <div class="edu-dashboard-progress"><span></span></div>
+        <div class="hub-mock" aria-hidden="true">
+          <div class="hub-mock-cab"><i></i><i></i><i></i><b>WEB-001 · Mi primera web</b></div>
+          <ul class="pjs-req">
+            <li class="ok"><span class="caja">✓</span><div class="txt"><b>Utilizar un bloque de inicio</b></div></li>
+            <li class="ok"><span class="caja">✓</span><div class="txt"><b>Añadir un título</b></div></li>
+            <li class="ok"><span class="caja">✓</span><div class="txt"><b>Añadir un párrafo</b></div></li>
+            <li><span class="caja">✓</span><div class="txt"><b>Insertar una imagen</b></div></li>
+          </ul>
+          <div class="pjs-prog"><i class="w5"></i></div>
         </div>
-        <span class="edu-float edu-float-star">✦</span>
-        <span class="edu-float edu-float-plus">＋</span>
       </div>
     </section>
 
-    <section class="edu-workspaces" aria-labelledby="workspaces-title">
-      <div class="edu-section-heading">
-        <p class="edu-eyebrow" data-i18n="sectionEyebrow">UN ESPACIO PARA CADA TAREA</p>
-        <h2 id="workspaces-title" data-i18n="sectionTitle">Empieza por lo que necesitas</h2>
-        <p data-i18n="sectionLead">Accesos directos y claros para docentes y centros educativos.</p>
+    <section class="pjs-sec">
+      <div class="pjs-wrap">
+        <h2 class="pjs-titulo">Qué puedes hacer</h2>
+        <div class="pjs-grid pjs-g4">
+          <a class="pjs-tile t1" href="/edu/centros/retos"><h3>Crear retos</h3><p>Elige bloques obligatorios y condiciones con un formulario.</p></a>
+          <a class="pjs-tile t2" href="/edu/centros/retos"><h3>Publicar</h3><p>Enlace abierto o código de acceso. Tú decides.</p></a>
+          <a class="pjs-tile t3" href="/edu/centros/retos"><h3>Resultados</h3><p>Qué requisitos cuestan más y quién ha entregado.</p></a>
+          <a class="pjs-tile t4" href="/edu/studio"><h3>Studio</h3><p>Crea actividades de aula para Placeta Junior.</p></a>
+        </div>
       </div>
-      <div class="edu-card-grid">
-        <a class="edu-card edu-card-studio" href="/edu/studio">
-          <span class="edu-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
-          <span class="edu-card-kicker" data-i18n="studioKicker">CREA PARA TU AULA</span>
-          <strong data-i18n="studioTitle">Placeta Junior Studio</strong>
-          <span class="edu-card-text" data-i18n="studioText">Diseña actividades educativas con plantillas guiadas y vista previa.</span>
-          <span class="edu-card-link"><span data-i18n="studioLink">Abrir Studio</span> <span aria-hidden="true">→</span></span>
-        </a>
-        <a class="edu-card edu-card-register" href="/edu/alta">
-          <span class="edu-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span>
-          <span class="edu-card-kicker" data-i18n="registerKicker">EMPIEZA AQUÍ</span>
-          <strong data-i18n="registerTitle">Alta de centro o docente</strong>
-          <span class="edu-card-text" data-i18n="registerText">Solicita acceso para tu centro o regístrate como docente individual.</span>
-          <span class="edu-card-link"><span data-i18n="registerLink">Ver opciones</span> <span aria-hidden="true">→</span></span>
-        </a>
-        <a class="edu-card edu-card-centers" href="/edu/centros">
-          <span class="edu-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="3" width="7.5" height="7.5" rx="2.2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2.2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2.2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2.2"/></svg></span>
-          <span class="edu-card-kicker" data-i18n="centersKicker">GESTIONA TUS EQUIPOS</span>
-          <strong data-i18n="centersTitle">Mis centros</strong>
-          <span class="edu-card-text" data-i18n="centersText">Consulta tus centros, dispositivos y configuración de aula.</span>
-          <span class="edu-card-link"><span data-i18n="centersLink">Entrar con Google</span> <span aria-hidden="true">→</span></span>
-        </a>
-        <a class="edu-card edu-card-admin" href="/edu/administracion">
-          <span class="edu-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3 19.5 6v5.6c0 4.6-3.2 8.3-7.5 9.4-4.3-1.1-7.5-4.8-7.5-9.4V6L12 3Z"/><path d="m8.8 12.2 2.2 2.2 4.3-4.4"/></svg></span>
-          <span class="edu-card-kicker" data-i18n="adminKicker">PERSONAL AUTORIZADO</span>
-          <strong data-i18n="adminTitle">Administración</strong>
-          <span class="edu-card-text" data-i18n="adminText">Gestiona organizaciones y documentos de Placeta Junior Education.</span>
-          <span class="edu-card-link"><span data-i18n="adminLink">Acceso de administración</span> <span aria-hidden="true">→</span></span>
-        </a>
+    </section>
+
+    <section class="pjs-sec">
+      <div class="pjs-wrap">
+        <h2 class="pjs-titulo">Cinco tipos de reto</h2>
+        <div class="pjs-grid pjs-g3">
+          <div class="pjs-card"><h3>Guiado</h3><p>El alumno sigue instrucciones paso a paso.</p></div>
+          <div class="pjs-card"><h3>Obligatorio</h3><p>Debe utilizar determinados bloques.</p></div>
+          <div class="pjs-card"><h3>Libre con objetivos</h3><p>Lo resuelve como quiera, cumpliendo requisitos.</p></div>
+          <div class="pjs-card"><h3>Proyecto</h3><p>Construye una web completa con varias condiciones.</p></div>
+          <div class="pjs-card"><h3>Evaluación</h3><p>El resultado se comprueba automáticamente al entregar.</p></div>
+          <div class="pjs-card"><h3>Combínalos</h3><p>Cada centro mezcla las modalidades como necesite.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pjs-sec">
+      <div class="pjs-wrap">
+        <div class="pjs-card hub-priv">
+          <h2>Sin cuentas de alumnado</h2>
+          <p>El alumno abre un enlace o escribe un código y aparece el reto. No pedimos nombre, correo ni contraseña. Cada intento lleva un identificador aleatorio y el alumno recibe un comprobante que puedes verificar. Si necesitas saber quién es quién, repartes tú códigos de clase como «3A-14».</p>
+          <a class="pjs-btn ol" href="/code">Ver Placeta Junior Code</a>
+        </div>
       </div>
     </section>
   </main>
-
-  <footer class="pj-foot" data-pj-footer></footer>
 </body>
 </html>

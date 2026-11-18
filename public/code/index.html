@@ -3,97 +3,112 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="description" content="Placeta Junior Code: programa a Candela con bloques, como en Scratch Junior. Misiones para pensar paso a paso." />
+  <meta name="description" content="Placeta Junior Code: aprende a programar con bloques y crea tu primera web. Sin cuentas: sin nombre, sin correo, sin contraseña." />
   <title>Placeta Junior Code | Programar con bloques</title>
   <link rel="canonical" href="https://junior.laplaceta.org/code" />
-  <link rel="icon" type="image/png" href="/favijunior.png" />
-  <link rel="stylesheet" href="/css/pj-shell.css?v=shell-1" />
+  <link rel="icon" href="/favijunior.png" />
   <link rel="stylesheet" href="/css/accesibilidad.css" />
-  <link rel="stylesheet" href="/code/landing.css?v=code-landing-2" />
-  <script src="/js/accesibilidad.js" defer></script>
-  <script src="/code/landing.js?v=code-landing-2" defer></script>
-  <link rel="stylesheet" href="/css/pj-header.css?v=hdr-1" />
-  <script src="/js/pj-header.js?v=hdr-1" defer></script>
+  <link rel="stylesheet" href="/css/pj-system.css?v=6" />
+  <link rel="stylesheet" href="/code/landing.css?v=6" />
 </head>
-<body class="pj-shell pjc">
-  <a class="skip" href="#contenido">Ir al contenido</a>
-  <header class="education-topbar" data-pj-header data-active="code"></header>
-
-  <nav class="pj-subnav" aria-label="Secciones de Code"><div class="wrap"><a class="pj-chip" href="/code#misiones" aria-current="page">Misiones</a><a class="pj-chip" href="/edu/code">Retos Code</a><a class="pj-chip" href="/edu/studio">Studio</a></div></nav>
-
-
-  <main class="pj-main" id="contenido">
-    <section class="pj-hero" aria-labelledby="pjc-titulo">
-      <span class="blob" style="width:240px;height:240px;background:var(--pink);left:-110px;top:-80px;opacity:.7" aria-hidden="true"></span>
-      <span class="blob" style="width:320px;height:320px;background:var(--yellow);right:-140px;bottom:-180px;opacity:.35;animation-delay:-4s" aria-hidden="true"></span>
-      <div class="wrap">
+<body class="pjs" data-activo="code">
+  <script src="/js/pj-shell.js?v=6"></script>
+  <main id="principal" class="pjs-main" tabindex="-1">
+    <section class="pjs-hero">
+      <span class="pjs-blob pjc-b1"></span><span class="pjs-blob pjc-b2"></span>
+      <div class="pjs-wrap">
         <div>
-          <span class="hi"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Placeta Junior Code</span>
-          <h1 id="pjc-titulo">Programa a Candela <em>paso a paso</em></h1>
-          <p class="lead">Arrastra bloques como en Scratch Junior y guía a Candela hasta la estrella. Cada misión enseña una idea nueva: avanzar, girar, repetir o decidir.</p>
-          <div class="cta">
-            <a class="btn b-or" id="jugar-primera" href="#misiones"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10-6.5a1 1 0 0 0 0-1.8l-10-6.5A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg>Jugar la primera</a>
-            <a class="btn b-ol" href="#misiones">Ver misiones</a>
+          <span class="pjs-kicker">Placeta Junior Code</span>
+          <h1>Crea tu web con <em>bloques</em></h1>
+          <p class="pjs-lead">Arrastra bloques, mira cómo aparece tu página y cumple los retos. Sin cuentas: no pedimos nombre, ni correo, ni contraseña.</p>
+          <div class="pjs-acciones">
+            <a class="pjs-btn or" href="/code/retos/WEB-001">Empezar el primer reto</a>
+            <a class="pjs-btn ol" href="#retos">Ver todos los retos</a>
           </div>
         </div>
-        <div class="pjc-bloques-visual" aria-hidden="true">
-          <div class="pjc-bloques-card">
-            <span class="pjc-pieza pjc-mov">Avanzar</span>
-            <span class="pjc-pieza pjc-mov">Girar</span>
-            <span class="pjc-pieza pjc-ctl">Repetir</span>
-            <span class="pjc-pieza pjc-ctl">Si</span>
-            <span class="pjc-pieza pjc-snd">Sonido</span>
-          </div>
+        <div class="pjc-piezas" aria-hidden="true">
+          <span class="pjc-p c-evento">Al abrir la página</span>
+          <span class="pjc-p c-texto pjc-in">Título</span>
+          <span class="pjc-p c-texto pjc-in">Párrafo</span>
+          <span class="pjc-p c-media pjc-in">Imagen</span>
+          <span class="pjc-p c-accion pjc-in">Botón</span>
+          <span class="pjc-p c-estilo pjc-in">Color de fondo</span>
         </div>
       </div>
     </section>
 
-    <section class="sec" aria-labelledby="como">
-      <div class="wrap">
-        <h2 class="title" id="como"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="11" rx="5.5"/><path d="M8 10.5v4M6 12.5h4M16 11.5h.01M18 13.5h.01"/></svg>Cómo se juega</h2>
-        <ol class="grid-2 pjc-pasos">
-          <li class="card"><span class="pjc-num">1</span><h3>Lee la misión</h3><p>Qué hay que conseguir y qué bloques puedes usar.</p></li>
-          <li class="card"><span class="pjc-num">2</span><h3>Construye el programa</h3><p>Toca o arrastra bloques a la línea de tu programa.</p></li>
-          <li class="card"><span class="pjc-num">3</span><h3>Pulsa «Probar»</h3><p>Mira cómo se mueve Candela. Si no llega, ajusta y vuelve a probar.</p></li>
+    <section class="pjs-sec" aria-labelledby="etapas">
+      <div class="pjs-wrap">
+        <h2 class="pjs-titulo" id="etapas">Elige tu nivel</h2>
+        <div class="pjs-grid pjs-g2">
+          <a class="pjs-tile pjc-kids" href="#retos-kids"><h3>KIDS · Primaria</h3><p>Pocos bloques, colores grandes y pasos guiados. Tu primera página web en minutos.</p></a>
+          <a class="pjs-tile pjc-pro" href="#retos-pro"><h3>PRO · ESO</h3><p>Cajas, listas, repeticiones y botones que responden. Proyectos de verdad.</p></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="pjs-sec" aria-labelledby="como">
+      <div class="pjs-wrap">
+        <h2 class="pjs-titulo" id="como">Cómo funciona</h2>
+        <ol class="pjs-grid pjs-g4 pjc-pasos">
+          <li class="pjs-card"><span class="pjs-num">1</span><h3>Abre tu reto</h3><p>Con el enlace o el código que te dé tu profe, por ejemplo <b>WEB-001</b>.</p></li>
+          <li class="pjs-card"><span class="pjs-num">2</span><h3>Construye</h3><p>Cuelga los bloques de «Al abrir la página». Los bloques sueltos no cuentan.</p></li>
+          <li class="pjs-card"><span class="pjs-num">3</span><h3>Mira los requisitos</h3><p>Se marcan solos cuando tu programa de verdad lo cumple.</p></li>
+          <li class="pjs-card"><span class="pjs-num">4</span><h3>Entrega</h3><p>Recibes un comprobante con un código aleatorio. Sin datos personales.</p></li>
         </ol>
       </div>
     </section>
 
-    <section class="sec" id="misiones" aria-labelledby="misiones-titulo">
-      <div class="wrap">
-        <h2 class="title" id="misiones-titulo"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10-6.5a1 1 0 0 0 0-1.8l-10-6.5A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg>Misiones</h2>
-        <p class="sub">Las misiones publicadas por docentes y por Placeta Junior.</p>
-        <p id="misiones-estado" class="estado" role="status" aria-live="polite">Cargando misiones…</p>
-        <ul id="misiones-lista" class="grid pjc-lista" hidden></ul>
+    <section class="pjs-sec" id="tengo-codigo" aria-labelledby="cod-t">
+      <div class="pjs-wrap estrecho">
+        <div class="pjs-card pjc-codigo">
+          <h2 id="cod-t">¿Tienes un código?</h2>
+          <p>Escribe el código del reto que te ha dado tu profe.</p>
+          <form id="form-codigo" class="pjs-fila" novalidate>
+            <input type="text" id="codigo" maxlength="24" autocomplete="off" placeholder="WEB-001" aria-label="Código del reto" />
+            <button class="pjs-btn or" type="submit">Abrir reto</button>
+          </form>
+          <p id="codigo-error" class="pjs-aviso mal" role="alert" hidden>Escribe un código válido, por ejemplo WEB-001.</p>
+        </div>
       </div>
     </section>
 
-    <section class="sec" aria-labelledby="accesos-titulo">
-      <div class="wrap">
-        <h2 class="title" id="accesos-titulo"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 5.2a3 3 0 0 1 0 5.6M18 14.5c2 .8 3 2.8 3 5.5"/></svg>Para docentes y desarrolladores</h2>
-        <div class="grid-2">
-          <article class="card pjc-acceso" style="--c:#5B14C8">
-            <span class="ib"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 5.2a3 3 0 0 1 0 5.6M18 14.5c2 .8 3 2.8 3 5.5"/></svg></span>
-            <h3>Docentes</h3>
-            <p>Crea retos con tablero y bloques permitidos en el editor visual. Luego publícalos desde Studio.</p>
-            <div class="cta">
-              <a class="btn b-pu" href="/edu/code">Crear retos</a>
-              <a class="btn b-ol" href="/edu/studio">Ir a Studio</a>
-            </div>
-          </article>
-          <article class="card pjc-acceso" style="--c:#FF8A00">
-            <span class="ib"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></svg></span>
-            <h3>Desarrolladores</h3>
-            <p>Prepara planos y código para Placeta Junior Code desde DevAI.</p>
-            <div class="cta">
-              <a class="btn b-ol" href="/devai">Abrir DevAI</a>
-            </div>
-          </article>
+    <section class="pjs-sec" id="retos" aria-labelledby="retos-t">
+      <div class="pjs-wrap">
+        <h2 class="pjs-titulo" id="retos-t">Retos abiertos</h2>
+        <p class="pjs-sub">Retos oficiales de Placeta Junior, siempre disponibles.</p>
+        <div id="retos-kids" class="pjc-grupo"><h3>KIDS · Primaria</h3><ul class="pjs-grid pjs-g3 pjc-lista" id="lista-kids"></ul></div>
+        <div id="retos-pro" class="pjc-grupo"><h3>PRO · ESO</h3><ul class="pjs-grid pjs-g3 pjc-lista" id="lista-pro"></ul></div>
+      </div>
+    </section>
+
+    <section class="pjs-sec" id="candela" aria-labelledby="cand-t">
+      <div class="pjs-wrap">
+        <h2 class="pjs-titulo" id="cand-t">Misiones de Candela</h2>
+        <p class="pjs-sub">Guía a Candela hasta la estrella: avanzar, girar, repetir y decidir.</p>
+        <p id="misiones-estado" class="pjs-estado" role="status" aria-live="polite">Cargando misiones…</p>
+        <ul id="misiones-lista" class="pjs-grid pjs-g3 pjc-lista" hidden></ul>
+      </div>
+    </section>
+
+    <section class="pjs-sec" aria-labelledby="doc-t">
+      <div class="pjs-wrap">
+        <div class="pjs-card pjc-docentes">
+          <div>
+            <h2 id="doc-t">¿Eres docente?</h2>
+            <p>Crea retos con requisitos, publícalos con un enlace o un código y mira los resultados de tu clase. Tú tienes cuenta en Placeta Junior Centros; tu alumnado no la necesita.</p>
+          </div>
+          <div class="pjs-acciones">
+            <a class="pjs-btn mo" href="/edu/centros/retos">Crear retos</a>
+            <a class="pjs-btn ol" href="/edu">Placeta Junior Centros</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="pj-foot" data-pj-footer></footer>
+  <script src="/js/accesibilidad.js" defer></script>
+  <script src="/code/retos-base.js?v=6"></script>
+  <script src="/code/landing.js?v=6"></script>
 </body>
 </html>

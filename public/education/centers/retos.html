@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Retos Code · Placeta Junior Centros</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="/favijunior.png" />
+  <link rel="stylesheet" href="/css/accesibilidad.css" />
+  <link rel="stylesheet" href="/css/pj-system.css?v=6" />
+  <link rel="stylesheet" href="/education/assets/centros-retos.css?v=6" />
+</head>
+<body class="pjs" data-activo="centros" data-sub="retos">
+  <script src="/js/pj-shell.js?v=6"></script>
+  <main id="principal" class="pjs-main" tabindex="-1">
+    <section class="pjs-wrap ancho cr-cab">
+      <span class="pjs-kicker">Placeta Junior Centros</span>
+      <h1>Retos Code</h1>
+      <p class="pjs-lead">Crea retos con requisitos, publícalos con un enlace o un código y mira los resultados. El alumnado no necesita cuenta.</p>
+    </section>
+    <div class="pjs-wrap ancho">
+      <p id="cr-estado" class="pjs-estado" role="status">Cargando…</p>
+      <div id="cr-sinsesion" class="pjs-card" hidden>
+        <h2>Entra con tu cuenta de centro</h2>
+        <p>Los retos solo se gestionan desde Placeta Junior Centros.</p>
+        <a class="pjs-btn or" href="/edu/alta">Acceder</a>
+      </div>
+      <div id="cr-app" hidden>
+        <div class="pjs-fila cr-barra">
+          <div class="pjs-campo"><label for="cr-centro">Centro</label><select id="cr-centro"></select></div>
+          <div class="pjs-tabs" role="tablist" id="cr-tabs">
+            <button class="pjs-tab" role="tab" aria-selected="true" data-t="lista" type="button">Mis actividades</button>
+            <button class="pjs-tab" role="tab" aria-selected="false" data-t="crear" type="button">Crear reto</button>
+            <button class="pjs-tab" role="tab" aria-selected="false" data-t="verificar" type="button">Verificar comprobante</button>
+          </div>
+        </div>
+        <div id="cr-aviso" class="pjs-aviso" role="status" hidden></div>
+        <section id="t-lista"></section>
+        <section id="t-crear" hidden></section>
+        <section id="t-resultados" hidden></section>
+        <section id="t-verificar" hidden></section>
+      </div>
+    </div>
+  </main>
+  <dialog id="cr-dlg" class="cr-dlg" aria-labelledby="cr-dlg-t"><div class="cr-dlg-cab"><h2 id="cr-dlg-t">Entrega</h2></div><div class="cr-dlg-c" id="cr-dlg-c"></div></dialog>
+  <script src="/js/accesibilidad.js" defer></script>
+  <script src="/code/web-engine.js?v=6"></script>
+  <script src="/education/assets/centros-retos.js?v=6"></script>
+</body>
+</html>

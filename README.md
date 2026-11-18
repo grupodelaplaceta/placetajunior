@@ -67,3 +67,7 @@ Pruebas: `npm test` (lógica de validación, políticas, cifrado, firma, sesione
 Límites conocidos:
 - El estado de educación es un único documento. Vale para el volumen actual; si crece mucho (miles de dispositivos con historial de aceptaciones), conviene pasar cada colección a su propia tabla.
 - El inicio de sesión real con Google y el flujo completo contra Supabase deben comprobarse en el despliegue: en este entorno no hay acceso a Google ni a la base de datos.
+
+
+## Code y Centros (v6)
+Retos con requisitos comprobables, entregas anónimas y diseño unificado: ver `docs/CODE-RETOS-V6.md`. Ejecutar `supabase/migrations/0003_pj_retos.sql` para activar los retos de centro.

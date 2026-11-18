@@ -9,12 +9,12 @@ const leer = (f) => fs.readFileSync(path.join(raiz, f), 'utf8');
 const vercel = JSON.parse(leer('vercel.json'));
 const destinos = new Set(vercel.routes.map((r) => r.dest).filter(Boolean));
 
-test('la barra tiene "Para educación" en lugar de "Para docentes" y "Altas y admin"', () => {
+test('la barra tiene "Centros" (antes "Para educación", unificado con la cabecera común) en lugar de "Para docentes" y "Altas y admin"', () => {
   const html = leer('public/index.html');
   const nav = html.slice(html.indexOf('function nav(r){'), html.indexOf('function header(r){'));
   for (const ruta of ["'#/'", "'#/actividades'", "'#/juegos'", "['/edu','ednav','users']"]) assert.ok(nav.includes(ruta), ruta);
   assert.ok(!nav.includes('docnav') && !nav.includes('altanav'));
-  assert.ok(html.includes('ednav:["Para educación"'));
+  assert.ok(html.includes('ednav:["Centros"'));
 });
 
 test('las rutas del SPA siguen y las antiguas (#/docentes, #/alta) llevan a educación', () => {
@@ -54,11 +54,14 @@ test('Studio, alta y mis centros comparten navegación y el alta de un segundo c
   const registro = leer('public/education/centers/index.html');
   const panel = leer('public/education/centers/panel.html');
   const nav = leer('public/education/centers/assets/education-nav.js');
+  const shell = leer('public/js/pj-shell.js');
+  assert.ok(shell.includes("'/edu/studio', 'Studio'"));
+  assert.ok(shell.includes("' data-requiere-sesion'"));
+  assert.ok(shell.includes('data-nav-add-center hidden'));
+  assert.ok(shell.includes('/edu/alta?tipo=centro'));
   for (const html of [studio, registro, panel]) {
-    assert.ok(html.includes('class="education-topbar"'));
-    assert.match(html, /href="\/edu\/studio"[^>]*>Studio<\/a>/);
-    assert.ok(html.includes('href="/edu/centros" data-requiere-sesion'));
-    assert.ok(html.includes('href="/edu/alta?tipo=centro" data-nav-add-center hidden'));
+    assert.ok(html.includes('/js/pj-shell.js'), 'cabecera única compartida');
+    assert.ok(html.includes('data-activo="centros"'));
     assert.ok(html.includes('/education/centers/assets/education-nav.js'));
   }
   assert.match(nav, /fetch\('\/api\/centros\/mi'/);

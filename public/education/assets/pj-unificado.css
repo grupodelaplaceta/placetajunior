@@ -1,0 +1,14 @@
+/* Unificación: las pantallas antiguas de Education adoptan los tokens del sistema (/css/pj-system.css).
+   Se carga la última; neutraliza reglas genéricas heredadas (nav, main, body, footer). */
+body.pjs{display:flex;flex-direction:column;min-height:100vh;background:var(--bg)!important;color:var(--ink);font-family:var(--f2)}
+body.pjs .pjs-top nav,body.pjs .pjs-subnav{width:auto!important;max-width:none!important;margin:0!important;border-radius:0}
+body.pjs .pjs-subnav{background:var(--card)!important;border-bottom:2px solid var(--line)!important;box-shadow:none!important}
+body.pjs .pjs-nav{flex:1;overflow:visible}
+body.pjs>main{flex:1;max-width:1180px;width:100%;margin:0 auto;padding:22px 18px;gap:16px}
+body.pjs>main.pjs-main{max-width:none;padding:0}
+body.pjs h1,body.pjs h2,body.pjs h3{font-family:var(--f1)!important;font-weight:400}
+body.pjs>main h1{font-size:clamp(26px,4.4vw,42px);text-transform:uppercase}
+body.pjs .pjs-pie{margin-top:36px}
+body.pjs .pjs-nav a,body.pjs .pjs-pill{color:#fff!important}
+body.pjs .pjs-nav a[aria-current="page"],body.pjs .pjs-pill.blanca{color:#1D1744!important}
+body.pjs .pjs-pill.blanca{color:var(--purple)!important}

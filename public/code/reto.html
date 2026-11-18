@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Reto · Placeta Junior Code</title>
+  <meta name="description" content="Resuelve un reto de Placeta Junior Code con bloques. Sin cuentas: sin nombre, sin correo, sin contraseña." />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="/favijunior.png" />
+  <link rel="stylesheet" href="/css/accesibilidad.css" />
+  <link rel="stylesheet" href="/css/pj-system.css?v=6" />
+  <link rel="stylesheet" href="/code/reto.css?v=6" />
+</head>
+<body class="pjs" data-activo="code">
+  <script src="/js/pj-shell.js?v=6"></script>
+  <main id="principal" class="pjs-main" tabindex="-1">
+    <section class="pjs-wrap ancho rt-cab" aria-live="polite">
+      <p id="rt-estado" class="pjs-estado" role="status">Abriendo el reto…</p>
+    </section>
+    <div id="rt-app" hidden>
+      <section class="pjs-wrap ancho rt-cab">
+        <div class="rt-chips" id="rt-chips"></div>
+        <h1 id="rt-titulo"></h1>
+        <p class="pjs-lead" id="rt-objetivo"></p>
+        <p class="rt-nota" id="rt-instr"></p>
+      </section>
+
+      <div class="pjs-wrap ancho">
+        <div class="rt-tabs pjs-tabs" role="tablist" aria-label="Partes del reto" id="rt-tabs">
+          <button class="pjs-tab" role="tab" aria-selected="true" data-vista="req" type="button">Retos</button>
+          <button class="pjs-tab" role="tab" aria-selected="false" data-vista="blo" type="button">Bloques</button>
+          <button class="pjs-tab" role="tab" aria-selected="false" data-vista="vis" type="button">Vista</button>
+        </div>
+        <div class="rt-grid" id="rt-grid" data-vista="req">
+          <aside class="rt-col rt-req" aria-labelledby="rt-req-h">
+            <div class="pjs-card">
+              <div class="rt-prog-cab"><h2 id="rt-req-h">Requisitos</h2><span class="rt-contador" id="rt-contador">0/0</span></div>
+              <div class="pjs-prog" aria-hidden="true"><i id="rt-barra"></i></div>
+              <p class="rt-nota" id="rt-modal-nota"></p>
+              <ul class="pjs-req" id="rt-lista"></ul>
+              <div id="rt-pasos" class="rt-pasos" hidden></div>
+            </div>
+          </aside>
+
+          <section class="rt-col rt-edit" aria-labelledby="rt-edit-h">
+            <div class="pjs-card rt-paleta-card">
+              <h2 id="rt-edit-h">Tus bloques</h2>
+              <div class="rt-paleta" id="rt-paleta" role="group" aria-label="Bloques disponibles"></div>
+              <p class="rt-nota" id="rt-destino-nota">Toca un bloque para añadirlo, o arrástralo al programa.</p>
+            </div>
+            <div class="rt-programa" id="rt-programa" aria-label="Tu programa"></div>
+          </section>
+
+          <aside class="rt-col rt-vis" aria-labelledby="rt-vis-h">
+            <div class="pjs-card">
+              <h2 id="rt-vis-h">Tu página</h2>
+              <div class="rt-marco"><iframe id="rt-vista" title="Vista previa de tu página" sandbox="allow-scripts"></iframe></div>
+              <div class="rt-acciones">
+                <button class="pjs-btn or" id="rt-entregar" type="button">Entregar mi reto</button>
+                <button class="pjs-btn ol pe" id="rt-reiniciar" type="button">Empezar de nuevo</button>
+              </div>
+              <p class="rt-nota rt-priv">Sin cuentas: no pedimos nombre, correo ni contraseña. Tu entrega se guarda con un código aleatorio.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="rt-dlg" class="rt-dlg" aria-labelledby="rt-dlg-t">
+    <div class="rt-dlg-cab"><h2 id="rt-dlg-t">Entregar</h2></div>
+    <div class="rt-dlg-cuerpo" id="rt-dlg-c"></div>
+  </dialog>
+  <div class="rt-toast" id="rt-toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/js/accesibilidad.js" defer></script>
+  <script src="/code/web-engine.js?v=6"></script>
+  <script src="/code/retos-base.js?v=6"></script>
+  <script src="/code/reto.js?v=6"></script>
+</body>
+</html>

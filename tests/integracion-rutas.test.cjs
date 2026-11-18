@@ -135,7 +135,9 @@ test('las subrutas de centros y educación están en el enrutado', () => {
 
 test('la página Education agrupa las superficies públicas y las rutas antiguas conservan los parámetros', () => {
   const hub = fs.readFileSync(path.join(raiz, 'public/education/index.html'), 'utf8');
-  for (const ruta of ['/edu/alta', '/edu/centros', '/edu/administracion', '/edu/studio']) assert.ok(hub.includes(`href="${ruta}"`), ruta);
+  const shell = fs.readFileSync(path.join(raiz, 'public/js/pj-shell.js'), 'utf8');
+  assert.ok(hub.includes('/js/pj-shell.js'));
+  for (const ruta of ['/edu/alta', '/edu/centros', '/edu/studio', '/edu/centros/retos']) assert.ok(shell.includes(`'${ruta}'`), ruta);
   assert.match(fs.readFileSync(path.join(raiz, 'public/education/assets/hub.css'), 'utf8'), /@media \(max-width: 640px\)/);
   const hubScript = fs.readFileSync(path.join(raiz, 'public/education/assets/hub.js'), 'utf8');
   const labels = [{ dataset: { i18n: 'registerNav' }, textContent: 'Alta de centro' }];
@@ -194,7 +196,8 @@ test('el panel de centro solo se ofrece con sesión y CSP permite el estilo de G
   assert.match(politica, /'unsafe-hashes' 'sha256-RU4sU0AaS8IBGZx8XrGt\/pa9A5SLA3dQszGeqT5L3Kw='/);
   for (const f of ['education/centers/index.html', 'education/centers/panel.html']) {
     const texto = fs.readFileSync(path.join(raiz, 'public', f), 'utf8');
-    assert.match(texto, /href="\/edu\/centros" data-requiere-sesion/);
+    assert.ok(texto.includes('/js/pj-shell.js'), f);
+    assert.match(fs.readFileSync(path.join(raiz, 'public/js/pj-shell.js'), 'utf8'), /'\/edu\/centros', 'Mis centros', ' data-requiere-sesion'/);
   }
   const app = fs.readFileSync(path.join(raiz, 'public', 'education/centers/assets/app.js'), 'utf8');
   assert.match(app, /el\.hidden = !token\(\)/);

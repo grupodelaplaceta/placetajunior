@@ -6,19 +6,22 @@
   <meta name="robots" content="noindex, nofollow" />
   <title>Studio | Crear actividades | Placeta Junior</title>
   <link rel="icon" href="/favijunior.png" />
+  <link rel="stylesheet" href="/education/assets/navigation.css" />
   <link rel="stylesheet" href="/education/studio/studio.css?v=studio-v2" />
   <link rel="stylesheet" href="/css/accesibilidad.css" />
   <script src="/js/accesibilidad.js" defer></script>
   <script src="/education/assets/legacy-redirect.js"></script>
+  <link rel="stylesheet" href="/education/assets/edu-ui.css" />
+  <link rel="stylesheet" href="/education/assets/pj-visual-2026.css" />
   <script src="/js/pj-icons-ready.js" defer></script>
-  <link rel="stylesheet" href="/css/pj-shell.css?v=shell-1" />
-  <link rel="stylesheet" href="/css/pj-header.css?v=hdr-1" />
-  <script src="/js/pj-header.js?v=hdr-1" defer></script>
+  <link rel="stylesheet" href="/css/pj-system.css?v=6" />
+  <link rel="stylesheet" href="/education/assets/pj-unificado.css?v=6" />
 </head>
-<body class="studio-page pj-shell">
-  <header class="education-topbar" data-pj-header data-active="edu"></header>
-<nav class="pj-subnav" aria-label="Secciones de Code y Studio"><div class="wrap"><a class="pj-chip" href="/code">Misiones</a><a class="pj-chip" href="/edu/code">Retos Code</a><a class="pj-chip" href="/edu/studio" aria-current="page">Studio</a><span class="sep" aria-hidden="true"></span><a class="pj-chip" href="/edu/alta" data-nav-register>Alta de centro</a><span class="pj-centros"><a class="pj-chip" href="/edu/centros" data-requiere-sesion>Mis centros</a><a class="pj-add" href="/edu/alta?tipo=centro" data-nav-add-center hidden aria-label="Añadir otro centro" title="Añadir otro centro">+</a></span><button type="button" class="pj-chip out" id="cerrar" data-nav-signout hidden>Salir</button></div></nav>
-<main class="st">
+<body class="pjs studio-page" data-activo="centros" data-sub="studio">
+  <script src="/js/pj-shell.js?v=6"></script>
+
+
+  <main class="st">
     <section class="st-cabecera">
       <div class="st-cabecera-texto">
         <p class="st-eyebrow">Studio</p>
@@ -134,7 +137,7 @@
     </div>
   </main>
 
-<dialog id="preview-dialog" class="st-dialogo" aria-labelledby="preview-titulo">
+  <dialog id="preview-dialog" class="st-dialogo" aria-labelledby="preview-titulo">
     <header class="st-dialogo-cabecera">
       <h2 id="preview-titulo">Vista previa</h2>
       <div class="preview-device-options" id="preview-device-options" role="group" aria-label="Tamaño de pantalla">
@@ -147,7 +150,7 @@
     <div class="st-dialogo-escenario" id="preview-stage">
       <iframe id="preview-frame" title="Vista previa de la actividad" src="about:blank"></iframe>
     </div>
-      <footer class="st-dialogo-pie">
+    <footer class="st-dialogo-pie">
       <p>Placeta Junior se ocupa de la revisión editorial. Cuando envías la actividad, la revisamos y, si todo está correcto, creamos una portada y las traducciones necesarias.</p>
     </footer>
   </dialog>
@@ -155,6 +158,5 @@
   <script src="/education/assets/code-tablero.js"></script>
   <script src="/education/studio/studio.js" defer></script>
   <script src="/education/centers/assets/education-nav.js" defer></script>
-<footer class="pj-foot" data-pj-footer></footer>
 </body>
 </html>
