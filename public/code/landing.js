@@ -3,6 +3,7 @@
   'use strict';
   var API = window.PJ_API_BASE || (location.hostname === 'junior.laplaceta.org' ? '/api/junior' : 'https://rsp.laplaceta.org/api/junior');
   var $ = function (s) { return document.querySelector(s); };
+  var LOGROS = {}; try { LOGROS = JSON.parse(localStorage.getItem('pj-code-logros') || '{}') || {}; } catch (e) { LOGROS = {}; }
   var MOD = { guiado: 'Guiado', obligatorio: 'Obligatorio', libre: 'Libre con objetivos', proyecto: 'Proyecto', evaluacion: 'Evaluación' };
   function el(t, c, x) { var n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; }
 
@@ -11,13 +12,19 @@
     var chips = el('div', 'pjs-fila');
     chips.appendChild(el('span', 'pjs-chip ' + r.etapa, r.codigo));
     chips.appendChild(el('span', 'pjs-chip', MOD[r.modalidad] || r.modalidad));
+    var hecho = LOGROS[r.codigo] && LOGROS[r.codigo].superado;
+    if (hecho) { chips.appendChild(el('span', 'pjs-chip ok', '✓ Superado')); li.classList.add('pjc-hecho'); }
     li.appendChild(chips);
     li.appendChild(el('h4', '', r.nombre));
     li.appendChild(el('p', '', r.objetivo));
-    var a = el('a', 'pjs-btn or pe', 'Empezar'); a.href = '/code/retos/' + encodeURIComponent(r.codigo);
+    var a = el('a', 'pjs-btn or pe', hecho ? 'Repetir' : 'Empezar'); a.href = '/code/retos/' + encodeURIComponent(r.codigo);
     var d = el('div', 'pjs-acciones'); d.appendChild(a); li.appendChild(d);
     return li;
   }
+  var superados = Object.keys(LOGROS).filter(function (k) { return LOGROS[k].superado; }).length;
+  if (superados) $('#retos-sub').textContent = 'Has superado ' + superados + ' de ' + window.PJRetosBase.BASE.length + ' retos. Tu progreso se guarda solo en este navegador.';
+  var proy = []; try { proy = JSON.parse(localStorage.getItem('pj-code-proyectos') || '[]') || []; } catch (e) { proy = []; }
+  proy.slice(0, 6).forEach(function (p) { var li = el('li'); var a = el('a', '', p.nombre || 'Proyecto'); a.href = '/code/taller'; li.appendChild(a); $('#mis-proyectos').appendChild(li); });
   window.PJRetosBase.BASE.forEach(function (r) { $('#lista-' + r.etapa).appendChild(tarjetaReto(r)); });
 
   $('#form-codigo').addEventListener('submit', function (e) {

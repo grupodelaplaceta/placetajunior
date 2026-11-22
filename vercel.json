@@ -102,10 +102,6 @@
       "dest": "/api/centros.js?ruta=code-reto&codigo=$1"
     },
     {
-      "src": "/api/centros/([^/]+)/retos/verificar",
-      "dest": "/api/centros.js?ruta=retos-verificar&orgId=$1"
-    },
-    {
       "src": "/api/centros/([^/]+)/retos/([^/]+)/publicar",
       "dest": "/api/centros.js?ruta=retos-publicar&orgId=$1&id=$2"
     },
@@ -215,6 +211,20 @@
     {
       "src": "/edu/alta/?$",
       "dest": "/public/education/centers/index.html"
+    },
+    {
+      "src": "/code(/.*)?",
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "X-Frame-Options": "SAMEORIGIN",
+        "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://rsp.laplaceta.org; frame-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+      },
+      "continue": true
+    },
+    {
+      "src": "/code/taller/?$",
+      "dest": "/public/code/reto.html"
     },
     {
       "src": "/code/retos/([^/]+)/?$",

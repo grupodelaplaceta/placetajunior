@@ -100,12 +100,9 @@ test('retos: ciclo completo sin cuentas de alumnado (crear, publicar con código
     assert.equal(ent.status, 200);
     assert.equal(ent.cuerpo.resultado.cumplidos, 1, 'el botón suelto no cuenta');
     assert.equal(ent.cuerpo.resultado.superado, false);
-    assert.match(ent.cuerpo.comprobante, /^PJ-WEB[A-Z2-9]{4}-ABC234-[A-Z2-9]{6}$/);
-
-    // El cliente no puede falsear el resultado: solo manda el programa
-    const guardado = JSON.stringify(tablas);
-    assert.ok(!/ip|user.?agent|nombre_alumno|email_alumno/i.test(JSON.stringify(tablas.pj_activity_attempts)));
-    assert.ok(guardado.includes('3A-14'));
+    assert.equal(ent.cuerpo.comprobante, undefined, 'ya no hay comprobante');
+    assert.ok(!/ip|user.?agent|nombre_alumno|email_alumno|firma/i.test(JSON.stringify(tablas.pj_activity_attempts) + JSON.stringify(tablas.pj_activity_results)));
+    assert.ok(JSON.stringify(tablas).includes('3A-14'));
 
     const res = await invocar(centros, { ruta: 'retos-resultados', query: { orgId, id }, cabeceras: auth });
     assert.equal(res.status, 200);
@@ -113,12 +110,9 @@ test('retos: ciclo completo sin cuentas de alumnado (crear, publicar con código
     assert.equal(res.cuerpo.entregas[0].identificador, '3A-14');
     assert.equal(res.cuerpo.porRequisito[0].porcentaje, 100);
     assert.equal(res.cuerpo.porRequisito[1].porcentaje, 0);
-
-    const ver = await invocar(centros, { ruta: 'retos-verificar', query: { orgId, comprobante: ent.cuerpo.comprobante }, cabeceras: auth });
-    assert.equal(ver.cuerpo.valido, true);
-    assert.equal(ver.cuerpo.identificador, '3A-14');
-    const falso = ent.cuerpo.comprobante.slice(0, -1) + (ent.cuerpo.comprobante.endsWith('A') ? 'B' : 'A');
-    assert.equal((await invocar(centros, { ruta: 'retos-verificar', query: { orgId, comprobante: falso }, cabeceras: auth })).cuerpo.valido, false);
+    const vista = await invocar(centros, { ruta: 'retos-resultados', query: { orgId, id, entrega: res.cuerpo.entregas[0].entregaId }, cabeceras: auth });
+    assert.ok(vista.cuerpo.salida && Array.isArray(vista.cuerpo.salida.nodos), 'el docente ve la página como datos');
+    assert.equal(vista.cuerpo.html, undefined);
 
     // Otro centro no puede tocar este reto
     const otro = crypto.randomUUID();
@@ -134,13 +128,33 @@ test('retos: ciclo completo sin cuentas de alumnado (crear, publicar con código
   }
 });
 
-test('retos oficiales: se sirven y se firman sin base de datos ni guardar nada', async () => {
+test('retos oficiales: se sirven, pero no se entregan al servidor (se guardan en el navegador)', async () => {
   const r = await invocar(centros, { ruta: 'code-reto', query: { codigo: 'web-001' } });
   assert.equal(r.status, 200);
   const e = await invocar(centros, { metodo: 'POST', ruta: 'code-entrega', query: { codigo: 'WEB-001' }, body: { intento: 'ABC234', programa: { bloques: [] } } });
-  assert.equal(e.status, 200);
-  assert.equal(e.cuerpo.guardada, false);
-  assert.equal(e.cuerpo.resultado.cumplidos, 0);
+  assert.equal(e.status, 404);
+});
+
+test('tope por reto: demasiados intentos nuevos en una hora devuelven 429', async () => {
+  const env = { g: process.env.GOOGLE_CLIENT_ID, u: process.env.SUPABASE_URL, k: process.env.SUPABASE_SECRET_KEY };
+  const original = global.fetch;
+  process.env.SUPABASE_URL = 'https://bd.test'; process.env.SUPABASE_SECRET_KEY = 'k';
+  const actId = crypto.randomUUID();
+  const tablas = {
+    pj_activities: [{ id: actId, codigo: 'WEB-ZZZZ', nombre: 'Prueba', etapa: 'kids', modalidad: 'libre', dificultad: 'basica', objetivo: '', instrucciones: '', config: {}, estado: 'publicada' }],
+    pj_activity_publications: [{ activity_id: actId, ambito: 'publico', activa: true }],
+    pj_activity_requirements: [{ activity_id: actId, orden: 1, definicion: { id: 'r1', tipo: 'bloque', bloque: 'inicio', etiqueta: 'x' } }],
+    pj_activity_attempts: Array.from({ length: 401 }, (_, i) => ({ id: crypto.randomUUID(), activity_id: actId, intento_ref: 'AAAAA' + (i % 8 + 2), creado_en: new Date().toISOString(), n_entregas: 1 }))
+  };
+  global.fetch = fakeBD(tablas);
+  try {
+    const e = await invocar(centros, { metodo: 'POST', ruta: 'code-entrega', query: { codigo: 'WEB-ZZZZ' }, body: { intento: 'QQQQQQ', programa: { bloques: [] } } });
+    assert.equal(e.status, 429);
+    assert.equal(e.cuerpo.error, 'actividad_saturada');
+  } finally {
+    global.fetch = original;
+    Object.entries({ GOOGLE_CLIENT_ID: env.g, SUPABASE_URL: env.u, SUPABASE_SECRET_KEY: env.k }).forEach(([k, v]) => { if (v === undefined) delete process.env[k]; else process.env[k] = v; });
+  }
 });
 
 test('validación: reto sin requisitos o con bloque inventado se rechaza', async () => {

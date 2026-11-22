@@ -1,21 +1,19 @@
-/* Placeta Junior Code · Motor de retos web
+/* Placeta Junior Code · Motor web v2
  * ------------------------------------------------------------------
  * Un único archivo que usan:
- *   - el navegador (editor y comprobación en directo), y
- *   - el servidor (api/centros.js → lib/code/retos.js) para volver a comprobar la entrega.
- * Así el alumno nunca puede "decir" que ha cumplido: el resultado se recalcula siempre
- * a partir del programa real.
+ *   - el navegador (editor, vista previa y comprobación en directo),
+ *   - el servidor (lib/code/*) para volver a comprobar la entrega, y
+ *   - la página exportada (el proyecto descargado funciona sin conexión).
  *
- * Un programa es un árbol de bloques:
- *   { bloques: [ { id, tipo:'inicio', hijos:[ { id, tipo:'titulo', params:{ texto:'Hola' } } ] } ] }
+ * Programa = árbol de bloques:
+ *   { bloques: [ { id, tipo:'inicio', params:{}, hijos:[ { id, tipo:'titulo', params:{ texto:'Hola' } } ] } ] }
  *
- * Un requisito se comprueba en CINCO niveles, de menos a más exigente:
- *   1. usado       el tipo de bloque existe en el programa
- *   2. conectado   cuelga de «Al abrir la página» por una cadena válida (no está suelto)
- *   3. completo    tiene los parámetros obligatorios válidos
- *   4. ejecutable  de verdad produce algo en la página (o un efecto)
- *   5. resultado   el resultado cumple las condiciones del requisito
- * Así, un bloque «Botón» desconectado NO cuenta.
+ * analizar() lo convierte en una «salida»: la página resultante como DATOS (nunca como HTML).
+ * La vista previa (vista.js) construye el DOM con textContent: el texto del alumno no puede inyectar nada.
+ *
+ * Un requisito se comprueba en CINCO niveles:
+ *   1 usado · 2 conectado a «Al abrir la página» · 3 parámetros completos (y referencias válidas)
+ *   4 ejecutable (produce algo) · 5 resultado (condiciones y efectos simulados)
  */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
@@ -23,63 +21,160 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  var MAX_BLOQUES = 200, MAX_PROFUNDIDAD = 6, MAX_TEXTO = 500;
+  var MAX_BLOQUES = 300, MAX_PROFUNDIDAD = 8, MAX_TEXTO = 600;
+  var HEX = /^#[0-9a-f]{6}$/i;
+  var SLUG = /^[a-z][a-z0-9_]{0,15}$/;
 
-  /* ── Imágenes de la biblioteca (sin direcciones externas: seguro para menores) ── */
+  /* ── Biblioteca de dibujos (emoji: sin direcciones externas, seguro para menores) ── */
   var IMAGENES = {
-    gato: ['🐱', 'Un gato'], perro: ['🐶', 'Un perro'], leon: ['🦁', 'Un león'], pajaro: ['🐦', 'Un pájaro'],
-    pez: ['🐟', 'Un pez'], tortuga: ['🐢', 'Una tortuga'], flor: ['🌻', 'Una flor'], sol: ['☀️', 'El sol'],
-    estrella: ['⭐', 'Una estrella'], casa: ['🏠', 'Una casa'], coche: ['🚗', 'Un coche'], cohete: ['🚀', 'Un cohete']
+    gato: ['🐱', 'Un gato'], perro: ['🐶', 'Un perro'], leon: ['🦁', 'Un león'], pajaro: ['🐦', 'Un pájaro'], pez: ['🐟', 'Un pez'],
+    tortuga: ['🐢', 'Una tortuga'], conejo: ['🐰', 'Un conejo'], panda: ['🐼', 'Un panda'], zorro: ['🦊', 'Un zorro'], mono: ['🐵', 'Un mono'],
+    elefante: ['🐘', 'Un elefante'], mariposa: ['🦋', 'Una mariposa'], delfin: ['🐬', 'Un delfín'], pulpo: ['🐙', 'Un pulpo'],
+    dinosaurio: ['🦖', 'Un dinosaurio'], unicornio: ['🦄', 'Un unicornio'], flor: ['🌻', 'Una flor'], arbol: ['🌳', 'Un árbol'],
+    sol: ['☀️', 'El sol'], luna: ['🌙', 'La luna'], estrella: ['⭐', 'Una estrella'], nube: ['☁️', 'Una nube'], arcoiris: ['🌈', 'Un arcoíris'],
+    fuego: ['🔥', 'Fuego'], casa: ['🏠', 'Una casa'], coche: ['🚗', 'Un coche'], cohete: ['🚀', 'Un cohete'], avion: ['✈️', 'Un avión'],
+    barco: ['⛵', 'Un barco'], bici: ['🚲', 'Una bici'], tren: ['🚂', 'Un tren'], pizza: ['🍕', 'Una pizza'], helado: ['🍦', 'Un helado'],
+    manzana: ['🍎', 'Una manzana'], tarta: ['🎂', 'Una tarta'], balon: ['⚽', 'Un balón'], trofeo: ['🏆', 'Un trofeo'],
+    guitarra: ['🎸', 'Una guitarra'], libro: ['📚', 'Libros'], robot: ['🤖', 'Un robot'], corazon: ['❤️', 'Un corazón'],
+    regalo: ['🎁', 'Un regalo'], globo: ['🎈', 'Un globo']
   };
   var COLORES = [
-    ['#FFFFFF', 'Blanco'], ['#FFE9A8', 'Amarillo'], ['#FFD0B0', 'Naranja'], ['#FFC2D1', 'Rosa'], ['#D7C2FF', 'Lila'],
-    ['#BFE3FF', 'Azul'], ['#C9F2C7', 'Verde'], ['#1D1744', 'Noche'], ['#5B14C8', 'Morado'], ['#FF8A00', 'Naranja fuerte']
+    ['#FFFFFF', 'Blanco'], ['#FFE9A8', 'Amarillo'], ['#FFD0B0', 'Naranja claro'], ['#FFC2D1', 'Rosa'], ['#D7C2FF', 'Lila'], ['#BFE3FF', 'Azul claro'],
+    ['#C9F2C7', 'Verde claro'], ['#FFF3C4', 'Crema'], ['#1D1744', 'Noche'], ['#5B14C8', 'Morado'], ['#FF8A00', 'Naranja'], ['#E0388A', 'Fucsia'],
+    ['#1FA535', 'Verde'], ['#2E7BE6', 'Azul'], ['#D4263D', 'Rojo'], ['#111111', 'Negro']
   ];
-  var HEX = /^#[0-9a-f]{6}$/i;
 
-  /* ── Catálogo de bloques ──
-   * cat: familia (color en el editor) · etapas: dónde aparece · padres: dónde puede colgar */
-  var CONTENIDO = ['titulo', 'parrafo', 'imagen', 'boton', 'fondo', 'color_texto', 'lista', 'enlace', 'caja', 'repetir'];
+  /* ── Opciones de personalización (listas cerradas: el CSS nunca depende de texto libre) ── */
+  var OPC = {
+    tam: [['peque', 'Pequeño'], ['normal', 'Normal'], ['grande', 'Grande'], ['enorme', 'Enorme']],
+    alin: [['izquierda', 'Izquierda'], ['centro', 'Centro'], ['derecha', 'Derecha']],
+    fuente: [['sistema', 'Normal'], ['redondeada', 'Redondeada'], ['serif', 'Con serifa'], ['mono', 'Máquina de escribir'], ['manuscrita', 'A mano']],
+    anim: [['ninguna', 'Ninguna'], ['aparecer', 'Aparecer'], ['rebotar', 'Rebotar'], ['girar', 'Girar'], ['latir', 'Latir'], ['temblar', 'Temblar']],
+    si: [['no', 'No'], ['si', 'Sí']],
+    forma: [['cuadrada', 'Cuadrada'], ['redonda', 'Redonda'], ['sin_marco', 'Sin marco']],
+    formaBoton: [['pildora', 'Pastilla'], ['cuadrado', 'Cuadrado']],
+    borde: [['no', 'Sin borde'], ['fino', 'Fino'], ['grueso', 'Grueso'], ['punteado', 'Punteado']],
+    redondeo: [['no', 'Sin redondeo'], ['medio', 'Medio'], ['mucho', 'Mucho']],
+    sombra: [['no', 'Sin sombra'], ['suave', 'Suave'], ['fuerte', 'Fuerte']],
+    relleno: [['normal', 'Normal'], ['grande', 'Grande'], ['peque', 'Pequeño']],
+    ancho: [['estrecho', 'Estrecho'], ['medio', 'Medio'], ['ancho', 'Ancho']],
+    esp: [['compacto', 'Compacto'], ['normal', 'Normal'], ['amplio', 'Amplio']],
+    fondoTipo: [['liso', 'Liso'], ['degradado', 'Degradado'], ['puntos', 'Puntos'], ['rayas', 'Rayas']],
+    listaEstilo: [['puntos', 'Con puntos'], ['numeros', 'Numerada'], ['sin', 'Sin marcas']],
+    sonido: [['pip', 'Pip'], ['ding', 'Ding'], ['tada', '¡Tachán!'], ['boing', 'Boing']],
+    comp: [['igual', 'es igual a'], ['mayor', 'es mayor que'], ['menor', 'es menor que']],
+    modo: [['alternar', 'Alternar'], ['mostrar', 'Mostrar'], ['ocultar', 'Ocultar']],
+    cols: [['2', '2 columnas'], ['3', '3 columnas']],
+    nivel: [['1', 'Muy grande'], ['2', 'Grande'], ['3', 'Mediano']],
+    destino: [['arriba', 'Arriba'], ['abajo', 'Abajo']]
+  };
+  function par(clave) { return OPC[clave].map(function (p) { return p[0]; }); }
+  function lbl(clave) { var o = {}; OPC[clave].forEach(function (p) { o[p[0]] = p[1]; }); return o; }
+  /* Constructores de parámetro (av = «más opciones», dentro de un desplegable) */
+  function S(k, nombre, opc, def, av) { return { k: k, t: 'sel', op: par(opc), lbl: lbl(opc), def: def, nombre: nombre, av: !!av }; }
+  function T(k, nombre, def, ex) { return Object.assign({ k: k, t: 'texto', nombre: nombre, def: def == null ? '' : def }, ex || {}); }
+  function A(k, nombre, def, ex) { return Object.assign({ k: k, t: 'area', nombre: nombre, def: def == null ? '' : def }, ex || {}); }
+  function K(k, nombre, def, ex) { return Object.assign({ k: k, t: 'color', nombre: nombre, def: def == null ? '' : def }, ex || {}); }
+  function N(k, nombre, def, min, max) { return { k: k, t: 'num', nombre: nombre, def: String(def), min: min, max: max }; }
+  var NOMBRE = { k: 'nombre', t: 'nombre', nombre: 'Nombre (para que otros bloques lo usen)', def: '', av: true };
+  function REF(k) { return { k: k, t: 'ref', req: true, def: '', nombre: 'Elemento' }; }
+  function VAR(k, nombre) { return { k: k, t: 'var', req: true, def: 'puntos', nombre: nombre || 'Variable' }; }
+  function req(p) { p.req = true; return p; }
+
+  var ACCIONES = ['mostrar_mensaje', 'cambiar_fondo', 'cambiar_texto', 'cambiar_color', 'mostrar_ocultar', 'animar', 'sonido', 'sumar', 'poner'];
+  var ACC_SI = ACCIONES.concat(['si']);
+  var CONTENIDO = ['titulo', 'parrafo', 'imagen', 'boton', 'fondo', 'color_texto', 'tema', 'lista', 'enlace', 'caja', 'columnas', 'repetir',
+    'separador', 'variable', 'entrada', 'casilla', 'mostrar_variable', 'temporizador'];
+  var KP = ['kids', 'pro'];
+  var EVT = ['al_pulsar', 'al_cambiar', 'temporizador', 'si'];
+  var IMG_LBL = (function () { var o = {}; Object.keys(IMAGENES).forEach(function (k) { o[k] = IMAGENES[k][0] + ' ' + IMAGENES[k][1]; }); return o; })();
+
   var BLOQUES = {
-    inicio: { cat: 'evento', etiqueta: 'Al abrir la página', ayuda: 'Todo lo que cuelgue de aquí se ejecuta.', etapas: ['kids', 'pro'], raiz: true, hijos: CONTENIDO, params: [] },
-    titulo: { cat: 'texto', etiqueta: 'Título', ayuda: 'Un título grande.', etapas: ['kids', 'pro'], params: [
-      { k: 'texto', t: 'texto', req: true, def: 'Mi título', nombre: 'Texto' },
-      { k: 'nivel', t: 'sel', op: ['1', '2', '3'], def: '1', nombre: 'Tamaño (1 = grande)' }] },
-    parrafo: { cat: 'texto', etiqueta: 'Párrafo', ayuda: 'Un texto más largo.', etapas: ['kids', 'pro'], params: [
-      { k: 'texto', t: 'area', req: true, def: 'Escribe aquí tu texto.', nombre: 'Texto' }] },
-    imagen: { cat: 'media', etiqueta: 'Imagen', ayuda: 'Elige un dibujo de la biblioteca.', etapas: ['kids', 'pro'], params: [
-      { k: 'fuente', t: 'sel', op: Object.keys(IMAGENES), req: true, def: 'gato', nombre: 'Dibujo' },
-      { k: 'alt', t: 'texto', def: '', nombre: 'Descripción (para quien no la ve)' }] },
-    boton: { cat: 'accion', etiqueta: 'Botón', ayuda: 'Un botón. En PRO puede hacer cosas al pulsarlo.', etapas: ['kids', 'pro'], hijos: ['al_pulsar'], params: [
-      { k: 'texto', t: 'texto', req: true, def: 'Púlsame', nombre: 'Texto del botón' },
-      { k: 'color', t: 'color', def: '#5B14C8', nombre: 'Color' }] },
-    fondo: { cat: 'estilo', etiqueta: 'Color de fondo', ayuda: 'Cambia el color de la página.', etapas: ['kids', 'pro'], params: [
-      { k: 'color', t: 'color', req: true, def: '#FFE9A8', nombre: 'Color' }] },
-    color_texto: { cat: 'estilo', etiqueta: 'Color del texto', ayuda: 'Cambia el color de las letras.', etapas: ['kids', 'pro'], params: [
-      { k: 'color', t: 'color', req: true, def: '#1D1744', nombre: 'Color' }] },
-    lista: { cat: 'texto', etiqueta: 'Lista', ayuda: 'Una lista con un elemento por línea.', etapas: ['pro'], params: [
-      { k: 'items', t: 'area', req: true, def: 'Uno\nDos\nTres', nombre: 'Elementos (uno por línea)' }] },
+    inicio: { cat: 'evento', etiqueta: 'Al abrir la página', ayuda: 'Todo lo que cuelgue de aquí forma tu página.', etapas: KP, raiz: true, hijos: CONTENIDO, params: [] },
+
+    titulo: { cat: 'texto', etiqueta: 'Título', ayuda: 'Un título grande.', etapas: KP, params: [
+      req(T('texto', 'Texto', 'Mi título')), S('nivel', 'Tamaño', 'nivel', '1'), S('alineacion', 'Alineación', 'alin', 'izquierda'),
+      K('color', 'Color del texto', '', { opc: true }), S('fuente', 'Letra', 'fuente', 'sistema', true), S('animacion', 'Animación', 'anim', 'ninguna', true), NOMBRE] },
+    parrafo: { cat: 'texto', etiqueta: 'Párrafo', ayuda: 'Un texto más largo.', etapas: KP, params: [
+      req(A('texto', 'Texto', 'Escribe aquí tu texto.')), S('tamano', 'Tamaño', 'tam', 'normal'), S('alineacion', 'Alineación', 'alin', 'izquierda'),
+      K('color', 'Color del texto', '', { opc: true }), S('negrita', 'Negrita', 'si', 'no', true), S('cursiva', 'Cursiva', 'si', 'no', true),
+      S('fuente', 'Letra', 'fuente', 'sistema', true), S('animacion', 'Animación', 'anim', 'ninguna', true), NOMBRE] },
+    imagen: { cat: 'media', etiqueta: 'Imagen', ayuda: 'Elige un dibujo de la biblioteca.', etapas: KP, params: [
+      { k: 'fuente', t: 'sel', req: true, op: Object.keys(IMAGENES), lbl: IMG_LBL, def: 'gato', nombre: 'Dibujo' },
+      S('tamano', 'Tamaño', 'tam', 'normal'), S('alineacion', 'Alineación', 'alin', 'izquierda'), S('forma', 'Marco', 'forma', 'cuadrada', true),
+      T('alt', 'Descripción (para quien no la ve)', '', { av: true }), S('animacion', 'Animación', 'anim', 'ninguna', true), NOMBRE] },
+    boton: { cat: 'accion', etiqueta: 'Botón', ayuda: 'Un botón. Añade «Al pulsar» para que haga cosas.', etapas: KP, hijos: ['al_pulsar'], params: [
+      req(T('texto', 'Texto del botón', 'Púlsame')), K('color', 'Color', '#5B14C8'), S('tamano', 'Tamaño', 'tam', 'normal'),
+      S('forma', 'Forma', 'formaBoton', 'pildora', true), S('animacion', 'Animación', 'anim', 'ninguna', true), NOMBRE] },
+    fondo: { cat: 'estilo', etiqueta: 'Fondo de la página', ayuda: 'Color liso, degradado, puntos o rayas.', etapas: KP, params: [
+      req(K('color', 'Color', '#FFE9A8')), S('tipo', 'Tipo', 'fondoTipo', 'liso'), K('color2', 'Segundo color', '#FFFFFF', { opc: true })] },
+    color_texto: { cat: 'estilo', etiqueta: 'Color del texto', ayuda: 'Cambia el color de las letras de toda la página.', etapas: KP, params: [
+      req(K('color', 'Color', '#1D1744'))] },
+    tema: { cat: 'estilo', etiqueta: 'Estilo de la página', ayuda: 'Letra, tamaño, ancho y espacio de toda la página.', etapas: KP, params: [
+      S('fuente', 'Letra', 'fuente', 'sistema'), S('tamano', 'Tamaño del texto', 'tam', 'normal'), S('alineacion', 'Alineación', 'alin', 'izquierda'),
+      S('ancho', 'Ancho de la página', 'ancho', 'medio'), S('espaciado', 'Espacio entre bloques', 'esp', 'normal')] },
+    lista: { cat: 'texto', etiqueta: 'Lista', ayuda: 'Un elemento por línea.', etapas: KP, params: [
+      req(A('items', 'Elementos (uno por línea)', 'Uno\nDos\nTres')), S('estilo', 'Marcas', 'listaEstilo', 'puntos'), K('color', 'Color', '', { opc: true }), NOMBRE] },
     enlace: { cat: 'media', etiqueta: 'Enlace interno', ayuda: 'Salta a otra parte de la misma página.', etapas: ['pro'], params: [
-      { k: 'texto', t: 'texto', req: true, def: 'Ir arriba', nombre: 'Texto' },
-      { k: 'destino', t: 'sel', op: ['arriba', 'abajo'], req: true, def: 'arriba', nombre: 'Destino' }] },
-    caja: { cat: 'estructura', etiqueta: 'Caja', ayuda: 'Agrupa bloques con un fondo.', etapas: ['pro'], hijos: CONTENIDO, params: [
-      { k: 'color', t: 'color', def: '#F3EEFF', nombre: 'Color de la caja' }] },
+      req(T('texto', 'Texto', 'Ir arriba')), req(S('destino', 'Destino', 'destino', 'arriba'))] },
+    caja: { cat: 'estructura', etiqueta: 'Caja', ayuda: 'Agrupa bloques con un fondo y un marco.', etapas: KP, hijos: CONTENIDO, params: [
+      K('color', 'Color de la caja', '#F3EEFF'), S('borde', 'Borde', 'borde', 'no'), S('redondeo', 'Esquinas', 'redondeo', 'medio'),
+      S('sombra', 'Sombra', 'sombra', 'no', true), S('relleno', 'Espacio interior', 'relleno', 'normal', true), S('alineacion', 'Alineación', 'alin', 'izquierda', true), NOMBRE] },
+    columnas: { cat: 'estructura', etiqueta: 'Columnas', ayuda: 'Cada bloque de dentro va en su columna.', etapas: ['pro'], hijos: CONTENIDO, params: [
+      S('n', 'Columnas', 'cols', '2')] },
     repetir: { cat: 'control', etiqueta: 'Repetir', ayuda: 'Repite lo de dentro varias veces.', etapas: ['pro'], hijos: CONTENIDO, params: [
-      { k: 'veces', t: 'num', req: true, min: 1, max: 10, def: '3', nombre: 'Veces (1 a 10)' }] },
-    al_pulsar: { cat: 'evento', etiqueta: 'Al pulsar', ayuda: 'Lo que ocurre cuando se pulsa el botón.', etapas: ['pro'], soloEn: ['boton'], hijos: ['mostrar_mensaje', 'cambiar_fondo'], params: [] },
-    mostrar_mensaje: { cat: 'accion', etiqueta: 'Mostrar mensaje', ayuda: 'Enseña un mensaje.', etapas: ['pro'], soloEn: ['al_pulsar'], params: [
-      { k: 'texto', t: 'texto', req: true, def: '¡Hola!', nombre: 'Mensaje' }] },
-    cambiar_fondo: { cat: 'estilo', etiqueta: 'Cambiar fondo', ayuda: 'Cambia el color de la página al pulsar.', etapas: ['pro'], soloEn: ['al_pulsar'], params: [
-      { k: 'color', t: 'color', req: true, def: '#BFE3FF', nombre: 'Color' }] }
+      req(N('veces', 'Veces (1 a 12)', 3, 1, 12))] },
+    separador: { cat: 'estructura', etiqueta: 'Línea', ayuda: 'Una línea que separa partes.', etapas: ['pro'], params: [
+      K('color', 'Color', '', { opc: true })] },
+
+    variable: { cat: 'datos', etiqueta: 'Variable', ayuda: 'Crea una variable con un valor inicial. Sirve de contador o memoria.', etapas: ['pro'], params: [
+      VAR('variable', 'Nombre'), T('valor', 'Valor inicial', '0')] },
+    entrada: { cat: 'datos', etiqueta: 'Campo de texto', ayuda: 'El visitante escribe y se guarda en una variable.', etapas: ['pro'], hijos: ['al_cambiar'], params: [
+      VAR('variable', 'Guardar en la variable'), req(T('etiqueta', 'Etiqueta', 'Tu nombre')), T('guia', 'Texto de ayuda', '', { av: true }), NOMBRE] },
+    casilla: { cat: 'datos', etiqueta: 'Casilla', ayuda: 'Marcada vale 1; sin marcar vale 0.', etapas: ['pro'], hijos: ['al_cambiar'], params: [
+      VAR('variable', 'Guardar en la variable'), req(T('etiqueta', 'Etiqueta', 'Me gusta')), NOMBRE] },
+    mostrar_variable: { cat: 'datos', etiqueta: 'Mostrar variable', ayuda: 'Enseña el valor de una variable en la página.', etapas: ['pro'], params: [
+      VAR('variable', 'Variable'), T('etiqueta', 'Etiqueta', 'Puntos'), S('tamano', 'Tamaño', 'tam', 'grande'), NOMBRE] },
+    temporizador: { cat: 'control', etiqueta: 'Cada cierto tiempo', ayuda: 'Repite sus acciones cada N segundos.', etapas: ['pro'], hijos: ACC_SI, params: [
+      req(N('cada', 'Cada cuántos segundos (1 a 60)', 5, 1, 60))] },
+
+    al_pulsar: { cat: 'evento', etiqueta: 'Al pulsar', ayuda: 'Lo que ocurre al pulsar el botón.', etapas: KP, soloEn: ['boton'], hijos: ACC_SI, params: [] },
+    al_cambiar: { cat: 'evento', etiqueta: 'Al cambiar', ayuda: 'Lo que ocurre cuando cambia el campo o la casilla.', etapas: ['pro'], soloEn: ['entrada', 'casilla'], hijos: ACC_SI, params: [] },
+    si: { cat: 'control', etiqueta: 'Si…', ayuda: 'Solo hace lo de dentro si se cumple la condición.', etapas: ['pro'], soloEn: EVT, hijos: ACC_SI, params: [
+      VAR('variable', 'Si la variable'), S('comparador', 'Condición', 'comp', 'mayor'), req(T('valor', 'Valor', '10'))] },
+
+    mostrar_mensaje: { cat: 'accion', etiqueta: 'Mostrar mensaje', ayuda: 'Enseña un mensaje. Puedes usar {variable}.', etapas: KP, soloEn: EVT, params: [
+      req(T('texto', 'Mensaje', '¡Hola!'))] },
+    cambiar_fondo: { cat: 'estilo', etiqueta: 'Cambiar fondo', ayuda: 'Cambia el color de la página.', etapas: KP, soloEn: EVT, params: [
+      req(K('color', 'Color', '#BFE3FF'))] },
+    cambiar_texto: { cat: 'accion', etiqueta: 'Cambiar texto de…', ayuda: 'Cambia el texto de un elemento con nombre.', etapas: KP, soloEn: EVT, params: [
+      REF('objetivo'), req(T('texto', 'Nuevo texto', '¡Cambiado!'))] },
+    cambiar_color: { cat: 'estilo', etiqueta: 'Cambiar color de…', ayuda: 'Cambia el color de un elemento con nombre.', etapas: ['pro'], soloEn: EVT, params: [
+      REF('objetivo'), req(K('color', 'Color', '#E0388A'))] },
+    mostrar_ocultar: { cat: 'accion', etiqueta: 'Mostrar u ocultar…', ayuda: 'Muestra, oculta o alterna un elemento con nombre.', etapas: KP, soloEn: EVT, params: [
+      REF('objetivo'), S('modo', 'Qué hacer', 'modo', 'alternar')] },
+    animar: { cat: 'accion', etiqueta: 'Animar…', ayuda: 'Anima un elemento con nombre.', etapas: KP, soloEn: EVT, params: [
+      REF('objetivo'), S('animacion', 'Animación', 'anim', 'rebotar')] },
+    sonido: { cat: 'accion', etiqueta: 'Hacer sonido', ayuda: 'Reproduce un sonido corto.', etapas: KP, soloEn: EVT, params: [
+      S('sonido', 'Sonido', 'sonido', 'ding')] },
+    sumar: { cat: 'datos', etiqueta: 'Sumar a variable', ayuda: 'Suma (o resta) un número a una variable.', etapas: ['pro'], soloEn: EVT, params: [
+      VAR('variable', 'Variable'), req(N('cantidad', 'Cantidad (−99 a 99)', 1, -99, 99))] },
+    poner: { cat: 'datos', etiqueta: 'Poner variable a…', ayuda: 'Da un valor a una variable.', etapas: ['pro'], soloEn: EVT, params: [
+      VAR('variable', 'Variable'), T('valor', 'Valor', '0')] }
   };
 
-  /* ¿Se puede usar este bloque? Los hijos de un bloque (p. ej. «Al pulsar») dependen de que su padre esté permitido */
-  function permitido(tipo, lista) {
+  /* ¿Se puede usar este bloque con esta lista de permitidos? (vacía = todos) */
+  function permitido(tipo, lista, vistos) {
     var d = BLOQUES[tipo];
     if (!d) return false;
     if (tipo === 'inicio' || !lista || !lista.length) return true;
-    if (d.soloEn) return d.soloEn.some(function (p) { return permitido(p, lista); });
-    return lista.indexOf(tipo) >= 0;
+    if (lista.indexOf(tipo) >= 0) return true;
+    vistos = vistos || {};
+    if (vistos[tipo]) return false;
+    vistos[tipo] = true;
+    if (!d.soloEn) return false;
+    if (ACCIONES.indexOf(tipo) >= 0 && lista.some(function (t) { return ACCIONES.indexOf(t) >= 0; })) return false; // si el docente elige acciones concretas, solo esas
+    return d.soloEn.some(function (p) { return permitido(p, lista, vistos); });
   }
   function catalogo(etapa, permitidos) {
     var e = etapa === 'pro' ? 'pro' : 'kids';
@@ -89,16 +184,28 @@
   /* ── Utilidades ── */
   function esObj(x) { return x && typeof x === 'object' && !Array.isArray(x); }
   function texto(x) { return typeof x === 'string' ? x.slice(0, MAX_TEXTO) : (typeof x === 'number' ? String(x) : ''); }
-  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var _id = 0;
   function nuevoId() { _id += 1; return 'b' + Date.now().toString(36).slice(-4) + _id.toString(36); }
 
-  function paramValido(def, valor) {
+  function paramValido(def, valor, ctx) {
     var v = valor == null ? '' : String(valor);
-    if (def.t === 'color') return HEX.test(v);
-    if (def.t === 'sel') return def.op.indexOf(v) >= 0;
-    if (def.t === 'num') { var n = Number(v); return Number.isInteger(n) && n >= (def.min || 0) && n <= (def.max || 999); }
-    return v.trim().length > 0;
+    switch (def.t) {
+      case 'color': return v === '' ? !!def.opc : HEX.test(v);
+      case 'sel': return def.op.indexOf(v) >= 0;
+      case 'num': { var n = Number(v); return v.trim() !== '' && Number.isInteger(n) && n >= (def.min != null ? def.min : 0) && n <= (def.max != null ? def.max : 999); }
+      case 'var': return SLUG.test(v);
+      case 'nombre': return v === '' || SLUG.test(v);
+      case 'ref': return ctx && ctx.nombres ? !!ctx.nombres[v] : v !== '';
+      default: return v.trim().length > 0;
+    }
+  }
+  /* Valor utilizable de un parámetro: si es inválido y no obligatorio, se usa el valor por defecto */
+  function val(b, k) {
+    var d = BLOQUES[b.tipo].params.filter(function (p) { return p.k === k; })[0];
+    if (!d) return '';
+    var v = (b.params || {})[k];
+    if (v != null && paramValido(d, v, null)) return String(v);
+    return d.def == null ? '' : String(d.def);
   }
 
   /* ── Saneado: lo que llega del navegador o del servidor se normaliza SIEMPRE ── */
@@ -120,18 +227,21 @@
     return { programa: { bloques: lista }, total: total, errores: errores };
   }
 
-  /* ── Análisis: qué bloques están conectados, completos y producen algo ── */
+  /* ── Análisis ── */
+  var ESTILOS_CLAVES = ['nivel', 'tamano', 'alineacion', 'fuente', 'animacion', 'negrita', 'cursiva', 'forma', 'borde', 'redondeo', 'sombra', 'relleno', 'estilo'];
+  function estiloDe(b) {
+    var e = {};
+    BLOQUES[b.tipo].params.forEach(function (p) {
+      if (ESTILOS_CLAVES.indexOf(p.k) >= 0) e[p.k] = val(b, p.k);
+      if (p.k === 'color' && p.opc && HEX.test((b.params || {}).color || '')) e.color = b.params.color;
+    });
+    return e;
+  }
+
   function analizar(programa) {
-    var estado = {}, conectados = [], salida = { fondo: '', colorTexto: '', nodos: [], efectos: [] };
     var todos = [];
+    (function rec(l) { l.forEach(function (b) { todos.push(b); rec(b.hijos || []); }); })(programa.bloques);
 
-    function recorrer(lista, fn) { lista.forEach(function (b) { fn(b); recorrer(b.hijos || [], fn); }); }
-    recorrer(programa.bloques, function (b) { todos.push(b); estado[b.id] = { tipo: b.tipo, conectado: false, completo: false, ejecutable: false, motivo: 'suelto' }; });
-
-    function completo(b) {
-      var d = BLOQUES[b.tipo];
-      return d.params.every(function (p) { return !p.req || paramValido(p, (b.params || {})[p.k]); });
-    }
     function padreValido(padre, b) {
       var d = BLOQUES[b.tipo];
       if (padre === null) return b.tipo === 'inicio';
@@ -141,87 +251,187 @@
       return !!(pd.hijos && pd.hijos.indexOf(b.tipo) >= 0);
     }
 
-    /* Ejecución: recorre solo lo conectado y desenrolla «Repetir» */
-    function ejecutar(b, padre, destino, ctx) {
-      var st = estado[b.id], d = BLOQUES[b.tipo];
-      if (!padreValido(padre, b)) { if (st && !st.conectado) st.motivo = 'suelto'; return; }
-      st.conectado = true;
-      st.completo = completo(b);
-      if (!st.completo) { st.motivo = 'incompleto'; return; }
-      var p = b.params || {};
-      var hijosEjec = function (dest, c) { (b.hijos || []).forEach(function (h) { ejecutar(h, b, dest, c); }); };
-      var marcar = function () { st.ejecutable = true; st.motivo = 'ok'; };
-      switch (b.tipo) {
-        case 'inicio': marcar(); hijosEjec(destino, ctx); break;
-        case 'titulo': marcar(); destino.push({ tipo: 'titulo', origen: b.id, texto: p.texto, nivel: p.nivel || '1' }); break;
-        case 'parrafo': marcar(); destino.push({ tipo: 'parrafo', origen: b.id, texto: p.texto }); break;
-        case 'imagen': marcar(); destino.push({ tipo: 'imagen', origen: b.id, fuente: p.fuente, alt: p.alt || '' }); break;
-        case 'lista': marcar(); destino.push({ tipo: 'lista', origen: b.id, items: String(p.items).split('\n').map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 30) }); break;
-        case 'enlace': marcar(); destino.push({ tipo: 'enlace', origen: b.id, texto: p.texto, destino: p.destino }); break;
-        case 'fondo': marcar(); salida.fondo = p.color; break;
-        case 'color_texto': marcar(); salida.colorTexto = p.color; break;
-        case 'boton': {
-          marcar();
-          var n = { tipo: 'boton', origen: b.id, texto: p.texto, color: HEX.test(p.color || '') ? p.color : '#5B14C8', acciones: [] };
-          destino.push(n);
-          (b.hijos || []).forEach(function (h) { ejecutar(h, b, n.acciones, ctx); });
-          break;
-        }
-        case 'al_pulsar': marcar(); (b.hijos || []).forEach(function (h) { ejecutar(h, b, destino, ctx); }); break;
-        case 'mostrar_mensaje': marcar(); destino.push({ tipo: 'mensaje', origen: b.id, texto: p.texto }); break;
-        case 'cambiar_fondo': marcar(); destino.push({ tipo: 'fondo', origen: b.id, color: p.color }); break;
-        case 'caja': {
-          marcar();
-          var c = { tipo: 'caja', origen: b.id, color: HEX.test(p.color || '') ? p.color : '#F3EEFF', hijos: [] };
-          destino.push(c);
-          hijosEjec(c.hijos, ctx);
-          break;
-        }
-        case 'repetir': {
-          marcar();
-          var veces = Math.max(1, Math.min(10, parseInt(p.veces, 10) || 1));
-          for (var i = 0; i < veces; i++) hijosEjec(destino, ctx);
-          break;
-        }
-        default: break;
+    /* Una pasada. Con nombres=null solo recoge los nombres existentes; con nombres, valida las referencias. */
+    function correr(nombres) {
+      var estado = {}, conectados = [], names = {};
+      var salida = { fondo: '', fondo2: '', fondoTipo: 'liso', colorTexto: '', tema: {}, variables: {}, nodos: [], nombres: names };
+      todos.forEach(function (b) { estado[b.id] = { tipo: b.tipo, conectado: false, completo: false, ejecutable: false, motivo: 'suelto' }; });
+      var ctx = { nombres: nombres };
+
+      function completo(b) { return BLOQUES[b.tipo].params.every(function (p) { return !p.req || paramValido(p, (b.params || {})[p.k], ctx); }); }
+      function base(b, tipo, extra) {
+        var n = { tipo: tipo, origen: b.id, estilo: estiloDe(b) };
+        var nm = (b.params || {}).nombre;
+        if (nm && SLUG.test(nm)) { n.nombre = nm; names[nm] = tipo; }
+        return Object.assign(n, extra || {});
       }
-      void d;
+      function ejecutar(b, padre, destino) {
+        var st = estado[b.id];
+        if (!padreValido(padre, b)) return;
+        st.conectado = true;
+        st.completo = completo(b);
+        if (!st.completo) {
+          st.motivo = ctx.nombres && BLOQUES[b.tipo].params.some(function (p) { return p.t === 'ref' && !paramValido(p, (b.params || {})[p.k], ctx); }) ? 'sin_destino' : 'incompleto';
+          return;
+        }
+        var p = b.params || {};
+        function hijos(dest) { (b.hijos || []).forEach(function (h) { ejecutar(h, b, dest); }); }
+        function ok() { st.ejecutable = true; st.motivo = 'ok'; }
+        function conAcciones(nodo) { ok(); destino.push(nodo); (b.hijos || []).forEach(function (h) { ejecutar(h, b, nodo.acciones); }); }
+        switch (b.tipo) {
+          case 'inicio': ok(); hijos(destino); break;
+          case 'titulo': ok(); destino.push(base(b, 'titulo', { texto: p.texto, nivel: val(b, 'nivel') })); break;
+          case 'parrafo': ok(); destino.push(base(b, 'parrafo', { texto: p.texto })); break;
+          case 'imagen': ok(); destino.push(base(b, 'imagen', { fuente: p.fuente, alt: p.alt || '' })); break;
+          case 'lista': ok(); destino.push(base(b, 'lista', { items: String(p.items).split('\n').map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 40) })); break;
+          case 'enlace': ok(); destino.push(base(b, 'enlace', { texto: p.texto, destino: p.destino })); break;
+          case 'separador': ok(); destino.push(base(b, 'separador', {})); break;
+          case 'fondo': ok(); salida.fondo = p.color; salida.fondoTipo = val(b, 'tipo'); salida.fondo2 = HEX.test(p.color2 || '') ? p.color2 : ''; break;
+          case 'color_texto': ok(); salida.colorTexto = p.color; break;
+          case 'tema': ok(); salida.tema = { fuente: val(b, 'fuente'), tamano: val(b, 'tamano'), alineacion: val(b, 'alineacion'), ancho: val(b, 'ancho'), espaciado: val(b, 'espaciado') }; break;
+          case 'variable': ok(); salida.variables[p.variable] = p.valor == null ? '0' : p.valor; break;
+          case 'mostrar_variable': ok(); destino.push(base(b, 'var', { variable: p.variable, etiqueta: p.etiqueta || '' })); break;
+          case 'boton': conAcciones(base(b, 'boton', { texto: p.texto, color: val(b, 'color'), acciones: [] })); break;
+          case 'entrada': conAcciones(base(b, 'entrada', { variable: p.variable, etiqueta: p.etiqueta, guia: p.guia || '', acciones: [] })); break;
+          case 'casilla': conAcciones(base(b, 'casilla', { variable: p.variable, etiqueta: p.etiqueta, acciones: [] })); break;
+          case 'temporizador': conAcciones(base(b, 'temporizador', { cada: Number(p.cada), acciones: [] })); break;
+          case 'al_pulsar': case 'al_cambiar': ok(); hijos(destino); break;
+          case 'si': { ok(); var a = { tipo: 'si', variable: p.variable, comparador: val(b, 'comparador'), valor: p.valor, acciones: [] }; destino.push(a); hijos(a.acciones); break; }
+          case 'mostrar_mensaje': ok(); destino.push({ tipo: 'mensaje', texto: p.texto }); break;
+          case 'cambiar_fondo': ok(); destino.push({ tipo: 'fondo', color: p.color }); break;
+          case 'cambiar_texto': ok(); destino.push({ tipo: 'texto', objetivo: p.objetivo, texto: p.texto }); break;
+          case 'cambiar_color': ok(); destino.push({ tipo: 'color', objetivo: p.objetivo, color: p.color }); break;
+          case 'mostrar_ocultar': ok(); destino.push({ tipo: 'ocultar', objetivo: p.objetivo, modo: val(b, 'modo') }); break;
+          case 'animar': ok(); destino.push({ tipo: 'animar', objetivo: p.objetivo, animacion: val(b, 'animacion') }); break;
+          case 'sonido': ok(); destino.push({ tipo: 'sonido', sonido: val(b, 'sonido') }); break;
+          case 'sumar': ok(); destino.push({ tipo: 'sumar', variable: p.variable, cantidad: Number(p.cantidad) }); break;
+          case 'poner': ok(); destino.push({ tipo: 'poner', variable: p.variable, valor: p.valor == null ? '' : p.valor }); break;
+          case 'caja': { ok(); var cj = base(b, 'caja', { color: val(b, 'color'), hijos: [] }); destino.push(cj); hijos(cj.hijos); break; }
+          case 'columnas': { ok(); var cl = base(b, 'columnas', { n: Number(val(b, 'n')), hijos: [] }); destino.push(cl); hijos(cl.hijos); break; }
+          case 'repetir': { ok(); var veces = Math.max(1, Math.min(12, parseInt(p.veces, 10) || 1)); for (var i = 0; i < veces; i++) hijos(destino); break; }
+          default: break;
+        }
+      }
+      programa.bloques.forEach(function (b) { ejecutar(b, null, salida.nodos); });
+      todos.forEach(function (b) { if (estado[b.id].conectado) conectados.push(b); });
+      return { estado: estado, salida: salida, conectados: conectados };
     }
-    programa.bloques.forEach(function (b) { ejecutar(b, null, salida.nodos, {}); });
-    todos.forEach(function (b) { if (estado[b.id].conectado) conectados.push(b); });
-    return { estado: estado, salida: salida, todos: todos, conectados: conectados };
+
+    var primera = correr(null);
+    var segunda = correr(primera.salida.nombres);
+    return { estado: segunda.estado, salida: segunda.salida, todos: todos, conectados: segunda.conectados };
   }
 
-  /* ── Render: salida → HTML seguro (sin scripts del alumno) ── */
+  /* ── Motor de acciones: puro y autocontenido (se copia tal cual a la página exportada) ── */
+  function motor() {
+    function plantilla(t, v) { return String(t).replace(/\{([a-z][a-z0-9_]{0,15})\}/g, function (m, k) { return Object.prototype.hasOwnProperty.call(v, k) ? String(v[k]) : m; }); }
+    function cond(a, op, b) {
+      var x = Number(a), y = Number(b), num = String(a) !== '' && String(b) !== '' && !isNaN(x) && !isNaN(y);
+      if (op === 'mayor') return num ? x > y : String(a) > String(b);
+      if (op === 'menor') return num ? x < y : String(a) < String(b);
+      return num ? x === y : String(a) === String(b);
+    }
+    function estadoInicial(salida) {
+      var v = {};
+      Object.keys(salida.variables || {}).forEach(function (k) { v[k] = salida.variables[k]; });
+      return { vars: v, textos: {}, colores: {}, ocultos: {}, fondo: null, mensaje: null };
+    }
+    function aplicar(acs, st, ef) {
+      (acs || []).forEach(function (a) {
+        switch (a.tipo) {
+          case 'mensaje': st.mensaje = plantilla(a.texto, st.vars); ef.push({ t: 'mensaje', v: st.mensaje }); break;
+          case 'fondo': st.fondo = a.color; ef.push({ t: 'fondo', v: a.color }); break;
+          case 'texto': st.textos[a.objetivo] = plantilla(a.texto, st.vars); ef.push({ t: 'texto', n: a.objetivo, v: st.textos[a.objetivo] }); break;
+          case 'color': st.colores[a.objetivo] = a.color; ef.push({ t: 'color', n: a.objetivo, v: a.color }); break;
+          case 'ocultar': { var o = !!st.ocultos[a.objetivo], nv = a.modo === 'mostrar' ? false : a.modo === 'ocultar' ? true : !o; st.ocultos[a.objetivo] = nv; ef.push({ t: 'ocultar', n: a.objetivo, v: nv }); break; }
+          case 'animar': ef.push({ t: 'animar', n: a.objetivo, v: a.animacion }); break;
+          case 'sonido': ef.push({ t: 'sonido', v: a.sonido }); break;
+          case 'sumar': { var x = Number(st.vars[a.variable]); x = (isNaN(x) ? 0 : x) + Number(a.cantidad); st.vars[a.variable] = x; ef.push({ t: 'variable', n: a.variable, v: x }); break; }
+          case 'poner': st.vars[a.variable] = a.valor; ef.push({ t: 'variable', n: a.variable, v: a.valor }); break;
+          case 'si': if (cond(Object.prototype.hasOwnProperty.call(st.vars, a.variable) ? st.vars[a.variable] : 0, a.comparador, a.valor)) aplicar(a.acciones, st, ef); break;
+          default: break;
+        }
+      });
+    }
+    function sonar(tipo) {
+      try {
+        var C = window.AudioContext || window.webkitAudioContext;
+        if (!C) return;
+        var c = sonar.c || (sonar.c = new C());
+        var notas = { pip: [[880, 0.1]], ding: [[1320, 0.18]], tada: [[523, 0.12], [659, 0.12], [784, 0.3]], boing: [[220, 0.08], [330, 0.12], [180, 0.2]] }[tipo] || [[660, 0.1]];
+        var t = c.currentTime;
+        notas.forEach(function (n) {
+          var o = c.createOscillator(), g = c.createGain();
+          o.type = 'sine'; o.frequency.value = n[0];
+          g.gain.setValueAtTime(0.15, t); g.gain.exponentialRampToValueAtTime(0.001, t + n[1]);
+          o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + n[1]); t += n[1];
+        });
+      } catch (e) { /* sin audio */ }
+    }
+    return { plantilla: plantilla, cond: cond, estadoInicial: estadoInicial, aplicar: aplicar, sonar: sonar };
+  }
+  var M = motor();
+
+  /* Simula qué pasaría al pulsar cada botón, cambiar cada campo… Sirve para comprobar el RESULTADO. */
+  function recorrerNodos(nodos, fn) { nodos.forEach(function (n) { fn(n); if (n.hijos) recorrerNodos(n.hijos, fn); }); }
+  function simular(salida) {
+    var observados = [], porNodo = [];
+    recorrerNodos(salida.nodos, function (n) {
+      if (!n.acciones || !n.acciones.length) return;
+      var st = M.estadoInicial(salida), ef = [];
+      if (n.tipo === 'entrada') st.vars[n.variable] = 'prueba';
+      if (n.tipo === 'casilla') st.vars[n.variable] = 1;
+      M.aplicar(n.acciones, st, ef);
+      porNodo.push({ origen: n.origen, tipo: n.tipo, efectos: ef });
+      ef.forEach(function (e) { observados.push(e.t); });
+    });
+    return { observados: observados, porNodo: porNodo };
+  }
+
+  /* Fondo como valor CSS (lo comparten la vista previa y la página exportada) */
+  function fondoCSS(s) {
+    var c = HEX.test(s.fondo) ? s.fondo : '#FFFFFF', c2 = HEX.test(s.fondo2) ? s.fondo2 : '#FFFFFF';
+    if (s.fondoTipo === 'degradado') return 'linear-gradient(135deg,' + c + ',' + c2 + ')';
+    if (s.fondoTipo === 'puntos') return 'radial-gradient(' + c2 + ' 2.5px,transparent 3px) 0 0/26px 26px,' + c;
+    if (s.fondoTipo === 'rayas') return 'repeating-linear-gradient(45deg,' + c + ' 0 14px,' + c2 + ' 14px 28px)';
+    return c;
+  }
+
+  /* CSS de la página generada: solo clases con valores de listas cerradas */
+  var CSS_PAGINA = 'html{scroll-behavior:smooth}body{margin:0;padding:20px;font:18px/1.5 system-ui,sans-serif;color:#1D1744;min-height:100vh}*{box-sizing:border-box}' +
+    '.pv-raiz{margin:0 auto;max-width:720px;display:flex;flex-direction:column;gap:12px}.pv-ancho-estrecho{max-width:520px}.pv-ancho-ancho{max-width:1000px}' +
+    '.pv-esp-compacto{gap:4px}.pv-esp-amplio{gap:24px}' +
+    '.pv-f-redondeada{font-family:"Trebuchet MS","Arial Rounded MT Bold",system-ui,sans-serif}.pv-f-serif{font-family:Georgia,"Times New Roman",serif}.pv-f-mono{font-family:ui-monospace,Consolas,"Courier New",monospace}.pv-f-manuscrita{font-family:"Segoe Print","Bradley Hand","Comic Sans MS",cursive}' +
+    '.pv-a-centro{text-align:center}.pv-a-derecha{text-align:right}.pv-a-izquierda{text-align:left}' +
+    '.pv-t-peque{font-size:.85em}.pv-t-grande{font-size:1.4em}.pv-t-enorme{font-size:2.2em;line-height:1.2}' +
+    '.pv-negrita{font-weight:700}.pv-cursiva{font-style:italic}' +
+    'h1,h2,h3,p,ul,ol{margin:0}h1{font-size:2.2em;line-height:1.15}h2{font-size:1.7em}h3{font-size:1.3em}' +
+    '.pv-img{width:120px;height:120px;border-radius:18px;display:block}.pv-img.pv-t-peque{width:70px;height:70px}.pv-img.pv-t-grande{width:200px;height:200px}.pv-img.pv-t-enorme{width:320px;height:320px;max-width:100%}' +
+    '.pv-forma-redonda{border-radius:50%}.pv-forma-sin_marco{border-radius:0}.pv-img.pv-a-centro{margin-inline:auto}.pv-img.pv-a-derecha{margin-left:auto}' +
+    '.pv-boton{font:inherit;font-weight:700;color:#fff;border:0;border-radius:99px;padding:10px 22px;cursor:pointer;align-self:flex-start;box-shadow:0 3px 0 rgba(0,0,0,.25)}.pv-boton:active{transform:translateY(2px)}' +
+    '.pv-boton.pv-forma-cuadrado{border-radius:8px}.pv-boton.pv-t-peque{padding:6px 14px}.pv-boton.pv-t-grande{padding:14px 30px}.pv-boton.pv-t-enorme{padding:20px 40px}' +
+    '.pv-caja{padding:14px;border-radius:14px;display:flex;flex-direction:column;gap:10px}.pv-r-no{border-radius:0}.pv-r-mucho{border-radius:30px}' +
+    '.pv-b-fino{border:2px solid rgba(0,0,0,.35)}.pv-b-grueso{border:6px solid rgba(0,0,0,.35)}.pv-b-punteado{border:3px dotted rgba(0,0,0,.5)}' +
+    '.pv-s-suave{box-shadow:0 6px 18px rgba(0,0,0,.18)}.pv-s-fuerte{box-shadow:6px 6px 0 rgba(0,0,0,.35)}.pv-p-grande{padding:28px}.pv-p-peque{padding:6px}' +
+    '.pv-cols{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}.pv-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}' +
+    '@media(max-width:520px){.pv-cols{grid-template-columns:1fr}}' +
+    '.pv-lista{padding-left:1.4em}.pv-lista-sin{list-style:none;padding-left:0}hr.pv-sep{border:0;border-top:3px solid currentColor;opacity:.4;width:100%}' +
+    '.pv-campo{display:flex;flex-direction:column;gap:4px}.pv-campo input[type=text]{font:inherit;padding:8px 12px;border-radius:10px;border:2px solid rgba(0,0,0,.3);max-width:360px}' +
+    '.pv-check{display:flex;gap:8px;align-items:center}.pv-check input{width:22px;height:22px}' +
+    '.pv-var{font-weight:700}#pj-msg{margin-top:8px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.85);color:#1D1744;font-weight:700}a{color:inherit}' +
+    '[hidden]{display:none!important}' +
+    '@keyframes pv-aparecer{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@keyframes pv-rebotar{0%,100%{transform:none}40%{transform:translateY(-22px)}60%{transform:translateY(-8px)}}' +
+    '@keyframes pv-girar{to{transform:rotate(360deg)}}@keyframes pv-latir{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}@keyframes pv-temblar{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}' +
+    '.pv-an-aparecer{animation:pv-aparecer .8s both}.pv-an-rebotar{animation:pv-rebotar 1.2s infinite}.pv-an-girar{animation:pv-girar 2.4s linear infinite}.pv-an-latir{animation:pv-latir 1.1s ease-in-out infinite}.pv-an-temblar{animation:pv-temblar .5s infinite}' +
+    '@media(prefers-reduced-motion:reduce){[class*=pv-an-]{animation:none!important}}';
+
   function imgSrc(clave) {
     var e = IMAGENES[clave] || IMAGENES.gato;
     var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160"><rect width="160" height="160" rx="28" fill="#ffffff" fill-opacity=".55"/><text x="80" y="112" font-size="96" text-anchor="middle">' + e[0] + '</text></svg>';
     return 'data:image/svg+xml,' + encodeURIComponent(svg);
   }
-  function nodoHTML(n) {
-    switch (n.tipo) {
-      case 'titulo': var h = Math.min(3, Math.max(1, parseInt(n.nivel, 10) || 1)); return '<h' + h + '>' + esc(n.texto) + '</h' + h + '>';
-      case 'parrafo': return '<p>' + esc(n.texto) + '</p>';
-      case 'imagen': return '<img src="' + imgSrc(n.fuente) + '" width="120" height="120" alt="' + esc(n.alt || (IMAGENES[n.fuente] || ['', 'Dibujo'])[1]) + '">';
-      case 'lista': return '<ul>' + n.items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul>';
-      case 'enlace': return '<a href="#' + (n.destino === 'abajo' ? 'pj-fin' : 'pj-inicio') + '">' + esc(n.texto) + '</a>';
-      case 'boton': return '<button type="button" class="pjb" data-acc="' + esc(JSON.stringify(n.acciones.map(function (a) { return a.tipo === 'mensaje' ? { m: a.texto } : { f: a.color }; }))) + '" style="background:' + n.color + '">' + esc(n.texto) + '</button>';
-      case 'caja': return '<div class="pjc" style="background:' + n.color + '">' + n.hijos.map(nodoHTML).join('') + '</div>';
-      default: return '';
-    }
-  }
-  var RUNTIME = '(function(){var o=document.getElementById("pj-msg");document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".pjb");if(!b)return;var a=[];try{a=JSON.parse(b.getAttribute("data-acc")||"[]")}catch(x){}a.forEach(function(x){if(x.m!==undefined){o.textContent=x.m;o.hidden=false}if(x.f&&/^#[0-9a-f]{6}$/i.test(x.f)){document.body.style.background=x.f}})})})();';
-  function aHTML(salida) {
-    var fondo = HEX.test(salida.fondo) ? salida.fondo : '#FFFFFF';
-    var txt = HEX.test(salida.colorTexto) ? salida.colorTexto : '#1D1744';
-    var css = 'body{margin:0;padding:20px;font:18px/1.5 system-ui,sans-serif;background:' + fondo + ';color:' + txt + '}' +
-      'h1,h2,h3{margin:.3em 0}img{display:block;margin:.5em 0;border-radius:18px}button.pjb{font:inherit;font-weight:700;color:#fff;border:0;border-radius:99px;padding:10px 22px;margin:.4em 0;cursor:pointer}' +
-      '.pjc{border-radius:18px;padding:14px;margin:.6em 0}#pj-msg{margin-top:12px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.8);color:#1D1744;font-weight:700}a{color:inherit}';
-    return '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>' + css + '</style></head><body><a id="pj-inicio"></a>' +
-      salida.nodos.map(nodoHTML).join('') + '<div id="pj-msg" role="status" hidden></div><a id="pj-fin"></a><script>' + RUNTIME + '<\/script></body></html>';
-  }
 
-  /* ── Contraste (WCAG) para el requisito «texto legible» ── */
+  /* ── Contraste (WCAG) ── */
   function lum(hex) {
     var c = [1, 3, 5].map(function (i) { var v = parseInt(hex.substr(i, 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
     return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
@@ -242,37 +452,42 @@
     if (c.noVacio && !v.trim()) return false;
     return true;
   }
-
-  function comprobarBloque(req, an) {
-    var t = req.bloque, min = req.min || 1;
-    if (!BLOQUES[t]) return { ok: false, nivel: 0, detalle: 'Requisito mal configurado.' };
-    var usados = an.todos.filter(function (b) { return b.tipo === t; });
-    if (!usados.length) return { ok: false, nivel: 0, detalle: 'Aún no has usado el bloque «' + BLOQUES[t].etiqueta + '».' };
-    var conect = usados.filter(function (b) { return an.estado[b.id].conectado; });
-    if (!conect.length) return { ok: false, nivel: 1, detalle: 'El bloque «' + BLOQUES[t].etiqueta + '» está suelto. Conéctalo dentro de «Al abrir la página».' };
-    var compl = conect.filter(function (b) { return an.estado[b.id].completo; });
-    if (!compl.length) return { ok: false, nivel: 2, detalle: 'Completa los datos del bloque «' + BLOQUES[t].etiqueta + '».' };
-    var ejec = compl.filter(function (b) { return an.estado[b.id].ejecutable; });
-    if (!ejec.length) return { ok: false, nivel: 3, detalle: 'El bloque «' + BLOQUES[t].etiqueta + '» no llega a ejecutarse.' };
-    var ok = ejec.filter(function (b) {
-      var p = b.params || {}, bien = true;
-      if (esObj(req.params)) Object.keys(req.params).forEach(function (k) { if (!cond(p[k], req.params[k])) bien = false; });
-      if (req.dentro) { /* el padre debe ser de ese tipo: se comprueba en el árbol */ bien = bien && tienePadre(an, b.id, req.dentro); }
-      return bien;
-    });
-    if (ok.length < min) {
-      var motivo = esObj(req.params) && ejec.length ? 'Revisa los valores del bloque «' + BLOQUES[t].etiqueta + '»' + (req.pista ? ': ' + req.pista : '.') : 'Necesitas al menos ' + min + ' bloque(s) «' + BLOQUES[t].etiqueta + '».';
-      return { ok: false, nivel: 4, detalle: motivo };
-    }
-    return { ok: true, nivel: 5, detalle: '' };
-  }
   function tienePadre(an, id, tipoPadre) {
     var hallado = false;
     an.todos.forEach(function (b) { (b.hijos || []).forEach(function (h) { if (h.id === id && b.tipo === tipoPadre && an.estado[b.id].conectado) hallado = true; }); });
     return hallado;
   }
+  var AYUDA_MOTIVO = { suelto: 'está suelto. Conéctalo dentro de «Al abrir la página» (o del bloque que le corresponda).', incompleto: 'tiene datos sin completar.', sin_destino: 'apunta a un nombre que no existe. Ponle ese nombre a un elemento.' };
 
-  function comprobarResultado(req, an) {
+  function comprobarBloque(req, an) {
+    var t = req.bloque, min = req.min || 1;
+    if (!BLOQUES[t]) return { ok: false, nivel: 0, detalle: 'Requisito mal configurado.' };
+    var et = '«' + BLOQUES[t].etiqueta + '»';
+    var usados = an.todos.filter(function (b) { return b.tipo === t; });
+    if (!usados.length) return { ok: false, nivel: 0, detalle: 'Aún no has usado el bloque ' + et + '.' };
+    var conect = usados.filter(function (b) { return an.estado[b.id].conectado; });
+    if (!conect.length) return { ok: false, nivel: 1, detalle: 'El bloque ' + et + ' ' + AYUDA_MOTIVO.suelto };
+    var compl = conect.filter(function (b) { return an.estado[b.id].completo; });
+    if (!compl.length) return { ok: false, nivel: 2, detalle: 'El bloque ' + et + ' ' + (AYUDA_MOTIVO[an.estado[conect[0].id].motivo] || AYUDA_MOTIVO.incompleto) };
+    var ejec = compl.filter(function (b) { return an.estado[b.id].ejecutable; });
+    if (!ejec.length) return { ok: false, nivel: 3, detalle: 'El bloque ' + et + ' no llega a ejecutarse.' };
+    var ok = ejec.filter(function (b) {
+      var p = b.params || {}, bien = true;
+      if (esObj(req.params)) Object.keys(req.params).forEach(function (k) {
+        var d = BLOQUES[t].params.filter(function (x) { return x.k === k; })[0];
+        var v = (p[k] == null || p[k] === '') && d ? d.def : p[k];
+        if (!cond(v, req.params[k])) bien = false;
+      });
+      if (req.dentro) bien = bien && tienePadre(an, b.id, req.dentro);
+      return bien;
+    });
+    if (ok.length < min) return { ok: false, nivel: 4, detalle: esObj(req.params) ? 'Revisa los valores del bloque ' + et + (req.pista ? ': ' + req.pista : '.') : 'Necesitas al menos ' + min + ' bloque(s) ' + et + '.' };
+    return { ok: true, nivel: 5, detalle: '' };
+  }
+
+  var EFECTOS = { mensaje: 'un mensaje', fondo: 'un cambio de fondo', texto: 'un cambio de texto', color: 'un cambio de color', ocultar: 'mostrar u ocultar algo', animar: 'una animación', sonido: 'un sonido', variable: 'un cambio en una variable' };
+
+  function comprobarResultado(req, an, sim) {
     var s = an.salida, todos = aplanar(s.nodos, []), r = req.resultado;
     var fallo = function (d) { return { ok: false, nivel: 4, detalle: d }; };
     var bien = { ok: true, nivel: 5, detalle: '' };
@@ -283,16 +498,17 @@
         return bien;
       case 'texto_visible': {
         var q = String(req.contiene || '').toLowerCase();
-        var ok = todos.some(function (n) { return [n.texto, (n.items || []).join(' ')].join(' ').toLowerCase().indexOf(q) >= 0; });
-        return ok ? bien : fallo('En la página debe verse: «' + req.contiene + '».');
+        return todos.some(function (n) { return [n.texto, n.etiqueta, (n.items || []).join(' ')].join(' ').toLowerCase().indexOf(q) >= 0; }) ? bien : fallo('En la página debe verse: «' + req.contiene + '».');
       }
       case 'min_nodos': {
         var c = todos.filter(function (n) { return !req.tipo_nodo || n.tipo === req.tipo_nodo; }).length;
         return c >= (req.min || 1) ? bien : fallo('Ahora hay ' + c + ' y se piden al menos ' + (req.min || 1) + (req.tipo_nodo ? ' (' + req.tipo_nodo + ')' : '') + ' en la página.');
       }
-      case 'boton_responde': {
-        var bts = todos.filter(function (n) { return n.tipo === 'boton' && n.acciones && n.acciones.length; });
-        return bts.length ? bien : fallo('Ningún botón hace nada al pulsarlo todavía.');
+      case 'boton_responde':
+        return sim.porNodo.some(function (x) { return x.tipo === 'boton' && x.efectos.length; }) ? bien : fallo('Ningún botón hace nada al pulsarlo todavía.');
+      case 'efecto': {
+        var cuenta = sim.observados.filter(function (e) { return e === req.efecto; }).length;
+        return cuenta >= (req.min || 1) ? bien : fallo('Al interactuar con la página debe producirse ' + (EFECTOS[req.efecto] || 'el efecto pedido') + '.');
       }
       case 'orden': {
         var seq = (req.orden || []).slice(), i = 0;
@@ -307,7 +523,6 @@
     }
   }
 
-  /* Los bloques obligatorios de la modalidad «Obligatorio» se convierten en requisitos */
   function normalizarReto(reto) {
     var r = JSON.parse(JSON.stringify(reto || {}));
     r.requisitos = Array.isArray(r.requisitos) ? r.requisitos.slice(0, 30) : [];
@@ -329,21 +544,20 @@
       h1 = Math.imul(h1 ^ s.charCodeAt(i), 0x01000193) >>> 0;
       h2 = Math.imul(h2 + s.charCodeAt(i) + 0x9e37, 0x85ebca6b) >>> 0;
     }
-    return (h1.toString(16).padStart(8, '0') + h2.toString(16).padStart(8, '0'));
+    return h1.toString(16).padStart(8, '0') + h2.toString(16).padStart(8, '0');
   }
 
-  /* Evaluación completa: es la función que usan el navegador y el servidor */
+  /* Evaluación completa: la usan el navegador y el servidor */
   function evaluar(retoCrudo, programaCrudo) {
     var reto = normalizarReto(retoCrudo);
     var sn = sanear(programaCrudo), programa = sn.programa;
-    var an = analizar(programa), res = [];
-    var permitidos = reto.bloques_permitidos;
-    var prohibidos = [];
-    if (reto.modalidad === 'obligatorio' && Array.isArray(permitidos) && permitidos.length) {
+    var an = analizar(programa), res = [], sim = simular(an.salida);
+    var permitidos = reto.bloques_permitidos, prohibidos = [];
+    if (Array.isArray(permitidos) && permitidos.length && reto.modalidad === 'obligatorio') {
       an.todos.forEach(function (b) { if (!permitido(b.tipo, permitidos) && prohibidos.indexOf(b.tipo) < 0) prohibidos.push(b.tipo); });
     }
     reto.requisitos.forEach(function (q) {
-      var r = q.tipo === 'resultado' ? comprobarResultado(q, an) : q.tipo === 'orden' ? comprobarResultado({ resultado: 'orden', orden: q.orden }, an) : comprobarBloque(q, an);
+      var r = q.tipo === 'resultado' ? comprobarResultado(q, an, sim) : q.tipo === 'orden' ? comprobarResultado({ resultado: 'orden', orden: q.orden }, an, sim) : comprobarBloque(q, an);
       res.push({ id: q.id, ok: r.ok, nivel: r.nivel, detalle: r.ok ? '' : r.detalle });
     });
     if (reto.min_bloques) {
@@ -354,11 +568,10 @@
     var cumplidos = res.filter(function (x) { return x.ok; }).length, total = res.length;
     var umbral = Math.min(100, Math.max(1, Number(reto.umbral) || 100));
     var porc = total ? Math.round(cumplidos * 100 / total) : 0;
-    var hayErrorSanear = sn.errores.length > 0;
     return {
       requisitos: res, cumplidos: cumplidos, total: total, porcentaje: porc,
-      superado: total > 0 && porc >= umbral && !prohibidos.length && !hayErrorSanear,
-      huella: huella(programa), salida: an.salida, estado: an.estado, avisos: sn.errores, programa: programa
+      superado: total > 0 && porc >= umbral && !prohibidos.length && !sn.errores.length,
+      huella: huella(programa), salida: an.salida, estado: an.estado, avisos: sn.errores, programa: programa, nombres: Object.keys(an.salida.nombres)
     };
   }
 
@@ -369,8 +582,8 @@
   }
 
   return {
-    permitido: permitido, BLOQUES: BLOQUES, IMAGENES: IMAGENES, COLORES: COLORES, MAX_BLOQUES: MAX_BLOQUES,
-    catalogo: catalogo, sanear: sanear, analizar: analizar, aHTML: aHTML, imgSrc: imgSrc,
-    evaluar: evaluar, normalizarReto: normalizarReto, huella: huella, bloqueNuevo: bloqueNuevo, contraste: contraste
+    permitido: permitido, BLOQUES: BLOQUES, IMAGENES: IMAGENES, COLORES: COLORES, OPC: OPC, MAX_BLOQUES: MAX_BLOQUES, CSS_PAGINA: CSS_PAGINA, ACCIONES: ACCIONES,
+    catalogo: catalogo, sanear: sanear, analizar: analizar, simular: simular, imgSrc: imgSrc, fondoCSS: fondoCSS, motor: motor,
+    evaluar: evaluar, normalizarReto: normalizarReto, huella: huella, bloqueNuevo: bloqueNuevo, contraste: contraste, paramValido: paramValido, SLUG: SLUG
   };
 });

@@ -103,3 +103,25 @@
   .rt-grid[data-vista="req"] .rt-req,.rt-grid[data-vista="blo"] .rt-edit,.rt-grid[data-vista="vis"] .rt-vis{display:block}
   .rt-marco iframe{height:420px}
 }
+
+/* ── v7: paleta agrupada, más opciones, celebración y taller libre ── */
+.rt-grupo{margin-bottom:12px}.rt-grupo h3{font:400 14px var(--f1);color:var(--mute);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.rt-paleta{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.cat-datos{--c:#0F8B8D}
+.bl-av{margin:0 12px 10px;border:2px dashed var(--line);border-radius:12px;padding:6px 10px}
+.bl-av summary{cursor:pointer;font:400 14px var(--f1);color:var(--mute)}
+.bl-av .bl-params-av{display:grid;gap:8px;padding:8px 0 4px}
+.bl-sw .bl-sin{width:auto;height:30px;border-radius:99px;padding:0 10px;font:400 12px var(--f1);background:var(--bg);color:var(--ink);box-shadow:0 0 0 2px var(--line);border:0}
+.bl-sw .bl-sin[aria-pressed="true"]{box-shadow:0 0 0 3px var(--purple)}
+.bl-est.sin_destino{background:#FFE0E3;color:#8A1424}
+.rt-proyectos{list-style:none;margin:12px 0;padding:0;display:grid;gap:6px;max-height:220px;overflow:auto}
+.rt-proyectos button{width:100%;text-align:left;font:400 15px var(--f1);padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.rt-proyectos button[aria-current="true"]{border-color:var(--purple);background:color-mix(in srgb,var(--purple) 8%,var(--card))}
+.rt-importar{cursor:pointer}
+.rt-celebra{text-align:center}.rt-celebra .grande{font-size:64px;line-height:1}
+.rt-celebra h3{font-size:26px;margin:6px 0}
+.rt-confeti{position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden}
+.rt-confeti i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:rt-cae 2.6s ease-in forwards}
+@keyframes rt-cae{to{transform:translateY(110vh) rotate(720deg);opacity:.9}}
+@media(prefers-reduced-motion:reduce){.rt-confeti{display:none}}
+.rt-logro{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}

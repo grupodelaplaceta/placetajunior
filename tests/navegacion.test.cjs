@@ -56,8 +56,8 @@ test('Studio, alta y mis centros comparten navegación y el alta de un segundo c
   const nav = leer('public/education/centers/assets/education-nav.js');
   const shell = leer('public/js/pj-shell.js');
   assert.ok(shell.includes("'/edu/studio', 'Studio'"));
-  assert.ok(shell.includes("' data-requiere-sesion'"));
-  assert.ok(shell.includes('data-nav-add-center hidden'));
+  assert.ok(shell.includes("'data-requiere-sesion': true"));
+  assert.ok(shell.includes("'data-nav-add-center': true, hidden: true"));
   assert.ok(shell.includes('/edu/alta?tipo=centro'));
   for (const html of [studio, registro, panel]) {
     assert.ok(html.includes('/js/pj-shell.js'), 'cabecera única compartida');

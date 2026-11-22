@@ -71,3 +71,19 @@ Límites conocidos:
 
 ## Code y Centros (v6)
 Retos con requisitos comprobables, entregas anónimas y diseño unificado: ver `docs/CODE-RETOS-V6.md`. Ejecutar `supabase/migrations/0003_pj_retos.sql` para activar los retos de centro.
+
+
+## Nivel DEVAI, responsables y seguridad
+- Nivel de cumplimiento: **PENDIENTE de confirmar** (se asume Nivel 2). Manual DEVAI 2.0. Estado: activo.
+- Política de seguridad y contacto: ver `SECURITY.md`. Auditoría vigente: `docs/audits/2026-11-18-devai.md`.
+
+| Tecnico | Identificacion DIP | Rol |
+|---|---|---|
+| PENDIENTE | PENDIENTE | Responsable tecnico |
+| PENDIENTE | PENDIENTE | Responsable de seguridad |
+
+## Variables de entorno (solo nombres)
+Ver `.env.example`. Comandos disponibles hoy: `npm test` (no hay lint, typecheck ni build definidos).
+
+## Privacidad de Code
+Los retos oficiales y el taller libre no envían nada al servidor: el progreso y los proyectos se guardan solo en el navegador del alumno. Los retos de un centro guardan, cuando el alumno decide enviarlos, un identificador aleatorio, el programa y el resultado; sin nombre, correo, IP ni agente de usuario. El programa puede contener texto libre: indicar al alumnado que no escriba datos personales. Conservación: programar `pj_purgar_entregas(365)` (pendiente de confirmar el plazo).

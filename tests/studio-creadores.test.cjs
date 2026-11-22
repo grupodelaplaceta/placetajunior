@@ -13,7 +13,7 @@ test('el editor de creación es la única ruta pública de Studio y redirige el 
   assert.ok(config.routes.some((route) => route.src === '/studio/?$' && route.status === 308 && route.headers.Location === '/edu/studio'));
   assert.ok(config.routes.some((route) => route.src === '/studio.html' && route.status === 308 && route.headers.Location === '/edu/studio'));
   assert.ok(read('public/js/pj-shell.js').includes("'/edu/studio', 'Studio'"));
-  assert.match(read('public/js/pj-shell.js'), /data-nav-add-center hidden/);
+  assert.match(read('public/js/pj-shell.js'), /'data-nav-add-center': true, hidden: true/);
 });
 
 test('el lienzo y el borrador solo se inicializan tras verificar permisos activos', () => {
@@ -41,8 +41,8 @@ test('el editor incluye cuatro plantillas y editor visual para tipos comunes', (
   const js = read('public/education/studio/studio.js');
   assert.match(html, /class="studio-visual"/);
   assert.ok(html.includes('/js/pj-shell.js'));
-  assert.match(read('public/js/pj-shell.js'), /data-nav-register/);
-  assert.match(read('public/js/pj-shell.js'), /data-nav-add-center hidden/);
+  assert.match(read('public/js/pj-shell.js'), /'data-nav-register': true/);
+  assert.match(read('public/js/pj-shell.js'), /'data-nav-add-center': true, hidden: true/);
   assert.match(html, /role="tablist"/);
   for (const view of ['activities', 'create', 'edit', 'guide']) assert.match(html, new RegExp(`data-studio-panel="${view}"`));
   for (const id of ['quiz', 'parejas', 'lectura', 'vocabulario']) assert.ok(js.includes(`id: '${id}'`));

@@ -8,11 +8,11 @@
   <link rel="canonical" href="https://junior.laplaceta.org/code" />
   <link rel="icon" href="/favijunior.png" />
   <link rel="stylesheet" href="/css/accesibilidad.css" />
-  <link rel="stylesheet" href="/css/pj-system.css?v=6" />
-  <link rel="stylesheet" href="/code/landing.css?v=6" />
+  <link rel="stylesheet" href="/css/pj-system.css?v=7" />
+  <link rel="stylesheet" href="/code/landing.css?v=7" />
 </head>
 <body class="pjs" data-activo="code">
-  <script src="/js/pj-shell.js?v=6"></script>
+  <script src="/js/pj-shell.js?v=7"></script>
   <main id="principal" class="pjs-main" tabindex="-1">
     <section class="pjs-hero">
       <span class="pjs-blob pjc-b1"></span><span class="pjs-blob pjc-b2"></span>
@@ -23,6 +23,7 @@
           <p class="pjs-lead">Arrastra bloques, mira cómo aparece tu página y cumple los retos. Sin cuentas: no pedimos nombre, ni correo, ni contraseña.</p>
           <div class="pjs-acciones">
             <a class="pjs-btn or" href="/code/retos/WEB-001">Empezar el primer reto</a>
+            <a class="pjs-btn ol" href="/code/taller">Taller libre</a>
             <a class="pjs-btn ol" href="#retos">Ver todos los retos</a>
           </div>
         </div>
@@ -54,7 +55,7 @@
           <li class="pjs-card"><span class="pjs-num">1</span><h3>Abre tu reto</h3><p>Con el enlace o el código que te dé tu profe, por ejemplo <b>WEB-001</b>.</p></li>
           <li class="pjs-card"><span class="pjs-num">2</span><h3>Construye</h3><p>Cuelga los bloques de «Al abrir la página». Los bloques sueltos no cuentan.</p></li>
           <li class="pjs-card"><span class="pjs-num">3</span><h3>Mira los requisitos</h3><p>Se marcan solos cuando tu programa de verdad lo cumple.</p></li>
-          <li class="pjs-card"><span class="pjs-num">4</span><h3>Entrega</h3><p>Recibes un comprobante con un código aleatorio. Sin datos personales.</p></li>
+          <li class="pjs-card"><span class="pjs-num">4</span><h3>¡Enhorabuena!</h3><p>Al superarlo te lo celebramos y tu progreso se guarda en tu navegador.</p></li>
         </ol>
       </div>
     </section>
@@ -73,10 +74,23 @@
       </div>
     </section>
 
+    <section class="pjs-sec" id="taller" aria-labelledby="tal-t">
+      <div class="pjs-wrap">
+        <div class="pjs-card pjc-taller">
+          <div>
+            <h2 id="tal-t">Taller libre</h2>
+            <p>Crea tus propios proyectos sin reglas ni requisitos: personaliza colores, letras, animaciones, columnas, sonidos y hasta contadores. Guárdalos en tu navegador y descarga tu página para enseñarla.</p>
+            <ul class="pjc-proy" id="mis-proyectos" aria-label="Mis proyectos"></ul>
+          </div>
+          <div class="pjs-acciones"><a class="pjs-btn or" href="/code/taller">Abrir el taller</a></div>
+        </div>
+      </div>
+    </section>
+
     <section class="pjs-sec" id="retos" aria-labelledby="retos-t">
       <div class="pjs-wrap">
         <h2 class="pjs-titulo" id="retos-t">Retos abiertos</h2>
-        <p class="pjs-sub">Retos oficiales de Placeta Junior, siempre disponibles.</p>
+        <p class="pjs-sub" id="retos-sub">Retos oficiales de Placeta Junior, siempre disponibles.</p>
         <div id="retos-kids" class="pjc-grupo"><h3>KIDS · Primaria</h3><ul class="pjs-grid pjs-g3 pjc-lista" id="lista-kids"></ul></div>
         <div id="retos-pro" class="pjc-grupo"><h3>PRO · ESO</h3><ul class="pjs-grid pjs-g3 pjc-lista" id="lista-pro"></ul></div>
       </div>
@@ -108,7 +122,7 @@
   </main>
 
   <script src="/js/accesibilidad.js" defer></script>
-  <script src="/code/retos-base.js?v=6"></script>
-  <script src="/code/landing.js?v=6"></script>
+  <script src="/code/retos-base.js?v=7"></script>
+  <script src="/code/landing.js?v=7"></script>
 </body>
 </html>

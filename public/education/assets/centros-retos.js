@@ -1,5 +1,5 @@
 /* Placeta Junior Centros · gestión de Retos Code (única zona con cuentas).
- * Crear retos con requisitos, publicar (enlace abierto o con código), resultados y verificación de comprobantes. */
+ * Crear retos con requisitos, publicar (enlace abierto o con código de acceso) y ver resultados por código de clase. */
 (function () {
   'use strict';
   var W = window.PJWeb, SESION = 'pj27-sesion';
@@ -26,7 +26,7 @@
   function aviso(msg, tipo) { var a = $('#cr-aviso'); a.className = 'pjs-aviso ' + (tipo || 'info'); a.textContent = msg; a.hidden = !msg; if (msg) a.scrollIntoView({ block: 'nearest' }); }
   function fallo(e) { aviso((ERR[e.message] || 'No se pudo completar la acción.') + (e.d && e.d.campo ? ' (' + e.d.campo + ': ' + (e.d.motivo || '') + ')' : ''), 'mal'); }
   function ir(t) {
-    ['lista', 'crear', 'resultados', 'verificar'].forEach(function (x) { $('#t-' + x).hidden = x !== t; });
+    ['lista', 'crear', 'resultados'].forEach(function (x) { $('#t-' + x).hidden = x !== t; });
     document.querySelectorAll('#cr-tabs [data-t]').forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-t') === t || (t === 'resultados' && false))); });
     aviso('');
   }
@@ -41,7 +41,7 @@
   function pintarLista() {
     var c = $('#t-lista'); c.textContent = '';
     if (!retos.length) {
-      c.appendChild(el('div', { class: 'pjs-card cr-vacio' }, [el('h2', { text: 'Aún no tienes retos' }), el('p', { text: 'Crea el primero: por ejemplo «Mi primera web» para Primaria.' }), el('button', { class: 'pjs-btn or', type: 'button', text: 'Crear reto', onclick: function () { nuevo(true); } })]));
+      c.appendChild(el('div', { class: 'pjs-card cr-vacio' }, [el('h2', { text: 'Aún no tienes retos' }), el('p', { text: 'Crea el primero: por ejemplo «Mi primera web» para Primaria.' }), el('button', { class: 'pjs-btn or', type: 'button', text: 'Crear reto', onclick: function () { nuevo('primera'); } })]));
       return;
     }
     var g = el('div', { class: 'cr-lista' });
@@ -56,6 +56,7 @@
         pub ? el('p', { class: 'cr-enlace', text: 'Enlace: /code/retos/' + r.codigo + (r.publicacion && r.publicacion.ambito === 'codigo' ? ' (requiere código de acceso)' : '') }) : null,
         el('div', { class: 'pjs-acciones' }, [
           el('button', { class: 'pjs-btn ol pe', type: 'button', text: 'Editar', onclick: function () { editar(r); } }),
+          el('button', { class: 'pjs-btn ol pe', type: 'button', text: 'Duplicar', onclick: function () { editar(r); edicion.id = null; edicion.nombre = (edicion.nombre + ' (copia)').slice(0, 80); formulario(); aviso('Es una copia: al guardar se crea un reto nuevo con otro código.', 'info'); } }),
           pub ? el('button', { class: 'pjs-btn ol pe', type: 'button', text: 'Copiar enlace', onclick: function () { copiar(enlaceDe(r)); } }) : null,
           pub ? el('button', { class: 'pjs-btn ol pe', type: 'button', text: 'Cerrar', onclick: function () { estado(r, 'cerrar'); } }) : null,
           !pub ? sel : null,
@@ -80,16 +81,39 @@
   /* ── Crear / editar ── */
   var PLANTILLA = { nombre: 'Mi primera web', etapa: 'kids', modalidad: 'proyecto', dificultad: 'basica', objetivo: 'Construye una página sobre tu animal favorito.', instrucciones: 'Cuelga los bloques de «Al abrir la página». Los bloques sueltos no cuentan.',
     reqs: [['bloque', 'inicio', 'Utilizar un bloque de inicio'], ['bloque', 'titulo', 'Añadir un título', true], ['bloque', 'parrafo', 'Añadir al menos un párrafo', true], ['bloque', 'imagen', 'Insertar una imagen'], ['bloque', 'boton', 'Crear un botón', true], ['bloque', 'fondo', 'Cambiar el color de fondo']].map(function (x) { return { tipo: x[0], bloque: x[1], etiqueta: x[2], noVacio: !!x[3] }; }) };
-  var RES = { fondo_cambiado: 'El fondo no es blanco', texto_visible: 'Se ve un texto concreto', min_nodos: 'Aparecen N elementos', boton_responde: 'Un botón responde al pulsarlo', orden: 'Orden de elementos', contraste_legible: 'El texto se lee bien (contraste)' };
-  var NODOS = ['titulo', 'parrafo', 'imagen', 'boton', 'lista', 'enlace', 'caja'];
+  var RES = { fondo_cambiado: 'El fondo no es blanco', texto_visible: 'Se ve un texto concreto', min_nodos: 'Aparecen N elementos', boton_responde: 'Un botón responde al pulsarlo', efecto: 'Al interactuar ocurre un efecto', orden: 'Orden de elementos', contraste_legible: 'El texto se lee bien (contraste)' };
+  var EFECTOS = { mensaje: 'Aparece un mensaje', sonido: 'Suena algo', animar: 'Algo se anima', variable: 'Cambia una variable', texto: 'Cambia un texto', fondo: 'Cambia el fondo', color: 'Cambia un color', ocultar: 'Algo se muestra u oculta' };
+  var OPS = { distintoDe: 'es distinto de', igual: 'es igual a', contiene: 'contiene', minLongitud: 'tiene al menos N letras' };
+  var NODOS = ['titulo', 'parrafo', 'imagen', 'boton', 'lista', 'enlace', 'caja', 'columnas', 'separador', 'entrada', 'casilla', 'var', 'temporizador'];
 
-  function nuevo(plantilla) { edicion = plantilla ? JSON.parse(JSON.stringify(PLANTILLA)) : { nombre: '', etapa: 'kids', modalidad: 'proyecto', dificultad: 'basica', objetivo: '', instrucciones: '', reqs: [] }; edicion.id = null; formulario(); ir('crear'); mostrarTab('crear'); }
+  function rq(tipo, o) { return Object.assign({ tipo: tipo }, o); }
+  var PLANTILLAS = {
+    primera: ['Mi primera web (Primaria, proyecto)', PLANTILLA],
+    boton: ['Botón sorpresa (Primaria, efectos)', { nombre: 'Botón sorpresa', etapa: 'kids', modalidad: 'proyecto', dificultad: 'basica', objetivo: 'Haz un botón que enseñe un mensaje y haga un sonido.', instrucciones: 'Dentro del botón pon «Al pulsar» y lo que quieras que pase.', permitidos: ['titulo', 'imagen', 'boton', 'fondo', 'mostrar_mensaje', 'sonido'],
+      reqs: [rq('bloque', { bloque: 'titulo', etiqueta: 'Pon un título', noVacio: true }), rq('bloque', { bloque: 'boton', etiqueta: 'Crea un botón' }), rq('resultado', { resultado: 'efecto', efecto: 'mensaje', etiqueta: 'Al pulsar aparece un mensaje' }), rq('resultado', { resultado: 'efecto', efecto: 'sonido', etiqueta: 'Al pulsar suena algo' })] }],
+    contador: ['Contador de clics (ESO, variables)', { nombre: 'Contador de clics', etapa: 'pro', modalidad: 'proyecto', dificultad: 'media', objetivo: 'Cuenta las pulsaciones de un botón y avisa al llegar a 5.', instrucciones: 'Usa una variable, un botón que sume y un «Si…».',
+      reqs: [rq('bloque', { bloque: 'variable', etiqueta: 'Crea una variable' }), rq('bloque', { bloque: 'mostrar_variable', etiqueta: 'Enseña la variable' }), rq('bloque', { bloque: 'sumar', etiqueta: 'El botón suma a la variable' }), rq('bloque', { bloque: 'si', etiqueta: 'Usa un «Si…»' }), rq('resultado', { resultado: 'efecto', efecto: 'variable', etiqueta: 'Al pulsar cambia la variable' })] }],
+    diseno: ['Portada con estilo (ESO, personalización)', { nombre: 'Portada con estilo', etapa: 'pro', modalidad: 'libre', dificultad: 'avanzada', objetivo: 'Diseña una portada con columnas, tarjetas con borde y un fondo que no sea liso.', instrucciones: 'Juega con el estilo de la página, el fondo, las columnas y las cajas.',
+      reqs: [rq('bloque', { bloque: 'tema', etiqueta: 'Elige una letra especial', cond_k: 'fuente', cond_op: 'distintoDe', cond_v: 'sistema' }), rq('bloque', { bloque: 'fondo', etiqueta: 'Fondo que no sea liso', cond_k: 'tipo', cond_op: 'distintoDe', cond_v: 'liso' }), rq('bloque', { bloque: 'columnas', etiqueta: 'Usa columnas' }), rq('bloque', { bloque: 'caja', etiqueta: 'Una caja con borde', cond_k: 'borde', cond_op: 'distintoDe', cond_v: 'no' }), rq('resultado', { resultado: 'contraste_legible', etiqueta: 'Los textos se leen bien' })] }],
+    libre: ['En blanco', { nombre: '', etapa: 'kids', modalidad: 'libre', dificultad: 'basica', objetivo: '', instrucciones: '', reqs: [] }]
+  };
+  function nuevo(clave) {
+    var base = PLANTILLAS[clave === true ? 'primera' : (clave || 'libre')][1];
+    edicion = JSON.parse(JSON.stringify(base)); edicion.id = null; formulario(); ir('crear'); mostrarTab('crear');
+  }
   function editar(r) {
     var c = r.config || {};
     edicion = { id: r.id, nombre: r.nombre, etapa: r.etapa, modalidad: r.modalidad, dificultad: r.dificultad, objetivo: r.objetivo, instrucciones: r.instrucciones, permitidos: c.bloques_permitidos || [], obligatorios: c.bloques_obligatorios || [], min_bloques: c.min_bloques, umbral: c.umbral, pide: !!c.pide_identificador, max_intentos: c.max_intentos,
       reqs: r.requisitos.map(function (q) {
         var x = { id: q.id, tipo: q.tipo, bloque: q.bloque, etiqueta: q.etiqueta, pista: q.pista, min: q.min, resultado: q.resultado, contiene: q.contiene, tipo_nodo: q.tipo_nodo, orden: (q.orden || []).join(', ') };
-        if (q.params) x.noVacio = Object.keys(q.params).length > 0;
+        if (q.params) {
+          Object.keys(q.params).forEach(function (k) {
+            var c = q.params[k];
+            if (c === 'noVacio') x.noVacio = true;
+            else if (c && typeof c === 'object') { var op = Object.keys(c)[0]; if (op && OPS[op]) { x.cond_k = k; x.cond_op = op; x.cond_v = String(c[op]); } }
+          });
+        }
+        x.efecto = q.efecto;
         (c.pasos || []).forEach(function (p) { if (p.requisitos.indexOf(q.id) >= 0) { x.paso_t = p.titulo; x.paso_i = p.instruccion; } });
         return x;
       }) };
@@ -110,8 +134,12 @@
     dif.addEventListener('change', function () { e.dificultad = dif.value; });
     var obj = el('textarea', { maxlength: '300' }); obj.value = e.objetivo; obj.addEventListener('input', function () { e.objetivo = obj.value; });
     var ins = el('textarea', { maxlength: '400' }); ins.value = e.instrucciones; ins.addEventListener('input', function () { e.instrucciones = ins.value; });
-    var izq = el('div', { class: 'pjs-card' }, [el('h2', { text: e.id ? 'Editar reto' : 'Nuevo reto' }), campo('Nombre', nombre), campo('Etapa', etapa), campo('Tipo de reto', mod), campo('Dificultad', dif), campo('Objetivo', obj, 'Qué debe conseguir el alumno.'), campo('Instrucciones', ins)]);
-    if (!e.id) izq.appendChild(el('button', { class: 'pjs-btn ol pe', type: 'button', text: 'Cargar ejemplo «Mi primera web»', onclick: function () { nuevo(true); } }));
+    var izq = el('div', { class: 'pjs-card' }, [el('h2', { text: e.id ? 'Editar reto' : 'Nuevo reto' }), campo('Nombre', nombre), campo('Etapa', etapa), campo('Tipo de reto', mod), campo('Dificultad', dif), campo('Objetivo', obj, 'Qué debe conseguir el alumno.'), campo('Instrucciones', ins), el('p', { class: 'pjs-aviso warn', text: 'Recuerda al alumnado que no escriba datos personales en sus páginas: las entregas se conservan hasta que las borres o se purguen.' })]);
+    if (!e.id) {
+      var ps = el('select', { 'aria-label': 'Plantilla' }, [el('option', { value: '', text: 'Empezar desde una plantilla…' })].concat(Object.keys(PLANTILLAS).map(function (k) { return el('option', { value: k, text: PLANTILLAS[k][0] }); })));
+      ps.addEventListener('change', function () { if (ps.value) nuevo(ps.value); });
+      izq.appendChild(campo('Plantillas', ps, 'Cargan nombre, tipo y requisitos para que los ajustes.'));
+    }
 
     /* Bloques permitidos y obligatorios */
     var cat = W.catalogo(e.etapa).filter(function (t) { return t !== 'inicio'; });
@@ -132,7 +160,7 @@
       var tipo = el('select', {}, [['bloque', 'Usa un bloque'], ['resultado', 'Resultado en la página'], ['orden', 'Orden de elementos']].map(function (t) { return el('option', { value: t[0], text: t[1], selected: q.tipo === t[0] }); }));
       tipo.addEventListener('change', function () { q.tipo = tipo.value; formulario(); });
       var et = el('input', { type: 'text', maxlength: '120', value: q.etiqueta || '', placeholder: 'Texto que verá el alumno' }); et.addEventListener('input', function () { q.etiqueta = et.value; });
-      var fila = el('div', { class: 'pjs-fila' });
+      var fila = el('div', { class: 'pjs-fila' }), cajaExtra = null;
       if (q.tipo === 'bloque') {
         var bs = el('select', {}, Object.keys(W.BLOQUES).filter(function (t) { return W.BLOQUES[t].etapas.indexOf(e.etapa) >= 0; }).map(function (t) { return el('option', { value: t, text: W.BLOQUES[t].etiqueta, selected: q.bloque === t }); }));
         if (!q.bloque) q.bloque = bs.value;
@@ -140,11 +168,19 @@
         var mn = el('input', { type: 'number', min: '1', max: '20', value: q.min || 1, 'aria-label': 'Mínimo de bloques' }); mn.addEventListener('input', function () { q.min = Number(mn.value) || 1; });
         var nv = el('input', { type: 'checkbox', checked: !!q.noVacio }); nv.addEventListener('change', function () { q.noVacio = nv.checked; });
         fila.appendChild(bs); fila.appendChild(el('label', {}, ['Mínimo ', mn])); fila.appendChild(el('label', { class: 'pjs-fila' }, [nv, 'Con datos escritos']));
+        var defB = W.BLOQUES[q.bloque || bs.value] || { params: [] };
+        var cp = el('select', { 'aria-label': 'Opción a comprobar' }, [el('option', { value: '', text: 'Sin condición extra' })].concat(defB.params.filter(function (x) { return x.t !== 'nombre' && x.t !== 'ref'; }).map(function (x) { return el('option', { value: x.k, text: x.nombre, selected: q.cond_k === x.k }); })));
+        var co = el('select', { 'aria-label': 'Operador' }, Object.keys(OPS).map(function (k) { return el('option', { value: k, text: OPS[k], selected: (q.cond_op || 'distintoDe') === k }); }));
+        var cv = el('input', { type: 'text', maxlength: '80', value: q.cond_v || '', placeholder: 'valor (p. ej. ninguna)', 'aria-label': 'Valor' });
+        cp.addEventListener('change', function () { q.cond_k = cp.value; }); co.addEventListener('change', function () { q.cond_op = co.value; }); cv.addEventListener('input', function () { q.cond_v = cv.value; });
+        bs.addEventListener('change', function () { q.cond_k = ''; formulario(); });
+        cajaExtra = el('div', { class: 'pjs-fila' }, [cp, co, cv]);
       } else if (q.tipo === 'resultado') {
         var rs = el('select', {}, Object.keys(RES).filter(function (k) { return k !== 'orden'; }).map(function (k) { return el('option', { value: k, text: RES[k], selected: q.resultado === k }); }));
         if (!q.resultado) q.resultado = rs.value;
         rs.addEventListener('change', function () { q.resultado = rs.value; formulario(); });
         fila.appendChild(rs);
+        if (q.resultado === 'efecto') { var ef = el('select', {}, Object.keys(EFECTOS).map(function (k) { return el('option', { value: k, text: EFECTOS[k], selected: (q.efecto || 'mensaje') === k }); })); if (!q.efecto) q.efecto = 'mensaje'; ef.addEventListener('change', function () { q.efecto = ef.value; }); fila.appendChild(ef); }
         if (q.resultado === 'texto_visible') { var tx = el('input', { type: 'text', value: q.contiene || '', placeholder: 'Texto que debe verse' }); tx.addEventListener('input', function () { q.contiene = tx.value; }); fila.appendChild(tx); }
         if (q.resultado === 'min_nodos') {
           var tn = el('select', {}, [el('option', { value: '', text: 'Cualquier elemento' })].concat(NODOS.map(function (n) { return el('option', { value: n, text: n, selected: q.tipo_nodo === n }); }))); tn.addEventListener('change', function () { q.tipo_nodo = tn.value; });
@@ -155,7 +191,7 @@
         var ord = el('input', { type: 'text', value: q.orden || '', placeholder: 'titulo, imagen, parrafo, boton', list: 'cr-nodos' }); ord.addEventListener('input', function () { q.orden = ord.value; }); fila.appendChild(ord);
       }
       var cab = el('div', { class: 'cr-req-cab' }, [el('span', { text: 'Requisito ' + (i + 1) }), el('button', { class: 'pjs-btn ol pe', type: 'button', text: 'Quitar', onclick: function () { e.reqs.splice(i, 1); formulario(); } })]);
-      var caja = el('div', { class: 'cr-req' }, [cab, el('div', { class: 'pjs-fila' }, [tipo]), fila, et]);
+      var caja = el('div', { class: 'cr-req' }, [cab, el('div', { class: 'pjs-fila' }, [tipo]), fila, cajaExtra, et]);
       if (e.modalidad === 'guiado') {
         var pt = el('input', { type: 'text', maxlength: '80', value: q.paso_t || '', placeholder: 'Paso: título (p. ej. Paso 1 · Empieza)' }); pt.addEventListener('input', function () { q.paso_t = pt.value; });
         var pi = el('input', { type: 'text', maxlength: '200', value: q.paso_i || '', placeholder: 'Paso: instrucción' }); pi.addEventListener('input', function () { q.paso_i = pi.value; });
@@ -185,9 +221,11 @@
       if (q.pista) o.pista = q.pista;
       if (q.tipo === 'bloque') {
         o.bloque = q.bloque; if (q.min > 1) o.min = q.min;
-        if (q.noVacio && W.BLOQUES[q.bloque]) { var p = W.BLOQUES[q.bloque].params.filter(function (x) { return x.req && x.t !== 'color' && x.t !== 'sel'; })[0]; if (p) { o.params = {}; o.params[p.k] = 'noVacio'; } }
+        if (q.noVacio && W.BLOQUES[q.bloque]) { var p = W.BLOQUES[q.bloque].params.filter(function (x) { return x.req && x.t !== 'color' && x.t !== 'sel' && x.t !== 'ref'; })[0]; if (p) { o.params = {}; o.params[p.k] = 'noVacio'; } }
+        if (q.cond_k && q.cond_v !== undefined && q.cond_v !== '') { o.params = o.params || {}; var cnd = {}; cnd[q.cond_op || 'distintoDe'] = (q.cond_op === 'minLongitud') ? Number(q.cond_v) || 0 : q.cond_v; o.params[q.cond_k] = cnd; }
       } else if (q.tipo === 'resultado') {
         o.resultado = q.resultado; if (q.resultado === 'texto_visible') o.contiene = q.contiene;
+        if (q.resultado === 'efecto') o.efecto = q.efecto || 'mensaje';
         if (q.resultado === 'min_nodos') { o.min = q.min || 1; if (q.tipo_nodo) o.tipo_nodo = q.tipo_nodo; }
       } else o.orden = String(q.orden || '').split(/[,→>\s]+/).filter(Boolean);
       if (e.modalidad === 'guiado' && q.paso_t) pasos.push({ titulo: q.paso_t, instruccion: q.paso_i || '', requisitos: [id] });
@@ -232,26 +270,11 @@
   function ver(r, id) {
     api('/retos/' + r.id + '/resultados?entrega=' + encodeURIComponent(id)).then(function (d) {
       var c = $('#cr-dlg-c'); c.textContent = '';
-      var f = el('iframe', { title: 'Página entregada', src: '/code/vista.html' });
-      var enviar = function () { if (f.contentWindow) f.contentWindow.postMessage({ html: d.html }, location.origin); };
-      window.addEventListener('message', function once(ev) { if (ev.origin === location.origin && ev.data && ev.data.listo) { enviar(); window.removeEventListener('message', once); } });
+      var f = el('iframe', { title: 'Página entregada', src: '/code/vista.html', sandbox: 'allow-scripts' });
+      window.addEventListener('message', function once(ev) { if (ev.source === f.contentWindow && ev.data && ev.data.pjListo) { f.contentWindow.postMessage({ salida: d.salida }, '*'); window.removeEventListener('message', once); } });
       c.appendChild(f); c.appendChild(el('p', { text: 'Huella del programa: ' + d.huella })); c.appendChild(el('button', { class: 'pjs-btn ol', type: 'button', text: 'Cerrar', onclick: function () { $('#cr-dlg').close(); } }));
       $('#cr-dlg').showModal();
     }).catch(fallo);
-  }
-
-  /* ── Verificar ── */
-  function pintarVerificar() {
-    var c = $('#t-verificar'); c.textContent = '';
-    var inp = el('input', { type: 'text', placeholder: 'PJ-WEBK7Q2-ABC234-XYZ789', maxlength: '60', 'aria-label': 'Comprobante' });
-    var out = el('div');
-    c.appendChild(el('div', { class: 'pjs-card' }, [el('h2', { text: 'Verificar comprobante' }), el('p', { text: 'Pega el código que te da el alumno: comprobamos que es auténtico y de un reto de tu centro.' }),
-      el('form', { class: 'pjs-fila', onsubmit: function (ev) {
-        ev.preventDefault(); out.textContent = '';
-        api('/retos/verificar?comprobante=' + encodeURIComponent(inp.value.trim())).then(function (d) {
-          out.appendChild(d.valido ? el('p', { class: 'pjs-aviso ok', text: 'Válido · ' + d.reto.nombre + ' (' + d.reto.codigo + ') · ' + d.cumplidos + '/' + d.total + ' · ' + (d.superado ? 'Superado' : 'Sin superar') + (d.identificador ? ' · código de clase ' + d.identificador : '') }) : el('p', { class: 'pjs-aviso mal', text: 'No válido (' + ({ formato: 'formato incorrecto', no_es_de_este_centro: 'no es de un reto de este centro', no_encontrado: 'no existe esa entrega', firma_no_coincide: 'la firma no coincide: puede estar alterado' }[d.motivo] || d.motivo) + ').' }));
-        }).catch(fallo);
-      } }, [inp, el('button', { class: 'pjs-btn or', type: 'submit', text: 'Verificar' })]), out]));
   }
 
   /* ── Arranque ── */
@@ -269,7 +292,7 @@
         orgs.forEach(function (o) { sel.appendChild(el('option', { value: o.id, text: o.nombre })); });
         org = orgs[0].id; sel.addEventListener('change', function () { org = sel.value; cargar(); });
         document.querySelectorAll('#cr-tabs [data-t]').forEach(function (b) { b.addEventListener('click', function () { var t = b.getAttribute('data-t'); if (t === 'crear') nuevo(false); else { ir(t); mostrarTab(t); } if (t === 'lista') cargar(); }); });
-        pintarVerificar(); cargar();
+        cargar();
       }).catch(function (e) { estadoEl.textContent = ERR[e.message] || 'No se pudo cargar tu cuenta de centro.'; });
   }
   arrancar();

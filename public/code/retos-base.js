@@ -12,6 +12,7 @@
       nombre: 'Crea tu primera página web',
       objetivo: 'Construye una página sobre tu animal favorito.',
       instrucciones: 'Empieza con «Al abrir la página» y cuelga de él los demás bloques. Los bloques sueltos no cuentan.',
+      bloques_permitidos: ['titulo', 'parrafo', 'imagen', 'boton', 'fondo'],
       requisitos: [
         { id: 'r1', tipo: 'bloque', bloque: 'inicio', etiqueta: 'Utilizar un bloque de inicio', pista: 'Arrastra «Al abrir la página» al programa.' },
         { id: 'r2', tipo: 'bloque', bloque: 'titulo', params: { texto: 'noVacio' }, etiqueta: 'Añadir un título', pista: 'Escribe el nombre de tu animal.' },
@@ -52,6 +53,31 @@
       ]
     },
     {
+      codigo: 'WEB-004', etapa: 'kids', modalidad: 'proyecto', dificultad: 'basica', origen: 'oficial',
+      nombre: 'Botón sorpresa',
+      objetivo: 'Haz un botón que, al pulsarlo, enseñe un mensaje y haga un sonido.',
+      instrucciones: 'Dentro del botón pon «Al pulsar» y, dentro de ese, las cosas que quieres que pasen.',
+      bloques_permitidos: ['titulo', 'imagen', 'boton', 'fondo', 'mostrar_mensaje', 'sonido', 'cambiar_fondo'],
+      requisitos: [
+        { id: 'r1', tipo: 'bloque', bloque: 'titulo', params: { texto: 'noVacio' }, etiqueta: 'Pon un título' },
+        { id: 'r2', tipo: 'bloque', bloque: 'boton', etiqueta: 'Crea un botón' },
+        { id: 'r3', tipo: 'resultado', resultado: 'efecto', efecto: 'mensaje', etiqueta: 'Al pulsar aparece un mensaje' },
+        { id: 'r4', tipo: 'resultado', resultado: 'efecto', efecto: 'sonido', etiqueta: 'Al pulsar suena algo' }
+      ]
+    },
+    {
+      codigo: 'WEB-005', etapa: 'kids', modalidad: 'libre', dificultad: 'media', origen: 'oficial',
+      nombre: 'Mi animal en movimiento',
+      objetivo: 'Pon un animal que se mueva y un botón que lo haga botar.',
+      instrucciones: 'Ponle un nombre a la imagen (en «Más opciones») para poder animarla desde un botón.',
+      bloques_permitidos: ['titulo', 'imagen', 'boton', 'fondo', 'animar', 'mostrar_ocultar'],
+      requisitos: [
+        { id: 'r1', tipo: 'bloque', bloque: 'imagen', params: { animacion: { distintoDe: 'ninguna' } }, etiqueta: 'Una imagen con animación', pista: 'Elige una animación en «Más opciones».' },
+        { id: 'r2', tipo: 'resultado', resultado: 'efecto', efecto: 'animar', etiqueta: 'Un botón anima algo al pulsarlo' },
+        { id: 'r3', tipo: 'resultado', resultado: 'fondo_cambiado', etiqueta: 'Elige un color de fondo' }
+      ]
+    },
+    {
       codigo: 'WEB-101', etapa: 'pro', modalidad: 'obligatorio', dificultad: 'media', origen: 'oficial',
       nombre: 'Un botón que responde',
       objetivo: 'Haz que al pulsar un botón aparezca un mensaje.',
@@ -87,6 +113,45 @@
         { id: 'r1', tipo: 'orden', orden: ['titulo', 'imagen', 'parrafo', 'boton'], etiqueta: 'Orden: título → imagen → párrafo → botón' },
         { id: 'r2', tipo: 'resultado', resultado: 'fondo_cambiado', etiqueta: 'Fondo de color' },
         { id: 'r3', tipo: 'resultado', resultado: 'contraste_legible', etiqueta: 'Texto legible' }
+      ]
+    },
+    {
+      codigo: 'WEB-104', etapa: 'pro', modalidad: 'proyecto', dificultad: 'media', origen: 'oficial',
+      nombre: 'Contador de clics',
+      objetivo: 'Cuenta las veces que se pulsa un botón y celebra al llegar a 5.',
+      instrucciones: 'Necesitas una variable, un botón que sume y un «Si…» que avise cuando sea mayor que 4.',
+      requisitos: [
+        { id: 'r1', tipo: 'bloque', bloque: 'variable', etiqueta: 'Crea una variable' },
+        { id: 'r2', tipo: 'bloque', bloque: 'mostrar_variable', etiqueta: 'Enseña la variable en la página' },
+        { id: 'r3', tipo: 'bloque', bloque: 'sumar', etiqueta: 'El botón suma a la variable' },
+        { id: 'r4', tipo: 'bloque', bloque: 'si', etiqueta: 'Usa un «Si…» para decidir' },
+        { id: 'r5', tipo: 'resultado', resultado: 'efecto', efecto: 'variable', etiqueta: 'Al pulsar cambia la variable' }
+      ]
+    },
+    {
+      codigo: 'WEB-105', etapa: 'pro', modalidad: 'libre', dificultad: 'avanzada', origen: 'oficial',
+      nombre: 'Saludador',
+      objetivo: 'Pregunta el nombre y saluda usándolo en un mensaje.',
+      instrucciones: 'Un campo de texto guarda el nombre en una variable; en el mensaje puedes escribir {nombre}.',
+      requisitos: [
+        { id: 'r1', tipo: 'bloque', bloque: 'entrada', etiqueta: 'Un campo de texto' },
+        { id: 'r2', tipo: 'bloque', bloque: 'boton', etiqueta: 'Un botón' },
+        { id: 'r3', tipo: 'bloque', bloque: 'mostrar_mensaje', params: { texto: { contiene: '{' } }, etiqueta: 'Un mensaje que use una variable entre llaves', pista: 'Escribe algo como: Hola {nombre}' },
+        { id: 'r4', tipo: 'resultado', resultado: 'efecto', efecto: 'mensaje', etiqueta: 'Al pulsar se ve el mensaje' }
+      ]
+    },
+    {
+      codigo: 'WEB-106', etapa: 'pro', modalidad: 'proyecto', dificultad: 'avanzada', origen: 'oficial',
+      nombre: 'Portada con estilo',
+      objetivo: 'Diseña una portada con columnas, tarjetas con borde, fondo degradado y una letra especial.',
+      instrucciones: 'Juega con «Estilo de la página», «Fondo», «Columnas» y «Caja».',
+      min_bloques: 8,
+      requisitos: [
+        { id: 'r1', tipo: 'bloque', bloque: 'tema', params: { fuente: { distintoDe: 'sistema' } }, etiqueta: 'Elige una letra especial', pista: 'Cambia la letra en «Estilo de la página».' },
+        { id: 'r2', tipo: 'bloque', bloque: 'fondo', params: { tipo: { distintoDe: 'liso' } }, etiqueta: 'Usa un fondo que no sea liso' },
+        { id: 'r3', tipo: 'bloque', bloque: 'columnas', etiqueta: 'Usa columnas' },
+        { id: 'r4', tipo: 'bloque', bloque: 'caja', params: { borde: { distintoDe: 'no' } }, etiqueta: 'Una caja con borde' },
+        { id: 'r5', tipo: 'resultado', resultado: 'contraste_legible', etiqueta: 'Los textos se leen bien' }
       ]
     }
   ];

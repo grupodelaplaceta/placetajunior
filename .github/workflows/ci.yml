@@ -1,0 +1,35 @@
+# CI mínima sin acciones de terceros (Art. 23: nada que fijar por SHA) y con permisos de solo lectura.
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [devai, main]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Obtener el código de este commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git init -q repo && cd repo
+          git remote add origin "https://github.com/${{ github.repository }}"
+          git -c http.extraheader="AUTHORIZATION: bearer ${GH_TOKEN}" fetch --depth 1 origin "${{ github.sha }}"
+          git checkout -q --detach FETCH_HEAD
+      - name: Versiones
+        run: node --version && npm --version
+      - name: Instalar (según el archivo de bloqueo)
+        working-directory: repo
+        run: npm ci --ignore-scripts
+      - name: Pruebas
+        working-directory: repo
+        run: npm test
+      - name: Auditoría de dependencias
+        working-directory: repo
+        run: npm audit --audit-level=high

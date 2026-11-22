@@ -80,8 +80,7 @@ create table if not exists public.pj_activity_results (
   porcentaje integer not null check (porcentaje between 0 and 100),
   superado boolean not null,
   -- [{id, ok, nivel}] sin textos del alumno
-  detalle jsonb not null default '[]'::jsonb,
-  firma text not null
+  detalle jsonb not null default '[]'::jsonb
 );
 
 -- Vistas de compatibilidad con los nombres del diseño (solo lectura, solo servidor)

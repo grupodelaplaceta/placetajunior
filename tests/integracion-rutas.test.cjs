@@ -197,7 +197,7 @@ test('el panel de centro solo se ofrece con sesión y CSP permite el estilo de G
   for (const f of ['education/centers/index.html', 'education/centers/panel.html']) {
     const texto = fs.readFileSync(path.join(raiz, 'public', f), 'utf8');
     assert.ok(texto.includes('/js/pj-shell.js'), f);
-    assert.match(fs.readFileSync(path.join(raiz, 'public/js/pj-shell.js'), 'utf8'), /'\/edu\/centros', 'Mis centros', ' data-requiere-sesion'/);
+    assert.match(fs.readFileSync(path.join(raiz, 'public/js/pj-shell.js'), 'utf8'), /'\/edu\/centros', 'Mis centros', \{ 'data-requiere-sesion': true \}/);
   }
   const app = fs.readFileSync(path.join(raiz, 'public', 'education/centers/assets/app.js'), 'utf8');
   assert.match(app, /el\.hidden = !token\(\)/);
