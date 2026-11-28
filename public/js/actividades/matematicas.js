@@ -198,70 +198,136 @@
 
   const normC = x => (x === '0' || x == null ? '' : String(x));
 
-  function rVert(s, e, idx) {
-    const W = s.W, p = Math.min(e.p, W), done = p >= W;
-    const sel = e.sel === 'c' && p + 1 < W ? 'c' : 'r';
-    const cols = []; for (let j = 0; j < W; j++) cols.push(W - 1 - j); // izquierda → derecha
-    const row = (cls, cells) => `<div class="pn-vrow ${cls}">${cells.join('')}</div>`;
+  /* Operación en vertical paso a paso, como en el cuaderno.
+     Suma: el niño escribe cuánto suma la columna; si pasa de 9 se ve cómo «me llevo una».
+     Resta (método de los colegios españoles): «¿puedes quitar…?»; si no, el de arriba pasa a ser 1x
+     y la llevada se suma abajo en la columna siguiente. */
+  const VT = {
+    es: { suma: 'Suma la columna de las {col}', resta: 'Resta en la columna de las {col}', puede: '¿Puedes quitar {b} a {a}?', si: 'Sí', no: 'No',
+      noPuede: '{a} es menor que {b}: no se puede. Pongo un 1 delante: {a2}. Y me llevo una a la columna siguiente.',
+      siPuede: '¡Muy bien! {a} es mayor o igual que {b}: sí se puede.', malDecide: 'Fíjate: ¿{a} es mayor o igual que {b}?',
+      lleva: '¡Bien! Escribo el {u} abajo y me llevo {d}.', escribe: '¡Bien! Escribo el {u}.', baja: 'Bajo el {c} que me llevaba.',
+      cero: '¡Bien! Es un 0 a la izquierda: no hace falta escribirlo.', mal: 'Casi. Vuelve a contar: {txt}', fin: '¡Operación terminada!',
+      pistaSuma: 'Empieza en {a} y cuenta {b} más con los dedos.', pistaResta: 'Empieza en {b} y cuenta hasta llegar a {a}: lo que cuentas es el resultado.',
+      llevo: 'me llevo', tuRespuesta: 'Tu respuesta' },
+    ca: { suma: 'Suma la columna de les {col}', resta: 'Resta a la columna de les {col}', puede: 'Pots llevar {b} a {a}?', si: 'Sí', no: 'No',
+      noPuede: '{a} és menor que {b}: no es pot. Pose un 1 davant: {a2}. I me n\'emporte una a la columna següent.',
+      siPuede: 'Molt bé! {a} és major o igual que {b}: sí que es pot.', malDecide: 'Fixa\'t: {a} és major o igual que {b}?',
+      lleva: 'Bé! Escric el {u} a baix i me n\'emporte {d}.', escribe: 'Bé! Escric el {u}.', baja: 'Baixe l\'{c} que me n\'emportava.',
+      cero: 'Bé! És un 0 a l\'esquerra: no cal escriure\'l.', mal: 'Quasi. Torna a comptar: {txt}', fin: 'Operació acabada!',
+      pistaSuma: 'Comença en {a} i compta {b} més amb els dits.', pistaResta: 'Comença en {b} i compta fins arribar a {a}: el que comptes és el resultat.',
+      llevo: 'me n\'emporte', tuRespuesta: 'La teua resposta' },
+    en: { suma: 'Add the {col} column', resta: 'Subtract in the {col} column', puede: 'Can you take {b} from {a}?', si: 'Yes', no: 'No',
+      noPuede: '{a} is smaller than {b}: you can\'t. Put a 1 in front: {a2}. And carry one to the next column.',
+      siPuede: 'Great! {a} is bigger than or equal to {b}: yes, you can.', malDecide: 'Look again: is {a} bigger than or equal to {b}?',
+      lleva: 'Good! Write {u} below and carry {d}.', escribe: 'Good! Write {u}.', baja: 'Bring down the {c} you carried.',
+      cero: 'Good! It is a 0 on the left: no need to write it.', mal: 'Almost. Count again: {txt}', fin: 'Sum finished!',
+      pistaSuma: 'Start at {a} and count {b} more on your fingers.', pistaResta: 'Start at {b} and count up to {a}: what you count is the answer.',
+      llevo: 'carry', tuRespuesta: 'Your answer' }
+  };
+  const tv = (k, v) => { const d = VT[window.PJPNI ? PJPNI.lang() : 'es'] || VT.es; let x = d[k] != null ? d[k] : VT.es[k]; if (v) x = x.replace(/\{(\w+)\}/g, (m, y) => (v[y] != null ? v[y] : m)); return x; };
 
-    const carry = ['<span></span>'];
-    cols.forEach(q => {
-      if (q === 0) { carry.push('<span></span>'); return; }
-      if (!done && !e.respondida && q - 1 === p) carry.push(`<button type="button" class="pn-vcar${sel === 'c' ? ' sel' : ''}" data-pn="v_sel" data-i="${idx}" data-v="c" aria-label="${esc(t('vert.carry'))}">${esc(normC(e.car[q]))}</button>`);
-      else carry.push(`<span class="pn-vcar ro">${esc(normC(e.car[q]))}</span>`);
-    });
-    const top = ['<span></span>'].concat(cols.map(q => `<span class="pn-vdig">${q < s.la ? s.A[q] : ''}</span>`));
-    const bot = [`<span class="pn-vsign">${s.op === '+' ? '+' : '−'}</span>`].concat(cols.map(q => `<span class="pn-vdig">${q < s.lb ? s.B[q] : ''}</span>`));
-    const res = ['<span></span>'];
-    cols.forEach(q => {
-      if (q < p) res.push(`<span class="pn-vres ok">${esc(e.res[q])}</span>`);
-      else if (q === p && !done) res.push(`<button type="button" class="pn-vres on${sel === 'r' ? ' sel' : ''}" data-pn="v_sel" data-i="${idx}" data-v="r" aria-label="${esc(t('col.' + q))}">${esc(e.res[q])}</button>`);
-      else res.push('<span class="pn-vres ghost"></span>');
-    });
-
-    const grid = `<div class="pn-vgrid" data-i="${idx}" style="--w:${W}">${row('c', carry)}${row('t', top)}${row('b', bot)}${row('r', res)}</div>`;
-    const teclado = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(v => `<button type="button" class="pn-key" data-pn="v_dig" data-i="${idx}" data-v="${v}">${v}</button>`).join('');
-    const pad = (done || e.respondida) ? '' :
-      `<p class="pn-hint">${esc(t('vert.now', { col: t('col.' + p) }))}</p>` +
-      `<div class="pn-keys">${teclado}<button type="button" class="pn-key alt" data-pn="v_del" data-i="${idx}" aria-label="${esc(t('clear'))}">⌫</button></div>` +
-      `<div class="pn-row">${btn('v_chk', idx, t('check'), 'primary')}${btn('v_hint', idx, t('hint'), 'ghost')}${btn('pn_show', idx, t('show'), 'ghost')}</div>`;
-    return cab('vertical', t('vert.q')) + grid + pad + msg(e);
+  // Datos de la columna p: cifras, lo que me llevo y lo que hay que calcular
+  function colV(s, e, p) {
+    const a = p < s.la ? s.A[p] : null, b = p < s.lb ? s.B[p] : null, cin = p > 0 ? s.CO[p - 1] : 0;
+    if (s.op === '+') return { a, b, cin, total: (a || 0) + (b || 0) + cin, soloLlevada: a === null && b === null };
+    const sub = (b || 0) + cin, arriba = (a || 0) + (e.pres[p] ? 10 : 0);
+    return { a, b, cin, sub, arriba, pedir: (a || 0) < sub, total: arriba - sub };
+  }
+  function expresion(s, e, p) {
+    const c = colV(s, e, p);
+    if (s.op === '+') return [c.a, c.b, c.cin || null].filter(x => x !== null).join(' + ');
+    return c.arriba + ' − ' + (c.cin && c.b !== null ? '(' + c.b + ' + 1)' : c.sub);
+  }
+  // Prepara la columna nueva: salta lo automático (bajar la llevada final)
+  function entrarColumna(idx, s, e) {
+    e.ent = ''; e.fase = 'col';
+    if (e.p >= s.W) return;
+    const c = colV(s, e, e.p);
+    if (s.op === '+' && c.soloLlevada) { e.res[e.p] = String(c.cin); e.msg = { txt: tv('baja', { c: c.cin }), ok: true }; e.p++; return entrarColumna(idx, s, e); }
+    if (s.op === '-' && c.sub > 0) e.fase = 'decide';
   }
 
-  const vCur = idx => ({ s: cur(idx), e: st(idx) });
+  function prepararV(idx, s, e) { if (e && !e.pres) { e.pres = []; e.ent = ''; entrarColumna(idx, s, e); } }
+  function rVert(s, e, idx) {
+    prepararV(idx, s, e);
+    const W = s.W, p = Math.min(e.p, W), done = p >= W || e.respondida;
+    const cols = []; for (let j = 0; j < W; j++) cols.push(W - 1 - j); // izquierda → derecha
+    const cls = q => (done ? '' : q === p ? ' on' : q > p ? ' dim' : ' hecho');
+    const row = (c, cells) => `<div class="pn-vrow ${c}">${cells.join('')}</div>`;
+    // Fila de llevadas de la suma (encima)
+    const carry = ['<span></span>'].concat(cols.map(q => `<span class="pn-vcar${cls(q)}">${s.op === '+' && e.car[q] ? '<b>1</b>' : ''}</span>`));
+    const top = ['<span></span>'].concat(cols.map(q => `<span class="pn-vdig${cls(q)}">${s.op === '-' && e.pres[q] ? '<sup class="pn-pres">1</sup>' : ''}${q < s.la ? s.A[q] : ''}</span>`));
+    const bot = [`<span class="pn-vsign">${s.op === '+' ? '+' : '−'}</span>`].concat(cols.map(q => `<span class="pn-vdig${cls(q)}">${q < s.lb ? s.B[q] : ''}${s.op === '-' && e.car[q] ? '<sub class="pn-mas1">+1</sub>' : ''}</span>`));
+    const res = ['<span></span>'].concat(cols.map(q => `<span class="pn-vres${cls(q)}${q < p || done ? ' ok' : ''}">${q < p || done ? esc(e.res[q] || (done && s.R[q] != null ? String(s.R[q]) : '')) : q === p && e.fase === 'col' && e.ent ? '<i>' + esc(e.ent.slice(-1)) + '</i>' : ''}</span>`));
+    const grid = `<div class="pn-vgrid pn-cuaderno" data-i="${idx}" style="--w:${W}">${row('c', carry)}${row('t', top)}${row('b', bot)}${row('r', res)}</div>`;
+    if (done) return cab('vertical', t('vert.q')) + grid + msg(e);
+
+    const c = colV(s, e, p), col = t('col.' + p);
+    let panel;
+    if (e.fase === 'decide') {
+      panel = `<div class="pn-piensa"><p class="pn-piensa-tit">${esc(tv('resta', { col }))}</p><p class="pn-piensa-q">${esc(tv('puede', { a: c.a || 0, b: c.sub }))}</p>
+        <div class="pn-sino">${btn('v_si', idx, tv('si'), 'primary')}${btn('v_no', idx, tv('no'), 'ghost')}</div></div>`;
+    } else {
+      const teclado = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(v => `<button type="button" class="pn-key" data-pn="v_dig" data-i="${idx}" data-v="${v}">${v}</button>`).join('');
+      panel = `<div class="pn-piensa"><p class="pn-piensa-tit">${esc(tv(s.op === '+' ? 'suma' : 'resta', { col }))}</p>
+        <p class="pn-piensa-op"><span>${esc(expresion(s, e, p))} =</span><span class="pn-piensa-caja" aria-label="${esc(tv('tuRespuesta'))}">${esc(e.ent)}</span></p></div>
+        <div class="pn-keys">${teclado}<button type="button" class="pn-key alt" data-pn="v_del" data-i="${idx}" aria-label="${esc(t('clear'))}">⌫</button></div>
+        <div class="pn-row">${btn('v_chk', idx, t('check'), 'primary')}${btn('v_hint', idx, t('hint'), 'ghost')}${btn('pn_show', idx, t('show'), 'ghost')}</div>`;
+    }
+    return cab('vertical', t('vert.q')) + grid + panel + msg(e);
+  }
+
+  const vCur = idx => { const s = cur(idx), e = st(idx); if (s && e) prepararV(idx, s, e); return { s, e }; };
+  function avanzarV(idx, s, e) {
+    e.p++; entrarColumna(idx, s, e);
+    if (e.p >= s.W) { resolver(idx, e.err < 3, s.sol); return; }  // equivocarse y corregir también es aprender
+    ref();
+  }
 
   const VERT_ACT = {
-    v_sel(idx, v) { const { e } = vCur(idx); if (!e || e.respondida) return; e.sel = v; ref(); },
+    v_sel(idx) { vCur(idx); },
     v_dig(idx, v) {
-      const { s, e } = vCur(idx); if (!s || !e || e.respondida || e.p >= s.W) return;
-      if (e.sel === 'c' && e.p + 1 < s.W) e.car[e.p + 1] = String(v); else e.res[e.p] = String(v);
+      const { s, e } = vCur(idx); if (!s || !e || e.respondida || e.p >= s.W || e.fase !== 'col') return;
+      if ((e.ent || '').length < 2) e.ent = (e.ent || '') + String(v);
       e.msg = null; ref();
     },
     v_del(idx) {
-      const { s, e } = vCur(idx); if (!s || !e || e.respondida || e.p >= s.W) return;
-      if (e.sel === 'c' && e.p + 1 < s.W) e.car[e.p + 1] = ''; else e.res[e.p] = '';
-      e.msg = null; ref();
+      const { s, e } = vCur(idx); if (!s || !e || e.respondida || e.fase !== 'col') return;
+      e.ent = (e.ent || '').slice(0, -1); e.msg = null; ref();
+    },
+    v_si(idx) { VERT_ACT.v_decide(idx, true); },
+    v_no(idx) { VERT_ACT.v_decide(idx, false); },
+    v_decide(idx, dice) {
+      const { s, e } = vCur(idx); if (!s || !e || e.respondida || e.fase !== 'decide') return;
+      const p = e.p, c = colV(s, e, p);
+      if (dice === !c.pedir) {
+        if (c.pedir) { e.pres[p] = true; if (p + 1 < s.W) e.car[p + 1] = '1'; e.msg = { txt: tv('noPuede', { a: c.a || 0, b: c.sub, a2: (c.a || 0) + 10 }), ok: true }; }
+        else e.msg = { txt: tv('siPuede', { a: c.a || 0, b: c.sub }), ok: true };
+        e.fase = 'col'; e.ent = ''; return ref();
+      }
+      e.err++; e.msg = { txt: tv('malDecide', { a: c.a || 0, b: c.sub }), ok: false }; ref();
     },
     v_chk(idx) {
       const { s, e } = vCur(idx); if (!s || !e || e.respondida || e.p >= s.W) return;
-      const p = e.p, hasC = p + 1 < s.W;
-      const okR = s.R[p] === null ? (e.res[p] === '' || e.res[p] === '0') : e.res[p] === String(s.R[p]);
-      const okC = !hasC || (normC(e.car[p + 1]) === (s.CO[p] ? '1' : ''));
-      if (okR && okC) {
-        e.p = p + 1; e.sel = 'r';
-        if (e.p >= s.W) return resolver(idx, e.err === 0, s.sol);
-        e.msg = { k: 'vert.ok', ok: true }; return ref();
+      if (e.fase === 'decide') return;
+      const p = e.p, c = colV(s, e, p);
+      if (e.ent === '' || Number(e.ent) !== c.total) { e.err++; e.msg = { txt: tv('mal', { txt: expresion(s, e, p) }), ok: false }; return ref(); }
+      if (s.op === '+') {
+        e.res[p] = String(c.total % 10);
+        if (c.total >= 10) { if (p + 1 < s.W) e.car[p + 1] = '1'; e.msg = { txt: tv('lleva', { u: c.total % 10, d: 1 }), ok: true }; }
+        else e.msg = { txt: tv('escribe', { u: c.total }), ok: true };
+      } else {
+        if (s.R[p] === null) { e.res[p] = ''; e.msg = { txt: tv('cero'), ok: true }; }
+        else { e.res[p] = String(c.total); e.msg = { txt: tv('escribe', { u: c.total }), ok: true }; }
       }
-      e.err++; e.msg = { k: 'vert.err', ok: false }; ref();
+      avanzarV(idx, s, e);
     },
     v_hint(idx) {
       const { s, e } = vCur(idx); if (!s || !e || e.respondida || e.p >= s.W) return;
-      const p = e.p, cin = p > 0 ? s.CO[p - 1] : 0, co = s.CO[p];
-      let txt = s.op === '+'
-        ? t('vert.hint.add', { a: s.A[p], b: s.B[p], cin: cin ? ' + 1' : '', s: s.A[p] + s.B[p] + cin, col: t('col.' + p) })
-        : t('vert.hint.sub', { top: s.A[p] - cin + (co ? 10 : 0), b: s.B[p], r: s.R[p] === null ? 0 : s.R[p], col: t('col.' + p) });
-      txt += ' ' + (s.R[p] === null ? t('vert.blank') : t('vert.write', { r: s.R[p] }));
-      if (co) txt += ' ' + t(s.op === '+' ? 'vert.carryhint' : 'vert.borrowhint', { c: 1 });
+      const c = colV(s, e, e.p);
+      const txt = e.fase === 'decide' ? tv('malDecide', { a: c.a || 0, b: c.sub })
+        : s.op === '+' ? tv('pistaSuma', { a: (c.a || 0), b: (c.b || 0) + c.cin }) : tv('pistaResta', { a: c.arriba, b: c.sub });
       e.msg = { txt, ok: null }; ref();
     }
   };
@@ -296,12 +362,12 @@
     const varillas = arr(e.vals).map((val, j) => {
       let cuentas = '';
       for (let k = 0; k < 10; k++) {
-        const on = k < val ? ' on' : '';
+        const on = (k < val ? ' on' : '') + (k === val && val < 10 ? ' corte' : '');
         cuentas += puedes
           ? `<button type="button" class="pn-bead${on}" data-pn="ab_bead" data-i="${idx}" data-v="${j}:${k}" aria-label="${esc(t('aba.bead') + ' ' + (k + 1) + ', ' + t('aba.c' + (s.cols - 1 - j)))}" aria-pressed="${k < val}"></button>`
           : `<span class="pn-bead${on}"></span>`;
       }
-      return `<div class="pn-rod"><div class="pn-beads">${cuentas}</div><span class="pn-rlab">${esc(t('aba.c' + (s.cols - 1 - j)))}</span></div>`;
+      return `<div class="pn-rod"><div class="pn-beads">${cuentas}</div>${puedes ? `<span class="pn-rval">${val}</span>` : ''}<span class="pn-rlab">${esc(t('aba.c' + (s.cols - 1 - j)))}</span></div>`;
     }).join('');
     const cuerpo = `<div class="pn-abaco" role="group" aria-label="${esc(t('aba.title'))}">${varillas}</div>`;
     if (s.modo === 'leer') return cab('abaco', t('aba.read')) + cuerpo + opts(idx, e, s.op, s.cor, 'pn_q', v => esc(String(v)), true) + msg(e);

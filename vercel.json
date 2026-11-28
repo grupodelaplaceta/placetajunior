@@ -12,6 +12,87 @@
   ],
   "routes": [
     {
+      "src": "/.*",
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Strict-Transport-Security": "max-age=31536000",
+        "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+        "Content-Security-Policy": "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+      },
+      "continue": true
+    },
+    {
+      "src": "/app/windows/actividades/?$",
+      "status": 307,
+      "headers": {
+        "Location": "/?app=windows#/actividades"
+      }
+    },
+    {
+      "src": "/app/windows/juegos/?$",
+      "status": 307,
+      "headers": {
+        "Location": "/?app=windows#/juegos"
+      }
+    },
+    {
+      "src": "/app/windows/code/?$",
+      "status": 307,
+      "headers": {
+        "Location": "/code?app=windows"
+      }
+    },
+    {
+      "src": "/app/windows/actividades/([A-Za-z0-9_.-]{1,100})/?$",
+      "status": 307,
+      "headers": {
+        "Location": "/?app=windows&jugar=$1"
+      }
+    },
+    {
+      "src": "/app/windows/code/([A-Za-z0-9_-]{1,60})/?$",
+      "status": 307,
+      "headers": {
+        "Location": "/code/retos/$1?app=windows"
+      }
+    },
+    {
+      "src": "/app/android/actividades/?$",
+      "status": 307,
+      "headers": {
+        "Location": "/?app=android#/actividades"
+      }
+    },
+    {
+      "src": "/app/android/juegos/?$",
+      "status": 307,
+      "headers": {
+        "Location": "/?app=android#/juegos"
+      }
+    },
+    {
+      "src": "/app/android/code/?$",
+      "status": 307,
+      "headers": {
+        "Location": "/code?app=android"
+      }
+    },
+    {
+      "src": "/app/android/actividades/([A-Za-z0-9_.-]{1,100})/?$",
+      "status": 307,
+      "headers": {
+        "Location": "/?app=android&jugar=$1"
+      }
+    },
+    {
+      "src": "/app/android/code/([A-Za-z0-9_-]{1,60})/?$",
+      "status": 307,
+      "headers": {
+        "Location": "/code/retos/$1?app=android"
+      }
+    },
+    {
       "src": "/centros(.*)",
       "headers": {
         "X-Content-Type-Options": "nosniff",
@@ -43,7 +124,7 @@
       "continue": true
     },
     {
-      "src": "/edu/(alta|centros)(.*)",
+      "src": "/edu/(alta|acceso|centros)(.*)",
       "headers": {
         "X-Content-Type-Options": "nosniff",
         "Referrer-Policy": "strict-origin-when-cross-origin",
@@ -126,6 +207,34 @@
       "dest": "/api/centros.js?ruta=desvincular-dispositivo&orgId=$1&deviceId=$2"
     },
     {
+      "src": "/api/centros/([^/]+)/panel",
+      "dest": "/api/centros.js?ruta=panel&orgId=$1"
+    },
+    {
+      "src": "/api/centros/([^/]+)/alumnos",
+      "dest": "/api/centros.js?ruta=alumnos-crear&orgId=$1"
+    },
+    {
+      "src": "/api/centros/([^/]+)/alumnos/([^/]+)/eliminar",
+      "dest": "/api/centros.js?ruta=alumno-eliminar&orgId=$1&idAlum=$2"
+    },
+    {
+      "src": "/api/centros/([^/]+)/alumnos/([^/]+)",
+      "dest": "/api/centros.js?ruta=alumno-editar&orgId=$1&idAlum=$2"
+    },
+    {
+      "src": "/api/centros/([^/]+)/actualizacion",
+      "dest": "/api/centros.js?ruta=actualizacion&orgId=$1"
+    },
+    {
+      "src": "/api/centros/([^/]+)/seguimiento",
+      "dest": "/api/centros.js?ruta=seguimiento&orgId=$1"
+    },
+    {
+      "src": "/api/centros/([^/]+)/progresos/([^/]+)/borrar",
+      "dest": "/api/centros.js?ruta=borrar-progreso&orgId=$1&idAlum=$2"
+    },
+    {
       "src": "/api/centros/([^/]+)/dispositivos",
       "dest": "/api/centros.js?ruta=dispositivos&orgId=$1"
     },
@@ -187,6 +296,10 @@
       "dest": "/public/terminos.html"
     },
     {
+      "src": "/calidad/?$",
+      "dest": "/public/calidad.html"
+    },
+    {
       "src": "/cookies",
       "dest": "/public/cookies.html"
     },
@@ -236,6 +349,10 @@
       "headers": {
         "Location": "/code#retos"
       }
+    },
+    {
+      "src": "/edu/acceso/?$",
+      "dest": "/public/education/centers/acceso.html"
     },
     {
       "src": "/edu/centros/retos/?$",

@@ -25,7 +25,23 @@ const TYPES = [
     ['dados', 'Retos con dados', 'casino', 'Matemáticas'],
     ['tesoro', 'Búsqueda del tesoro', 'explore', 'Lógica y atención'], ['simetria_dibujo', 'Dibuja la simetría', 'flip', 'Lógica y atención'],
     ['patron_visual', 'Patrones visuales', 'pattern', 'Lógica y atención'], ['batalla', 'Batalla matemática', 'sailing', 'Matemáticas'],
-    ['tangram', 'Tangram', 'extension', 'Matemáticas']
+    ['tangram', 'Tangram', 'extension', 'Matemáticas'],
+    ['secuencia_visual', 'Ordena la secuencia', '≡', 'Lógica y atención'],
+    ['trazo', 'Repasa el trazo', '✎', 'Lengua'],
+    ['mecanografia', 'Escribe con el teclado', '⌨', 'Lengua'],
+    ['numero_bloques', 'Números con bloques', '▦', 'Matemáticas'],
+    ['mapa_espana', 'Mapa de España', '⌖', 'Lógica y atención'],
+    ['mapa_mundi', 'Mapamundi', '⌖', 'Lógica y atención'],
+    ['carrera_matematica', 'Carrera matemática', '★', 'Matemáticas'],
+    ['batalla_matematica', 'Batalla matemática por turnos', '★', 'Matemáticas'],
+    ['tienda_matematica', 'La tienda', '★', 'Matemáticas'],
+    ['batalla_fracciones', 'Batalla de fracciones', '★', 'Matemáticas'],
+    ['escape_room_matematico', 'Escape room matemático', '★', 'Matemáticas'],
+    ['detective_matematico', 'Detectives matemáticos', '★', 'Matemáticas'],
+    ['arquitectos', 'Arquitectos', '★', 'Matemáticas'],
+    ['invasion_alienigena', 'Invasión alienígena', '★', 'Matemáticas'],
+    ['pizzeria_fracciones', 'Pizzería de fracciones', '★', 'Matemáticas'],
+    ['numero_misterioso', 'Número misterioso', '★', 'Matemáticas']
   ];
 const CODE_DEFAULT_EXERCISES = [
     { identificador: 'PJC-001', etapa: 'Primaria', dificultad: 'Inicial', titulo: 'Primeros pasos', explicacion: 'Cada bloque AVANZAR mueve a Candela una casilla.', objetivo_texto: 'Programa los pasos para llegar a la estrella.', bloques_permitidos: ['avanzar'], escenario: { tipo: 'cuadricula', ancho: 6, alto: 6, obstaculos: [], monedas: [] }, inicio: { x: 0, y: 0, direccion: 'derecha' }, objetivo: { posicion: { x: 2, y: 0 }, max_pasos: 4 }, pistas: ['Cuenta las casillas que separan a Candela de la estrella.'] },
@@ -73,7 +89,7 @@ const PRIMARY_HELP = {
     simetria: 'Cada ejercicio define la cuadrícula y las celdas que forman el dibujo.',
     silabas: 'Cada palabra contiene una lista de sílabas en el orden correcto.',
     vf_rapido: 'Escribe afirmaciones y marca en cada una si es verdadera; añade una explicación.',
-    ruleta_preguntas: 'Añade categoría, pregunta, opciones y el índice de la respuesta correcta (empieza en 0).',
+    ruleta_preguntas: 'Escribe cada pregunta con su tema y marca la respuesta correcta.',
     geometria: 'Elige identificar, clasificar, contar lados o medir el área y el perímetro. También puedes definir las dimensiones.',
     dinero: 'Selecciona si practicar monedas, pagos o el cálculo del cambio, y ajusta la dificultad.',
     vertical: 'Elige la operación y la dificultad. En las opciones avanzadas puedes definir cada operación.',
@@ -88,21 +104,66 @@ const PRIMARY_HELP = {
     tangram: 'Elige el reto y la paleta de color de las piezas.'
   };
 const TEMPLATES = [
-    { id: 'quiz', title: 'Quiz rápido', description: 'Una explicación breve y preguntas para comprobar lo aprendido.', blocks: [
-      { tipo: 'texto', titulo: 'Aprende', contenido: 'Escribe aquí la explicación del tema.' },
-      { tipo: 'test', titulo: 'Comprueba lo aprendido', preguntas: [{ pregunta: '¿Qué idea es la más importante?', opciones: ['Respuesta correcta', 'Otra opción', 'Una tercera opción'], correcta: 0 }] }
+    // Plantillas completas: el docente solo cambia los textos si quiere.
+    { id: 'sumas', cat: 'Matemáticas', age: '6-8', icon: '➕', title: 'Sumas hasta 20', description: 'Cálculo mental de sumas sencillas.', blocks: [
+      { tipo: 'calculo_mental', titulo: 'Calcula de cabeza', datos: { cantidad: 6, nivel: 1, ejercicios: [] } },
+      { tipo: 'test', titulo: 'Problemas cortos', preguntas: [{ pregunta: 'Tengo 8 caramelos y me dan 5. ¿Cuántos tengo?', opciones: ['12', '13', '14'], correcta: 1 }, { pregunta: 'En el patio hay 9 niñas y 7 niños. ¿Cuántos hay?', opciones: ['16', '15', '17'], correcta: 0 }] }
     ] },
-    { id: 'parejas', title: 'Une conceptos', description: 'Presenta vocabulario y pide conectar cada concepto.', blocks: [
-      { tipo: 'texto', titulo: 'Antes de empezar', contenido: 'Lee cada concepto con atención.' },
-      { tipo: 'relacionar', titulo: 'Relaciona', modo: 'emparejar', pares: [{ izq: 'Concepto A', der: 'Definición A' }, { izq: 'Concepto B', der: 'Definición B' }] }
+    { id: 'tablas', cat: 'Matemáticas', age: '8-10', icon: '✖️', title: 'Tablas de multiplicar', description: 'Repasa las tablas jugando contra el reloj.', blocks: [
+      { tipo: 'carrera_matematica', titulo: 'Carrera de tablas', datos: { difficulty: 2, operations: ['multiplicacion'] } },
+      { tipo: 'vf_rapido', titulo: '¿Verdadero o falso?', datos: { segundos: 12, afirmaciones: [{ texto: '6 × 7 = 42', verdadero: true, explicacion: 'Seis veces siete son cuarenta y dos.' }, { texto: '8 × 4 = 36', verdadero: false, explicacion: '8 × 4 = 32.' }] } }
     ] },
-    { id: 'lectura', title: 'Lectura comprensiva', description: 'Un texto inicial seguido de preguntas de comprensión.', blocks: [
-      { tipo: 'texto', titulo: 'La historia', contenido: 'Escribe una lectura breve y adecuada a la edad del grupo.' },
-      { tipo: 'test', titulo: 'Comprensión lectora', preguntas: [{ pregunta: '¿Quién aparece en la historia?', opciones: ['Personaje principal', 'Otro personaje', 'Un lugar'], correcta: 0 }] }
+    { id: 'reloj', cat: 'Matemáticas', age: '6-8', icon: '🕒', title: 'Aprendo la hora', description: 'Pon el reloj en punto y y media.', blocks: [
+      { tipo: 'reloj', titulo: 'Pon la hora', datos: { modo: 'poner', ejercicios: [{ hora: '03:00' }, { hora: '07:30' }, { hora: '10:00' }] } }
     ] },
-    { id: 'vocabulario', title: 'Vocabulario', description: 'Practica palabras nuevas con pistas y una sopa de letras.', blocks: [
-      { tipo: 'texto', titulo: 'Palabras clave', contenido: 'Añade aquí una explicación sencilla del vocabulario.' },
-      { tipo: 'sopa_letras', titulo: 'Encuentra las palabras', palabras: ['PLANETA', 'ESTRELLA'], pistas: ['Cuerpo que gira alrededor de una estrella', 'Astro con luz propia'] }
+    { id: 'monedas', cat: 'Matemáticas', age: '6-10', icon: '💶', title: 'Las monedas', description: 'Cuenta dinero y calcula el cambio.', blocks: [
+      { tipo: 'dinero', titulo: 'Cuenta el dinero', datos: { modo: 'contar', cantidad: 4, nivel: 1 } }
+    ] },
+    { id: 'formas', cat: 'Matemáticas', age: '6-8', icon: '🔷', title: 'Figuras geométricas', description: 'Reconoce círculos, triángulos y cuadrados.', blocks: [
+      { tipo: 'geometria', titulo: '¿Qué figura es?', datos: { modo: 'identificar', medida: 'mixto', cantidad: 5, nivel: 1 } }
+    ] },
+    { id: 'silabas', cat: 'Lengua', age: '6-8', icon: '✂️', title: 'Separa en sílabas', description: 'Palabras cortas para dividir en sílabas.', blocks: [
+      { tipo: 'silabas', titulo: 'Separa las sílabas', datos: { palabras: [{ palabra: 'MESA', silabas: ['ME', 'SA'] }, { palabra: 'PELOTA', silabas: ['PE', 'LO', 'TA'] }, { palabra: 'MARIPOSA', silabas: ['MA', 'RI', 'PO', 'SA'] }] } }
+    ] },
+    { id: 'ortografia', cat: 'Lengua', age: '8-10', icon: '✏️', title: 'B o V', description: 'Completa las palabras con la letra correcta.', blocks: [
+      { tipo: 'completar', titulo: '¿B o V?', modo: 'opciones', frases: [{ texto: 'El ___arco navega por el mar.', respuesta: 'b', opciones: ['v'] }, { texto: 'La ___aca da leche.', respuesta: 'v', opciones: ['b'] }, { texto: 'Me gusta ___ailar.', respuesta: 'b', opciones: ['v'] }] }
+    ] },
+    { id: 'ahorcado', cat: 'Lengua', age: '6-10', icon: '🔤', title: 'Adivina la palabra', description: 'Descubre palabras con una pista.', blocks: [
+      { tipo: 'ahorcado', titulo: 'Adivina la palabra', datos: { intentos: 6, palabras: [{ palabra: 'ESCUELA', pista: 'Donde aprendes cada día' }, { palabra: 'MANZANA', pista: 'Fruta roja o verde' }] } }
+    ] },
+    { id: 'lectura', cat: 'Lengua', age: '6-10', icon: '📖', title: 'Lectura y preguntas', description: 'Un texto corto y preguntas de comprensión.', blocks: [
+      { tipo: 'texto', titulo: 'Lee el cuento', contenido: 'Candela encontró un gato en el parque. Era pequeño y gris. Lo llevó a casa y le puso de nombre Nube.' },
+      { tipo: 'test', titulo: '¿Lo has entendido?', preguntas: [{ pregunta: '¿Dónde encontró Candela al gato?', opciones: ['En el parque', 'En el colegio', 'En la playa'], correcta: 0 }, { pregunta: '¿Cómo se llama el gato?', opciones: ['Sol', 'Nube', 'Luna'], correcta: 1 }] }
+    ] },
+    { id: 'parejas', cat: 'Ciencias', age: '6-8', icon: '🐾', title: 'Animales y sus crías', description: 'Une cada animal con su cría.', blocks: [
+      { tipo: 'relacionar', titulo: 'Une cada animal con su cría', modo: 'emparejar', pares: [{ izq: 'Vaca', der: 'Ternero' }, { izq: 'Gallina', der: 'Pollito' }, { izq: 'Oveja', der: 'Cordero' }, { izq: 'Caballo', der: 'Potro' }] }
+    ] },
+    { id: 'planta', cat: 'Ciencias', age: '6-10', icon: '🌱', title: 'Cómo crece una planta', description: 'Ordena las etapas de la vida de una planta.', blocks: [
+      { tipo: 'ordenar', titulo: 'Ordena las etapas', items: ['Semilla', 'Brote', 'Planta', 'Flor', 'Fruto'] },
+      { tipo: 'vf_rapido', titulo: '¿Verdadero o falso?', datos: { segundos: 12, afirmaciones: [{ texto: 'Las plantas necesitan luz.', verdadero: true, explicacion: 'Con la luz fabrican su alimento.' }] } }
+    ] },
+    { id: 'quiz', cat: 'Ciencias', age: '8-10', icon: '🫀', title: 'El cuerpo humano', description: 'Preguntas sobre los órganos.', blocks: [
+      { tipo: 'test', titulo: 'El cuerpo humano', preguntas: [{ pregunta: '¿Qué órgano bombea la sangre?', opciones: ['Pulmón', 'Corazón', 'Estómago'], correcta: 1 }, { pregunta: '¿Con qué respiramos?', opciones: ['Pulmones', 'Riñones', 'Hígado'], correcta: 0 }] }
+    ] },
+    { id: 'espana', cat: 'Geografía', age: '8-12', icon: '🗺️', title: 'Comunidades de España', description: 'Encuéntralas en el mapa.', blocks: [
+      { tipo: 'mapa_espana', titulo: 'Encuentra en el mapa', modo: 'comunidades', objetivos: ['Galicia', 'Andalucía', 'Cataluña', 'Comunidad de Madrid'] }
+    ] },
+    { id: 'europa', cat: 'Geografía', age: '8-12', icon: '🌍', title: 'Países de Europa', description: 'Localiza países en el mapamundi.', blocks: [
+      { tipo: 'mapa_mundi', titulo: 'Países de Europa', paises: ['España', 'Francia', 'Italia', 'Portugal'] }
+    ] },
+    { id: 'english', cat: 'Inglés', age: '6-10', icon: '🇬🇧', title: 'Colours in English', description: 'Une cada color con su nombre en inglés.', blocks: [
+      { tipo: 'relacionar', titulo: 'Colours', modo: 'emparejar', pares: [{ izq: 'Rojo', der: 'Red' }, { izq: 'Azul', der: 'Blue' }, { izq: 'Verde', der: 'Green' }, { izq: 'Amarillo', der: 'Yellow' }] },
+      { tipo: 'sopa_letras', titulo: 'Find the colours', palabras: ['RED', 'BLUE', 'GREEN', 'PINK'], pistas: [] }
+    ] },
+    { id: 'series', cat: 'Lógica', age: '6-10', icon: '🧩', title: 'Continúa la serie', description: 'Descubre qué viene después.', blocks: [
+      { tipo: 'patrones', titulo: '¿Qué viene después?', datos: { secuencias: [{ serie: ['2', '4', '6', '?', '10'], opciones: ['7', '8', '9'], correcta: 1 }, { serie: ['5', '10', '15', '?'], opciones: ['20', '25', '16'], correcta: 0 }] } },
+      { tipo: 'tangram', titulo: 'Tangram', datos: { modo: 'completar', estilo: 'clasico', cantidad: 3 } }
+    ] },
+    { id: 'candela', cat: 'Pensamiento computacional', age: '6-10', icon: '🤖', title: 'Programa a Candela', description: 'Retos con bloques para llegar a la estrella.', blocks: [
+      { tipo: 'code_blocks', titulo: 'Misiones de Candela', lenguaje: 'placeta_blocks', objetivo_texto: 'Lleva a Candela hasta la estrella.', ejercicios: [] }
+    ] },
+    { id: 'vocabulario', cat: 'Lengua', age: '6-10', icon: '🔎', title: 'Sopa de letras', description: 'Encuentra palabras escondidas.', blocks: [
+      { tipo: 'sopa_letras', titulo: 'Encuentra las palabras', palabras: ['PLANETA', 'ESTRELLA', 'LUNA', 'SOL'], pistas: ['Gira alrededor de una estrella', 'Tiene luz propia', 'Satélite de la Tierra', 'Nuestra estrella'] }
     ] }
   ];
 
@@ -124,7 +185,7 @@ const TEMPLATES = [
     etiqueta: 'Etiqueta', valor: 'Valor', datos: 'Datos', titulo_grafico: 'Título del gráfico', unidad: 'Unidad',
     tipo_grafico: 'Tipo de gráfico', hora: 'Hora', ejercicios: 'Ejercicios', valores: 'Valores', min: 'Mínimo',
     max: 'Máximo', paso: 'Paso', pesas: 'Pesas disponibles', ecuacion: 'Ecuación', serie: 'Serie', ancho: 'Ancho',
-    alto: 'Alto', celdas: 'Casillas del dibujo', intentos: 'Intentos', segundos: 'Segundos', descripcion: 'Descripción',
+    alto: 'Alto', letra: 'Letra o trazo', objetivos: 'Lugares a localizar', paises: 'Países', difficulty: 'Dificultad (1 a 4)', celdas: 'Casillas del dibujo', intentos: 'Intentos', segundos: 'Segundos', descripcion: 'Descripción',
     recompensa: 'Recompensa (Pz)', cantidad: 'Cantidad', nivel: 'Nivel', operacion: 'Operación', dados: 'Dados',
     columnas: 'Columnas', eje: 'Eje', estilo: 'Estilo', reloj: 'Tipo de reloj', objetivo_texto: 'Misión'
   };
@@ -149,6 +210,22 @@ const TEMPLATES = [
     ordenar: () => ({ tipo: 'ordenar', titulo: 'Ordena los pasos', items: ['Primer paso', 'Segundo paso', 'Tercer paso'] }),
     sopa_letras: () => ({ tipo: 'sopa_letras', titulo: 'Sopa de letras', palabras: ['SOL', 'LUNA'], pistas: [] }),
     ...Object.fromEntries(Object.entries(PRIMARY_DEFAULTS).map(([type, data]) => [type, () => ({ tipo: type, titulo: TYPES.find(([id]) => id === type)?.[1] || type, datos: structuredClone(data) })])),
+    secuencia_visual: () => ({ tipo: 'secuencia_visual', titulo: 'Ordena la secuencia', items: ['Semilla', 'Planta', 'Flor'] }),
+    trazo: () => ({ tipo: 'trazo', titulo: 'Repasa el trazo', letra: 'A' }),
+    mecanografia: () => ({ tipo: 'mecanografia', titulo: 'Escribe con el teclado', palabras: ['casa', 'sol'] }),
+    numero_bloques: () => ({ tipo: 'numero_bloques', titulo: 'Números con bloques', modo: 'sumar', ejercicios: [{ a: 3, b: 4 }] }),
+    mapa_espana: () => ({ tipo: 'mapa_espana', titulo: 'Comunidades de España', modo: 'comunidades', objetivos: ['Galicia', 'Andalucía'] }),
+    mapa_mundi: () => ({ tipo: 'mapa_mundi', titulo: 'Países del mundo', paises: ['España', 'Francia'] }),
+    carrera_matematica: () => ({ tipo: 'carrera_matematica', titulo: 'Carrera matemática', datos: { difficulty: 1 } }),
+    batalla_matematica: () => ({ tipo: 'batalla_matematica', titulo: 'Batalla matemática por turnos', datos: { difficulty: 1 } }),
+    tienda_matematica: () => ({ tipo: 'tienda_matematica', titulo: 'La tienda', datos: {} }),
+    batalla_fracciones: () => ({ tipo: 'batalla_fracciones', titulo: 'Batalla de fracciones', datos: { difficulty: 1 } }),
+    escape_room_matematico: () => ({ tipo: 'escape_room_matematico', titulo: 'Escape room matemático', datos: {} }),
+    detective_matematico: () => ({ tipo: 'detective_matematico', titulo: 'Detectives matemáticos', datos: {} }),
+    arquitectos: () => ({ tipo: 'arquitectos', titulo: 'Arquitectos', datos: {} }),
+    invasion_alienigena: () => ({ tipo: 'invasion_alienigena', titulo: 'Invasión alienígena', datos: { difficulty: 1 } }),
+    pizzeria_fracciones: () => ({ tipo: 'pizzeria_fracciones', titulo: 'Pizzería de fracciones', datos: { difficulty: 1 } }),
+    numero_misterioso: () => ({ tipo: 'numero_misterioso', titulo: 'Número misterioso', datos: { difficulty: 1 } }),
     salto_unidad: () => ({ tipo: 'salto_unidad', titulo: 'Unidad nueva', descripcion: '', recompensa: 0 }),
     code_blocks: () => ({ tipo: 'code_blocks', titulo: 'Placeta Junior Code', lenguaje: 'placeta_blocks', objetivo_texto: 'Programa a Candela para completar la misión.', ejercicios: structuredClone(CODE_DEFAULT_EXERCISES) })
   };
@@ -161,6 +238,8 @@ const TEMPLATES = [
   };
 
   const $ = (id) => document.getElementById(id);
+  const F = window.PJStudioFacil;
+  let pieza = 'roca', retoAbierto = 0;
   const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const etiqueta = (clave) => ETIQUETAS[clave] || clave.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase());
   const nombreTipo = (tipo) => (TYPES.find(([id]) => id === tipo) || [, tipo])[1];
@@ -168,6 +247,7 @@ const TEMPLATES = [
     const t = TYPES.find(([id]) => id === tipo);
     return t && t[2].length === 1 ? t[2] : (nombreTipo(tipo) || '?').charAt(0).toUpperCase();
   };
+  const categoriaTipo = (tipo) => (TYPES.find(([id]) => id === tipo) || [])[3];
   const colorTipo = (tipo) => COLOR_CATEGORIA[(TYPES.find(([id]) => id === tipo) || [, , , 'Básicos'])[3]] || '#5b14c8';
   const clonar = (valor) => JSON.parse(JSON.stringify(valor));
 
@@ -374,7 +454,8 @@ const TEMPLATES = [
     if (plantilla) {
       state.title = plantilla.title;
       state.description = plantilla.description;
-      state.blocks = clonar(plantilla.blocks);
+      state.blocks = clonar(plantilla.blocks).map((b) => (b.tipo === 'code_blocks' && !b.ejercicios.length ? { ...b, ejercicios: clonar(CODE_DEFAULT_EXERCISES).slice(0, 4) } : b));
+      state.category = plantilla.cat === 'Inglés' ? 'Lengua' : plantilla.cat; state.age = plantilla.age;
       state.selected = 0;
       resetHistory();
     }
@@ -406,13 +487,33 @@ const TEMPLATES = [
 
   /* ── Plantillas ────────────────────────────────────────────────── */
 
+  let filtroPlantillas = { cat: '', q: '' };
+  const COLOR_PLANTILLA = { 'Matemáticas': '#2E7BEF', 'Lengua': '#E8590C', 'Ciencias': '#2B9348', 'Geografía': '#E03131', 'Inglés': '#D6336C', 'Lógica': '#BE4BDB', 'Pensamiento computacional': '#5B14C8' };
   function paintTemplates() {
-    $('templates').innerHTML = TEMPLATES.map((t) => `<button type="button" class="template-art st-plantilla" data-template="${esc(t.id)}">
-        <span class="st-plantilla-num">${esc(t.title.split(' ')[0])}</span>
-        <strong>${esc(t.title)}</strong>
-        <small>${esc(t.description)}</small>
-        <span class="st-plantilla-bloques">${t.blocks.map((b) => `<span style="--c:${colorTipo(b.tipo)}">${esc(nombreTipo(b.tipo))}</span>`).join('')}</span>
-      </button>`).join('');
+    const cats = [...new Set(TEMPLATES.map((t) => t.cat))];
+    const q = filtroPlantillas.q.toLowerCase();
+    const lista = TEMPLATES.filter((t) => (!filtroPlantillas.cat || t.cat === filtroPlantillas.cat) && (!q || `${t.title} ${t.description} ${t.cat}`.toLowerCase().includes(q)));
+    $('templates').innerHTML = `<div class="sg-filtros">
+        <input type="search" id="sg-buscar" placeholder="Busca: sumas, animales, inglés…" value="${esc(filtroPlantillas.q)}" aria-label="Buscar plantilla" />
+        <div class="sg-chips" role="group" aria-label="Asignaturas">${['', ...cats].map((c) => `<button type="button" data-sg-cat="${esc(c)}" aria-pressed="${c === filtroPlantillas.cat}">${esc(c || 'Todas')}</button>`).join('')}</div>
+      </div>
+      <div class="sg-galeria">
+        <button type="button" class="sg-tarjeta sg-blanco" data-sg-blanco><span class="sg-mini"><span class="sg-ico">＋</span></span><strong>En blanco</strong><small>Empieza desde cero</small></button>
+        ${lista.map((t) => `<article class="sg-tarjeta template-art" style="--c:${COLOR_PLANTILLA[t.cat] || '#5B14C8'}">
+          <button type="button" class="sg-usar" data-template="${esc(t.id)}" aria-label="Usar la plantilla ${esc(t.title)}">
+            <span class="sg-mini"><span class="sg-ico" aria-hidden="true">${t.icon}</span><span class="sg-edad">${esc(t.age)} años</span></span>
+            <strong>${esc(t.title)}</strong><small>${esc(t.description)}</small>
+          </button>
+          <div class="sg-acciones"><span class="sg-cat">${esc(t.cat)}</span><button type="button" class="sg-ver" data-sg-ver="${esc(t.id)}">Ver cómo queda</button></div>
+        </article>`).join('')}
+      </div>${lista.length ? '' : '<p class="st-ayuda">No hay plantillas con esa búsqueda. Prueba otra palabra o empieza en blanco.</p>'}`;
+  }
+  function verPlantilla(id) {
+    const t = TEMPLATES.find((x) => x.id === id); if (!t) return;
+    const bloques = clonar(t.blocks).map((b) => (b.tipo === 'code_blocks' && !b.ejercicios.length ? { ...b, ejercicios: clonar(CODE_DEFAULT_EXERCISES).slice(0, 4) } : b));
+    try { sessionStorage.setItem('pj-preview-activity', JSON.stringify({ id: 'vista-previa-studio', titulo: t.title, descripcion: t.description, categoria: t.cat, tipo: bloques[0].tipo, contenido: { version: 2, bloques } })); } catch (e) { return; }
+    $('preview-frame').src = `/preview.html?vista=${Date.now()}`;
+    $('preview-dialog').showModal();
   }
 
   /* ── Paleta de tipos ───────────────────────────────────────────── */
@@ -432,8 +533,8 @@ const TEMPLATES = [
     const texto = ($('palette-search')?.value || '').trim().toLowerCase();
     const cat = $('palette-category')?.value || 'all';
     const visibles = TYPES.filter(([id, nombre, , category]) => (cat === 'all' || category === cat) && (!texto || nombre.toLowerCase().includes(texto) || id.includes(texto)));
-    $('palette-items').innerHTML = visibles.map(([id, nombre, , category]) => `<button type="button" class="st-pal-item" draggable="true" data-type="${esc(id)}" data-category="${esc(category)}">
-        <span class="st-pal-icono" style="background:${colorTipo(id)}">${esc(iconoTipo(id))}</span>
+    $('palette-items').innerHTML = visibles.map(([id, nombre, , category]) => `<button type="button" class="st-pal-item" data-type="${esc(id)}" data-category="${esc(category)}">
+        <span class="st-pal-icono" style="background:${colorTipo(id)}">${F.icono(id, category)}</span>
         <span class="st-pal-texto"><strong>${esc(nombre)}</strong><small>${esc(category)}</small></span>
         <span class="st-pal-mas" aria-hidden="true">+</span>
       </button>`).join('');
@@ -459,6 +560,13 @@ const TEMPLATES = [
       case 'sopa_letras': return (block.palabras || []).filter(Boolean).length;
       case 'code_blocks': return (block.ejercicios || []).length;
       case 'texto': case 'salto_unidad': return 0;
+      case 'secuencia_visual': return (block.items || []).filter(Boolean).length;
+      case 'trazo': return block.letra ? 1 : 0;
+      case 'mecanografia': return (block.palabras || []).filter(Boolean).length;
+      case 'numero_bloques': return (block.ejercicios || []).length;
+      case 'mapa_espana': return (block.objetivos || []).filter(Boolean).length;
+      case 'mapa_mundi': return (block.paises || []).filter(Boolean).length;
+      case 'carrera_matematica': case 'batalla_matematica': case 'tienda_matematica': case 'batalla_fracciones': case 'escape_room_matematico': case 'detective_matematico': case 'arquitectos': case 'invasion_alienigena': case 'pizzeria_fracciones': case 'numero_misterioso': return 1;
       default: {
         const datos = block.datos || {};
         const primera = Object.values(datos).find(Array.isArray);
@@ -469,10 +577,10 @@ const TEMPLATES = [
 
   function tarjetaBloque(block, index) {
     const seleccionado = index === state.selected;
-    return `<article class="st-card${seleccionado ? ' selected' : ''}${block.tipo === 'salto_unidad' ? ' unit-break' : ''}" data-index="${index}" draggable="true" style="--c:${colorTipo(block.tipo)}">
+    return `<article class="st-card${seleccionado ? ' selected' : ''}${block.tipo === 'salto_unidad' ? ' unit-break' : ''}" data-index="${index}" style="--c:${colorTipo(block.tipo)}">
       <button type="button" class="st-card-main" data-select="${index}" aria-pressed="${seleccionado}">
         <span class="st-card-num">${index + 1}</span>
-        <span class="st-card-icono">${esc(iconoTipo(block.tipo))}</span>
+        <span class="st-card-icono" style="background:${colorTipo(block.tipo)}">${F.icono(block.tipo, categoriaTipo(block.tipo))}</span>
         <span class="st-card-texto"><strong>${esc(block.titulo || nombreTipo(block.tipo))}</strong><small>${esc(nombreTipo(block.tipo))} · ${esc(resumenBloque(block))}</small></span>
       </button>
       <div class="st-card-acciones">
@@ -594,6 +702,8 @@ const TEMPLATES = [
   // Elemento nuevo para una lista: ejemplo del mismo tipo de bloque, o una plantilla conocida
   function elementoNuevo(bloque, ruta) {
     const clave = ruta.split('.').pop();
+    const conForma = F.nuevo(bloque.tipo, clave);
+    if (conForma) return conForma;
     if (ELEMENTO[clave]) return ELEMENTO[clave]();
     const ejemplo = DEFAULTS[bloque.tipo] ? camino(DEFAULTS[bloque.tipo](), ruta.replace(/\.\d+/g, '.0')) : undefined;
     if (Array.isArray(ejemplo) && ejemplo.length) return vacioComo(ejemplo[0]);
@@ -658,21 +768,31 @@ const TEMPLATES = [
       <button type="button" class="st-btn st-btn-suave" data-option-add="${esc(ruta)}">+ Añadir opción</button></fieldset>`;
   }
 
+  const tipoActual = () => state.blocks[state.selected]?.tipo;
+  function campoElegir(valor, ruta, clave, lista) {
+    const numero = typeof lista[0][0] === 'number';
+    return `<label class="st-campo"><span>${esc(clave === 'modo' ? 'Qué tiene que hacer' : etiqueta(clave))}</span><select data-path="${esc(ruta)}" data-kind="${numero ? 'number' : 'text'}">${lista.map(([v, t]) => `<option value="${esc(v)}"${String(valor) === String(v) ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></label>`;
+  }
+
   // Campos de un objeto (sin claves ocultas), según su forma
   function camposDe(obj, ruta) {
     const salida = [];
     const tieneOpciones = Array.isArray(obj.opciones) && typeof obj.correcta === 'number';
     Object.keys(obj).forEach((clave) => {
+      const lista = F.opciones(tipoActual(), clave);
+      if (lista) { salida.push(campoElegir(obj[clave], ruta ? `${ruta}.${clave}` : clave, clave, lista)); return; }
       if (OCULTAS.has(clave)) return;
       if (!ruta && clave === 'titulo') return;
       if (tieneOpciones && (clave === 'opciones' || clave === 'correcta')) return;
       const valor = obj[clave];
       const rutaClave = ruta ? `${ruta}.${clave}` : clave;
       if (Array.isArray(valor)) {
-        if (valor.every((v) => typeof v === 'string' || typeof v === 'number')) salida.push(listaEscalar(valor, rutaClave, clave));
+        if (F.nuevo(tipoActual(), clave) && valor.every((v) => v && typeof v === 'object')) salida.push(listaObjetos(valor, rutaClave, clave));
+        else if (valor.every((v) => typeof v === 'string' || typeof v === 'number')) salida.push(listaEscalar(valor, rutaClave, clave));
         else if (valor.every((v) => Array.isArray(v) && v.length === 2 && v.every((n) => typeof n === 'number'))) salida.push(listaCoordenadas(valor, rutaClave, clave));
         else if (valor.every((v) => v && typeof v === 'object' && !Array.isArray(v))) salida.push(listaObjetos(valor, rutaClave, clave));
-        else salida.push(campoEscalar(JSON.stringify(valor), rutaClave, clave));
+        // Listas combinadas: cada elemento con sus propios controles, nunca código
+        else salida.push(`<fieldset class="st-grupo"><legend>${esc(etiqueta(clave))}</legend>${valor.map((v, i) => (Array.isArray(v) ? listaEscalar(v, `${rutaClave}.${i}`, clave) : v && typeof v === 'object' ? camposDe(v, `${rutaClave}.${i}`) : campoEscalar(v, `${rutaClave}.${i}`, clave))).join('')}</fieldset>`);
       } else if (valor && typeof valor === 'object') {
         salida.push(`<fieldset class="st-grupo"><legend>${esc(etiqueta(clave))}</legend>${camposDe(valor, rutaClave)}</fieldset>`);
       } else {
@@ -695,8 +815,9 @@ const TEMPLATES = [
       : '<option value="">Aún no tienes conjuntos guardados</option>';
     return `<section class="st-codigo">
       <p class="st-ayuda">Cada reto es un tablero con bloques. Los alumnos los juegan en orden.</p>
-      <ol class="st-mini-lista">${miniaturas}</ol>
-      <a class="st-btn st-btn-primario" href="/edu/code" target="_blank" rel="noopener">Abrir editor visual de retos</a>
+      ${ejercicios.map((ex, i) => editorReto(ex, i)).join('')}
+      <button type="button" class="st-btn st-btn-primario" data-reto-nuevo>+ Añadir reto</button>
+      <a class="st-btn" href="/edu/code" target="_blank" rel="noopener">Abrir editor visual de retos</a>
       <div class="st-importar">
         <label class="st-campo"><span>Traer un conjunto de Retos Code</span>
           <select id="code-import-select"${lib.length ? '' : ' disabled'}>${opciones}</select></label>
@@ -705,11 +826,61 @@ const TEMPLATES = [
           <button type="button" class="st-btn" data-code-import="append"${lib.length ? '' : ' disabled'}>Añadir al final</button>
         </div>
       </div>
-      <details class="st-avanzado"><summary>Ajustes de cada reto (avanzado)</summary>
-        ${camposDe({ ejercicios: ejercicios.map((ex) => ({ titulo: ex.titulo, objetivo_texto: ex.objetivo_texto, explicacion: ex.explicacion })) }, '')}
-        <p class="st-ayuda">Los tableros se diseñan en el editor visual de retos.</p>
-      </details>
     </section>`;
+  }
+
+  function editorReto(ex, i) {
+    const catalogo = { avanzar: 'Avanzar', retroceder: 'Retroceder', girar: 'Girar', girar_180: 'Girar 180°', saltar: 'Saltar', repetir: 'Repetir', si: 'Si…', repetir_hasta: 'Hasta la meta', sonido: 'Sonido' };
+    const usa = ex.bloques_permitidos || [];
+    return `<details class="sf-reto" data-ver-reto="${i}"${i === retoAbierto ? ' open' : ''}><summary>Reto ${i + 1} · ${esc(ex.titulo || 'sin título')}</summary>
+      ${campoEscalar(ex.titulo || '', `ejercicios.${i}.titulo`, 'titulo')}
+      ${campoEscalar(ex.objetivo_texto || '', `ejercicios.${i}.objetivo_texto`, 'objetivo_texto')}
+      ${i === retoAbierto ? F.tablero(ex, i, pieza) : ''}
+      <fieldset class="st-grupo"><legend>Bloques que puede usar</legend><div class="sf-chips">${Object.entries(catalogo).map(([k, t]) => `<label><input type="checkbox" data-permite="${k}" data-reto="${i}"${usa.includes(k) ? ' checked' : ''}> ${t}</label>`).join('')}</div></fieldset>
+      <button type="button" class="st-btn st-btn-peligro st-btn-pequeno" data-reto-quitar="${i}">Quitar este reto</button></details>`;
+  }
+  function cambiarReto(fn) {
+    const block = state.blocks[state.selected];
+    if (!block || block.tipo !== 'code_blocks') return;
+    block.ejercicios = block.ejercicios || [];
+    if (fn(block.ejercicios) !== false) touch();
+  }
+  function vincularRetos() {
+    const zona = $('inspector-content');
+    zona.addEventListener('click', (e) => {
+      const p = e.target.closest('[data-pieza]'), c = e.target.closest('[data-celda]'), q = e.target.closest('[data-reto-quitar]'), s = e.target.closest('[data-ver-reto] > summary');
+      if (p) { pieza = p.dataset.pieza; zona.querySelectorAll('[data-pieza]').forEach((b) => b.setAttribute('aria-pressed', String(b === p))); }
+      if (c) { const [x, y] = c.dataset.celda.split(',').map(Number); cambiarReto((l) => F.colocar(l[Number(c.dataset.reto)], pieza, x, y)); }
+      if (s) { e.preventDefault(); const i = Number(s.parentElement.dataset.verReto); retoAbierto = retoAbierto === i ? -1 : i; paintInspector(); }
+      if (q && window.confirm('¿Quitar este reto?')) cambiarReto((l) => { l.splice(Number(q.dataset.retoQuitar), 1); });
+      if (e.target.closest('[data-reto-nuevo]')) cambiarReto((l) => {
+        if (l.length >= 12) { notice('Este bloque ya tiene 12 retos.', 'error'); return false; }
+        l.push({ identificador: `PJC-${Date.now().toString(36).toUpperCase()}`, etapa: 'Primaria', dificultad: 'Inicial', titulo: 'Reto nuevo', objetivo_texto: 'Lleva a Candela hasta la estrella.', bloques_permitidos: ['avanzar', 'girar'], escenario: { ancho: 5, alto: 4, obstaculos: [], monedas: [] }, inicio: { x: 0, y: 1, direccion: 'derecha' }, objetivo: { posicion: { x: 4, y: 1 } } });
+        retoAbierto = l.length - 1;
+      });
+    });
+    zona.addEventListener('change', (e) => {
+      const el = e.target, i = Number(el.dataset.reto);
+      if (el.dataset.medida) cambiarReto((l) => F.medida(l[i], el.dataset.medida, el.value));
+      if (el.hasAttribute('data-direccion')) cambiarReto((l) => { l[i].inicio = { ...(l[i].inicio || { x: 0, y: 0 }), direccion: el.value }; });
+      if (el.dataset.permite) cambiarReto((l) => {
+        const s = new Set(l[i].bloques_permitidos || []); if (el.checked) s.add(el.dataset.permite); else s.delete(el.dataset.permite);
+        if (!s.size) { s.add('avanzar'); notice('Cada reto necesita al menos un bloque.', 'error'); }
+        l[i].bloques_permitidos = [...s];
+      });
+    });
+    F.arrastrable(zona, '[data-pieza]', {
+      destino: (n) => n && n.closest('[data-celda]'),
+      soltar: (origen, celda) => { pieza = origen.dataset.pieza; const [x, y] = celda.dataset.celda.split(',').map(Number); cambiarReto((l) => F.colocar(l[Number(celda.dataset.reto)], pieza, x, y)); }
+    });
+    F.arrastrable($('palette'), '[data-type]', {
+      destino: (n) => n && (n.closest('.st-card') || n.closest('.st-lienzo') || n.closest('[data-editor-view="canvas"]')),
+      soltar: (origen, marca) => { addBlock(origen.dataset.type, marca.matches('.st-card') ? Number(marca.dataset.index) : state.blocks.length); showEditorPane('canvas'); }
+    });
+    F.arrastrable($('canvas'), '.st-card', {
+      destino: (n) => n && n.closest('.st-card'),
+      soltar: (origen, marca) => { const de = Number(origen.dataset.index), a = Number(marca.dataset.index); if (de !== a) moveBlock(de, a - de); }
+    });
   }
 
   function paintInspector() {
@@ -720,7 +891,7 @@ const TEMPLATES = [
       return;
     }
     const cabecera = `<header class="inspector-type-card type-${esc(block.tipo)} st-tipo" style="--c:${colorTipo(block.tipo)}">
-        <span class="st-card-icono">${esc(iconoTipo(block.tipo))}</span>
+        <span class="st-card-icono" style="background:${colorTipo(block.tipo)}">${F.icono(block.tipo, categoriaTipo(block.tipo))}</span>
         <div><strong>${esc(nombreTipo(block.tipo))}</strong><small>${esc(ayudaTipo(block.tipo))}</small></div>
       </header>`;
     const titulo = `<label class="st-campo"><span>Título del bloque</span><input type="text" data-path="titulo" data-kind="text" value="${esc(block.titulo || '')}" /></label>`;
@@ -738,6 +909,8 @@ const TEMPLATES = [
     if (tipo === 'test') return 'Una pregunta con varias opciones. Marca la correcta.';
     if (tipo === 'salto_unidad') return 'Separa la actividad en partes con su propia recompensa.';
     if (PRIMARY_HELP[tipo]) return PRIMARY_HELP[tipo];
+    if (/matematic|fracciones|arquitectos|invasion|misterioso/.test(tipo)) return 'Juego listo para usar: las preguntas se generan solas.';
+    if (/^mapa/.test(tipo)) return 'Escribe en castellano los lugares que hay que localizar.';
     return 'Completa los datos del bloque.';
   }
 
@@ -973,8 +1146,15 @@ const TEMPLATES = [
     });
 
     $('new-activity').addEventListener('click', () => newActivity(null));
-    $('new-blank').addEventListener('click', () => newActivity(null));
-    $('templates').addEventListener('click', (e) => { const t = e.target.closest('[data-template]'); if (t) newActivity(t.dataset.template); });
+    $('new-blank')?.addEventListener('click', () => newActivity(null));
+    $('templates').addEventListener('click', (e) => {
+      const t = e.target.closest('[data-template]'), v = e.target.closest('[data-sg-ver]'), c = e.target.closest('[data-sg-cat]');
+      if (v) verPlantilla(v.dataset.sgVer);
+      else if (t) newActivity(t.dataset.template);
+      else if (e.target.closest('[data-sg-blanco]')) newActivity(null);
+      else if (c) { filtroPlantillas.cat = c.dataset.sgCat; paintTemplates(); }
+    });
+    $('templates').addEventListener('input', (e) => { if (e.target.id !== 'sg-buscar') return; filtroPlantillas.q = e.target.value; paintTemplates(); const b = $('sg-buscar'); b.focus(); b.setSelectionRange(b.value.length, b.value.length); });
     $('saved-list').addEventListener('click', (e) => {
       const abrir = e.target.closest('[data-open-draft]');
       const borrar = e.target.closest('[data-delete-draft]');
@@ -987,10 +1167,6 @@ const TEMPLATES = [
     $('palette').addEventListener('input', (e) => { if (e.target.id === 'palette-search') filterPalette(); });
     $('palette').addEventListener('change', (e) => { if (e.target.id === 'palette-category') filterPalette(); });
     $('palette').addEventListener('click', (e) => { const b = e.target.closest('[data-type]'); if (b) addBlock(b.dataset.type); });
-    $('palette').addEventListener('dragstart', (e) => {
-      const b = e.target.closest('[data-type]');
-      if (b) e.dataTransfer.setData('text/pj-block-type', b.dataset.type);
-    });
 
     $('canvas').addEventListener('click', (e) => {
       const sel = e.target.closest('[data-select]');
@@ -1006,15 +1182,6 @@ const TEMPLATES = [
         paintInspector();
         showEditorPane('inspector');
       }
-    });
-    const lienzo = $('canvas');
-    lienzo.addEventListener('dragover', (e) => { e.preventDefault(); });
-    lienzo.addEventListener('drop', (e) => {
-      const tipo = e.dataTransfer.getData('text/pj-block-type');
-      if (!tipo) return;
-      e.preventDefault();
-      const tarjeta = e.target.closest('.st-card');
-      addBlock(tipo, tarjeta ? Number(tarjeta.dataset.index) : state.blocks.length);
     });
 
     $('add-unit-break').addEventListener('click', addUnitBreak);
@@ -1070,13 +1237,14 @@ const TEMPLATES = [
   }
 
   function ayudaPantalla() {
-    return ['Elige la tarea en «Crear actividad».', 'Añade bloques desde la paleta y edítalos a la derecha.', 'Revisa la vista previa y envía a revisión.'];
+    return ['Elige la tarea en «Crear actividad».', 'Arrastra bloques a tu actividad (o tócalos) y rellena sus casillas a la derecha.', 'Revisa la vista previa y envía a revisión.'];
   }
 
   /* ── Arranque ──────────────────────────────────────────────────── */
 
   function initialize() {
     vincularEventos();
+    vincularRetos();
     paintPalette();
     loadIdentity().then((authorized) => {
       if (!authorized) return;
@@ -1088,7 +1256,7 @@ const TEMPLATES = [
       paintTemplates();
       renderSavedActivities();
       cambiarDispositivo('movil');
-      showStudioView(ultimo ? 'edit' : 'activities');
+      showStudioView(ultimo ? 'edit' : 'create');
       showEditorPane('canvas');
       $('studio-guide-steps').innerHTML = ayudaPantalla().map((t, i) => `<li><span class="st-num">${i + 1}</span><span>${esc(t)}</span></li>`).join('');
     });

@@ -83,7 +83,7 @@ test('las nuevas actividades adaptan sus componentes a pantallas estrechas', () 
   assert.match(css, /\.pn-screen \.pn-keys\s*\{[^}]*minmax\(0,\s*1fr\)/);
   assert.match(jugar, /primaria-nueva\.css\?v=20261028-hints/);
   assert.match(preview, /primaria-nueva\.css\?v=20261028-hints/);
-  assert.match(sw, /placetajunior-assets-v25/);
+  assert.match(sw, /placetajunior-assets-v28/);
 });
 
 test('el editor del Studio configura todos los tipos nuevos', () => {
@@ -225,15 +225,18 @@ test('las sumas y restas de varias cifras se resuelven columna a columna', () =>
     context.mostrarFeedback = () => {};
     const state = context.kpEstado[0];
     const actions = context.PJPNCore.act;
-    for (let column = 0; column < spec.s.W; column++) {
-      if (spec.s.CO[column] && column + 1 < spec.s.W) {
-        actions.v_sel(0, 'c');
-        actions.v_dig(0, 1);
-      }
-      actions.v_sel(0, 'r');
-      if (spec.s.R[column] !== null) actions.v_dig(0, spec.s.R[column]);
+    // Paso a paso, como en el cuaderno: en la resta primero se decide si hay que «pedir»;
+    // después se escribe el resultado de la columna (con lo que me llevo).
+    actions.v_sel(0, 'r');
+    for (let guard = 0; guard < 40 && !state.respondida; guard++) {
+      const p = state.p, s = spec.s, cin = p > 0 ? s.CO[p - 1] : 0;
+      const a = p < s.la ? s.A[p] : 0, b = p < s.lb ? s.B[p] : 0;
+      if (state.fase === 'decide') { (a < b + cin ? actions.v_no : actions.v_si)(0); continue; }
+      const total = s.op === '+' ? a + b + cin : a + (state.pres[p] ? 10 : 0) - b - cin;
+      String(total).split('').forEach((d) => actions.v_dig(0, d));
       actions.v_chk(0);
     }
+    assert.equal(state.acierto, true, `${exercise.a} ${exercise.op} ${exercise.b} sin errores`);
     assert.equal(state.respondida, true, `${exercise.a} ${exercise.op} ${exercise.b} should be solvable`);
     assert.equal(spec.s.sol, String(exercise.op === '+' ? exercise.a + exercise.b : exercise.a - exercise.b));
   }

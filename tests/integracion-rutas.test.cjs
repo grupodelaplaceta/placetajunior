@@ -80,7 +80,7 @@ test('el alta muestra el estado de carga y permite recuperarse de errores al ini
   assert.match(app, /const tipo = tipoAltaActual\(\);\s*if \(tipo\) iniciarAlta\(tipo\)/);
 });
 
-test('el panel identifica plataformas declaradas y no ofrece actualizaciones sin API autorizada', () => {
+test('el panel identifica plataformas declaradas y pide actualizaciones sin enviar direcciones ni archivos', () => {
   const app = fs.readFileSync(path.join(raiz, 'public/education/centers/assets/app.js'), 'utf8');
   const handlers = fs.readFileSync(path.join(raiz, 'lib/education/centers/handlers.js'), 'utf8');
   const rutas = fs.readFileSync(path.join(raiz, 'lib/education/core/rutas.js'), 'utf8');
@@ -92,8 +92,8 @@ test('el panel identifica plataformas declaradas y no ofrece actualizaciones sin
   assert.match(app, /ChromeOS · Google Play/);
   assert.match(app, /Plataforma sin identificar/);
   assert.doesNotMatch(app, /Android · APK/);
-  assert.match(app, /disabled aria-describedby="ayuda-actualizaciones"/);
-  assert.match(app, /No existe una API autorizada para consultar ni lanzar actualizaciones desde este panel/);
+  assert.match(app, /cambiar\('\/actualizacion', cuerpo\)/);
+  assert.doesNotMatch(app, /url:|ejecutable:|comando:/);
 });
 
 test('los accesos de centro usan Google y el dashboard expone estadísticas operativas', () => {
@@ -104,7 +104,7 @@ test('los accesos de centro usan Google y el dashboard expone estadísticas oper
   assert.match(educacion, /href="\/edu\/centros">Entrar con Google/);
   assert.doesNotMatch(educacion, /name="usuario"|name="clave"|Plataforma interna/);
   const app = fs.readFileSync(path.join(raiz, 'public/education/centers/assets/app.js'), 'utf8');
-  assert.match(app, /data-centro-vista="estadisticas"/);
+  assert.match(app, /data-centro-panel="estadisticas"/);
   assert.match(app, /stats-disclaimer/);
   assert.match(app, /Versiones instaladas/);
   const dispositivo = fs.readFileSync(path.join(raiz, 'lib/education/core/rutas.js'), 'utf8');
@@ -209,6 +209,7 @@ test('ninguna página de centros ni de educación usa atributos en línea (compa
   const paginas = [
     'education/centers/index.html',
     'education/centers/panel.html',
+    'education/centers/acceso.html',
     'education/centers/assets/app.js',
     'education/index.html',
     'education/admin/admin.html',

@@ -1,0 +1,12 @@
+/* Todas las tipografías, servidas desde esta web (sin conectar con terceros). Se carga la última. */
+@font-face{font-family:'Fredoka';src:url('/fonts/fredoka-latin-400-normal.woff2') format('woff2');font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2199,U+2212,U+2215}
+@font-face{font-family:'Fredoka';src:url('/fonts/fredoka-latin-500-normal.woff2') format('woff2');font-weight:500;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2199,U+2212,U+2215}
+@font-face{font-family:'Fredoka';src:url('/fonts/fredoka-latin-600-normal.woff2') format('woff2');font-weight:600;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2199,U+2212,U+2215}
+@font-face{font-family:'Fredoka';src:url('/fonts/fredoka-latin-700-normal.woff2') format('woff2');font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2199,U+2212,U+2215}
+@font-face{font-family:'Fredoka';src:url('/fonts/fredoka-latin-ext-400-normal.woff2') format('woff2');font-weight:400;font-display:swap;unicode-range:U+0100-02AF,U+1E00-1EFF,U+20A0-20AB,U+20AD-20C0}
+@font-face{font-family:'Fredoka';src:url('/fonts/fredoka-latin-ext-500-normal.woff2') format('woff2');font-weight:500;font-display:swap;unicode-range:U+0100-02AF,U+1E00-1EFF,U+20A0-20AB,U+20AD-20C0}
+@font-face{font-family:'Fredoka';src:url('/fonts/fredoka-latin-ext-600-normal.woff2') format('woff2');font-weight:600;font-display:swap;unicode-range:U+0100-02AF,U+1E00-1EFF,U+20A0-20AB,U+20AD-20C0}
+@font-face{font-family:'Fredoka';src:url('/fonts/fredoka-latin-ext-700-normal.woff2') format('woff2');font-weight:700;font-display:swap;unicode-range:U+0100-02AF,U+1E00-1EFF,U+20A0-20AB,U+20AD-20C0}
+@font-face{font-family:'Fredoka One';src:url('/fonts/fredoka_one.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'HandlyCasual';src:url('/fonts/handly_casual.ttf') format('truetype');font-weight:100 900;font-display:swap}
+button,input,select,textarea{font-family:inherit}

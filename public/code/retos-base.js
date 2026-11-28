@@ -143,7 +143,7 @@
     {
       codigo: 'WEB-106', etapa: 'pro', modalidad: 'proyecto', dificultad: 'avanzada', origen: 'oficial',
       nombre: 'Portada con estilo',
-      objetivo: 'Diseña una portada con columnas, tarjetas con borde, fondo degradado y una letra especial.',
+      objetivo: 'Diseña una portada con columnas, tarjetas con borde, fondo de dos colores y una letra especial.',
       instrucciones: 'Juega con «Estilo de la página», «Fondo», «Columnas» y «Caja».',
       min_bloques: 8,
       requisitos: [

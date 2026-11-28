@@ -41,7 +41,7 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 .collection-page details { border-color: var(--line); border-radius: 16px; }
 
 /* Studio: same surfaces, spacing, focus states and button language as Education. */
-body:has(.studio-menu) { background: radial-gradient(ellipse at 92% 3%, #efe8ff 0, transparent 29%), #f7f6fd; }
+body:has(.studio-menu) { background:#f7f6fd; }
 body:has(.studio-menu) main { max-width: 1400px; }
 body:has(.studio-menu) .studio-view { border: 1px solid var(--line); border-radius: 24px; background: rgba(255,255,255,.88); box-shadow: var(--pj-shadow); }
 body:has(.studio-menu) .studio-menu { border-color: var(--line); border-radius: 18px; box-shadow: 0 5px 0 #e4dff4; }

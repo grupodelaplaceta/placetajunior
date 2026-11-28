@@ -26,7 +26,7 @@
         b.onpointerdown = () => { if (done) return; if (c === L) { done = 1; b.style.outline = '6px solid #06d6a0'; lab.textContent = w; say(w); sfx('good', { v: .5 }); win(W / 2, H * .3); next(A, round); } else { shake(b); sfx('close', { v: .4 }); } }; });
       api.hintPath([[W / 2, H * .3], [W / 2, H - bz]]);
     })();
-  }, 'linear-gradient(#fff6c9,#ffe3ee)', 'tap');
+  }, '#fff6c9', 'tap');
 
   /* ---------- Número que falta ---------- */
   add(5, 'El número que falta', 'balloon', e => {
@@ -42,7 +42,7 @@
         b.onpointerdown = () => { if (done) return; if (v === ans) { done = 1; tiles[m].textContent = String(ans); tiles[m].style.cssText = tiles[m].style.cssText.replace(/border:[^;]+;/, '') + ';background:#06d6a0;color:#fff;box-shadow:0 6px 0 #0003'; say(String(ans)); sfx('good', { v: .5 }); win(W / 2, y); next(A, () => { lvl++; round(); }); } else { shake(b); sfx('close', { v: .4 }); } }; });
       api.hintPath([[W / 2, H - z], [(m + .5) * W / 5, y]]);
     })();
-  }, 'linear-gradient(#e2fbff,#f6ecff)', 'tap');
+  }, '#e2fbff', 'tap');
 
   /* ---------- Más o menos ---------- */
   add(5, 'Més o menys', 'bunny', e => {
@@ -62,7 +62,7 @@
       });
       api.hintPath([[W / 2, H * .9], [W * .26, H * .5]]);
     })();
-  }, 'linear-gradient(#e7fff1,#fffbe0)', 'tap');
+  }, '#e7fff1', 'tap');
 
   /* ---------- Escucha y toca ---------- */
   add(5, 'Escolta i toca', 'mouse', e => {
@@ -79,7 +79,7 @@
         card.onpointerdown = () => { if (done) return; if (c === k) { done = 1; card.style.outline = '7px solid #06d6a0'; lab.style.color = '#06a077'; sfx('good', { v: .5 }); win(W / 2, H * .6); next(A, round); } else { shake(card); sfx('close', { v: .4 }); } }; });
       api.hintPath([[W / 2, H * .2], [W / 2, H - z]]);
     })();
-  }, 'linear-gradient(#f0e7ff,#e2f6ff)', 'tap');
+  }, '#f0e7ff', 'tap');
 
   /* ---------- ¿Cuál es diferente? ---------- */
   add(5, 'Quin és diferent?', 'butterfly', e => {
@@ -96,7 +96,7 @@
       }
       api.hintPath([[W * .8, H * .8], [W / 2, H / 2]]);
     })();
-  }, 'linear-gradient(#fff4d6,#ffe6f2)', 'tap');
+  }, '#fff4d6', 'tap');
 
   /* ---------- Monta el robot ---------- */
   const PART = {
@@ -123,7 +123,7 @@
       });
       api.hintPath([[W * .75, H * .5], [bx + s / 2, by + s * .15]]);
     })();
-  }, 'linear-gradient(#dff6ff,#fdeaff)', 'drag');
+  }, '#dff6ff', 'drag');
 
   /* ---------- Cocina la pizza ---------- */
   add(6, 'Cuina la pizza', 'tomato', e => {
@@ -134,7 +134,7 @@
       A.innerHTML = '';
       const need = Math.min(5, 1 + (lvl >> 1) + I(2) + (lvl > 0 ? 1 : 0)), ti = I(3), PT = H > W * 1.1, pz = Math.min(H * (PT ? .5 : .6), W * (PT ? .82 : .46)), px = W / 2 - pz / 2, py = H * (PT ? .15 : .08), tz = Math.min(76, pz / 4), placed = [];
       D(`position:absolute;left:${px}px;top:${py}px;width:${pz}px;height:${pz}px;border-radius:50%;background:#e0a458;box-shadow:0 8px 0 #0003`);
-      D(`position:absolute;left:${px + pz * .06}px;top:${py + pz * .06}px;width:${pz * .88}px;height:${pz * .88}px;border-radius:50%;background:radial-gradient(#ffe27a,#ffcf4a)`);
+      D(`position:absolute;left:${px + pz * .06}px;top:${py + pz * .06}px;width:${pz * .88}px;height:${pz * .88}px;border-radius:50%;background:#ffe27a`);
       const sauce = D(`position:absolute;left:${px + pz * .1}px;top:${py + pz * .1}px;width:${pz * .8}px;height:${pz * .8}px;border-radius:50%;border:5px dotted #f4a261aa;box-sizing:border-box`);
       const srcHTML = i => TOP[i][0] === 'olive' ? OLIVE : S(TOP[i][0], TOP[i][1]);
       const card = D(`position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:30px;background:#fff;box-shadow:0 5px 0 #0003;font:900 ${Math.min(50, W / 12)}px system-ui;color:#33334d`, `<div style="width:${tz * .9}px;height:${tz * .9}px">${srcHTML(ti)}</div>× ${need}`);
@@ -158,7 +158,7 @@
       });
       api.hintPath([[W / 2 + (ti - 1) * Math.min(W * .26, 190), H - tz], [W / 2, py + pz / 2]]);
     })();
-  }, 'linear-gradient(#fff0d6,#ffe0cf)', 'drag');
+  }, '#fff0d6', 'drag');
 
   /* ---------- nombres y textos ---------- */
   tr('Quina lletra comença?', '¿Con qué letra empieza?', 'Which letter does it start with?', 'Mira el dibuix i toca la lletra amb què comença el seu nom.', 'Mira el dibujo y toca la letra con la que empieza su nombre.', 'Look at the picture and tap the letter its name starts with.');

@@ -85,6 +85,7 @@
       return e;
     }
     salida.nodos.forEach(function (n) { raiz.appendChild(construir(n)); });
+    if (!salida.nodos.length) { var vacio = doc.createElement('p'); vacio.className = 'pv-vacio'; vacio.textContent = 'Aquí aparecerá tu página. ¡Pon bloques en tu programa!'; raiz.appendChild(vacio); }
     raiz.appendChild(msg);
     var fin = doc.createElement('a'); fin.id = 'pj-fin'; raiz.appendChild(fin);
     body.appendChild(raiz);

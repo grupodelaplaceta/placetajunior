@@ -58,8 +58,64 @@
 #juniorAccPanel .acc-ico { display: inline-grid; min-width: 24px; place-items: center; font-weight: 800; }
 
 body.acces-mayusculas, body.acces-mayusculas * { text-transform: uppercase !important; }
-body.acces-mayusculas input, body.acces-mayusculas textarea, body.acces-mayusculas select { text-transform: none !important; }
+body.acces-mayusculas input[type=password], body.acces-mayusculas input[type=email], body.acces-mayusculas input[type=url] { text-transform: none !important; }
+body.acces-mayusculas ::placeholder, body.acces-mayusculas svg text { text-transform: uppercase !important; }
+body.acces-mayusculas #print-worksheet * { text-transform: none !important; }
 body.acces-letra-grande { font-size: 112.5%; }
 body.acces-contraste { background: #fff !important; color: #000 !important; }
 body.acces-contraste a { color: #0000a8 !important; }
 body.acces-contraste button, body.acces-contraste input, body.acces-contraste select, body.acces-contraste textarea { border-color: #000 !important; }
+
+/* ── Botón de accesibilidad dentro del menú ── */
+body.acc-en-menu #juniorAccBtn{position:static!important;inset:auto!important;width:42px!important;height:42px!important;min-width:42px;flex:none;margin:0 0 0 6px;border-radius:50%!important;background:#FFD21F!important;color:#1D1744!important;border:3px solid #fff!important;box-shadow:0 3px 0 rgba(0,0,0,.2)!important;display:grid!important;place-items:center;z-index:auto;order:99}
+body.acc-en-menu #juniorAccBtn svg{width:24px;height:24px}
+body.acc-en-menu #juniorAccBtn[aria-expanded="true"]{background:#fff!important;border-color:#FFD21F!important}
+body.acc-en-menu #juniorAccPanel{position:fixed!important;top:76px!important;right:12px!important;bottom:auto!important;left:auto!important;z-index:9999!important}
+/* Panel más claro, grande y táctil */
+#juniorAccPanel{width:min(320px,calc(100vw - 24px))!important;max-height:calc(100vh - 100px);overflow:auto;padding:14px!important;border-radius:22px!important;background:#fff!important;border:3px solid #5B14C8!important;box-shadow:0 18px 50px rgba(29,23,68,.35)!important;display:grid;grid-template-columns:1fr 1fr;gap:8px;animation:pj-dialogo .2s cubic-bezier(.2,.8,.2,1) both}
+#juniorAccPanel .acc-head{grid-column:1/-1;font:400 20px 'Fredoka One','Fredoka',sans-serif!important;color:#1D1744!important;padding:0 2px 4px!important}
+#juniorAccPanel .acc-toggle{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:84px;padding:10px 6px!important;border:3px solid #E6E0FA!important;border-radius:18px!important;background:#F7F4FF!important;color:#1D1744!important;font:700 15px 'Outfit',sans-serif!important;text-align:center;cursor:pointer;transition:transform .12s,background-color .15s,border-color .15s}
+#juniorAccPanel .acc-toggle:active{transform:scale(.95)}
+#juniorAccPanel .acc-toggle .acc-ico{font-size:24px;width:40px;height:40px;border-radius:12px;background:#fff;color:#5B14C8;display:grid;place-items:center}
+#juniorAccPanel .acc-toggle.on{background:#5B14C8!important;border-color:#5B14C8!important;color:#fff!important}
+#juniorAccPanel .acc-toggle.on .acc-ico{background:#FFD21F;color:#1D1744}
+#juniorAccPanel .acc-toggle.on::after{content:"✓";font-size:13px;font-weight:800}
+/* Si no hay menú: flotante, por encima de la barra inferior del móvil */
+body:not(.acc-en-menu) #juniorAccBtn{bottom:calc(16px + env(safe-area-inset-bottom))!important}
+@media(max-width:820px){body.pjs-con-menu:not(.acc-en-menu) #juniorAccBtn{bottom:calc(86px + env(safe-area-inset-bottom))!important}
+  body.acc-en-menu #juniorAccBtn{width:38px!important;height:38px!important;min-width:38px;margin-left:4px}
+  body.acc-en-menu #juniorAccPanel{top:64px!important}}
+@media(prefers-reduced-motion:reduce){#juniorAccPanel{animation:none}}
+body.acc-en-menu #juniorAccBtn{animation:none!important;transform:none!important}
+body.acc-en-menu #juniorAccBtn:active{transform:scale(.92)!important}
+
+/* Letra grande: agranda todo el contenido de forma proporcional (los tamaños de la web están en píxeles) */
+body.acces-letra-grande :is(main,.pjs-main,#app,.kp-screen,.lm,.wrap,#principal,.st,.detail-page,.section){zoom:1.18}
+body.acces-letra-grande :is(main,.pjs-main,#app,#principal) :is(main,.kp-screen,.wrap,.lm,.detail-page,.section){zoom:1}
+/* Alto contraste: texto negro, bordes negros, enlaces subrayados y botones bien marcados */
+body.acces-contraste{background:#fff!important;color:#000!important}
+body.acces-contraste :is(p,li,span,small,label,h1,h2,h3,h4,td,th,strong,b,.nota,.st-ayuda,.kp-hint,.pjs-lead){color:#000!important;opacity:1!important}
+body.acces-contraste :is(.pjs-top,.pjs-pie,.kp-top,.pjs-top *,.pjs-pie *,.kp-top *) {color:#fff!important}
+body.acces-contraste :is(.pjs-top,.pjs-pie,.kp-top,header.top,.pjs-nav){background:#000!important}
+body.acces-contraste header.top :is(a,span,b){color:#fff!important}
+body.acces-contraste :is(p,li,small,td,.pjs-pie) a{text-decoration:underline!important;color:#2B00A8!important}
+body.acces-contraste .pjs-pie a{color:#fff!important}
+body.acces-contraste :is(.card,.pjs-card,.cp-caja,.st-panel,.dstat,.kp-opt,.kp-stage,input,select,textarea,.sg-tarjeta,.detail-card){border:3px solid #000!important;box-shadow:none!important}
+body.acces-contraste :is(button,.pjs-btn,.btn,.cp-btn,.st-btn,.kp-btn){outline:2px solid #000;outline-offset:1px}
+body.acces-contraste ::placeholder{color:#333!important}
+body #juniorAccPanel:not([hidden]){display:grid!important;grid-template-columns:1fr 1fr!important}
+body #juniorAccPanel .acc-toggle{width:auto!important;margin:0!important}
+body.acces-contraste #juniorAccBtn{background:#FFD21F!important;color:#000!important;border-color:#fff!important}
+body.acces-contraste #juniorAccBtn *{color:#000!important;fill:currentColor}
+body.acces-contraste #juniorAccPanel{border-color:#000!important}
+body.acces-contraste #juniorAccPanel .acc-toggle.on{background:#000!important;border-color:#000!important}
+body.acces-contraste #juniorAccPanel .acc-toggle.on *{color:#fff!important}
+body.acces-contraste #juniorAccPanel .acc-toggle.on .acc-ico{background:#FFD21F!important;color:#000!important}
+body.acces-contraste .pjs-top .pjs-pill.blanca,body.acces-contraste .pjs-top .pjs-pill.blanca *{background:#fff!important;color:#000!important}
+body.acces-contraste .pjs-top #pj-musica{color:#000!important}
+body.acces-contraste .kp-top :is(.kp-score-chips,.kp-chip-level) *{color:#000!important}
+body.acces-contraste .kp-top .kp-chip-level{background:#FFD21F!important}
+/* En las actividades se agrandan solo los textos (no tableros, cuadrículas ni letras de juego) para que nada se salga */
+body.acces-letra-grande .kp-screen{zoom:1!important}
+body.acces-letra-grande .kp-screen :is(p,h3,h4,label,.kp-hint,.kp-qt,.kp-opt>span:not([class*="letra"]),.kp-explicacion):not(svg *){zoom:1.15}
+body.acces-letra-grande .kp-screen :is(.kp-opt){min-height:54px}

@@ -21,7 +21,7 @@
 
 /* ----- cabecera de pregunta ----- */
 .pn-cab { position: relative; overflow: hidden; border-radius: 26px; padding: clamp(16px, 4vw, 26px); margin-bottom: 16px;
-  background: linear-gradient(135deg, #5b14c8, #8b3df0); color: #fff; box-shadow: 0 8px 0 #3f0c95; }
+  background:#5b14c8; color: #fff; box-shadow: 0 8px 0 #3f0c95; }
 .pn-cab .kp-qt { display: inline-flex; align-items: center; gap: 6px; padding: 5px 14px; border-radius: 99px; background: rgba(255,255,255,.2);
   font: 600 14px var(--pn-font); letter-spacing: .04em; text-transform: uppercase; }
 .pn-cab .kp-q { font: 700 clamp(20px, 3.6vw, 26px)/1.25 var(--pn-font); margin-top: 10px; }
@@ -74,15 +74,15 @@
 .pn-coin, .pn-bill { display: inline-grid; place-items: center; }
 .pn-cash-icon { display: block; width: 82px; height: 82px; }
 .pn-coin { width: 74px; height: 74px; }
-.pn-coin.v100, .pn-coin.v200 { background: radial-gradient(circle at 35% 30%, #fff7c2, #d6b14a 60%, #a57f1f); }
-.pn-coin.v200 { background: radial-gradient(circle at 35% 30%, #ffffff, #bfc7d4 55%, #8a95a8); }
-.pn-coin.v10, .pn-coin.v20, .pn-coin.v50 { background: radial-gradient(circle at 35% 30%, #e7e9ef, #a8aebe 60%, #7c8496); }
-.pn-coin.v1, .pn-coin.v2, .pn-coin.v5 { background: radial-gradient(circle at 35% 30%, #f0c08a, #c97b3b 60%, #8c4d1d); }
+.pn-coin.v100, .pn-coin.v200 { background:#fff7c2; }
+.pn-coin.v200 { background:#ffffff; }
+.pn-coin.v10, .pn-coin.v20, .pn-coin.v50 { background:#e7e9ef; }
+.pn-coin.v1, .pn-coin.v2, .pn-coin.v5 { background:#f0c08a; }
 .pn-bill { width: 118px; height: 69px; }
-.pn-bill.v500 { background: linear-gradient(135deg, #7c3aed, #a78bfa); }
-.pn-bill.v1000 { background: linear-gradient(135deg, #0891b2, #67e8f9); }
-.pn-bill.v2000 { background: linear-gradient(135deg, #16a34a, #86efac); }
-.pn-bill.v5000 { background: linear-gradient(135deg, #e11d48, #fda4af); }
+.pn-bill.v500 { background:#7c3aed; }
+.pn-bill.v1000 { background:#0891b2; }
+.pn-bill.v2000 { background:#16a34a; }
+.pn-bill.v5000 { background:#e11d48; }
 .pn-coin.v1, .pn-coin.v2, .pn-coin.v5, .pn-coin.v10, .pn-coin.v20, .pn-coin.v50 { font-size: 15px; }
 .pn-coinbtn { border: 0; background: transparent; padding: 0; cursor: pointer; border-radius: 50%; transition: transform .12s; }
 .pn-coinbtn:hover { transform: translateY(-3px) scale(1.04); }
@@ -116,14 +116,14 @@
 .pn-key.alt { color: #35206e; background: #eeeaf8; border-color: #b7abcf; }
 
 /* ----- ábaco ----- */
-.pn-abaco { display: flex; gap: clamp(10px, 3vw, 24px); justify-content: center; align-items: flex-end; background: linear-gradient(#f5e6c8, #e8cf9c);
+.pn-abaco { display: flex; gap: clamp(10px, 3vw, 24px); justify-content: center; align-items: flex-end; background:#f5e6c8;
   border-radius: 26px; padding: 18px 22px 12px; margin: 6px auto; width: max-content; max-width: 100%; box-shadow: inset 0 -8px 0 #c9a96a, 0 6px 0 #b3945a; }
 .pn-rod { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .pn-rod::before { content: ""; position: absolute; }
 .pn-beads { position: relative; display: flex; flex-direction: column-reverse; gap: 6px; padding: 10px 0; }
 .pn-beads::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 6px; transform: translateX(-50%); background: #8c6a35; border-radius: 3px; z-index: 0; }
 .pn-bead { position: relative; z-index: 1; width: 40px; height: 40px; border-radius: 50%; border: 0; padding: 0; cursor: default; background: #d7dbe4; box-shadow: inset 0 -4px 0 rgba(0,0,0,.15), 0 2px 0 rgba(0,0,0,.12); }
-.pn-bead.on { background: radial-gradient(circle at 35% 30%, #ffd166, #f59e0b 60%, #b45309); }
+.pn-bead.on { background:#ffd166; }
 button.pn-bead { cursor: pointer; }
 button.pn-bead:hover { transform: scale(1.06); }
 .pn-rlab { font: 900 18px var(--pn-font); color: #6b4a1e; }
@@ -250,3 +250,51 @@ button.pn-tcell:hover { filter: brightness(1.05); transform: translateY(-2px); }
 
 @media (prefers-reduced-motion: reduce) { .pn-screen * { transition: none !important; animation: none !important; } }
 @media (prefers-reduced-motion: reduce) { .pn-tooltip { animation: none !important; opacity: 1; transform: none; } }
+
+/* ── Operación en vertical como en el cuaderno ── */
+.pn-cuaderno{--celda:56px;background-color:#fff!important;background-image:linear-gradient(#DCE6F7 1.5px,transparent 1.5px),linear-gradient(90deg,#DCE6F7 1.5px,transparent 1.5px);background-size:calc(var(--celda) / 2) calc(var(--celda) / 2);border:2px solid #CFDDF3;border-left:6px solid #F28B82;border-radius:16px!important;padding:14px 18px 16px!important;box-shadow:0 4px 0 #E6E0FA}
+.pn-cuaderno .pn-vrow{grid-template-columns:40px repeat(var(--w),var(--celda));gap:4px}
+.pn-cuaderno .pn-vdig,.pn-cuaderno .pn-vsign,.pn-cuaderno .pn-vres{font-family:'HandlyCasual','Patrick Hand','Comic Sans MS',cursive!important;font-weight:400!important;font-size:44px!important;color:#1D3C8F!important;background:transparent!important;box-shadow:none!important;height:56px;position:relative;transition:opacity .2s,background-color .2s}
+.pn-cuaderno .pn-vsign{color:#1D1744!important}
+.pn-cuaderno .pn-vrow.r{border-top:3px solid #D9382F!important;margin-top:4px;padding-top:4px}
+.pn-cuaderno .pn-vcar{height:28px;width:auto;background:transparent!important;box-shadow:none!important;font:400 24px 'HandlyCasual','Patrick Hand',cursive!important;color:#D9382F!important}
+.pn-cuaderno .pn-vcar b{display:inline-block;animation:pn-sube .45s cubic-bezier(.2,.8,.2,1)}
+.pn-cuaderno .on{background:#FFF3B0!important;border-radius:10px}
+.pn-cuaderno .pn-vres.on{outline:3px dashed #F4B23A;outline-offset:-3px}
+.pn-cuaderno .pn-vres.on i{font-style:normal;color:#9AA7C7}
+.pn-cuaderno .dim{opacity:.35}
+.pn-cuaderno .pn-vres.ok{color:#1E7A35!important;animation:pn-baja .35s cubic-bezier(.2,.8,.2,1)}
+.pn-pres{position:absolute;left:4px;top:4px;font-size:22px;color:#D9382F;animation:pn-sube .45s cubic-bezier(.2,.8,.2,1)}
+.pn-mas1{position:absolute;right:-2px;bottom:2px;font-size:20px;color:#D9382F;animation:pn-sube .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes pn-sube{from{opacity:0;transform:translateY(16px) scale(.6)}to{opacity:1;transform:none}}
+@keyframes pn-baja{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+/* Bocadillo de «lo que pienso» */
+.pn-piensa{max-width:420px;margin:12px auto 0;padding:12px 16px;border-radius:20px;background:#5B14C8;color:#fff;text-align:center}
+.pn-piensa-tit{margin:0 0 6px;font:700 15px 'Outfit',sans-serif;opacity:.9}
+.pn-piensa-q{margin:0 0 10px;font:400 24px 'Fredoka One','Fredoka',sans-serif}
+.pn-piensa-op{display:flex;align-items:center;justify-content:center;gap:10px;margin:0;font:400 30px 'Fredoka One','Fredoka',sans-serif}
+.pn-piensa-caja{display:grid;place-items:center;min-width:72px;height:54px;padding:0 8px;border-radius:14px;background:#fff;color:#1D3C8F;font:400 38px 'HandlyCasual','Patrick Hand',cursive;box-shadow:inset 0 0 0 3px #FFD21F}
+.pn-sino{display:flex;justify-content:center;gap:12px}
+.pn-sino .pn-btn{min-width:110px;min-height:54px;font-size:22px}
+@media(max-width:600px){.pn-cuaderno{--celda:46px;padding:10px 10px 12px!important}.pn-cuaderno .pn-vdig,.pn-cuaderno .pn-vsign,.pn-cuaderno .pn-vres{font-size:36px!important;height:46px}.pn-piensa-op{font-size:24px}.pn-piensa-caja{height:46px;font-size:32px}.pn-cuaderno .pn-vrow{grid-template-columns:28px repeat(var(--w),var(--celda))}}
+@media(prefers-reduced-motion:reduce){.pn-cuaderno *{animation:none!important}}
+.pn-pres{left:-2px;top:0;font-size:20px}.pn-mas1{right:-12px;bottom:0;font-size:18px}
+
+/* Ábaco compacto y de colores (cabe entero en el móvil): cuentas ovaladas como en un ábaco real */
+.pn-abaco{background:#FFF3D6!important;box-shadow:inset 0 -8px 0 #E6C489,0 5px 0 #C9A96A!important;flex-wrap:nowrap!important}
+.pn-beads{gap:3px!important;padding:8px 0!important}
+.pn-bead{width:46px!important;height:clamp(14px,2.6vh,20px)!important;border-radius:999px!important;background:#E3DFF0!important;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)!important;transition:transform .15s,background-color .15s}
+.pn-rod:nth-last-child(1) .pn-bead.on{background:#2FCB3B!important}
+.pn-rod:nth-last-child(2) .pn-bead.on{background:#2E7BEF!important}
+.pn-rod:nth-last-child(3) .pn-bead.on{background:#FF4B4B!important}
+.pn-rod:nth-last-child(4) .pn-bead.on{background:#FF8A00!important}
+.pn-bead.on{transform:translateY(-4px)}
+.pn-rlab{font:400 20px 'Fredoka One','Fredoka',sans-serif!important}
+/* Ábaco de madera con cuentas de colores; las del número bajan y quedan juntas */
+.pn-abaco{background:#FFF8E8!important;border:10px solid #A0682E!important;border-radius:18px!important;box-shadow:inset 0 0 0 3px #C98A4B,0 6px 0 #6E4319!important;padding:10px 18px 6px!important;gap:clamp(14px,5vw,30px)!important}
+.pn-beads::before{width:5px!important;background:#7A4A1E!important}
+.pn-bead{width:50px!important;height:clamp(15px,2.6vh,20px)!important;background:#E7E2F2!important;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12),inset 0 3px 0 rgba(255,255,255,.7)!important}
+.pn-bead.on{transform:none!important;box-shadow:inset 0 -4px 0 rgba(0,0,0,.2),inset 0 3px 0 rgba(255,255,255,.45)!important}
+.pn-bead.corte{margin-bottom:18px}
+.pn-rval{display:grid;place-items:center;width:38px;height:30px;border-radius:10px;background:#1D1744;color:#7CF29A;font:400 20px 'Fredoka One','Fredoka',sans-serif}
+.pn-rlab{color:#6E4319!important}

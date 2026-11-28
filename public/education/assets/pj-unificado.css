@@ -12,3 +12,31 @@ body.pjs .pjs-pie{margin-top:36px}
 body.pjs .pjs-nav a,body.pjs .pjs-pill{color:#fff!important}
 body.pjs .pjs-nav a[aria-current="page"],body.pjs .pjs-pill.blanca{color:#1D1744!important}
 body.pjs .pjs-pill.blanca{color:var(--purple)!important}
+
+/* Móvil: el menú pasa a su propia fila (antes se partía letra a letra) */
+/* El menú móvil (barra inferior) está en pj-system.css */
+
+/* ── Panel de centros: tarjetas claras, pestañas grandes y formularios en columnas ── */
+body.pjs[data-pagina="panel"]>main{max-width:1180px}
+body.pjs .dashboard-tabs{position:sticky;top:60px;z-index:5;display:flex;flex-wrap:wrap;gap:8px;padding:10px 0;background:var(--bg);border:0}
+body.pjs .dashboard-tabs button{flex:1 1 124px;min-height:48px;border:2px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink);font:400 15px var(--f1);cursor:pointer}
+body.pjs .dashboard-tabs button.activa{background:var(--purple);border-color:var(--purple);color:#fff;box-shadow:0 4px 0 #3A0C8A}
+body.pjs .dashboard-kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+body.pjs .dashboard-kpi{border:2px solid var(--line);border-top:6px solid var(--purple);border-radius:18px;background:var(--card);padding:14px 16px}
+body.pjs .dashboard-kpi:nth-child(2){border-top-color:#1E9E2A}body.pjs .dashboard-kpi:nth-child(3){border-top-color:#FF8A00}
+body.pjs #form-config-centro{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:start}
+body.pjs #form-config-centro fieldset{margin:0;border:2px solid var(--line);border-radius:18px;background:var(--card);min-width:0}
+body.pjs #form-config-centro label.check{align-items:center;min-height:40px;margin:2px 0}
+body.pjs #form-config-centro label.check::first-letter{text-transform:uppercase}
+body.pjs #form-config-centro>button{grid-column:1/-1;position:sticky;bottom:12px;min-height:52px;border-radius:99px;box-shadow:0 8px 22px rgba(60,20,140,.3)}
+body.pjs .device-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;border:2px solid var(--line);border-radius:18px;background:var(--card);padding:14px}
+body.pjs .device-main{flex:1 1 220px;min-width:0}
+body.pjs .tabla{overflow-x:auto}
+@media(max-width:600px){body.pjs .dashboard-tabs{position:static}body.pjs .device-actions{width:100%;display:flex;gap:8px}body.pjs .device-actions button{flex:1}}
+
+/* Panel: alumnado, actualizaciones y normativa */
+body.pjs .alumnos{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));margin:8px 0}
+body.pjs .alumno{border:2px solid var(--line);border-radius:16px;background:var(--card);padding:12px;min-width:0;overflow-wrap:anywhere}.alumno p{margin:4px 0}
+body.pjs .barra-alumnado{display:flex;gap:8px;flex-wrap:wrap}body.pjs .barra-alumnado input{flex:1 1 220px;width:auto}
+body.pjs .dashboard-view progress{width:100%;max-width:220px;height:10px;accent-color:var(--purple)}
+body.pjs .dashboard-view label.check{display:flex;gap:8px;align-items:center;min-height:40px}

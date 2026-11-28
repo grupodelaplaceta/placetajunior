@@ -36,7 +36,7 @@ test('la barra de dispositivos de la vista previa tiene el id que enlaza Studio'
   assert.match(js, /\$\('preview-device-options'\)\.addEventListener\('click'/);
 });
 
-test('el editor incluye cuatro plantillas y editor visual para tipos comunes', () => {
+test('el editor incluye las plantillas básicas y editor visual para tipos comunes', () => {
   const html = read('public/education/studio/index.html');
   const js = read('public/education/studio/studio.js');
   assert.match(html, /class="studio-visual"/);

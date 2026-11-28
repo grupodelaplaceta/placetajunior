@@ -14,13 +14,6 @@
   font-style: normal;
   font-display: swap;
 }
-@font-face {
-  font-family: 'Fredoka';
-  src: url('/fonts/fredoka_one.woff2') format('woff2');
-  font-weight: 400 700;
-  font-style: normal;
-  font-display: swap;
-}
 
 :root {
   --f1: 'Fredoka', 'Arial Rounded MT Bold', system-ui, sans-serif;
@@ -197,8 +190,8 @@ td.codigo, th.codigo {
 @media (max-width: 700px) {
   .edu-header nav, .education-nav, .top .mn {
     padding-right: 28px;
-    -webkit-mask-image: linear-gradient(90deg, #000 84%, transparent);
-            mask-image: linear-gradient(90deg, #000 84%, transparent);
+    -webkit-mask-image: none;
+            mask-image: none;
   }
 }
 

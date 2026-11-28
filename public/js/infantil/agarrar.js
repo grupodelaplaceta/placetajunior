@@ -44,12 +44,12 @@
       x.clearRect(0, 0, W, H); x.lineCap = 'round';
       for (let i = 1; i < trail.length; i++) { const k = 1 - (now - trail[i].t) / 260; x.strokeStyle = `rgba(255,255,255,${k})`; x.lineWidth = 3 + 11 * k; x.beginPath(); x.moveTo(trail[i - 1].p[0], trail[i - 1].p[1]); x.lineTo(trail[i].p[0], trail[i].p[1]); x.stroke(); }
     });
-  }, 'linear-gradient(#ffe7bd,#ffb27a)', 'move');
+  }, '#ffe7bd', 'move');
 
   /* ---------- 2 · Pesca peces ---------- */
   add(CAT, 'Pesca peixos', 'fish', e => {
     const { A, W, H } = e, top = H * .24, z = Math.min(100, Math.max(64, W / 8)), lines = cv();
-    D(`position:absolute;left:0;right:0;top:${top}px;bottom:0;background:linear-gradient(#4cc9f0,#1b7fb8);z-index:0`);
+    D(`position:absolute;left:0;right:0;top:${top}px;bottom:0;background:#4cc9f0;z-index:0`);
     D(`position:absolute;left:0;right:0;top:${top - 6}px;height:12px;background:#ffffff88;border-radius:6px;z-index:1`);
     D(`position:absolute;left:${W / 2 - 70}px;top:${top - 62}px;width:140px;height:66px;z-index:3`, '<svg viewBox="0 0 140 66"><path d="M4 18h132l-18 40a8 8 0 0 1-7 5H29a8 8 0 0 1-7-5z" fill="#e63946"/><path d="M4 18h132l-5 12H9z" fill="#fff6"/><rect x="66" y="0" width="6" height="22" fill="#8b5a2b"/><path d="M72 2l24 8-24 8z" fill="#ffd23f"/></svg>');
     const hook = D(`position:absolute;width:${z * .5}px;height:${z * .5}px;margin:-${z * .25}px 0 0 -${z * .25}px;z-index:7;pointer-events:none`, '<svg viewBox="0 0 40 40"><path d="M20 2v20a8 8 0 1 1-8-8" stroke="#33334d" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="20" cy="4" r="3.5" fill="#ffd23f" stroke="#33334d" stroke-width="2"/></svg>');
@@ -95,7 +95,7 @@
       if (!L.length && !L.busy) { L.busy = 1; conf(W / 2, H / 2, 60); sfx('win', { v: .4 }); to(() => { lvl++; L.busy = 0; fill(); }, 1000); }
     });
     api.hintPath([[W * .2, H * .6], [W * .5, H * .62], [bx + bz / 2, by + bz / 2]]);
-  }, 'linear-gradient(#b9e87a,#7ccf5a)', 'move');
+  }, '#b9e87a', 'move');
 
   /* ---------- 4 · Ovejas al corral ---------- */
   add(CAT, 'Ovelles al corral', 'sheep', e => {
@@ -121,7 +121,7 @@
     }
     round();
     tick(() => S2.forEach(s => { if (s.in || s.drag) return; let l = s.el.offsetLeft + s.vx, t = s.el.offsetTop + s.vy; if (Math.random() < .02) { s.vx = R(-.7, .7); s.vy = R(-.7, .7); } if (l < 4 || l > fw - z - 14) s.vx *= -1; if (t < 4 || t > fh - z - 6) s.vy *= -1; l = Math.max(4, Math.min(fw - z - 10, l)); t = Math.max(4, Math.min(fh - z - 6, t)); s.el.style.left = l + 'px'; s.el.style.top = t + 'px'; }));
-  }, 'linear-gradient(#c9f2a1,#9bdd73)', 'drag');
+  }, '#c9f2a1', 'drag');
 
   /* ---------- 5 · Da de comer ---------- */
   add(CAT, 'Dóna menjar', 'cat', e => {
@@ -143,7 +143,7 @@
       hintT = setTimeout(() => { const b = bank.find(q => q[0] === fd); if (b) b[1].animate([{ transform: 'scale(1)' }, { transform: 'scale(1.3)' }], { duration: 500, iterations: 8, direction: 'alternate' }); }, 9000);
       api.hintPath([[W / 2, H - z], [W / 2, H * .3]]);
     })();
-  }, 'linear-gradient(#fff1d6,#ffe0e0)', 'drag');
+  }, '#fff1d6', 'drag');
 
   /* ---------- 6 · Sombras ---------- */
   add(CAT, 'Ombres', 'owl', e => {
@@ -162,7 +162,7 @@
       });
       api.hintPath([[W / 2, H - z], [W / 2, H * .15]]);
     })();
-  }, 'linear-gradient(#e8e4ff,#fff0f6)', 'drag');
+  }, '#e8e4ff', 'drag');
 
   /* ---------- 7 · Ordena por tamaño ---------- */
   add(CAT, 'Ordena per mida', 'duck', e => {
@@ -172,7 +172,7 @@
       const n = 3 + (lvl % 3), hid = lvl >= 2, k = rnd(['cat', 'dog', 'bunny', 'duck', 'mouse', 'sheep', 'apple', 'star']), col = rnd(PAL), zmax = Math.min(150, (W - 40) / n - 10, H * .34), zmin = zmax * .42, sz = i => zmin + i * (zmax - zmin) / (n - 1);
       const sl = []; let left = n;
       for (let i = 0; i < n; i++) { const x = (i + .5) * W / n, y = H * .3, z = hid ? zmax : sz(i); const d = D(`position:absolute;left:${x - z / 2}px;top:${y - z / 2}px;width:${z}px;height:${z}px;border:4px dashed #33334d55;border-radius:22px;background:#ffffff77;box-sizing:border-box`); sl.push({ x, y, z, d }); }
-      D(`position:absolute;left:${W * .3}px;right:${W * .3}px;top:${H * .3 + zmax / 2 + 18}px;height:10px;border-radius:5px;background:linear-gradient(90deg,#4cc9f0,#9b5de5);opacity:.7`);
+      D(`position:absolute;left:${W * .3}px;right:${W * .3}px;top:${H * .3 + zmax / 2 + 18}px;height:10px;border-radius:5px;background:#4cc9f0;opacity:.7`);
       D(`position:absolute;left:${W * .3 - 4}px;top:${H * .3 + zmax / 2 + 12}px;width:22px;height:22px;border-radius:50%;background:#4cc9f0`); D(`position:absolute;right:${W * .3 - 8}px;top:${H * .3 + zmax / 2 + 2}px;width:42px;height:42px;border-radius:50%;background:#9b5de5`);
       shuf([...Array(n).keys()]).forEach((r, i) => {
         const z = sz(r), ox = (i + .5) * W / n - z / 2, oy = H - zmax - 24 + (zmax - z) / 2, d = sp(k, col, z, ox, oy); d.style.zIndex = 5;
@@ -184,7 +184,7 @@
       });
       api.hintPath([[W / 2, H - zmax * .5], [sl[0].x, sl[0].y]]);
     })();
-  }, 'linear-gradient(#fff6d6,#ffe3f1)', 'drag');
+  }, '#fff6d6', 'drag');
 
   /* ---------- 8 · Ordena los números ---------- */
   add(CAT, 'Ordena els números', 'balloon', e => {
@@ -207,7 +207,7 @@
       });
       api.hintPath([[W / 2, H - z * .5], [sl[0].x, sl[0].y]]);
     })();
-  }, 'linear-gradient(#e2fbff,#f4eaff)', 'drag');
+  }, '#e2fbff', 'drag');
 
   /* ---------- 9 · Une con una línea ---------- */
   add(CAT, 'Uneix amb una línia', 'bunny', e => {
@@ -231,7 +231,7 @@
       };
       api.hintPath([[L[0].x, L[0].y], [Rr.find(o => o.k === L[0].k).x, Rr.find(o => o.k === L[0].k).y]]);
     })();
-  }, 'linear-gradient(#e6fff4,#fff7dc)', 'drag');
+  }, '#e6fff4', 'drag');
 
   /* ---------- 10 · Puzle deslizante ---------- */
   add(CAT, 'Puzle lliscant', 'house', e => {
@@ -261,7 +261,7 @@
       els.forEach((d, p) => { let sx = 0, sy = 0; d.onpointerdown = ev => { sx = ev.clientX; sy = ev.clientY; d.setPointerCapture(ev.pointerId); }; d.onpointerup = ev => { tryMove(p); }; });
       const cell = grid.findIndex((v, c) => v !== empty && adj(c).includes(ec)); api.hintPath([[fx + (cell % cols + .5) * pw, fy + (((cell / cols) | 0) + .5) * ph], [fx + (ec % cols + .5) * pw, fy + (((ec / cols) | 0) + .5) * ph]]);
     })();
-  }, 'linear-gradient(#ffeef6,#e7f6ff)', 'tap');
+  }, '#ffeef6', 'tap');
 
   /* ---------- 11 · Completa el tren ---------- */
   add(CAT, 'Completa el tren', 'car', e => {
@@ -288,7 +288,7 @@
       });
       api.hintPath([[W / 2, H - bz * .6], [slots[0].x + slots[0].w / 2, slots[0].y + slots[0].w * .4]]);
     })();
-  }, 'linear-gradient(#d9f2ff,#fff3cf)', 'drag');
+  }, '#d9f2ff', 'drag');
 
   /* ---------- nombres y textos ---------- */
   tr('Talla la fruita', 'Corta la fruta', 'Slice the fruit', 'Passa el dit ràpid per sobre la fruita perquè es talli.', 'Pasa el dedo rápido sobre la fruta para cortarla.', 'Swipe your finger quickly across the fruit to slice it.');

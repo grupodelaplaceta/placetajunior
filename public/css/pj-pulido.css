@@ -1,0 +1,151 @@
+/* Capa común de acabado: contraste, foco visible y respuesta al tocar. Colores planos. */
+:focus-visible{outline:3px solid #FF8A00!important;outline-offset:3px}
+::selection{background:#FFD21F;color:#1D1744}
+.nota,.pjs-lead,.rt-nota,.kp-hint,.cp .nota,.st-ayuda{color:#464064!important}
+.kp-hint{font-size:14px}
+.pjs-card,.cp-caja,.cp-equipo,.cp-alumno,.reto-card{border:2px solid #DDD5F7;box-shadow:0 4px 0 #E6E0FA}
+:is(.pjs-btn,.cp-btn,.st-btn,.kp-btn,.kp-check,.kp-opt,.cp-alumno,.reto-card){transition:transform .12s,box-shadow .12s,border-color .12s}
+@media (hover:hover){:is(.pjs-btn,.cp-btn,.st-btn,.kp-btn,.kp-check,.kp-opt,.cp-alumno,.reto-card):hover:not(:disabled){transform:translateY(-2px)}
+ :is(.cp-alumno,.reto-card,.kp-opt):hover:not(:disabled){border-color:#5B14C8}}
+:is(.pjs-btn,.cp-btn,.st-btn,.kp-btn,.kp-check,.kp-opt,.cp-alumno):active:not(:disabled){transform:translateY(2px) scale(.98)}
+:is(input,select,textarea):not([type=checkbox]):not([type=radio]){border-color:#9C8FD0}
+.pjs-subnav a{display:inline-flex;align-items:center;gap:6px}
+.pjs-subnav a svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.pjs-card{box-shadow:none}}
+
+/* Miniaturas por defecto de la portada: color plano de la asignatura, ficha blanca con icono y formas de marca */
+.cover:has(> .cfb){background:var(--c)!important;isolation:isolate}
+.cover:has(> .cfb)::before{content:"";position:absolute;width:46%;aspect-ratio:1;right:-12%;top:-26%;border-radius:50%;background:#FFD21F;z-index:-1}
+.cover:has(> .cfb)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;z-index:2;background:linear-gradient(90deg,#FF4B4B 0 20%,#FF8A00 20% 40%,#FFD21F 40% 60%,#2FCB3B 60% 80%,#2E8BFF 80%)}
+.cover > .cfb{inset:auto;left:50%;top:47%;width:42%;aspect-ratio:1;max-height:72%;transform:translate(-50%,-50%);background:#fff;border-radius:22%;opacity:1;color:var(--c);box-shadow:0 6px 0 rgba(0,0,0,.16);display:grid;place-items:center;transition:transform .2s}
+.cover > .cfb .ic{width:62%;height:62%;max-height:none;stroke-width:2.2}
+@media (hover:hover){.card:hover .cover > .cfb{transform:translate(-50%,-50%) rotate(-6deg) scale(1.06)}}
+
+/* Márgenes iguales en todas las páginas con la cabecera común */
+.pjs-wrap.ancho{padding-inline:clamp(16px,3vw,36px)!important}
+.rt-cab{padding-top:clamp(22px,3vw,34px)!important}
+.rt-grid{gap:clamp(14px,1.6vw,22px)!important;padding-bottom:clamp(28px,4vw,48px)!important}
+#rt-app .pjs-card{padding:clamp(14px,1.6vw,20px)}
+.pjs-main>section:first-child{margin-top:clamp(8px,2vw,18px)}
+.devai .wrap{padding:clamp(18px,3vw,36px) clamp(16px,3vw,36px)}
+@media (min-width:1200px){.rt-grid{grid-template-columns:minmax(280px,1fr) minmax(0,2fr) minmax(290px,1fr)!important}}
+
+/* Juego a pantalla completa: sin menús alrededor */
+body.mostrando-juego > .pjs-top, body.mostrando-juego > .pjs-pie, body.mostrando-juego > .pjs-skip{display:none!important}
+body.pj-home > .pjs-top{font-family:'Outfit',sans-serif}
+
+/* Ficha del profesorado: discreta, al final del detalle */
+.detail-profes{max-width:1120px;margin:28px auto 8px;padding:0 4px;color:#464064;font-size:14px}
+.detail-profes summary{cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;border:1.5px dashed #B9AEE3;font-weight:700;list-style:none}
+.detail-profes summary::-webkit-details-marker{display:none}
+.detail-profes[open] summary{border-style:solid;background:#F3EEFF}
+.detail-profes-cuerpo{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:10px;padding:12px 16px;border:2px solid #E6E0FA;border-radius:16px;background:#fff}
+.detail-profes-cuerpo p{margin:0;flex:1;min-width:200px}
+
+/* Detalle pensado para niños: un botón grande, datos claros, nada vacío */
+.detail-tabs.is-solo,.detail-card.is-empty{display:none!important}
+.pj-home .detail-play{min-height:64px!important;font-size:22px!important;border-radius:99px!important;background:#2FCB3B!important;color:#10331a!important;box-shadow:0 6px 0 #1E9E2A!important;font-family:'Fredoka One','Fredoka',sans-serif!important;letter-spacing:.3px}
+.pj-home .detail-play:hover{transform:translateY(-2px)}
+.pj-home .detail-play:active{transform:translateY(3px);box-shadow:0 3px 0 #1E9E2A!important}
+.pj-home .detail-stats{display:flex!important;flex-wrap:wrap;gap:10px}
+.pj-home .detail-stats .dstat{flex:1 1 140px;border:2px solid #E6E0FA;border-radius:18px;box-shadow:0 4px 0 #E6E0FA}
+.pj-home .detail-stats .dstat-val{font-family:'Fredoka One','Fredoka',sans-serif;font-size:22px}
+.pj-home .detail-hero{border-radius:24px}
+.pj-home .detail-page{padding-inline:clamp(16px,3vw,36px)!important}
+@media(max-width:700px){.pj-home .detail-play{width:100%}}
+
+/* Títulos con la tipografía de marca en herramientas y textos legales */
+.devai .card h2,.lm h1,.lm h2{font-family:'Fredoka One','Fredoka',sans-serif!important;font-weight:400!important;color:#1D1744!important;letter-spacing:.2px}
+.devai .card{border-radius:22px;border:2px solid #E6E0FA;box-shadow:0 4px 0 #E6E0FA}
+
+/* Animaciones suaves y alegres (se desactivan con «reducir movimiento») */
+@keyframes pj-entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pj-pop{0%{transform:scale(.9)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
+.kp-screen{animation:pj-aparece .3s ease both}
+@keyframes pj-aparece{from{opacity:0}to{opacity:1}}
+.kp-msg.ok,.kp-fb-ok .kp-fb-ico{animation:pj-pop .4s ease both}
+.card,.pjs-card,.dstat,.detail-unit{animation:pj-entra .4s cubic-bezier(.2,.8,.2,1) both}
+.kp-opt:not(:disabled):active,.kp-btn:not(:disabled):active{transform:scale(.96)}
+@media (prefers-reduced-motion:reduce){.kp-screen,.card,.pjs-card,.dstat,.detail-unit,.kp-msg.ok,.kp-fb-ok .kp-fb-ico{animation:none!important}}
+.lm{max-width:880px;margin:0 auto;padding:clamp(18px,3vw,36px) clamp(16px,3vw,28px) 48px}
+.lm h1{font-size:clamp(26px,4vw,38px)!important;margin:12px 0}
+.lm h2{font-size:clamp(19px,2.4vw,24px)!important;margin-top:26px}
+.lm p,.lm li{font-size:16px;line-height:1.65;color:#2A2550}
+.lm table{border-collapse:collapse;width:100%}.lm th,.lm td{padding:8px 10px;border-bottom:1px solid #E6E0FA;text-align:left;vertical-align:top}
+@media print{.pjs-top,.pjs-pie,#juniorAccBtn,.ltabs{display:none!important}.lm{max-width:none;padding:0}}
+/* La subnavegación se desplaza sola y nunca ensancha la página */
+.pjs-subnav{max-width:100vw;overflow:hidden}
+.pjs-subnav .pjs-wrap{overflow-x:auto!important;max-width:100%;scrollbar-width:none}
+html,body{overflow-x:hidden}
+
+/* ── Redondeos coherentes en toda la web ──
+   Botones: píldora · Tarjetas y paneles: 22px · Campos: 14px · Etiquetas: píldora */
+:is(.pjs-btn,.cp-btn,.st-btn,.kp-btn,.kp-check,.btn,.pjs-pill,.detail-play,.sg-ver,.kp-start):not(.kp-opt){border-radius:999px!important}
+:is(.pjs-card,.cp-caja,.cp-equipo,.st-panel,.st-card,.card,.detail-card,.dstat,.detail-unit,.kp-stage,.dashboard-kpi,.reto-card,.sg-tarjeta,.devai .card,.cp-dialogo,.st-dialogo){border-radius:22px!important}
+:is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){border-radius:14px}
+input[type=search],#sg-buscar,select.pjs-idioma{border-radius:999px!important}
+:is(.kp-opt,.kp-choice,.cp-alumno){border-radius:18px!important}
+:is(.chip,.pill,.kp-chip,.badge-tag,.sg-edad,.cp-estado){border-radius:999px!important}
+dialog{border:0;box-shadow:0 20px 60px rgba(29,23,68,.3)}
+dialog[open]{animation:pj-dialogo .25s cubic-bezier(.2,.8,.2,1)}
+dialog::backdrop{background:rgba(29,23,68,.45)}
+@keyframes pj-dialogo{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+
+/* ── Animaciones con la misma curva y duración en todas partes ── */
+:root{--pj-curva:cubic-bezier(.2,.8,.2,1)}
+:is(a,button,.card,.pjs-card,.sg-tarjeta,.dstat,input,select,textarea){transition-timing-function:var(--pj-curva)}
+:is(input,select,textarea):focus{border-color:#5B14C8!important;box-shadow:0 0 0 4px #E8DEFF!important;outline:none}
+.pjs-nav a,.pjs-subnav a{transition:background-color .18s,color .18s,transform .15s}
+.pjs-nav a:active,.pjs-subnav a:active{transform:scale(.95)}
+details>summary{transition:background-color .15s}
+details[open]>*:not(summary){animation:pj-entra .25s var(--pj-curva) both}
+@media (prefers-reduced-motion:reduce){dialog[open],details[open]>*:not(summary){animation:none!important}}
+
+/* Selector de idioma con banderas */
+.pjs-idiomas{position:relative}
+.pjs-idiomas .pjs-idioma{display:grid;place-items:center;width:50px;height:40px;padding:0;border:2px solid rgba(255,255,255,.5);border-radius:999px;background:rgba(255,255,255,.18);cursor:pointer}
+.pjs-idiomas img{display:block;width:28px;height:20px;border-radius:4px;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+.pjs-idiomas-lista{position:absolute;right:0;top:calc(100% + 8px);z-index:70;display:flex;gap:6px;padding:8px;background:#fff;border-radius:18px;box-shadow:0 12px 30px rgba(29,23,68,.25);animation:pj-dialogo .2s var(--pj-curva) both}
+.pjs-idiomas-lista[hidden]{display:none}
+.pjs-idiomas-lista button{display:grid;place-items:center;width:52px;height:44px;border:3px solid transparent;border-radius:14px;background:#F5F1FF;cursor:pointer}
+.pjs-idiomas-lista button[aria-checked="true"]{border-color:#5B14C8}
+.pjs-idiomas-lista button:hover{transform:scale(1.08)}
+.pjs-idiomas-lista img{width:32px;height:22px}
+
+/* Página de calidad y seguridad */
+.calidad .cal-lead{font-size:18px;max-width:640px}
+.cal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px;margin:20px 0 28px}
+.cal-grid section{background:#fff;border:2px solid #E6E0FA;border-radius:22px;padding:18px;box-shadow:0 4px 0 #E6E0FA;animation:pj-entra .4s var(--pj-curva) both}
+.cal-grid section>span{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:#FFD21F;font-size:26px}
+.lm .cal-grid h2{margin:12px 0 6px;font-size:19px!important}
+.cal-grid p{margin:0;font-size:15px!important}
+/* Portada: menú de idioma solo con banderas, grandes y en fila */
+.lang .menu.open{display:flex!important;flex-wrap:wrap;gap:6px;padding:8px!important;border-radius:18px!important;min-width:0;width:max-content;max-width:250px}
+.lang .menu button[data-a="lang"]{display:grid!important;place-items:center;width:52px;height:44px;padding:0!important;border-radius:14px!important;border:3px solid transparent;background:#F5F1FF}
+.lang .menu button[data-a="lang"][aria-pressed="true"]{border-color:#5B14C8}
+.lang .menu button[data-a="lang"] .flag{width:32px;height:22px;margin:0}
+.lang .menu hr{flex-basis:100%;margin:4px 0}
+.lang .menu button[data-a="case"]{flex:1}
+.lang .rb .flag{width:28px;height:20px;margin:0}
+
+/* ── Un solo estilo de icono en toda la web: trazo grueso redondeado + relleno suave ── */
+:is(svg.pjs-ic,svg.ic,svg.pj-svg-icon,svg.sf-ico,.pjs-subnav svg,.cp-nav svg,.cp-kpi svg,.sg-ico svg,.st-card-icono svg){
+  fill:currentColor!important;fill-opacity:.22!important;stroke:currentColor!important;stroke-width:2.4!important;stroke-linecap:round!important;stroke-linejoin:round!important;overflow:visible}
+:is(svg.pjs-ic,svg.ic,svg.pj-svg-icon,svg.sf-ico,.pjs-subnav svg,.cp-nav svg,.cp-kpi svg) :is(path,line,polyline){fill:inherit}
+/* Trazos abiertos (flechas, rayas): solo línea */
+:is(svg.pjs-ic,svg.ic,svg.pj-svg-icon,svg.sf-ico,.pjs-subnav svg,.cp-nav svg,.cp-kpi svg) :is(path:not([d*="z"]):not([d*="Z"]),line,polyline){fill:none!important}
+:is(svg.pjs-ic,svg.ic,svg.pj-svg-icon,svg.sf-ico,.pjs-subnav svg,.cp-nav svg,.cp-kpi svg) :is(circle,rect,ellipse){fill:currentColor;fill-opacity:inherit}
+/* Activo: relleno más intenso */
+:is(.pjs-nav a[aria-current="page"],.pjs-subnav a[aria-current="page"],.cp-nav .activa) svg{fill-opacity:.4!important}
+
+/* Página Mi avatar */
+.mi-avatar h1{margin:clamp(18px,3vw,30px) 0 6px;font-size:clamp(28px,5vw,40px)}
+.mi-avatar .pjs-card{margin-top:16px;padding:clamp(16px,3vw,26px)}
+.ma-acciones{display:flex;justify-content:center;margin:18px 0 40px}
+.ma-acciones .pjs-btn{min-width:220px;min-height:56px;font-size:20px;justify-content:center}
+/* Avatar del niño en la barra del juego */
+.kp-avatar{display:block;width:40px;height:40px;flex:none;border-radius:50%;border:3px solid #fff;overflow:hidden;background:#EFE9FF}
+.kp-avatar svg{width:100%;height:100%}
+.rb.avb{display:grid;place-items:center;width:42px;height:42px;padding:0!important;border-radius:50%!important;overflow:hidden;border:3px solid #fff!important;background:#EFE9FF!important}
+.rb.avb svg{width:100%;height:100%}

@@ -46,6 +46,8 @@ Colores oficiales PJ (P-J-U-N-I-O-R):
 ## Backend en Vercel (centros y educación)
 Todo el backend vive en este mismo proyecto. Dos funciones de Vercel (`api/centros.js` y `api/educacion.js`); el enrutado de `vercel.json` reparte cada ruta a su función.
 
+Seguimiento del panel de centros (solo administración del centro): `GET /api/centros/:org/seguimiento` (progreso seudónimo por IdAlum, solo si el centro permite el envío, dentro del plazo de conservación, y documentos aplicables) y `POST /api/centros/:org/progresos/:idAlum/borrar` (queda auditado).
+
 Subrutas:
 - `/centros`: alta de centro con cuenta de Google. `/centros/panel`: panel del centro. La revisión de solicitudes se hace en el panel externo RSP de La Placeta (no está en esta web).
 - `/educacion/`: información para centros y acceso al portal global de administración en `/educacion/administracion/`. Este portal está protegido por el inicio de sesión de Placeta Junior Education.
@@ -87,3 +89,26 @@ Ver `.env.example`. Comandos disponibles hoy: `npm test` (no hay lint, typecheck
 
 ## Privacidad de Code
 Los retos oficiales y el taller libre no envían nada al servidor: el progreso y los proyectos se guardan solo en el navegador del alumno. Los retos de un centro guardan, cuando el alumno decide enviarlos, un identificador aleatorio, el programa y el resultado; sin nombre, correo, IP ni agente de usuario. El programa puede contener texto libre: indicar al alumnado que no escriba datos personales. Conservación: programar `pj_purgar_entregas(365)` (pendiente de confirmar el plazo).
+
+## Cuentas del alumnado, actualizaciones y rutas de las aplicaciones
+Las cuentas se crean en el panel del centro (nombre o alias cifrado con `PJ27_CLAVE_CIFRADO`, PIN opcional con PBKDF2; sin correos). **Recogen datos de menores: antes de publicar necesitan la aprobación de la persona delegada de protección de datos y actualizar la política de privacidad.**
+
+API de dispositivo (token del equipo):
+
+| Ruta | Uso |
+|---|---|
+| `GET /api/dispositivo/alumnos` | Descarga las cuentas del centro |
+| `GET /api/dispositivo/actualizacion` | Orden pendiente (versión, ruta, sha256) y cada cuánto consultar |
+| `POST /api/dispositivo/actualizacion` | Estado: recibida, descargando, instalando, instalada, sin_novedades, error |
+
+La aplicación debe comprobar el sha256 y la firma antes de instalar. Instalador: `public/descargas/` (ver su `LEEME.md`).
+
+| Aplicación | Actividades | Juegos | Code |
+|---|---|---|---|
+| Windows | `/app/windows/actividades[/id]` | `/app/windows/juegos` | `/app/windows/code[/reto]` |
+| Android | `/app/android/actividades[/id]` | `/app/android/juegos` | `/app/android/code[/reto]` |
+
+Contacto: junior@laplaceta.org (urgencias: junta@laplaceta.org).
+
+## Traducción automática
+`public/js/pj-autotraduccion.js` traduce en pantalla las actividades sin traducción revisada usando la API `Translator` del navegador (Chrome reciente; se ejecuta en el dispositivo). Guarda la caché en `localStorage` (`pj-trad-<idioma>`). No traduce pantallas con respuestas escritas ni juegos de letras. Si el navegador no tiene traductor, muestra la actividad en castellano con un aviso.

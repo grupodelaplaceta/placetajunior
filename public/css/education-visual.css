@@ -1,9 +1,5 @@
 .edu-hero{
-  background:
-    radial-gradient(ellipse at 4% 12%,color-mix(in srgb,var(--pink) 52%,transparent),transparent 30%),
-    radial-gradient(ellipse at 96% 82%,color-mix(in srgb,var(--yellow) 24%,transparent),transparent 26%),
-    linear-gradient(180deg,var(--card),var(--bg))
-}
+  background:var(--card)}
 .edu-hero .wrap{gap:clamp(28px,6vw,76px);max-width:1160px}
 .edu-hero .hi{border-color:#e4d8fb;background:color-mix(in srgb,var(--card) 90%,#efe8ff);box-shadow:0 3px 0 #e9e1f6}
 .edu-hero h1{max-width:13ch;font-size:clamp(34px,5.2vw,58px);letter-spacing:-.025em}

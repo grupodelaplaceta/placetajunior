@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Placeta Junior · Entrar a mi centro</title>
+  <link rel="icon" href="/favijunior.png" />
+  <link rel="stylesheet" href="/education/assets/navigation.css" />
+  <link rel="stylesheet" href="/education/assets/admin.css" />
+  <link rel="stylesheet" href="/css/ui-polish.css" />
+<link rel="stylesheet" href="/css/accesibilidad.css" />
+<script src="/js/accesibilidad.js" defer></script>
+<script src="/education/assets/legacy-redirect.js"></script>
+  <link rel="stylesheet" href="/education/assets/edu-ui.css" />
+  <link rel="stylesheet" href="/education/assets/pj-visual-2026.css" />
+  <link rel="stylesheet" href="/css/pj-system.css?v=10" />
+  <link rel="stylesheet" href="/education/assets/pj-unificado.css?v=10" />
+  <link rel="stylesheet" href="/education/centers/assets/panel.css" />
+<link rel="stylesheet" href="/css/pj-pulido.css?v=1">
+<link rel="stylesheet" href="/css/fuentes.css?v=1">
+<link rel="stylesheet" href="/css/pj-iconos.css?v=1">
+<script src="/js/pj-iconos.js?v=1"></script>
+</head>
+<body class="pjs" data-pagina="acceso" data-activo="centros" data-sub="no">
+  <script src="/js/pj-shell.js?v=11"></script>
+  <main id="principal" class="cp-acceso">
+    <section id="cargando" class="cp-espera" role="status" aria-live="polite">
+      <div class="cp-fichas" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p data-espera-texto>Un momento…</p>
+      <ol><li data-paso="1" class="ahora">Comprobando tu sesión</li><li data-paso="2">Buscando tu centro</li><li data-paso="3">Abriendo tu panel</li></ol>
+      <p data-espera-lento class="nota" hidden>Está tardando más de lo normal. No cierres la página.</p>
+      <button type="button" class="cp-btn principal" data-reintentar hidden>Reintentar</button>
+    </section>
+    <section id="entrar" class="cp-tarjeta-acceso" hidden>
+      <img src="/favijunior.png" alt="" width="64" height="64" />
+      <h1>Entrar a mi centro</h1>
+      <p class="nota">Usa la cuenta de Google de tu centro. Irás directamente a tu panel.</p>
+      <div id="boton-google"></div>
+      <p id="error-google" class="error" role="alert"></p>
+      <p class="cp-secundario">¿Tu centro aún no está? <a href="/edu/alta">Solicitar el alta</a></p>
+    </section>
+    <section id="sin-centro" class="cp-tarjeta-acceso" hidden>
+      <h1 id="sin-centro-titulo"></h1>
+      <p id="sin-centro-texto" class="nota"></p>
+      <a id="sin-centro-alta" class="cp-btn principal" href="/edu/alta?tipo=centro">Solicitar el alta</a>
+      <button type="button" class="cp-btn" id="otra-cuenta">Usar otra cuenta</button>
+    </section>
+  </main>
+  <script src="/education/centers/assets/education-nav.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="/education/centers/assets/app.js"></script>
+  <script src="/js/pj-traductor.js?v=2"></script>
+</body>
+</html>

@@ -8,11 +8,16 @@
   <meta name="robots" content="noindex" />
   <link rel="icon" href="/favijunior.png" />
   <link rel="stylesheet" href="/css/accesibilidad.css" />
-  <link rel="stylesheet" href="/css/pj-system.css?v=7" />
-  <link rel="stylesheet" href="/code/reto.css?v=7" />
+  <link rel="stylesheet" href="/css/pj-system.css?v=10" />
+  <link rel="stylesheet" href="/code/reto.css?v=9" />
+  <link rel="stylesheet" href="/code/bloques.css?v=10" />
+<link rel="stylesheet" href="/css/pj-pulido.css?v=1">
+<link rel="stylesheet" href="/css/fuentes.css?v=1">
+<link rel="stylesheet" href="/css/pj-iconos.css?v=1">
+<script src="/js/pj-iconos.js?v=1"></script>
 </head>
 <body class="pjs" data-activo="code">
-  <script src="/js/pj-shell.js?v=7"></script>
+  <script src="/js/pj-shell.js?v=11"></script>
   <main id="principal" class="pjs-main" tabindex="-1">
     <section class="pjs-wrap ancho rt-cab" aria-live="polite">
       <p id="rt-estado" class="pjs-estado" role="status">Abriendo…</p>
@@ -40,6 +45,11 @@
               <ul class="pjs-req" id="rt-lista"></ul>
               <div id="rt-pasos" class="rt-pasos" hidden></div>
             </div>
+            <div class="pjs-card" id="rt-card-ideas">
+              <h2>Ideas que usas</h2>
+              <ul class="rt-ideas" id="rt-ideas"></ul>
+              <div class="rt-idea-ficha" id="rt-idea-ficha" hidden></div>
+            </div>
             <div class="pjs-card" id="rt-card-taller" hidden>
               <h2>Mis proyectos</h2>
               <div class="pjs-campo"><label for="rt-pnombre">Nombre del proyecto</label><input type="text" id="rt-pnombre" maxlength="60" /></div>
@@ -65,14 +75,17 @@
               <h2 id="rt-edit-h">Tus bloques</h2>
               <div id="rt-paleta" role="group" aria-label="Bloques disponibles"></div>
               <p class="rt-nota" id="rt-destino-nota">Toca un bloque para añadirlo, o arrástralo al programa.</p>
+              <div id="rt-ficha" class="rt-ficha vacia">Toca o señala un bloque para saber qué hace.</div>
             </div>
+            <div class="rt-barra-edicion" id="rt-barra-edicion" role="toolbar" aria-label="Herramientas del programa"></div>
+            <div class="rt-narra" id="rt-narra" role="status" aria-live="polite" hidden></div>
             <div class="rt-programa" id="rt-programa" aria-label="Tu programa"></div>
           </section>
 
           <aside class="rt-col rt-vis" aria-labelledby="rt-vis-h">
             <div class="pjs-card">
               <h2 id="rt-vis-h">Tu página</h2>
-              <div class="rt-marco"><iframe id="rt-vista" title="Vista previa de tu página" sandbox="allow-scripts" src="/code/vista.html?v=7"></iframe></div>
+              <div class="rt-marco"><iframe id="rt-vista" title="Vista previa de tu página" sandbox="allow-scripts" src="/code/vista.html?v=9"></iframe></div>
               <div class="rt-acciones">
                 <button class="pjs-btn or" id="rt-entregar" type="button">¡Terminar el reto!</button>
                 <button class="pjs-btn ol pe" id="rt-reiniciar" type="button">Empezar de nuevo</button>
@@ -89,12 +102,17 @@
     <div class="rt-dlg-cab"><h2 id="rt-dlg-t">Entregar</h2></div>
     <div class="rt-dlg-cuerpo" id="rt-dlg-c"></div>
   </dialog>
-  <div class="rt-confeti" id="rt-confeti" aria-hidden="true"></div>
   <div class="rt-toast" id="rt-toast" role="status" aria-live="polite" hidden></div>
 
   <script src="/js/accesibilidad.js" defer></script>
-  <script src="/code/web-engine.js?v=7"></script>
+  <script src="/code/web-engine.js?v=9"></script>
   <script src="/code/retos-base.js?v=7"></script>
-  <script src="/code/reto.js?v=7"></script>
+  <script src="/code/iconos.js?v=9"></script>
+  <script src="/code/efectos.js?v=10"></script>
+  <script src="/code/conceptos.js?v=9"></script>
+  <script src="/code/reto.js?v=10"></script>
+  <script src="/js/music.js?v=2"></script>
+  <script src="/code/musica.js?v=1"></script>
+  <script src="/js/pj-traductor.js?v=2"></script>
 </body>
 </html>
