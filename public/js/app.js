@@ -1332,6 +1332,8 @@ async function abrirActividad(id, bloqueada) {
     const data = await apiGet(url);
     if (data.actividad) {
       data.actividad = pjAplicarTraduccionActividad(data.actividad);
+      // Sin traducción revisada: se traduce entera ahora, mientras se ve la pantalla de carga
+      if (data.actividad._autoTrad && window.PJAutoTraduccion) data.actividad = await PJAutoTraduccion.actividad(data.actividad);
       registrarVisitaActividad(data.actividad.id);
       if (esBloqueada(data.actividad)) { mostrarBloqueoPlacetas(); return; }
       // Las actividades organizadas en diapositivas/unidades NUNCA se
@@ -1367,8 +1369,9 @@ async function abrirActividad(id, bloqueada) {
 async function abrirUnidad(id, indice, registrarVisita = true) {
   try {
     const data = await apiGet(`/actividades/${id}`);
-    const a = pjAplicarTraduccionActividad(data.actividad);
+    let a = pjAplicarTraduccionActividad(data.actividad);
     if (!a) throw new Error('Actividad no encontrada');
+    if (a._autoTrad && window.PJAutoTraduccion) a = await PJAutoTraduccion.actividad(a);
     if (esBloqueada(a)) { mostrarBloqueoPlacetas(); return; }
     if (registrarVisita) registrarVisitaActividad(a.id);
     const unidades = obtenerUnidadesActividad(a), u = unidades[Number(indice)];

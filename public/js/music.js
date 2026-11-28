@@ -98,6 +98,12 @@
       const buf = await cargarBuffer(url);
       if (clave === claveActual || deseada !== clave) return; // ya cambió mientras se cargaba
 
+      // Una sola música en toda la pestaña: si otra ventana (portada o iframe del juego) ya suena, se calla
+      try {
+        const top = window.top;
+        if (top.__pjMusica && top.__pjMusica !== window && !top.__pjMusica.closed && top.__pjMusica.PJMusic) top.__pjMusica.PJMusic.detener();
+        top.__pjMusica = window;
+      } catch (e) { /* otra procedencia */ }
       const nuevoGain = c.createGain();
       nuevoGain.gain.value = 0;
       nuevoGain.connect(c.destination);
@@ -120,7 +126,7 @@
       }
       nuevoGain.gain.cancelScheduledValues(c.currentTime);
       nuevoGain.gain.setValueAtTime(0, c.currentTime);
-      nuevoGain.gain.linearRampToValueAtTime(0.45, c.currentTime + 2);
+      nuevoGain.gain.linearRampToValueAtTime(atenuada ? 0.1 : 0.45, c.currentTime + 2);
 
       setTimeout(() => {
         try { if (actual) actual.stop(); } catch (e) { /* ya parado */ }
@@ -152,8 +158,16 @@
     else if (claveActual === null) menu();
   }
 
+  // Baja la música (por ejemplo en el laboratorio musical, para oír bien las notas)
+  let atenuada = false;
+  function atenuar(si) {
+    atenuada = !!si;
+    try { if (ganancia && ctx) { ganancia.gain.cancelScheduledValues(ctx.currentTime); ganancia.gain.setValueAtTime(ganancia.gain.value, ctx.currentTime); ganancia.gain.linearRampToValueAtTime(atenuada ? 0.1 : 0.45, ctx.currentTime + 0.6); } } catch (e) { /* ok */ }
+  }
+
   function detener() {
     try { if (fuente) fuente.stop(); } catch (e) { /* ok */ }
+    try { if (window.top.__pjMusica === window) window.top.__pjMusica = null; } catch (e) { /* ok */ }
     fuente = null; ganancia = null; claveActual = null; deseada = null;
   }
 
@@ -176,7 +190,7 @@
   try { const p = JSON.parse(sessionStorage.getItem('pj-musica-punto') || 'null'); if (p && Date.now() - p.t < 20000) setTimeout(() => { if (sonidoActivado && !claveActual) { contextoActivo = true; menu(); } }, 50); } catch (e) { /* ok */ }
 
   window.PJMusic = {
-    menu, actividad, detener, setSonido, esDeDia,
+    menu, actividad, detener, setSonido, esDeDia, atenuar,
     cancionParaCategoria
   };
 })();

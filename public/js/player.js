@@ -613,7 +613,13 @@ function abrirJuego(act) {
     const preferencias = JSON.parse(localStorage.getItem('junior_acc_web') || 'null');
     preferenciasGuardadas = !!preferencias && typeof preferencias === 'object';
   } catch (e) { /* sin preferencias guardadas */ }
-  if (preferenciasGuardadas) renderPantalla();
+  if (preferenciasGuardadas && act && act._autoTrad && window.PJAutoTraduccion) {
+    // Pantalla de carga mientras se traduce todo lo que el motor va a enseñar
+    const espera = { ca: 'Traduint l\u2019activitat…', eu: 'Jarduera itzultzen…', en: 'Translating the activity…' }[act._autoTrad] || '…';
+    document.getElementById('player-content').innerHTML = `<div class="kp-traduciendo" role="status"><span class="kp-trad-rueda" aria-hidden="true"></span><p>${esc(espera)}</p></div>`;
+    const tope = new Promise((r) => setTimeout(r, 8000));
+    Promise.race([pjPrecalentarTraduccion(), tope]).catch(() => {}).then(() => { if (actividadActual === act) renderPantalla(); });
+  } else if (preferenciasGuardadas) renderPantalla();
   else mostrarSelectorEscritura();
   try { if (act && act.id && !act._preview && !location.search.includes('jugar=')) history.pushState(null, '', '/?jugar=' + encodeURIComponent(act.id)); } catch (e) { /* sin historial */ }
 }
@@ -773,10 +779,8 @@ function pjAlternarMusica(boton) {
   if (si) { const code = actividadActual && (actividadActual.tipo === 'code_blocks' || actividadActual.contenido?.tipo === 'code_blocks'); PJMusic.actividad(code ? 'code' : actividadActual?.categoria || ''); }
 }
 
-function renderPantalla() {
-  const s = pantallas[pantallaIdx];
-  const est = kpEstado[pantallaIdx] || {};
-  const progNivel = (window.PJProgreso ? PJProgreso.estado().nivel : 1);
+// Contenido de una pantalla (sin la barra superior)
+function pjCuerpoPantalla(s, est) {
   let cuerpo = '';
   if (s.tipo === 'portada') cuerpo = screenPortada(s);
   else if (s.tipo === 'texto') cuerpo = screenTexto(s, est);
@@ -801,7 +805,29 @@ function renderPantalla() {
   else if (s.tipo === 'interactivo') cuerpo = screenInteractive(s, est);
   else if (s.tipo === 'pp') cuerpo = PJPrimaria.render(s, est);
   else if (s.tipo === 'pn-nueva') cuerpo = PJPNueva.render(s, est);
-  else if (s.tipo === 'final') { cuerpo = screenFinal(s); if (!kpCelebrado) { kpCelebrado = true; if (window.PJProgreso) { PJProgreso.sumar(kpScore.verdes, kpScore.rojos); try { window.dispatchEvent(new CustomEvent('pj:progreso')); } catch (e) { /* ok */ } } lluviaConfetti(); if (window.pjSonido) pjSonido.victoria(); } }
+  return cuerpo;
+}
+
+// Traducción automática: antes de enseñar la actividad se pintan todas sus pantallas en memoria
+// y se traducen de una vez, para que ninguna aparezca en castellano al avanzar.
+async function pjPrecalentarTraduccion() {
+  const l = actividadActual && actividadActual._autoTrad;
+  if (!l || !window.PJAutoTraduccion || !PJAutoTraduccion.precalentar) return;
+  const guardado = pantallaIdx, htmls = [];
+  pantallas.forEach((s, i) => {
+    if (!s || s.tipo === 'final' || s.tipo === 'code' || s.tipo === 'code_reto') return;
+    try { pantallaIdx = i; htmls.push(pjCuerpoPantalla(s, kpEstado[i] || {})); } catch (e) { /* esa pantalla se traducirá al verla */ }
+  });
+  pantallaIdx = guardado;
+  await PJAutoTraduccion.precalentar(htmls.join(''), l);
+}
+
+function renderPantalla() {
+  const s = pantallas[pantallaIdx];
+  const est = kpEstado[pantallaIdx] || {};
+  const progNivel = (window.PJProgreso ? PJProgreso.estado().nivel : 1);
+  let cuerpo = s.tipo === 'final' ? '' : pjCuerpoPantalla(s, est);
+  if (s.tipo === 'final') { cuerpo = screenFinal(s); if (!kpCelebrado) { kpCelebrado = true; if (window.PJProgreso) { PJProgreso.sumar(kpScore.verdes, kpScore.rojos); try { window.dispatchEvent(new CustomEvent('pj:progreso')); } catch (e) { /* ok */ } } lluviaConfetti(); if (window.pjSonido) pjSonido.victoria(); } }
   ocultarFeedback();
   destruirMapas();
   // Guardar la partida localmente (retomar más tarde)
@@ -857,6 +883,7 @@ function renderPantalla() {
   // Accesibilidad: exponer el texto de la pantalla para la lectura con audio
   document.dispatchEvent(new CustomEvent('junior:texto', { detail: textoPantallaWeb(s) }));
   pjAjustarPantalla();
+  if (window.PJMusic && PJMusic.atenuar) PJMusic.atenuar(s.tipo === 'pn-nueva' && s.k === 'musica');
   if (actividadActual && actividadActual._autoTrad && window.PJAutoTraduccion) PJAutoTraduccion.traducir(document.querySelector('.kp-stage'), actividadActual._autoTrad);
 }
 
