@@ -64,23 +64,28 @@
   <link rel="stylesheet" href="/css/accesibilidad.css" />
   <script src="/js/accesibilidad.js" defer></script>
   <script src="js/mapa-mundi.js"></script>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="css/tools.css?v=1" />
 <link rel="stylesheet" href="css/devai-skin.css?v=1" />
+<link rel="stylesheet" href="/css/pj-system.css?v=10">
+<link rel="stylesheet" href="/css/pj-pulido.css?v=1">
+<link rel="stylesheet" href="/css/fuentes.css?v=1">
+<link rel="stylesheet" href="/css/pj-iconos.css?v=1">
+<script src="/js/pj-iconos.js?v=1"></script>
 </head>
-<body class="tool devai">
-  <header class="tb"><div class="tb-in">
-  <a href="/" aria-label="Placeta Junior · Inicio"><img class="tb-logo" src="img/PJ-BLANCO-LOGO.png" alt="Placeta Junior" width="100" height="44"></a>
-  <span class="tb-name"><span class="t">DevAI</span><span class="tb-tag">oculto /devai</span></span>
-  <span class="tb-sp"></span>
-  <nav class="tb-nav" aria-label="Navegación"><a href="/">Inicio</a><a href="/edu/studio">Crea una actividad</a><a href="/devai" class="on" aria-current="page">DevAI</a></nav>
-</div></header>
-
+<body class="tool devai" data-activo="centros" data-sub="devai">
+<script src="/js/pj-shell.js?v=12"></script>
+  
 <div class="wrap">
+    <section class="devai-intro">
+      <h1>Crea una actividad con ayuda de una IA</h1>
+      <p>Tres pasos, sin saber programar. Si prefieres hacerlo a mano, usa el <a href="/edu/studio">Studio</a>.</p>
+      <ol class="devai-pasos"><li><b>Copia</b> las instrucciones y pégalas en tu IA junto a tu idea.</li><li><b>Pega</b> aquí la respuesta de la IA.</li><li><b>Prueba</b> la actividad y envíala.</li></ol>
+    </section>
     <div class="card">
-      <h2>1️⃣ Genera la actividad con IA</h2>
-      <p class="sub">Copia este prompt en cualquier IA (ChatGPT, Claude, Gemini…), pega tu idea y pídele que responda <b>solo el JSON</b>. Luego pégalo en el paso 3.</p>
+      <h2><span class="devai-n">1</span> Copia las instrucciones para la IA</h2>
+      <p class="sub">Pulsa el botón, pégalo en ChatGPT, Claude o Gemini y añade al final tu idea (por ejemplo: «sumas hasta 20 para 1.º de primaria»).</p>
+      <div class="row"><button class="btn btn-purple devai-grande" onclick="copiar('prompt')">Copiar instrucciones</button></div>
+      <details class="devai-avanzado"><summary>Ver las instrucciones completas</summary>
       <textarea id="prompt" spellcheck="false">Actúa como creador de actividades educativas de Placeta Junior (proyecto para niños de 6 a 14 años). Dada la descripción de una actividad, genera ÚNICAMENTE JSON válido (sin texto extra, sin markdown) con este esquema exacto:
 
 {
@@ -153,7 +158,8 @@ Reglas:
 - Devuelve la actividad original en español en los campos raíz y las traducciones completas dentro de `traducciones`, todo en un único JSON. No añadas `traducciones` si no se han solicitado.
 - "correcta" es el índice (base 0) de la opción correcta de cada pregunta.
 - En relacionar modo "escribir": "der" es la palabra que el niño debe teclear (NO la pongas en "izq").
-- Empieza SIEMPRE con un bloque "texto" que enseñe el contenido antes de las preguntas.
+- POCO TEXTO: no añadas bloques "texto" salvo que la petición pida explicar algo o aporte una explicación. Si lo haces: como máximo uno por unidad, de 3 frases cortas, y nunca dos seguidos. Sin explicación, la actividad empieza directamente con la pantalla de inicio y los ejercicios.
+- UNIDADES: en "niveles", usa "titulo" corto y deja "descripcion" vacía salvo que la petición la pida (cada unidad ya muestra su propia pantalla de inicio). No repitas esa pantalla con un bloque "texto".
 - ACCESIBILIDAD: si un bloque usa "imagen_url" o una pareja usa "izq_img", incluye SIEMPRE el texto alternativo en "imagen_alt" o "izq_alt" (una descripción breve de lo que muestra la imagen, p. ej. "Niña leyendo un libro"). Es obligatorio para la accesibilidad.
 - FUENTES DE IMÁGENES: si usas una imagen real, indica SIEMPRE su procedencia en "fuente" (bloque) o "izq_fuente" (pareja), p. ej. "Foto: NASA · dominio público". Si la imagen es decorativa o inventada, deja la fuente en blanco.
 - URLS DE IMAGEN: escribe SIEMPRE la URL directa ("https://...") en "imagen_url" o "izq_img". NUNCA la envuelvas como enlace Markdown [texto](url), aunque la URL contenga ':' (p. ej. https://commons.wikimedia.org/wiki/Special:FilePath/Bandera_de_España.svg o .../wiki/Special:Redirect/file/X.svg): el ':' parte el enlace y la imagen no se muestra.
@@ -170,14 +176,11 @@ Reglas:
 - Para lenguaje usa "construir_frase", "clasificar_palabras", "completar_palabra", "cazador_errores" y "lectura_interactiva" con sus estructuras de ejemplo.
 - Escribe en español, adáptalo a la edad indicada y numera bien los bloques.
 - DIAPOSITIVAS/NIVELES: si la actividad tiene varias partes, usa `contenido.niveles` (también llamado `diapositivas`) con 2-6 objetos ordenados. Cada objeto debe tener `orden`, `titulo`, `descripcion`, `recompensa` y `bloques`. La primera diapositiva debe explicar y las siguientes practicar. Si usas niveles, deja también `contenido.bloques` como resumen o vacío.
-- IMPORTANTE: devuelve solo el JSON, sin texto ni comillas de código.</textarea>
-      <div class="row" style="margin-top:10px;">
-        <button class="btn btn-purple" onclick="copiar('prompt')">Copiar prompt</button>
-      </div>
+- IMPORTANTE: devuelve solo el JSON, sin texto ni comillas de código.</textarea></details>
     </div>
 
     <div class="card devai-formatos">
-      <h2>Formatos nuevos listos para usar</h2>
+      <h2>¿Sin IA? Empieza con un ejemplo</h2>
       <p class="sub">Elige una plantilla, edítala y pulsa <strong>Previsualizar</strong> para abrir el reproductor real.</p>
       <div class="row">
         <button class="btn btn-outline" onclick="plantilla('construir_frase')">Frases</button>
@@ -237,8 +240,8 @@ Reglas:
 
     <div class="grid2">
       <div class="card">
-        <h2>2️⃣ Generador de formato (texto → código)</h2>
-        <p class="sub">Escribe tu actividad en texto libre y genera el código en texto directo (sin IA).</p>
+        <h2>Opción sin IA: escribe tus preguntas</h2>
+        <p class="sub">Una pregunta por línea con su respuesta detrás de «->». Pulsa «Generar» y se rellena el paso 2.</p>
         <textarea id="texto" placeholder="Ej:&#10;Actividad: El sistema solar (8 años)&#10;Preguntas:&#10;¿Cuál es el planeta rojo? -> Marte&#10;¿Qué estrella da luz a la Tierra? -> El Sol&#10;Relaciona:&#10;Sol -> Estrella&#10;Luna -> Satélite"></textarea>
         <div class="row" style="margin-top:10px;">
           <button class="btn btn-purple" onclick="generar()">Generar código</button>
@@ -246,7 +249,7 @@ Reglas:
       </div>
 
       <div class="card">
-        <h2>3️⃣ Código de la actividad (texto directo)</h2>
+        <h2><span class="devai-n">2</span> Pega aquí la respuesta de la IA</h2>
         <p class="sub">Edita o pega aquí el JSON (el de la IA o el generado). Puedes incluir `traducciones` (ca, val y en) en el mismo objeto; se conservarán al publicar. Con "Previsualizar" lo ves renderizado y con "Publicar" lo envías a revisión.</p>
         <textarea id="codigo" spellcheck="false" placeholder='Pega aquí el JSON de la actividad... o pulsa "Generar código" en el paso 2.'></textarea>
         <div class="meta">
@@ -279,7 +282,7 @@ Reglas:
     </div>
 
     <div class="card">
-      <h2>Vista previa</h2>
+      <h2><span class="devai-n">3</span> Prueba la actividad</h2>
       <div id="preview"><p style="color:var(--pj-gray-500);font-size:13px;">Aún no hay nada que previsualizar. Pega el código y pulsa Previsualizar.</p></div>
     </div>
   </div>
@@ -480,6 +483,7 @@ Reglas:
     function copiar(id) {
       const el = $(id); el.select();
       navigator.clipboard.writeText(el.value).then(() => {
+        const b = document.activeElement; if (b && b.tagName === 'BUTTON') { const t = b.textContent; b.textContent = '¡Copiado! Ahora pégalo en tu IA'; setTimeout(() => { b.textContent = t; }, 2500); }
         const m = $('mensaje'); if (m) { m.className = 'ok'; m.textContent = '✅ Copiado al portapapeles.'; }
       });
     }
@@ -607,7 +611,7 @@ Reglas:
       // diapositivas ordenadas y sus bloques, para detectar errores antes de publicar.
       const bloques = niveles.length
         ? niveles.slice().sort((a, b) => Number(a.orden || 0) - Number(b.orden || 0)).flatMap((n, i) => [
-            { tipo: 'texto', titulo: `Diapositiva ${i + 1}: ${n.titulo || 'Sin título'}`, contenido: n.descripcion || '' },
+            ...(String(n.descripcion || '').trim() ? [{ tipo: 'texto', titulo: n.titulo || `Unidad ${i + 1}`, contenido: n.descripcion }] : []),
             ...(Array.isArray(n.bloques) ? n.bloques : (Array.isArray(n.contenido?.bloques) ? n.contenido.bloques : []))
           ])
         : bloquesRaiz;
@@ -967,5 +971,6 @@ Reglas:
       } catch (err) { /* si el JSON no es válido, no hacemos nada */ }
     });
   </script>
+  <script src="/js/pj-appnav.js" defer></script>
 </body>
 </html>

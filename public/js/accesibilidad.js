@@ -55,6 +55,8 @@
     }
   }
   cargarGuardado();
+  // Si se cambia en otra pestaña o en la página que contiene el juego, se aplica aquí al momento
+  window.addEventListener('storage', (e) => { if (e.key !== KEY) return; cargarGuardado(); window.__juniorLocale = idioma; aplicar(); });
   window.__juniorAudio = audio;
   window.__juniorLocale = idioma;
 
@@ -100,8 +102,12 @@
   window.__juniorLeer = function (texto) { hablar(texto); };
 
   function leerPagina() {
-    const sel = document.querySelector('.kp-stage, main, #app, body');
-    const txt = (sel ? sel.innerText : document.body.innerText) || '';
+    // Lee solo el contenido (no menús ni botones) y sin emojis
+    const sel = document.querySelector('.kp-screen, .kp-stage, main, #app') || document.body;
+    const copia = sel.cloneNode(true);
+    copia.querySelectorAll('nav, header, footer, button, .pjs-skip, .kp-top, .kp-pie-nav, [aria-hidden="true"], script, style, svg').forEach((n) => n.remove());
+    copia.querySelectorAll('p, h1, h2, h3, h4, li, div, label, td').forEach((n) => n.append('. '));
+    const txt = (copia.textContent || '').replace(/[\p{Extended_Pictographic}\uFE0F]/gu, ' ').replace(/\s+/g, ' ').replace(/(\.\s*){2,}/g, '. ').trim();
     hablar(txt.slice(0, 1500));
   }
 
@@ -113,7 +119,7 @@
   btn.setAttribute('aria-controls', 'juniorAccPanel');
   btn.setAttribute('aria-expanded', 'false');
   // Icono vectorial SVG (nada de emojis) para que se vea nítido en cualquier pantalla.
-  btn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M12 2c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm8 7h-5v12c0 .55-.45 1-1 1s-1-.45-1-1v-5h-2v5c0 .55-.45 1-1 1s-1-.45-1-1V9H4c-.55 0-1-.45-1-1s.45-1 1-1h16c.55 0 1 .45 1 1s-.45 1-1 1z"/></svg>';
+  btn.innerHTML = window.PJIco ? PJIco.svg('accesibilidad') : '♿';
 
   const panel = document.createElement('div');
   panel.id = 'juniorAccPanel';
@@ -121,17 +127,38 @@
   panel.hidden = true;
   panel.innerHTML =
     '<div class="acc-head"><span class="acc-head-label"></span></div>' +
-    '<button type="button" class="acc-toggle" id="accMayus"><span class="acc-ico" aria-hidden="true">Aa</span><span class="acc-label"></span></button>' +
-    '<button type="button" class="acc-toggle" id="accAudio"><span class="acc-ico" aria-hidden="true">◖</span><span class="acc-label"></span></button>' +
-    '<button type="button" class="acc-toggle" id="accGrande"><span class="acc-ico" aria-hidden="true">A+</span><span class="acc-label"></span></button>' +
-    '<button type="button" class="acc-toggle" id="accContraste"><span class="acc-ico" aria-hidden="true">◐</span><span class="acc-label"></span></button>' +
-    '<button type="button" class="acc-toggle" id="accSonido"><span class="acc-ico" aria-hidden="true">♪</span><span class="acc-label"></span></button>' +
-    '<button type="button" class="acc-toggle" id="accLeer"><span class="acc-ico" aria-hidden="true">▣</span><span class="acc-label"></span></button>';
+    '<button type="button" class="acc-toggle" id="accMayus"><span class="acc-ico" aria-hidden="true">' + (window.PJIco ? PJIco.svg('mayusculas') : '') + '</span><span class="acc-label"></span></button>' +
+    '<button type="button" class="acc-toggle" id="accAudio"><span class="acc-ico" aria-hidden="true">' + (window.PJIco ? PJIco.svg('audio') : '') + '</span><span class="acc-label"></span></button>' +
+    '<button type="button" class="acc-toggle" id="accGrande"><span class="acc-ico" aria-hidden="true">' + (window.PJIco ? PJIco.svg('letra_grande') : '') + '</span><span class="acc-label"></span></button>' +
+    '<button type="button" class="acc-toggle" id="accContraste"><span class="acc-ico" aria-hidden="true">' + (window.PJIco ? PJIco.svg('contraste') : '') + '</span><span class="acc-label"></span></button>' +
+    '<button type="button" class="acc-toggle" id="accSonido"><span class="acc-ico" aria-hidden="true">' + (window.PJIco ? PJIco.svg('sonido') : '') + '</span><span class="acc-label"></span></button>' +
+    '<button type="button" class="acc-toggle" id="accLeer"><span class="acc-ico" aria-hidden="true">' + (window.PJIco ? PJIco.svg('leer') : '') + '</span><span class="acc-label"></span></button>';
 
   const localeBtn = document.getElementById('juniorTopbarLocaleBtn');
 
   document.body.appendChild(btn);
   document.body.appendChild(panel);
+
+  // El botón vive dentro del menú de cada página (cabecera o barra del juego) para que nunca quede tapado.
+  // Solo flota si la página no tiene menú.
+  function colocarBoton() {
+    var visible = function (n) { return n && n.getClientRects().length > 0; };
+    var host = [document.querySelector('.kp-top'), document.querySelector('.pjs-der'), document.querySelector('header.top .lang')].find(visible);
+    if (host && host.classList.contains('lang')) host = host.parentElement;
+    if (host) {
+      if (btn.parentElement !== host) host.appendChild(btn);
+      document.body.classList.add('acc-en-menu');
+    } else {
+      if (btn.parentElement !== document.body) document.body.appendChild(btn);
+      document.body.classList.remove('acc-en-menu');
+    }
+  }
+  colocarBoton();
+  var colocarPendiente = null;
+  new MutationObserver(function () { clearTimeout(colocarPendiente); colocarPendiente = setTimeout(colocarBoton, 30); })
+    .observe(document.body, { childList: true, subtree: true });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); btn.focus(); } });
+  document.addEventListener('click', function (e) { if (!panel.hidden && !panel.contains(e.target) && !btn.contains(e.target)) { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); } });
 
   function actualizarTextos() {
     const locale = String(idioma || 'es').toLowerCase().split('-')[0];
@@ -170,7 +197,12 @@
 
   function guardar() {
     guardado = true;
-    try { localStorage.setItem(KEY, JSON.stringify({ mayus, audio, grande, contraste, sonido, idioma })); } catch (e) { /* ok */ }
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ mayus, audio, grande, contraste, sonido, idioma }));
+      // La portada guarda su propia copia (pj2): se mantiene igual para que no pise la elección al recargar
+      var p = JSON.parse(localStorage.getItem('pj2') || 'null');
+      if (p && typeof p === 'object') { p.c = mayus ? 'uc' : 'lc'; p.s = sonido ? 1 : 0; localStorage.setItem('pj2', JSON.stringify(p)); }
+    } catch (e) { /* ok */ }
   }
   function abrirConfiguracionInicial() {
     const esHome = document.body.classList.contains('pj-home') || window.location.pathname === '/' || window.location.pathname.endsWith('/index.html');
@@ -202,7 +234,7 @@
     document.getElementById('accGrande').classList.toggle('on', grande);
     document.getElementById('accContraste').classList.toggle('on', contraste);
     var sIco = document.querySelector('#accSonido .acc-ico');
-    if (sIco) sIco.textContent = sonido ? '♪' : '◌';
+    if (sIco && window.PJIco) sIco.innerHTML = PJIco.svg(sonido ? 'sonido' : 'silencio');
     document.getElementById('accSonido').classList.toggle('on', sonido);
     aplicar();
   }

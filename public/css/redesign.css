@@ -37,7 +37,7 @@ body.pj-home { background: var(--pj-bg); color: var(--pj-ink); }
 /* ── Barra superior (estética code.html) ───────────────────────────
    Fondo púrpura de marca, línea ARCOÍRIS en el borde inferior, logo
    blanco y botones-píldora con efecto "chicle" (se presionan). */
-.pj-home .nav { position: relative; background: linear-gradient(135deg, var(--pj-purple) 0%, var(--pj-purple-2) 100%); box-shadow: 0 10px 28px rgba(54, 34, 121, .22); }
+.pj-home .nav { position: relative; background:var(--pj-purple); box-shadow: 0 10px 28px rgba(54, 34, 121, .22); }
 .pj-home .nav::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--pj-rainbow); pointer-events: none; }
 .pj-home .nav-inner { width: min(1160px, calc(100% - 40px)); min-height: 72px; padding: 10px 0 14px; }
 .pj-home .brand { margin-right: 22px; }
@@ -60,7 +60,7 @@ body.pj-home { background: var(--pj-bg); color: var(--pj-ink); }
 }
 
 /* Hero compacto y directo (menos "relleno", más marca) */
-.pj-home .hero { padding: 40px 20px 50px; background: radial-gradient(circle at 7% 18%, rgba(240,237,255,.95), transparent 31%), radial-gradient(circle at 94% 12%, rgba(255,241,217,.9), transparent 28%), linear-gradient(145deg, #f7f4ff, #fff 64%, #fffaf1); }
+.pj-home .hero { padding: 40px 20px 50px; background:#f7f4ff; }
 .pj-home .hero-inner { width: min(1160px, 100%); max-width: none; grid-template-columns: minmax(0, .92fr) minmax(360px, 1.08fr); gap: 48px; }
 .pj-home .hero-copy { max-width: 560px; }
 .pj-home .hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 8px 13px; color: var(--pj-purple); background: #fff; border: 1px solid #e0d9ff; box-shadow: 0 5px 14px rgba(73,44,167,.07); border-radius: 999px; font-size: 14px; }
@@ -209,7 +209,7 @@ body.pj-home { background: var(--pj-bg); color: var(--pj-ink); }
   body.pj-home { padding-bottom: 64px; }
 }
 body.mostrando-juego .pj-bottom-nav, body.mostrando-detalle .pj-bottom-nav { display: none; }
-.pj-home .footer { margin-top: 50px; background: linear-gradient(135deg, var(--pj-purple) 0%, var(--pj-purple-deep) 100%); }
+.pj-home .footer { margin-top: 50px; background:var(--pj-purple); }
 .pj-home .footer-inner { max-width: 1160px; }
 .pj-home .footer-links { color: rgba(255,255,255,.8); }
 .pj-home .footer-links a { color: #fff; }
@@ -241,7 +241,7 @@ body.pj-home.mostrando-juego .kp-stage { flex: 1 1 auto; min-height: 0; overflow
 
 /* ── Reproductor (apariencia de app) ─────────────────────────────── */
 .pj-home .game-page { display: block; }
-.pj-home .kp-top { border-radius: 22px 22px 0 0; background: linear-gradient(135deg, var(--pj-purple) 0%, var(--pj-purple-2) 100%); color: #fff; box-shadow: 0 10px 26px rgba(45,33,100,.18); border-bottom: 5px solid transparent; border-image: linear-gradient(90deg, #ff3333, #ff8a00, #ffd600, #32cd32, #007bff, #732ee4) 1; }
+.pj-home .kp-top { border-radius: 22px 22px 0 0; background:var(--pj-purple); color: #fff; box-shadow: 0 10px 26px rgba(45,33,100,.18); border-bottom: 5px solid transparent; border-image: linear-gradient(90deg,#ff3333 0% 16%,#ff8a00 16% 33%,#ffd600 33% 50%,#32cd32 50% 66%,#007bff 66% 83%,#732ee4 83% 100%) 1; }
 .pj-home .kp-nav-btn { border-radius: 999px; font-weight: 800; }
 .pj-home .kp-salir { background: rgba(255,255,255,.16); color: #fff; border: 0; }
 .pj-home .kp-salir:hover { background: rgba(255,255,255,.26); }

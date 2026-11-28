@@ -27,7 +27,9 @@ function escapeHtml(str) {
 function obtenerPreferenciaPdf() {
   try {
     const raw = JSON.parse(localStorage.getItem('pj-pdf-config') || '{}');
-    const mayusculas = !!(raw && raw.mayusculas);
+    // La preferencia general del sitio manda como valor inicial de la ficha
+    const general = JSON.parse(localStorage.getItem('junior_acc_web') || '{}') || {};
+    const mayusculas = typeof general.mayus === 'boolean' ? general.mayus : !!(raw && raw.mayusculas);
     const modo = raw && raw.modo === 'marcar' ? 'marcar' : 'escribir';
     return { mayusculas, modo };
   } catch (e) {
@@ -162,7 +164,7 @@ function coverHTML(a, badgeProg = '') {
   const icono = iconoMaterial(a);
   return `
     <div class="card-cover" ${estilo}>
-      ${!portada && icono ? `<span class="cover-emoji material-symbols-rounded" style="color:${colorMaterial(a.categoria)}">${icono}</span>` : ''}
+      
       ${badge}
       ${badgeProg}
       ${lock}
@@ -209,100 +211,66 @@ function roundRectPath(ctx, x, y, w, h, r) {
   ctx.arcTo(x, y, x + w, y, r);
   ctx.closePath();
 }
-function generarCaratula(a) {
-  return new Promise((resolve) => {
-    try {
-      const W = 640, H = 360; // 16:9
-      const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
-      const ctx = cv.getContext('2d');
-      const [c1, c2] = coloresCaratula(categoriaColor(a.cat));
-
-      // Fondo: degradado diagonal
-      const g = ctx.createLinearGradient(0, 0, W, H);
-      g.addColorStop(0, c1); g.addColorStop(1, c2);
-      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-
-      // Patrón de formas oficiales dispersas
-      ctx.globalAlpha = 0.13;
-      for (let i = 0; i < 9; i++) {
-        const x = 24 + ((i * 73) % (W - 70));
-        const y = 18 + ((i * 97) % (H - 40));
-        dibujarForma(ctx, x, y, 24 + (i % 4) * 12);
-      }
-      ctx.globalAlpha = 0.10;
-      dibujarForma(ctx, W - 130, H - 130, 210);
-      ctx.globalAlpha = 1;
-
-      // Puntos decorativos
-      ctx.fillStyle = 'rgba(255,255,255,0.5)';
-      for (let i = 0; i < 26; i++) {
-        ctx.beginPath();
-        ctx.arc(14 + ((i * 53) % (W - 28)), 12 + ((i * 71) % (H - 24)), 1.8, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      // Medallón redondeado (el icono Material se superpone por HTML encima)
-      const mx = W / 2, my = 128, r = 74;
-      ctx.save();
-      ctx.shadowColor = 'rgba(0,0,0,0.28)'; ctx.shadowBlur = 26; ctx.shadowOffsetY = 8;
-      ctx.fillStyle = 'rgba(255,255,255,0.95)';
-      roundRectPath(ctx, mx - r, my - r, r * 2, r * 2, 30);
-      ctx.fill();
-      ctx.restore();
-      ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = 3;
-      roundRectPath(ctx, mx - r + 7, my - r + 7, r * 2 - 14, r * 2 - 14, 24);
-      ctx.stroke();
-
-      // Degradado inferior para contraste (blanco en code para leer título negro)
-      const esCode = a.tipo === 'code_blocks'
-        || (a.cat || '').toLowerCase().includes('code')
-        || (a.cat || '').toLowerCase().includes('progra');
-      const fade = ctx.createLinearGradient(0, H - 130, 0, H);
-      fade.addColorStop(0, 'rgba(0,0,0,0)');
-      fade.addColorStop(1, esCode ? 'rgba(255,255,255,0.88)' : 'rgba(0,0,0,0.38)');
-      ctx.fillStyle = fade; ctx.fillRect(0, H - 130, W, 130);
-
-      // Título compacto con sombra (negro en la categoría code)
-      ctx.save();
-      ctx.shadowColor = esCode ? 'rgba(255,255,255,0.35)' : 'rgba(0,0,0,0.4)'; ctx.shadowBlur = 12; ctx.shadowOffsetY = 3;
-      ctx.fillStyle = esCode ? '#111111' : '#ffffff';
-      ctx.font = '800 28px "Plus Jakarta Sans","Arial",sans-serif';
-      const titulo = String(a.tit || 'Actividad').trim().toUpperCase();
-      const lineas = [];
-      let linea = '';
-      titulo.split(/\s+/).forEach((palabra) => {
-        const prueba = linea ? `${linea} ${palabra}` : palabra;
-        if (linea && ctx.measureText(prueba).width > W - 56) {
-          lineas.push(linea);
-          linea = palabra;
-        } else {
-          linea = prueba;
-        }
-      });
-      if (linea) lineas.push(linea);
-      if (lineas.length > 2) {
-        lineas.length = 2;
-        let ultima = lineas[1];
-        while (ultima.length > 1 && ctx.measureText(`${ultima}…`).width > W - 56) ultima = ultima.slice(0, -1);
-        lineas[1] = `${ultima}…`;
-      }
-      ctx.font = `800 ${lineas.length > 1 ? 25 : 28}px "Plus Jakarta Sans","Arial",sans-serif`;
-      lineas.forEach((texto, i) => ctx.fillText(texto, W / 2, lineas.length > 1 ? 231 + i * 28 : 246, W - 56));
-      ctx.restore();
-
-      // Pill de categoría
-      const catLabel = (a.cat || 'GENERAL').toUpperCase();
-      ctx.font = '800 17px "Plus Jakarta Sans","Arial",sans-serif';
-      const catW = ctx.measureText(catLabel).width + 34;
-      ctx.fillStyle = 'rgba(20,20,40,0.6)';
-      roundRectPath(ctx, (W - catW) / 2, 288, catW, 32, 16);
-      ctx.fill();
-      ctx.fillStyle = '#ffffff';
-      ctx.fillText(catLabel, W / 2, 304, W - 52);
-
-      resolve(cv.toDataURL('image/png'));
-    } catch (e) { resolve(''); }
-  });
+// Carátula por defecto con la imagen de marca: color plano por asignatura, formas planas,
+// icono vectorial en una ficha blanca y título con la tipografía de Placeta Junior.
+const CARATULA_TEMAS = [
+  [/code|progra|inform|computacional|botxifra|stem|robot/i, '#5B14C8', '#FFD21F', 'M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5M13.5 5l-3 14'],
+  [/mate|calc|n[uú]mer|geom/i, '#2E7BEF', '#FFD21F', 'M5 4h14v16H5zM8 8h8M8 12h2M12 12h2M16 12h0M8 16h2M12 16h2'],
+  [/leng|lect|idiom|castell|valenc|catal|euskar|literat|escrit/i, '#E8590C', '#FFE08A', 'M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4zM20 5h-4a3 3 0 0 0-3 3'],
+  [/ingl|english/i, '#D6336C', '#FFD21F', 'M4 5h16v11H9l-5 4zM8 9h8M8 12h5'],
+  [/cien|natur|bio|medio|animal|f[ií]sic|qu[ií]m/i, '#2B9348', '#FFE08A', 'M9 3h6M10 3v6L5 19a1 1 0 0 0 1 2h12a1 1 0 0 0 1-2l-5-10V3M7.5 14h9'],
+  [/geo|hist|social|mundo|mapa/i, '#E03131', '#FFE08A', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18'],
+  [/arte|pl[aá]st|dib|m[uú]sic/i, '#F08C00', '#FFFFFF', 'M12 3a9 9 0 0 0 0 18c1.5 0 2-1 2-2s-1-2 0-3 4 0 5-2a9 9 0 0 0-7-11zM8 10h0M12 7h0M16 10h0']
+];
+function temaCaratula(cat, tipo) {
+  const txt = `${cat || ''} ${tipo === 'code_blocks' ? 'code' : ''}`;
+  const t = CARATULA_TEMAS.find(([re]) => re.test(txt));
+  return t ? t.slice(1) : ['#5B14C8', '#FFD21F', 'M12 3l2.7 5.6 6.1.8-4.5 4.2 1.2 6-5.5-3-5.5 3 1.2-6-4.5-4.2 6.1-.8z'];
+}
+async function generarCaratula(a) {
+  try {
+    if (document.fonts && document.fonts.load) await Promise.race([document.fonts.load('400 40px "Fredoka One"'), new Promise((r) => setTimeout(r, 900))]);
+    const W = 640, H = 360;
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const ctx = cv.getContext('2d');
+    const [fondo, acento, icono] = temaCaratula(a.cat, a.tipo);
+    ctx.fillStyle = fondo; ctx.fillRect(0, 0, W, H);
+    // Formas planas de marca (sin degradados ni sombras)
+    ctx.fillStyle = acento; ctx.beginPath(); ctx.arc(W - 40, 30, 92, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.14)'; ctx.beginPath(); ctx.arc(40, H + 10, 130, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(W - 130, H - 60, 26, 0, Math.PI * 2); ctx.fill();
+    // Franja de colores de la marca
+    ['#FF4B4B', '#FF8A00', '#FFD21F', '#2FCB3B', '#2E8BFF'].forEach((c, i) => { ctx.fillStyle = c; ctx.fillRect(i * W / 5, H - 12, W / 5 + 1, 12); });
+    // Ficha blanca con el icono de la asignatura
+    const fx = 44, fy = 52, fs = 132;
+    ctx.fillStyle = 'rgba(0,0,0,.18)'; roundRectPath(ctx, fx, fy + 8, fs, fs, 30); ctx.fill();
+    ctx.fillStyle = '#FFFFFF'; roundRectPath(ctx, fx, fy, fs, fs, 30); ctx.fill();
+    ctx.save(); ctx.translate(fx + 22, fy + 22); ctx.scale(88 / 24, 88 / 24);
+    ctx.strokeStyle = fondo; ctx.lineWidth = 2.2; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.stroke(new Path2D(icono)); ctx.restore();
+    // Título (hasta 3 líneas) en Fredoka One
+    const titulo = String(a.tit || 'Actividad').trim();
+    const maxW = W - fx - fs - 40 - 30, x = fx + fs + 30;
+    let tam = 44, lineas = [];
+    for (; tam >= 26; tam -= 2) {
+      ctx.font = `400 ${tam}px "Fredoka One","Fredoka","Outfit",sans-serif`;
+      lineas = []; let l = '';
+      titulo.split(/\s+/).forEach((p) => { const pr = l ? `${l} ${p}` : p; if (l && ctx.measureText(pr).width > maxW) { lineas.push(l); l = p; } else l = pr; });
+      if (l) lineas.push(l);
+      if (lineas.length <= 3) break;
+    }
+    if (lineas.length > 3) { lineas.length = 3; lineas[2] = lineas[2].replace(/\s*\S*$/, '') + '…'; }
+    ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    const alto = tam * 1.1, y0 = fy + fs / 2 - (lineas.length * alto) / 2 + tam * .82;
+    lineas.forEach((t, i) => ctx.fillText(t, x, y0 + i * alto, maxW));
+    // Etiqueta de asignatura
+    const cat = String(a.cat || 'General').toUpperCase();
+    ctx.font = '700 18px "Outfit","Plus Jakarta Sans",sans-serif';
+    const cw = Math.min(W - 88, ctx.measureText(cat).width + 36);
+    ctx.fillStyle = '#FFFFFF'; roundRectPath(ctx, fx, 238, cw, 40, 20); ctx.fill();
+    ctx.fillStyle = fondo; ctx.textBaseline = 'middle'; ctx.fillText(cat, fx + 18, 259, cw - 36);
+    return cv.toDataURL('image/png');
+  } catch (e) { return ''; }
 }
 function generarCaratulasEn(cont) {
   if (!cont) return;
@@ -505,8 +473,9 @@ function verInfo(id) {
       ${unidades.length && !bloqueada ? `<button class="detail-play detail-units-cta" type="button" onclick="document.getElementById('detalle-unidades-tab')?.click()"><span class="material-symbols-rounded">view_timeline</span> ${pjTextoUnidades('chooser')}</button>` : (!bloqueada ? `<button class="detail-play" type="button" onclick="abrirActividad('${a.id}', false)"><span class="material-symbols-rounded">play_arrow</span> Jugar ahora</button>` : '<span class="chip red detail-locked"><span class="material-symbols-rounded">lock</span> Actividad premium</span>')}
     </div>
     </div>
+
     <div class="detail-body">
-      <nav class="detail-tabs" role="tablist" aria-label="Secciones de la actividad">
+      <nav class="detail-tabs${unidades.length ? '' : ' is-solo'}" role="tablist" aria-label="Secciones de la actividad">
         <button class="${unidades.length ? '' : 'is-active'}" type="button" role="tab" aria-selected="${unidades.length ? 'false' : 'true'}" onclick="cambiarPestanaDetalle(this, 'info')">Información</button>
         ${unidades.length ? `<button id="detalle-unidades-tab" class="is-active" type="button" role="tab" aria-selected="true" onclick="cambiarPestanaDetalle(this, 'slides')">${pjTextoUnidades('tab')} <span>${unidades.length}</span></button>` : ''}
       </nav>
@@ -514,12 +483,11 @@ function verInfo(id) {
       <div class="detail-stats">
         <div class="dstat"><span class="material-symbols-rounded">child_care</span><span class="dstat-lbl">Edad</span><span class="dstat-val">${escapeHtml(a.edad_recomendada || '6-12')}</span></div>
         <div class="dstat"><span class="material-symbols-rounded">trending_up</span><span class="dstat-lbl">Dificultad</span><span class="dstat-val">${escapeHtml(a.dificultad || 'media')}</span></div>
-        <div class="dstat"><span class="material-symbols-rounded">quiz</span><span class="dstat-lbl">Preguntas</span><span class="dstat-val">${nPreg}</span></div>
-        <div class="dstat"><span class="material-symbols-rounded">flag</span><span class="dstat-lbl">Niveles</span><span class="dstat-val">${nBloques}</span></div>
+        ${nPreg ? `<div class="dstat"><span class="material-symbols-rounded">quiz</span><span class="dstat-lbl">Preguntas</span><span class="dstat-val">${nPreg}</span></div>` : ''}
+        <div class="dstat"><span class="material-symbols-rounded">flag</span><span class="dstat-lbl">${unidades.length ? 'Unidades' : 'Retos'}</span><span class="dstat-val">${unidades.length || nBloques}</span></div>
       </div>
-      <div class="detail-card" id="detalle-info">
-        <h2>¿De qué trata esta actividad?</h2>
-        <p>${escapeHtml(a.descripcion || '')}</p>
+      <div class="detail-card${a.descripcion || a.recompensa ? '' : ' is-empty'}" id="detalle-info">
+        ${a.descripcion ? `<h2>¿De qué trata esta actividad?</h2><p>${escapeHtml(a.descripcion)}</p>` : ''}
         ${a.recompensa ? `<div class="detail-reward"><span class="material-symbols-rounded">military_tech</span><div><span class="reward-lbl">Recompensa</span><span class="reward-val">+${a.recompensa} Pz</span></div></div>` : ''}
       </div>
       </div>
@@ -528,9 +496,12 @@ function verInfo(id) {
         ${unidades.length ? `<span class="detail-select-hint">${pjTextoUnidades('hint')}</span>` : (bloqueada
           ? '<span class="chip red">🔒 De pago (no subvencionada)</span>'
           : '')}
-        <button class="btn btn-outline btn-lg" onclick="mostrarSelectorPdf('${a.id}')"><span class="material-symbols-rounded">download</span> ${unidades.length > 1 ? 'Descargar todas las unidades (PDF)' : 'Descargar ficha (PDF)'}</button>
       </div>
-    </div>`;
+    </div>
+    <details class="detail-profes"><summary><span class="material-symbols-rounded" aria-hidden="true">co_present</span> Para el profesorado</summary>
+      <div class="detail-profes-cuerpo"><p>Ficha en papel para hacerla con lápiz en clase. ${unidades.length > 1 ? 'Incluye todas las unidades.' : 'Lista para imprimir o guardar en PDF.'}</p>
+      <button class="btn btn-primary" type="button" onclick="mostrarSelectorPdf('${a.id}')">🖨️ ${unidades.length > 1 ? 'Descargar todas las unidades (PDF)' : 'Descargar ficha (PDF)'}</button></div></details>
+  `;
   document.body.classList.add('mostrando-detalle');
   document.title = `${a.titulo} | Placeta Junior`;
   try { if (!location.search.includes('id=')) history.pushState(null, '', '/?id=' + encodeURIComponent(a.id)); } catch (e) { /* sin historial */ }
@@ -578,7 +549,9 @@ function generarPdfCode(a) {
     girar_180:  { nombre: 'GIRAR 180°', ico: '↩️', desc: 'Da media vuelta' },
     saltar:     { nombre: 'SALTAR',     ico: '⤴️', desc: 'Salta 2 casillas' },
     repetir:    { nombre: 'REPETIR',    ico: '🔁', desc: 'Repite los pasos N veces' },
-    si:         { nombre: 'SI',         ico: '❓', desc: 'Si se cumple la condición…' }
+    si:         { nombre: 'SI',         ico: '❓', desc: 'Si se cumple la condición…' },
+    repetir_hasta: { nombre: 'REPETIR HASTA LA META', ico: '🔁⭐', desc: 'Repite hasta llegar a la estrella' },
+    sonido:     { nombre: 'SONIDO',     ico: '🔊', desc: 'Hace un sonido' }
   };
 
   // Dibuja la cuadrícula del ejercicio como tabla HTML para imprimir
@@ -599,7 +572,7 @@ function generarPdfCode(a) {
         if (obst.has(c + ',' + r)) txt = '🚧';
         else if (mon.has(c + ',' + r)) txt = '🪙';
         if (obj.posicion && obj.posicion.x === c && obj.posicion.y === r) txt = '⭐';
-        if (ini.x === c && ini.y === r) txt = '👧';
+        if (ini.x === c && ini.y === r) txt = window.PJCandela ? PJCandela.retrato('ws-candela') : '👧';
         html += '<td style="width:' + cellMm + 'mm;height:' + cellMm + 'mm;text-align:center;vertical-align:middle;border:1px solid #8a91a0;font-size:' + fs + 'px;">' + txt + '</td>';
       }
       html += '</tr>';
@@ -638,6 +611,27 @@ function generarPdfCode(a) {
 }
 
 // ── Fichas imprimibles de Primaria (motores en js/actividades/) ──
+// Cualquier otro tipo: sus preguntas, palabras o elementos salen como apartados para responder a lápiz
+function fichaGenericaPdf(b, textoPdf) {
+  const datos = Object.assign({}, b, b.datos || {});
+  const frase = (x) => {
+    if (typeof x === 'string' || typeof x === 'number') return String(x);
+    if (!x || typeof x !== 'object') return '';
+    return String(x.pregunta || x.enunciado || x.afirmacion || x.texto || x.frase || x.palabra || x.nombre || x.pista || x.izq || x.definicion || '');
+  };
+  const listas = ['preguntas', 'ejercicios', 'problemas', 'afirmaciones', 'frases', 'palabras', 'items', 'elementos', 'pares', 'objetivos', 'categorias'];
+  let n = 0, html = '';
+  listas.forEach((clave) => {
+    if (!Array.isArray(datos[clave])) return;
+    datos[clave].slice(0, 40).forEach((x) => {
+      const t = frase(x); if (!t) return;
+      const opciones = x && Array.isArray(x.opciones) ? '<div class="ws-opts">' + x.opciones.map((o) => '<span class="ws-opt">○ ' + esc(textoPdf(frase(o))) + '</span>').join('') + '</div>' : '';
+      html += '<div class="ws-line"><span class="ws-n">' + (++n) + '.</span> ' + esc(textoPdf(t)) + ' <span class="ws-hueco"></span>' + opciones + '</div>';
+    });
+  });
+  return html;
+}
+
 const PRIM_PDF_TIPOS = new Set(['reloj', 'recta_numerica', 'grafico', 'balanza', 'ahorcado', 'anagrama', 'patrones', 'simetria', 'silabas', 'vf_rapido', 'ruleta_preguntas', 'geometria', 'dinero', 'vertical', 'abaco', 'calculo_mental', 'horas', 'dados', 'tesoro', 'simetria_dibujo', 'patron_visual', 'batalla', 'tangram']);
 function fichaPrimariaPdf(b, h) {
   const wsImg = h.wsImg, textoPdf = h.textoPdf, d = Object.assign({}, b, b.datos || {}), A = (v) => Array.isArray(v) ? v : [], T = (t) => esc(textoPdf(t));
@@ -1003,8 +997,9 @@ async function descargarPdf(id, pref = null) {
       cuerpo += fichaPrimariaPdf(b, { wsImg, textoPdf });
     } else if (b.tipo) {
       const titulo = b.titulo || b.nombre || String(b.tipo).replace(/_/g, ' ');
+      const apartados = fichaGenericaPdf(b, textoPdf);
       const instrucciones = b.instrucciones || b.descripcion || b.texto || '';
-      cuerpo += '<div class="ws-sec"><h4>' + esc(textoPdf(titulo)) + '</h4>' + (instrucciones ? '<div class="ws-richtext">' + formatearTextoJugador(instrucciones) + '</div>' : '') + '<p class="ws-hint">' + esc(textoPdf('Actividad para realizar en papel: sigue las instrucciones y completa el espacio.')) + '</p>' + cajaEscrituraPdf(opciones, 'respuesta') + '</div>';
+      cuerpo += '<div class="ws-sec"><h4>' + esc(textoPdf(titulo)) + '</h4>' + (instrucciones ? '<div class="ws-richtext">' + formatearTextoJugador(instrucciones) + '</div>' : '') + '<p class="ws-hint">' + esc(textoPdf('Actividad para realizar en papel: sigue las instrucciones y completa el espacio.')) + '</p>' + apartados + cajaEscrituraPdf(opciones, 'respuesta') + '</div>';
     }
   };
   if (unidadesPdf.length) {
@@ -1223,7 +1218,8 @@ async function cargarTodo() {
       if (dipSesion) url += '&dip=' + encodeURIComponent(dipSesion);
     } catch (e) { /* sin almacenamiento */ }
     const data = await apiGet(url);
-    TODAS = data.actividades || [];
+    // Los identificadores acaban en atributos de la página: solo se admiten caracteres inofensivos
+    TODAS = (data.actividades || []).filter((a) => a && /^[A-Za-z0-9_.:-]{1,100}$/.test(String(a.id)));
   } catch (e) {
     banner.textContent = 'No se pudieron cargar las actividades. Inténtalo de nuevo en unos instantes.';
     banner.classList.remove('hidden');
@@ -1293,7 +1289,8 @@ function pjAplicarTraduccionActividad(actividad) {
   if (!idioma || idioma === 'es') return actividad;
   const clave = Object.keys(traducciones).find((key) => pjNormalizarIdioma(key) === idioma);
   const traduccion = clave ? traducciones[clave] : null;
-  if (!traduccion || typeof traduccion !== 'object') return actividad;
+  // Sin traducción revisada: se traducirá en pantalla de forma automática y con aviso
+  if (!traduccion || typeof traduccion !== 'object') return { ...actividad, _autoTrad: idioma === 'val' ? 'ca' : idioma };
   const resultado = { ...actividad };
   ['titulo', 'descripcion', 'categoria', 'portadaUrl', 'miniaturaUrl'].forEach((campo) => {
     if (typeof traduccion[campo] === 'string' && traduccion[campo].trim()) resultado[campo] = traduccion[campo];

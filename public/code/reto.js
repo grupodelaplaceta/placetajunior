@@ -5,7 +5,8 @@
  * Solo los retos publicados por un centro envían el resultado al docente (con código de clase si lo pide). */
 (function () {
   'use strict';
-  var W = window.PJWeb, BASE = window.PJRetosBase;
+  var W = window.PJWeb, BASE = window.PJRetosBase, IC = window.PJIconos, FX = window.PJEfectos, CON = window.PJConceptos;
+  var L = window.PJIdioma || { t: function (s) { return s; }, traducir: function () {} }, apartado = null;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var el = function (tag, attrs, kids) {
     var n = document.createElement(tag);
@@ -28,11 +29,13 @@
   };
   var CAT_ETIQ = { kids: 'KIDS · Primaria', pro: 'PRO · ESO' };
   var CAT_NOMBRE = { evento: 'Eventos', texto: 'Texto', media: 'Imágenes y enlaces', estructura: 'Estructura', estilo: 'Estilo', accion: 'Acciones', datos: 'Variables y datos', control: 'Control' };
+  var CAT_ICONO = { evento: 'inicio', texto: 'titulo', media: 'imagen', estructura: 'caja', estilo: 'tema', accion: 'boton', datos: 'variable', control: 'repetir' };
   var CAT_ORDEN = ['evento', 'texto', 'media', 'estructura', 'estilo', 'accion', 'datos', 'control'];
 
   var reto = null, taller = false, prog = { bloques: [] }, destino = null, intento = '', historial = [], ev = null, acceso = '';
   var temporizador = null, vistaLista = false, vistaPendiente = null, ultimaSalida = '', celebrado = false;
   var proyectos = [], proyectoId = null;
+  var rehechos = [], abiertos = {}, cumplidosAntes = null, recorrido = null;
 
   /* ── Almacenamiento local (sin cuentas) ── */
   function almacen(t) { try { return t === 's' ? window.sessionStorage : window.localStorage; } catch (e) { return null; } }
@@ -40,6 +43,7 @@
   function guardar(t, k, v) { var a = almacen(t); try { if (a) { if (v == null) a.removeItem(k); else a.setItem(k, v); return true; } } catch (e) { return false; } return false; }
   function leerJSON(k, def) { try { var v = JSON.parse(leer('l', k) || 'null'); return v == null ? def : v; } catch (e) { return def; } }
   function toast(msg) {
+    if (/no cabe|va dentro|necesita|máximo|No puedes/.test(msg) && FX) FX.sonar('error');
     var t = $('#rt-toast'); t.textContent = msg; t.hidden = false;
     clearTimeout(toast._t); toast._t = setTimeout(function () { t.hidden = true; }, 3200);
   }
@@ -105,7 +109,14 @@
     return !!(h && h.indexOf(tipo) >= 0);
   }
   function contar(l) { return l.reduce(function (n, b) { return n + 1 + contar(b.hijos || []); }, 0); }
-  function snapshot() { historial.push(JSON.stringify(prog)); if (historial.length > 40) historial.shift(); var d = $('#rt-deshacer'); if (d) d.disabled = false; }
+  function snapshot() { historial.push(JSON.stringify(prog)); if (historial.length > 40) historial.shift(); rehechos = []; botonesHistorial(); }
+  function botonesHistorial() { var d = $('#rt-deshacer'), r = $('#rt-rehacer'); if (d) d.disabled = !historial.length; if (r) r.disabled = !rehechos.length; }
+  function viajar(desde, hacia) {
+    var s = desde.pop(); if (!s) return;
+    hacia.push(JSON.stringify(prog)); prog = JSON.parse(s);
+    if (destino && !buscarNodo(destino)) destino = null;
+    botonesHistorial(); FX.sonar('mover'); cambiado(true);
+  }
 
   function añadir(tipo, padreId, indice) {
     if (contar(prog.bloques) >= W.MAX_BLOQUES) return toast('Has llegado al máximo de bloques.');
@@ -122,7 +133,16 @@
     var nuevo = W.bloqueNuevo(tipo), lista = padre ? padre.hijos : prog.bloques;
     lista.splice(indice == null ? lista.length : indice, 0, nuevo);
     if (d.hijos) destino = nuevo.id;
+    abiertos = {}; abiertos[nuevo.id] = true; // solo queda abierto el último: el programa se lee de un vistazo
     cambiado(true);
+    aterrizar(nuevo.id);
+  }
+  function tarjetaDe(id) { return document.querySelector('#rt-programa .bl[data-id="' + id + '"]'); }
+  function aterrizar(id) {
+    var c = tarjetaDe(id); if (!c) return;
+    c.classList.add('nuevo'); FX.sonar('poner'); FX.chispas(c.querySelector('.bl-ico'), { cantidad: 12, fuerza: 4, dura: 600 });
+    var r = c.getBoundingClientRect();
+    if (r.height && (r.top > window.innerHeight - 60 || r.bottom < 90)) c.scrollIntoView({ block: 'nearest', behavior: FX.quieto() ? 'auto' : 'smooth' });
   }
   function mover(id, padreId, indice) {
     var o = buscarNodo(id); if (!o) return;
@@ -135,8 +155,14 @@
     if (o.lista === lista && indice > o.idx) indice -= 1;
     lista.splice(indice == null ? lista.length : indice, 0, o.nodo);
     cambiado(true);
+    aterrizar(id);
   }
-  function quitar(id) { var o = buscarNodo(id); if (!o) return; snapshot(); o.lista.splice(o.idx, 1); if (destino === id || contiene(o.nodo, destino)) destino = null; cambiado(true); }
+  function quitar(id) {
+    var o = buscarNodo(id); if (!o) return;
+    FX.chispas(tarjetaDe(id) && tarjetaDe(id).querySelector('.bl-ico'), { cantidad: 16, fuerza: 5, dura: 600 }); FX.sonar('quitar');
+    snapshot(); o.lista.splice(o.idx, 1); if (destino === id || contiene(o.nodo, destino)) destino = null; cambiado(true);
+    toast('Bloque quitado. Pulsa «Deshacer» si te has equivocado.');
+  }
   function subir(id, d) { var o = buscarNodo(id); if (!o) return; var j = o.idx + d; if (j < 0 || j >= o.lista.length) return; snapshot(); var t = o.lista[o.idx]; o.lista[o.idx] = o.lista[j]; o.lista[j] = t; cambiado(true); }
   function duplicar(id) {
     var o = buscarNodo(id); if (!o) return;
@@ -152,16 +178,107 @@
     var p = $('#rt-paleta'); p.textContent = '';
     var permitidos = !taller && reto.bloques_permitidos && reto.bloques_permitidos.length ? reto.bloques_permitidos : null;
     var cat = W.catalogo(etapaActual(), permitidos);
-    CAT_ORDEN.forEach(function (c) {
+    var hay = CAT_ORDEN.filter(function (c) { return cat.some(function (t) { return W.BLOQUES[t].cat === c; }); });
+    if (hay.indexOf(apartado) < 0) apartado = hay[0];
+    p.appendChild(el('div', { class: 'rt-apartados', role: 'group', 'aria-label': L.t('Bloques') }, hay.map(function (c) {
+      return el('button', { type: 'button', class: 'rt-apartado cat-' + c, 'data-cat': c, 'aria-pressed': String(c === apartado), onclick: function () { apartado = c; FX.sonar('tab'); pintarPaleta(); $('#rt-paleta [data-cat="' + c + '"]').focus(); } },
+        [IC.nodo(CAT_ICONO[c]), el('span', { text: L.t(CAT_NOMBRE[c]) })]);
+    })));
+    hay.forEach(function (c) {
+      if (c !== apartado) return;
       var tipos = cat.filter(function (t) { return W.BLOQUES[t].cat === c; });
-      if (!tipos.length) return;
-      p.appendChild(el('div', { class: 'rt-grupo' }, [el('h3', { text: CAT_NOMBRE[c] }), el('div', { class: 'rt-paleta' }, tipos.map(function (t) {
+      p.appendChild(el('div', { class: 'rt-grupo' }, [ el('div', { class: 'rt-paleta' }, tipos.map(function (t) {
         var d = W.BLOQUES[t];
-        return el('button', { type: 'button', class: 'rt-pieza cat-' + d.cat, draggable: 'true', title: d.ayuda, text: d.etiqueta, onclick: function () { añadir(t); },
-          ondragstart: function (e) { e.dataTransfer.setData('text/pj-nuevo', t); e.dataTransfer.effectAllowed = 'copy'; } });
+        var pieza = el('button', { type: 'button', class: 'rt-pieza cat-' + d.cat, title: d.ayuda, 'data-tipo': t, 'aria-describedby': 'rt-ficha',
+          onclick: function () { if (arrastre.reciente()) return; mostrarFicha(t); añadir(t); },
+          onfocus: function () { mostrarFicha(t); }, onpointerenter: function () { mostrarFicha(t); } },
+          [el('span', { class: 'rt-pieza-ico' }, [IC.nodo(t)]), el('span', { class: 'rt-pieza-txt', text: d.etiqueta })]);
+        arrastre.activar(pieza, { nuevo: t });
+        return pieza;
       }))]));
     });
   }
+  /* Ficha del bloque: qué hace y qué idea de programación practica */
+  function mostrarFicha(t) {
+    var f = $('#rt-ficha'), d = W.BLOQUES[t], c = CON.CONCEPTOS[CON.de(t)];
+    f.textContent = ''; f.className = 'rt-ficha cat-' + d.cat;
+    f.appendChild(el('span', { class: 'rt-pieza-ico' }, [IC.nodo(t)]));
+    f.appendChild(el('div', {}, [el('b', { text: d.etiqueta }), el('span', { text: d.ayuda }), el('small', { text: 'Idea: ' + c.nombre + '. ' + c.idea })]));
+  }
+
+  /* ── Arrastrar con ratón o dedo (en táctil: mantén pulsado un momento) ── */
+  var arrastre = (function () {
+    var a = null, fin = 0;
+    function limpiar() {
+      if (!a) return;
+      clearTimeout(a.espera);
+      if (a.fantasma) { a.fantasma.remove(); a.origen.classList.remove('arrastrando'); fin = Date.now(); }
+      if (a.marca) a.marca.remove();
+      document.querySelectorAll('.sobre').forEach(function (z) { z.classList.remove('sobre'); });
+      document.documentElement.classList.remove('rt-arrastrando');
+      a = null;
+    }
+    function empezar() {
+      if (!a || a.fantasma) return;
+      var tipo = a.dato.nuevo || (buscarNodo(a.dato.mover) || { nodo: {} }).nodo.tipo; if (!tipo) return limpiar();
+      a.tipo = tipo;
+      a.fantasma = el('div', { class: 'rt-fantasma cat-' + W.BLOQUES[tipo].cat, 'aria-hidden': 'true' }, [IC.nodo(tipo), el('span', { text: W.BLOQUES[tipo].etiqueta })]);
+      a.marca = el('div', { class: 'rt-marca', 'aria-hidden': 'true' });
+      document.body.appendChild(a.fantasma); a.origen.classList.add('arrastrando'); document.documentElement.classList.add('rt-arrastrando');
+      colocar(a.x, a.y);
+    }
+    function colocar(x, y) {
+      a.fantasma.style.transform = 'translate(' + (x + 10) + 'px,' + (y - 22) + 'px) rotate(-3deg)';
+      document.querySelectorAll('.sobre').forEach(function (z) { z.classList.remove('sobre'); });
+      a.zona = null; a.marca.remove();
+      var bajo = document.elementFromPoint(x, y), z = bajo && bajo.closest('#rt-programa .bl-hijos, #rt-programa');
+      while (z) {
+        var padre = z.getAttribute('data-drop');
+        var nodoPadre = padre ? buscarNodo(padre).nodo : null;
+        var dentro = a.dato.mover && nodoPadre && (nodoPadre.id === a.dato.mover || contiene(buscarNodo(a.dato.mover).nodo, nodoPadre.id));
+        if (!dentro && puedeContener(nodoPadre, a.tipo)) break;
+        z = z.id === 'rt-programa' ? null : z.parentElement.closest('.bl-hijos, #rt-programa');
+      }
+      if (!z) return;
+      a.zona = z; a.indice = indiceEn(z, y); z.classList.add('sobre');
+      var hijos = Array.prototype.filter.call(z.children, function (c) { return c.classList.contains('bl'); });
+      z.insertBefore(a.marca, hijos[a.indice] || null);
+    }
+    window.addEventListener('pointermove', function (e) {
+      if (!a || e.pointerId !== a.id) return;
+      a.x = e.clientX; a.y = e.clientY;
+      if (!a.fantasma) {
+        var d = Math.hypot(e.clientX - a.x0, e.clientY - a.y0);
+        if (a.tactil) { if (d > 10) limpiar(); return; }
+        if (d < 6) return;
+        empezar(); return;
+      }
+      colocar(e.clientX, e.clientY);
+      if (e.clientY < 70) window.scrollBy(0, -14); else if (e.clientY > window.innerHeight - 70) window.scrollBy(0, 14);
+    });
+    window.addEventListener('pointerup', function (e) {
+      if (!a || e.pointerId !== a.id) return;
+      var hecho = a.fantasma && a.zona ? { dato: a.dato, padre: a.zona.getAttribute('data-drop') || null, indice: a.indice } : null;
+      limpiar();
+      if (!hecho) return;
+      if (hecho.dato.nuevo) añadir(hecho.dato.nuevo, hecho.padre, hecho.indice); else mover(hecho.dato.mover, hecho.padre, hecho.indice);
+    });
+    window.addEventListener('pointercancel', limpiar);
+    window.addEventListener('keydown', function (e) { if (e.key === 'Escape') limpiar(); });
+    document.addEventListener('touchmove', function (e) { if (a && a.fantasma) e.preventDefault(); }, { passive: false });
+    return {
+      reciente: function () { return Date.now() - fin < 350; },
+      activar: function (nodo, dato) {
+        nodo.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+        nodo.addEventListener('pointerdown', function (e) {
+          if (e.button > 0 || (e.target !== nodo && e.target.closest('button, input, select, textarea') && e.target.closest('button, input, select, textarea') !== nodo)) return;
+          limpiar();
+          a = { id: e.pointerId, origen: nodo, dato: dato, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, tactil: e.pointerType === 'touch' };
+          if (a.tactil) a.espera = setTimeout(empezar, 280);
+        });
+      }
+    };
+  })();
 
   /* ── Campos de parámetros ── */
   function nombresVarsUsados() {
@@ -203,26 +320,46 @@
     return el('div', { class: 'bl-p' }, [p.t === 'color' ? el('label', { text: p.nombre }) : el('label', { for: id, text: p.nombre }), ctl]);
   }
 
-  function pintarBloque(b, hermanos, i) {
+  function resumenDe(b) {
     var d = W.BLOQUES[b.tipo];
-    var card = el('div', { class: 'bl cat-' + d.cat + (destino === b.id ? ' destino' : ''), 'data-id': b.id });
-    card.appendChild(el('div', { class: 'bl-cab', draggable: 'true', ondragstart: function (e) { e.dataTransfer.setData('text/pj-mover', b.id); e.dataTransfer.effectAllowed = 'move'; e.stopPropagation(); } }, [
-      el('span', { class: 'bl-grip', 'aria-hidden': 'true', text: '⠿' }), el('span', { class: 'bl-tit', text: d.etiqueta }), el('span', { class: 'bl-est sin', 'data-est': b.id }),
-      el('button', { type: 'button', class: 'bl-btn', 'aria-label': 'Subir', title: 'Subir', disabled: i === 0, onclick: function () { subir(b.id, -1); }, text: '↑' }),
-      el('button', { type: 'button', class: 'bl-btn', 'aria-label': 'Bajar', title: 'Bajar', disabled: i === hermanos.length - 1, onclick: function () { subir(b.id, 1); }, text: '↓' }),
-      el('button', { type: 'button', class: 'bl-btn', 'aria-label': 'Duplicar', title: 'Duplicar', onclick: function () { duplicar(b.id); }, text: '⧉' }),
-      el('button', { type: 'button', class: 'bl-btn', 'aria-label': 'Quitar ' + d.etiqueta, title: 'Quitar', onclick: function () { quitar(b.id); }, text: '✕' })]));
+    return d.params.filter(function (p) { return !p.av && p.t !== 'color' && b.params[p.k]; }).slice(0, 3).map(function (p) {
+      var v = String(b.params[p.k]); if (p.lbl && p.lbl[v]) v = p.lbl[v];
+      v = v.replace(/\s+/g, ' ');
+      return v.length > 24 ? v.slice(0, 23) + '…' : v;
+    }).join(' · ');
+  }
+  function botonBloque(icono, etiqueta, accion, desactivado) {
+    return el('button', { type: 'button', class: 'bl-btn', 'aria-label': etiqueta, title: etiqueta, disabled: !!desactivado, onclick: accion }, [IC.nodo(icono)]);
+  }
+  function pintarBloque(b, hermanos, i) {
+    var d = W.BLOQUES[b.tipo], abierto = !!abiertos[b.id];
+    var card = el('div', { class: 'bl cat-' + d.cat + (destino === b.id ? ' destino' : '') + (abierto ? ' abierto' : ''), 'data-id': b.id });
     var basicos = d.params.filter(function (p) { return !p.av; }), avanz = d.params.filter(function (p) { return p.av; });
-    if (basicos.length) card.appendChild(el('div', { class: 'bl-params' }, basicos.map(function (p) { return campo(b, p); })));
-    if (avanz.length) card.appendChild(el('details', { class: 'bl-av' }, [el('summary', { text: 'Más opciones' }), el('div', { class: 'bl-params-av' }, avanz.map(function (p) { return campo(b, p); }))]));
+    var nombre = [el('span', { class: 'bl-ico' }, [IC.nodo(b.tipo)]), el('span', { class: 'bl-textos' }, [el('span', { class: 'bl-tit', text: d.etiqueta }), el('span', { class: 'bl-resumen', text: resumenDe(b) })])];
+    var titulo = d.params.length
+      ? el('button', { type: 'button', class: 'bl-abrir', 'aria-expanded': String(abierto), title: abierto ? 'Guardar los cambios y cerrar' : 'Cambiar este bloque', onclick: function () { if (arrastre.reciente()) return; abiertos[b.id] = !abiertos[b.id]; FX.sonar('abrir'); pintarPrograma(); var n = tarjetaDe(b.id); if (n) n.querySelector('.bl-abrir').focus(); } }, nombre)
+      : el('span', { class: 'bl-abrir fijo' }, nombre);
+    if (d.params.length && !abierto) titulo.querySelector('.bl-textos').appendChild(el('span', { class: 'bl-toca', text: 'Toca para cambiar' }));
+    var cab = el('div', { class: 'bl-cab' }, [
+      el('span', { class: 'bl-grip', 'aria-hidden': 'true' }, [IC.nodo('asa')]), titulo,
+      el('span', { class: 'bl-est sin', 'data-est': b.id }),
+      el('span', { class: 'bl-acciones' }, [
+        botonBloque('subir', 'Subir ' + d.etiqueta, function () { subir(b.id, -1); }, i === 0),
+        botonBloque('bajar', 'Bajar ' + d.etiqueta, function () { subir(b.id, 1); }, i === hermanos.length - 1),
+        botonBloque('duplicar', 'Duplicar ' + d.etiqueta, function () { duplicar(b.id); }),
+        botonBloque('quitar', 'Quitar ' + d.etiqueta, function () { quitar(b.id); })])]);
+    var grip = cab.querySelector('.bl-grip'); arrastre.activar(grip, { mover: b.id }); arrastre.activar(titulo, { mover: b.id });
+    card.appendChild(cab);
+    if (abierto && basicos.length) card.appendChild(el('div', { class: 'bl-params' }, basicos.map(function (p) { return campo(b, p); })));
+    if (abierto && avanz.length) card.appendChild(el('details', { class: 'bl-av' }, [el('summary', { text: 'Más opciones' }), el('div', { class: 'bl-params-av' }, avanz.map(function (p) { return campo(b, p); }))]));
     card.appendChild(el('p', { class: 'bl-msg', 'data-msg': b.id, hidden: true }));
     if (d.hijos) {
       var zona = el('div', { class: 'bl-hijos', 'data-drop': b.id });
       if (!b.hijos.length) zona.appendChild(el('p', { class: 'rt-vacio', text: 'Suelta bloques aquí' }));
       b.hijos.forEach(function (h, k) { zona.appendChild(pintarBloque(h, b.hijos, k)); });
-      activarZona(zona, b.id); card.appendChild(zona);
-      var aqui = el('button', { type: 'button', class: 'pjs-btn ol pe bl-aqui', 'aria-pressed': String(destino === b.id), onclick: function () { destino = destino === b.id ? null : b.id; pintarPrograma(); notaDestino(); }, text: destino === b.id ? '✔ Añadiendo aquí' : '＋ Añadir aquí' });
-      aqui.style.margin = '0 10px 10px'; card.appendChild(aqui);
+      card.appendChild(zona);
+      card.appendChild(el('button', { type: 'button', class: 'bl-aqui', 'aria-pressed': String(destino === b.id), onclick: function () { destino = destino === b.id ? null : b.id; pintarPrograma(); notaDestino(); } },
+        [IC.nodo(destino === b.id ? 'casilla' : 'sumar'), el('span', { text: L.t(destino === b.id ? 'Añadiendo aquí' : 'Añadir aquí') })]));
     }
     return card;
   }
@@ -231,28 +368,83 @@
     for (var i = 0; i < hijos.length; i++) { var r = hijos[i].getBoundingClientRect(); if (y < r.top + r.height / 2) return i; }
     return hijos.length;
   }
-  function activarZona(zona, padreId) {
-    zona.addEventListener('dragover', function (e) { e.preventDefault(); e.stopPropagation(); zona.classList.add('sobre'); });
-    zona.addEventListener('dragleave', function () { zona.classList.remove('sobre'); });
-    zona.addEventListener('drop', function (e) {
-      e.preventDefault(); e.stopPropagation(); zona.classList.remove('sobre');
-      var n = e.dataTransfer.getData('text/pj-nuevo'), m = e.dataTransfer.getData('text/pj-mover'), ix = indiceEn(zona, e.clientY);
-      if (n) añadir(n, padreId, ix); else if (m) mover(m, padreId, ix);
-    });
-  }
   function pintarPrograma() {
     var r = $('#rt-programa'); r.textContent = '';
     var dl = $('#pj-vars'); if (!dl) { dl = el('datalist', { id: 'pj-vars' }); document.body.appendChild(dl); }
     dl.textContent = ''; nombresVarsUsados().forEach(function (v) { dl.appendChild(el('option', { value: v })); });
     if (!prog.bloques.length) r.appendChild(el('p', { class: 'rt-vacio', text: 'Tu programa está vacío. Empieza con «Al abrir la página».' }));
     prog.bloques.forEach(function (b, i) { r.appendChild(pintarBloque(b, prog.bloques, i)); });
-    actualizarEstados();
+    actualizarEstados(); pintarIdeas();
+  }
+
+  /* ── Ideas de programación que ya usa el programa ── */
+  function pintarIdeas() {
+    var ul = $('#rt-ideas'); if (!ul) return;
+    var usadas = {};
+    (function rec(l, conectado) { l.forEach(function (b) { var c = conectado || b.tipo === 'inicio'; if (c) { usadas[CON.de(b.tipo)] = true; if ((b.hijos || []).length > 1) usadas.secuencia = true; } rec(b.hijos || [], c); }); })(prog.bloques, false);
+    var disponibles = {};
+    W.catalogo(etapaActual(), !taller && reto.bloques_permitidos && reto.bloques_permitidos.length ? reto.bloques_permitidos : null).forEach(function (t) { disponibles[CON.de(t)] = true; });
+    var abierta = ul.getAttribute('data-abierta');
+    ul.textContent = '';
+    Object.keys(CON.CONCEPTOS).forEach(function (k) {
+      if (!disponibles[k] && !usadas[k]) return;
+      var c = CON.CONCEPTOS[k];
+      ul.appendChild(el('li', {}, [el('button', { type: 'button', class: 'rt-idea' + (usadas[k] ? ' usada' : ''), 'aria-expanded': String(abierta === k), onclick: function () { ul.setAttribute('data-abierta', abierta === k ? '' : k); pintarIdeas(); } },
+        [IC.nodo(c.icono), el('span', { text: c.nombre }), usadas[k] ? el('span', { class: 'pjs-oculto', text: '(ya la usas)' }) : null])]));
+    });
+    var ficha = $('#rt-idea-ficha'), c = CON.CONCEPTOS[abierta];
+    ficha.hidden = !c; ficha.textContent = '';
+    if (c) ficha.appendChild(el('div', {}, [el('b', { text: c.nombre }), el('p', { text: c.idea }), el('p', { class: 'rt-reto-mini', text: 'Prueba: ' + c.prueba })]));
+  }
+
+  /* ── Ver paso a paso: ilumina los bloques en el orden en que se leen ── */
+  function pasosDelPrograma() {
+    var out = [];
+    (function rec(l, cuando) {
+      l.forEach(function (b) {
+        if (!ev.estado[b.id] || !ev.estado[b.id].conectado) return;
+        var d = W.BLOQUES[b.tipo], texto = d.ayuda;
+        if (!ev.estado[b.id].completo) texto = 'Aquí me paro: a este bloque le falta algo.';
+        else if (b.tipo === 'al_pulsar' || b.tipo === 'al_cambiar') texto = 'Esto no pasa todavía: espera a que ocurra el evento.';
+        else if (b.tipo === 'repetir') texto = 'Bucle: lo de dentro se hace ' + (b.params.veces || '?') + ' veces.';
+        else if (b.tipo === 'si') texto = 'Pregunta: solo sigo por dentro si se cumple.';
+        out.push({ id: b.id, titulo: d.etiqueta, texto: (cuando ? 'Cuando ocurra «' + cuando + '»: ' : '') + texto });
+        if (ev.estado[b.id].completo) rec(b.hijos || [], b.tipo === 'al_pulsar' || b.tipo === 'al_cambiar' || b.tipo === 'temporizador' ? d.etiqueta : cuando);
+      });
+    })(prog.bloques, '');
+    return out;
+  }
+  function pararRecorrido() {
+    if (recorrido) clearTimeout(recorrido); recorrido = null;
+    document.querySelectorAll('.bl.ejecutando').forEach(function (c) { c.classList.remove('ejecutando'); });
+    var b = $('#rt-recorrer'), n = $('#rt-narra');
+    if (b) { b.textContent = ''; b.appendChild(IC.nodo('play')); b.appendChild(el('span', { text: L.t('Ver paso a paso') })); }
+    if (n) n.hidden = true;
+  }
+  function recorrer() {
+    if (recorrido) return pararRecorrido();
+    cambiado(true);
+    var pasos = pasosDelPrograma();
+    if (!pasos.length) return toast('Pon primero «Al abrir la página» y cuelga bloques dentro.');
+    $('#rt-grid').getAttribute('data-vista') !== 'blo' && mostrarVista('blo');
+    var b = $('#rt-recorrer'); b.textContent = ''; b.appendChild(IC.nodo('parar')); b.appendChild(el('span', { text: L.t('Parar') }));
+    var i = 0;
+    (function uno() {
+      document.querySelectorAll('.bl.ejecutando').forEach(function (c) { c.classList.remove('ejecutando'); });
+      if (i >= pasos.length) return pararRecorrido();
+      var p = pasos[i], card = tarjetaDe(p.id), n = $('#rt-narra');
+      if (card) { card.classList.add('ejecutando'); card.querySelector('.bl-cab').scrollIntoView({ block: 'center', behavior: FX.quieto() ? 'auto' : 'smooth' }); }
+      n.hidden = false; n.textContent = '';
+      n.appendChild(el('b', { text: 'Paso ' + (i + 1) + ' de ' + pasos.length + ' · ' + p.titulo })); n.appendChild(el('span', { text: p.texto }));
+      FX.sonar('paso'); i += 1;
+      recorrido = setTimeout(uno, 1900);
+    })();
   }
   function notaDestino() {
     var d = destino ? (buscarNodo(destino) || {}).nodo : null;
     $('#rt-destino-nota').textContent = d ? 'Los bloques nuevos se añaden dentro de «' + W.BLOQUES[d.tipo].etiqueta + '».' : 'Toca un bloque para añadirlo, o arrástralo al programa.';
   }
-  var ESTADO_TXT = { ok: '✓ Conectado', suelto: 'Suelto', incompleto: 'Falta algo', sin_destino: 'Sin destino' };
+  var ESTADO_TXT = { ok: 'Conectado', suelto: 'Suelto', incompleto: 'Falta algo', sin_destino: 'Sin destino' };
   var ESTADO_MSG = { suelto: 'Está suelto: no forma parte del programa. Arrástralo dentro de un bloque que lo admita.', incompleto: 'Completa los datos de este bloque.', sin_destino: 'Apunta a un nombre que no existe: ponle ese nombre a un elemento (en «Más opciones»).' };
   function actualizarEstados() {
     if (!ev) return;
@@ -295,6 +487,15 @@
       lista.appendChild(el('li', { class: r.ok ? 'ok' : '' }, [el('span', { class: 'caja', 'aria-hidden': 'true', text: '✓' }),
         el('div', { class: 'txt' }, [el('b', { text: id === 'min_bloques' ? 'Usa al menos ' + reto.min_bloques + ' bloques' : 'Solo bloques permitidos' }), !r.ok ? el('small', { class: 'pista', text: r.detalle }) : null])]));
     });
+    if (!oculto) {
+      var ahoraOk = {}, nuevos = [];
+      ev.requisitos.forEach(function (r) { if (r.ok) { ahoraOk[r.id] = true; if (cumplidosAntes && !cumplidosAntes[r.id]) nuevos.push(r.id); } });
+      cumplidosAntes = ahoraOk;
+      Array.prototype.forEach.call(lista.children, function (li, i) {
+        if (visibles[i] && nuevos.indexOf(visibles[i].id) >= 0) { li.classList.add('logrado'); FX.chispas(li.querySelector('.caja'), { cantidad: 18, fuerza: 5 }); }
+      });
+      if (nuevos.length && !ev.superado) FX.sonar('logro');
+    }
     $('#rt-contador').textContent = oculto ? ev.total + ' req.' : ev.cumplidos + '/' + ev.total;
     $('#rt-barra').style.width = (oculto ? 0 : (ev.total ? ev.cumplidos * 100 / ev.total : 0)) + '%';
     $('#rt-modal-nota').textContent = ev.superado && !oculto ? '¡Reto superado!' : '';
@@ -318,14 +519,17 @@
   /* ── Ciclo de cambio ── */
   function cambiado(estructural, tecleando) {
     clearTimeout(temporizador);
+    if (estructural && recorrido) pararRecorrido();
     var ahora = function () {
       var antes = ev && ev.nombres ? ev.nombres.join(',') : '';
       ev = W.evaluar(reto, prog);
       if (!estructural && ev.nombres.join(',') !== antes) { pintarPrograma(); }
       pintarRequisitos(); actualizarEstados(); enviarVista(ev.salida);
-      persistir();
+      persistir(); pintarIdeas();
+      var res = tecleando && document.activeElement && document.activeElement.closest && document.activeElement.closest('.bl');
+      if (res) { var o = buscarNodo(res.getAttribute('data-id')); if (o) res.querySelector('.bl-resumen').textContent = resumenDe(o.nodo); }
       if (!taller) {
-        $('#rt-entregar').textContent = ev.superado ? '¡Terminar el reto!' : 'Terminar el reto';
+        $('#rt-entregar').textContent = L.t(ev.superado ? '¡Terminar el reto!' : 'Terminar el reto');
         if (ev.superado && reto.modalidad !== 'evaluacion' && !celebrado) { celebrado = true; celebrar(); }
         if (!ev.superado) celebrado = false;
       }
@@ -341,21 +545,16 @@
   }
 
   /* ── Celebración (sin comprobantes) ── */
-  function confeti() {
-    var c = $('#rt-confeti'); c.textContent = '';
-    var cols = ['#FF4B4B', '#FF8A00', '#FFD21F', '#2FCB3B', '#2E8BFF', '#7A2BE6', '#E0388A'];
-    for (var i = 0; i < 48; i++) {
-      var p = document.createElement('i');
-      p.style.left = (Math.random() * 100) + '%'; p.style.background = cols[i % cols.length];
-      p.style.animationDelay = (Math.random() * 0.9) + 's'; p.style.animationDuration = (2 + Math.random() * 1.8) + 's';
-      c.appendChild(p);
-    }
-    setTimeout(function () { c.textContent = ''; }, 4800);
-  }
+  function confeti() { FX.fiesta(); }
   function siguienteReto() {
     var l = logros();
     var cand = BASE.BASE.filter(function (r) { return r.etapa === reto.etapa && r.codigo !== reto.codigo && !(l[r.codigo] && l[r.codigo].superado); });
     return cand[0] || null;
+  }
+  function ideasUsadas() {
+    var u = {};
+    (ev.programa ? ev.programa.bloques : []).forEach(function rec(b) { if (ev.estado[b.id] && ev.estado[b.id].ejecutable) u[CON.CONCEPTOS[CON.de(b.tipo)].nombre.toLowerCase()] = true; (b.hijos || []).forEach(rec); });
+    return Object.keys(u);
   }
   function enviaADocente() { return reto.origen === 'centro'; }
   function celebrar(desdeBoton) {
@@ -364,8 +563,9 @@
     $('#rt-dlg-t').textContent = '¡Enhorabuena!';
     var total = Object.keys(logros()).filter(function (k) { return logros()[k].superado; }).length;
     var sig = enviaADocente() ? null : siguienteReto();
-    c.appendChild(el('div', { class: 'rt-celebra' }, [el('div', { class: 'grande', 'aria-hidden': 'true', text: '🎉' }), el('h3', { text: 'Has superado «' + reto.nombre + '»' }),
+    c.appendChild(el('div', { class: 'rt-celebra' }, [el('div', { class: 'rt-trofeo', 'aria-hidden': 'true' }, [IC.nodo('estrella')]), el('h3', { text: 'Has superado «' + reto.nombre + '»' }),
       el('p', { text: ev.cumplidos + ' de ' + ev.total + ' requisitos cumplidos.' + (nuevo ? '' : ' Ya lo tenías superado: ¡sigue mejorándolo!') }),
+      el('p', { class: 'rt-aprendido', text: 'Has practicado: ' + ideasUsadas().join(', ') + '.' }),
       el('p', { class: 'rt-nota', text: 'Tu progreso se guarda en este navegador. Retos superados: ' + total + '.' })]));
     var acc = el('div', { class: 'rt-dlg-acc' });
     if (enviaADocente()) acc.appendChild(el('button', { class: 'pjs-btn or', type: 'button', text: 'Enviar a mi profe', onclick: function () { abrirEnvio(); } }));
@@ -453,7 +653,7 @@
   }
   function abrirProyecto(id) {
     proyectoId = id; var p = proyectoActual(); if (!p) return;
-    prog = W.sanear(p.prog).programa; historial = [];
+    prog = W.sanear(p.prog).programa; historial = []; rehechos = []; abiertos = {}; cumplidosAntes = null; botonesHistorial();
     var primero = prog.bloques.filter(function (b) { return b.tipo === 'inicio'; })[0]; destino = primero ? primero.id : null;
     guardar('l', 'pj-code-taller-actual', proyectoId);
     pintarProyectos(); pintarPaleta(); cambiado(true);
@@ -522,12 +722,25 @@
 
   /* ── Arranque común ── */
   function montarComun() {
-    var acc = $('.rt-acciones');
-    acc.appendChild(el('button', { class: 'pjs-btn ol pe', id: 'rt-deshacer', type: 'button', disabled: true, text: 'Deshacer', onclick: function () {
-      var s = historial.pop(); if (!s) return; prog = JSON.parse(s); if (!historial.length) this.disabled = true; cambiado(true);
-    } }));
+    L.traducir();
+    ajustarAltura(); window.addEventListener('resize', ajustarAltura);
+    if (window.ResizeObserver) { var ro = new ResizeObserver(ajustarAltura), cab = $('.rt-cab'), top = $('.pjs-top'); if (cab) ro.observe(cab); if (top) ro.observe(top); }
+    var barra = $('#rt-barra-edicion');
+    function herramienta(id, icono, texto, accion, clase) { var b = el('button', { type: 'button', id: id, class: 'rt-herr' + (clase ? ' ' + clase : ''), onclick: accion }, [IC.nodo(icono), el('span', { text: L.t(texto) })]); barra.appendChild(b); return b; }
+    herramienta('rt-recorrer', 'play', 'Ver paso a paso', recorrer, 'principal');
+    herramienta('rt-deshacer', 'deshacer', 'Deshacer', function () { viajar(historial, rehechos); });
+    herramienta('rt-rehacer', 'rehacer', 'Rehacer', function () { viajar(rehechos, historial); });
+    var son = herramienta('rt-sonido', 'sonido', 'Sonido', function () { FX.silenciar(FX.activo()); pintarSonido(); FX.sonar('logro'); });
+    function pintarSonido() { var on = FX.activo(); son.textContent = ''; son.appendChild(IC.nodo(on ? 'sonido' : 'mudo')); son.appendChild(el('span', { text: L.t(on ? 'Sonido: sí' : 'Sonido: no') })); son.setAttribute('aria-pressed', String(on)); }
+    pintarSonido(); botonesHistorial();
+    document.addEventListener('keydown', function (e) {
+      if (!(e.ctrlKey || e.metaKey) || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || '')) return;
+      var k = e.key.toLowerCase();
+      if (k === 'z' && !e.shiftKey) { e.preventDefault(); viajar(historial, rehechos); }
+      else if (k === 'y' || (k === 'z' && e.shiftKey)) { e.preventDefault(); viajar(rehechos, historial); }
+    });
     document.querySelectorAll('#rt-tabs [data-vista]').forEach(function (t) {
-      t.addEventListener('click', function () { $('#rt-grid').setAttribute('data-vista', t.getAttribute('data-vista')); document.querySelectorAll('#rt-tabs [data-vista]').forEach(function (o) { o.setAttribute('aria-selected', String(o === t)); }); });
+      t.addEventListener('click', function () { mostrarVista(t.getAttribute('data-vista')); });
     });
     $('#rt-reiniciar').addEventListener('click', function () {
       if (!prog.bloques.length || confirm('¿Empezar de nuevo? Se borrará tu programa.')) {
@@ -536,14 +749,20 @@
         cambiado(true);
       }
     });
-    var raiz = $('#rt-programa');
-    raiz.addEventListener('dragover', function (e) { e.preventDefault(); raiz.classList.add('sobre'); });
-    raiz.addEventListener('dragleave', function () { raiz.classList.remove('sobre'); });
-    raiz.addEventListener('drop', function (e) {
-      e.preventDefault(); raiz.classList.remove('sobre');
-      var n = e.dataTransfer.getData('text/pj-nuevo'), m = e.dataTransfer.getData('text/pj-mover'), ix = indiceEn(raiz, e.clientY);
-      if (n) añadir(n, null, ix); else if (m) mover(m, null, ix);
-    });
+  }
+  /* La zona de trabajo ocupa justo la pantalla: cada columna se desplaza por dentro */
+  function ajustarAltura() {
+    var g = $('#rt-grid'); if (!g) return;
+    var movil = window.innerWidth < 1000, cabe = window.innerHeight >= 520;
+    document.body.classList.toggle('rt-fijo', cabe);   // primero la clase: cambia la altura de la cabecera
+    if (!cabe) { g.style.height = ''; return; }
+    var arriba = g.getBoundingClientRect().top + window.scrollY;
+    g.style.height = Math.max(300, window.innerHeight - arriba - (window.innerWidth <= 700 ? 70 : 12)) + 'px';
+  }
+  function mostrarVista(v) {
+    FX.sonar('tab');
+    $('#rt-grid').setAttribute('data-vista', v);
+    document.querySelectorAll('#rt-tabs [data-vista]').forEach(function (o) { o.setAttribute('aria-selected', String(o.getAttribute('data-vista') === v)); });
   }
   function iniciar(r) {
     reto = r;

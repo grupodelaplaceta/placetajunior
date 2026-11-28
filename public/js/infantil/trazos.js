@@ -181,7 +181,7 @@
       sp(me, rnd(PAL), z, end[0] - z / 2, end[1] - z / 2).style.zIndex = 2;
       tracer({ strokes: [p], tol, road: true, nums: false, alpha: 1, color: () => `hsl(${(lvl * 47 + 130) % 360},75%,58%)`, follow: { z, html: S(an) }, onDone() { lvl++; round(); }, delay: 1400 });
     })();
-  }, 'linear-gradient(#c8f0ff,#e4ffd6)', 'trace');
+  }, '#c8f0ff', 'trace');
 
   /* ---------- 2 · Ondas y zigzags (pregrafismo) ---------- */
   function rowPts(kind, x0, x1, y, amp) {
@@ -205,7 +205,7 @@
       const z = Math.min(74, W / 9);
       tracer({ strokes, tol, nums: true, alpha: lvl > 4 ? .5 : 1, follow: { z, html: S('pencil', '#ffb703') }, onDone() { ki++; if (ki % kinds.length === 0) lvl++; round(); }, delay: 1400 });
     })();
-  }, 'linear-gradient(#fff7d6,#ffe9f1)', 'trace');
+  }, '#fff7d6', 'trace');
 
   /* ---------- 3-6 · Letras y números ---------- */
   function glyphStrokes(ch, W, H) {
@@ -226,10 +226,10 @@
       })();
     };
   }
-  add(CAT, 'Traça les vocals', 'owl', letterGame(['A', 'E', 'I', 'O', 'U']), 'linear-gradient(#fff3c4,#ffe0ef)', 'trace');
-  add(CAT, "Traça l'abecedari", 'crown', letterGame('ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')), 'linear-gradient(#e0f4ff,#f0e6ff)', 'trace');
-  add(CAT, 'Traça els números', 'balloon', letterGame('0123456789'.split('')), 'linear-gradient(#e2ffe9,#fff7d6)', 'trace');
-  add(CAT, 'Traça les minúscules', 'butterfly', letterGame(['o', 'i', 'l', 'c', 'e', 'a', 'u', 'n', 'm', 's']), 'linear-gradient(#ffe9f1,#e6f7ff)', 'trace');
+  add(CAT, 'Traça les vocals', 'owl', letterGame(['A', 'E', 'I', 'O', 'U']), '#fff3c4', 'trace');
+  add(CAT, "Traça l'abecedari", 'crown', letterGame('ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')), '#e0f4ff', 'trace');
+  add(CAT, 'Traça els números', 'balloon', letterGame('0123456789'.split('')), '#e2ffe9', 'trace');
+  add(CAT, 'Traça les minúscules', 'butterfly', letterGame(['o', 'i', 'l', 'c', 'e', 'a', 'u', 'n', 'm', 's']), '#ffe9f1', 'trace');
 
   /* ---------- 7 · Une los puntos ---------- */
   const heart = (() => { const o = []; for (let i = 0; i < 15; i++) { const t = i / 15 * Math.PI * 2; o.push([.5 + 16 * Math.pow(Math.sin(t), 3) / 38, .45 - (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) / 38]); } return o; })();
@@ -272,7 +272,7 @@
       const hit = ev => { if (nx >= pts.length) return; const q = pt(ev); if (dist(q, pts[nx]) < z * .95) link(); };
       A.onpointerdown = ev => { down = 1; hit(ev); }; A.onpointermove = ev => { if (down) hit(ev); }; A.onpointerup = A.onpointerleave = () => { down = 0; };
     })();
-  }, 'linear-gradient(#fff9e0,#e8f7ff)', 'drag');
+  }, '#fff9e0', 'drag');
 
   /* ---------- 8 · Laberinto ---------- */
   function mkMaze(c, r) {
@@ -327,7 +327,7 @@
       }
       A.onpointerdown = ev => { down = 1; goTo(ev); }; A.onpointermove = ev => { if (down) goTo(ev); }; A.onpointerup = A.onpointerleave = () => { down = 0; };
     })();
-  }, 'linear-gradient(#e6f7ff,#f3ffe6)', 'move');
+  }, '#e6f7ff', 'move');
 
   /* ---------- nombres y textos ---------- */
   tr('Segueix el camí', 'Sigue el camino', 'Follow the path', "Posa el dit sobre l'animal i segueix el camí fins al final.", 'Pon el dedo sobre el animal y sigue el camino hasta el final.', 'Put your finger on the animal and follow the road to the end.');

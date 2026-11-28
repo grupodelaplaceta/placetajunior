@@ -6,15 +6,38 @@
    ═══════════════════════════════════════════════════════════════════ */
 // Versionar la caché fuerza la actualización del reproductor y estilos en
 // dispositivos que ya visitaron la web.
-const CACHE = 'placetajunior-assets-v25';
+const CACHE = 'placetajunior-assets-v28';
 
 const ASSETS = [
   '/css/styles.css',
   '/css/pj-system.css',
+  '/css/player-compacto.css',
+  '/css/404.css',
+  '/js/404.js',
+  '/js/pj-appnav.js',
+  '/css/pj-appnav.css',
   '/js/pj-shell.js',
   '/code/web-engine.js',
   '/code/responsive.css',
   '/code/visual.css',
+  '/code/tablero.css',
+  '/code/candela.js',
+  '/js/pj-traductor.js',
+  '/js/pj-autotraduccion.js',
+  '/js/pj-iconos.js',
+  '/css/pj-iconos.css',
+  '/js/pj-avatar.js',
+  '/css/pj-avatar.css',
+  '/js/music.js',
+  '/code/musica.js',
+  '/css/ficha.css',
+  '/css/fuentes.css',
+  '/css/pj-pulido.css',
+  '/education/centers/assets/panel.css',
+  '/code/bloques.css',
+  '/code/iconos.js',
+  '/code/efectos.js',
+  '/code/conceptos.js',
   '/js/pj-icons-ready.js',
   '/img/flags/es.svg',
   '/img/flags/ca.svg',
@@ -125,6 +148,17 @@ self.addEventListener('fetch', function (e) {
     /\.(css|js|woff2?|ttf|png|jpe?g|svg|webp|gif|wav|mp3|json)$/i.test(url.pathname);
   const esCDNAsset = /fonts\.googleapis|fonts\.gstatic|unpkg|jsdelivr/.test(url.hostname) ||
     /picsum\.photos|images\.unsplash\.com/.test(url.hostname);
+
+  // La música y las fuentes pesan mucho y casi no cambian: primero la copia guardada.
+  if (esAsset && /^\/(sounds|fonts)\//.test(url.pathname)) {
+    e.respondWith(caches.match(req).then(function (hit) {
+      return hit || fetch(req).then(function (res) {
+        if (res && res.status === 200) { const copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(req, copy); }); }
+        return res;
+      });
+    }));
+    return;
+  }
 
   // Recursos estáticos: red primero para refrescar cambios rápidamente,
   // usando la versión guardada solo si no hay conexión.

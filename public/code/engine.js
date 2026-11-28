@@ -17,6 +17,7 @@ window.PJCode = (function () {
     saltar:     { cat: 'movimiento', nombre: 'SALTAR', params: [], desc: 'Salta a la siguiente casilla' },
     repetir:    { cat: 'control', nombre: 'BUCLE', params: ['veces'], bloques: true, desc: 'Bucle: repite los pasos dentro N veces' },
     si:         { cat: 'control', nombre: 'SI', params: ['condicion', 'hacia', 'negado'], bloques: true, desc: 'Si la condición se cumple, ejecuta (admite "si no" y negación)' },
+    repetir_hasta: { cat: 'control', nombre: 'REPETIR HASTA LA META', params: [], bloques: true, opcional: true, desc: 'Bucle: repite los pasos dentro hasta llegar a la estrella' },
     sonido:     { cat: 'efectos', nombre: 'SONIDO', params: ['sonido'], desc: 'Reproduce un sonido divertido' },
   };
 
@@ -28,31 +29,34 @@ window.PJCode = (function () {
     { x: 0, y: -1 },  // arriba
   ];
 
-  function normalizarPrograma(programa) {
+  // `ruta` identifica cada bloque («0», «0.b1», «0.n0») para iluminarlo al ejecutarse.
+  function normalizarPrograma(programa, prefijo) {
     if (!Array.isArray(programa)) return [];
-    return programa.map(b => {
+    return programa.map((b, i) => {
+      const ruta = (prefijo || '') + i;
       if (typeof b === 'string') {
         const [op, ...rest] = b.split(/\s+/);
         const p = {};
         if (op === 'repetir' && rest[0]) p.veces = parseInt(rest[0], 10) || 1;
         if (op === 'si' && rest[0]) p.condicion = rest[0];
         if (op === 'girar' && rest[0]) p.dir = rest[0].toLowerCase();
-        return { op, ...p, bloques: [] };
+        return { op, ...p, ruta, bloques: [] };
       }
       if (b && typeof b === 'object') {
         return {
           op: b.op || b.tipo || 'avanzar',
+          ruta,
           veces: b.veces != null ? Number(b.veces) : 1,
           dir: b.dir || b.direccion || 'derecha',
           sonido: b.sonido || 'pop',
           condicion: b.condicion || b.si || 'obstaculo',
           hacia: b.hacia || 'delante',
           negado: !!b.negado,
-          bloques: normalizarPrograma(b.bloques || b.bloques_ok || []),
-          bloques_no: normalizarPrograma(b.bloques_no || b.bloques_else || b.sino || []),
+          bloques: normalizarPrograma(b.bloques || b.bloques_ok || [], ruta + '.b'),
+          bloques_no: normalizarPrograma(b.bloques_no || b.bloques_else || b.sino || [], ruta + '.n'),
         };
       }
-      return { op: 'avanzar', bloques: [] };
+      return { op: 'avanzar', ruta, bloques: [] };
     });
   }
 
@@ -69,7 +73,8 @@ window.PJCode = (function () {
     const monedas = new Set((escenario?.monedas || []).map(o => `${o.x},${o.y}`));
     const monedasRecogidas = [];
     const meta = new Set();
-    const metaObj = escenario?.meta || escenario?.estrella || escenario?.objetivo?.posicion;
+    // La meta puede venir en el escenario o en el objetivo del ejercicio (opts.meta).
+    const metaObj = escenario?.meta || escenario?.estrella || escenario?.objetivo?.posicion || opts?.meta;
     if (metaObj) meta.add(`${metaObj.x},${metaObj.y}`);
 
     const visitadas = new Set([`${x},${y}`]);
@@ -107,14 +112,17 @@ window.PJCode = (function () {
       else if (/meta|estrella|objetivo|llegada/.test(base)) {
         cumple = base.includes('cerca') ? adyacentes().some(c => meta.has(`${c.x},${c.y}`)) : meta.has(`${p.x},${p.y}`);
       } else if (base.includes('moneda')) {
-        cumple = base.includes('cerca') ? adyacentes().some(c => monedas.has(`${c.x},${c.y}`)) : monedas.has(`${p.x},${p.y}`);
+        // Una moneda ya recogida deja de estar en el tablero.
+        const queda = c => monedas.has(`${c.x},${c.y}`) && !monedasRecogidas.includes(`${c.x},${c.y}`);
+        cumple = base.includes('cerca') ? adyacentes().some(queda) : queda(p);
       } else if (/libre|vacio|despej/.test(base)) cumple = dentroC && !hayObstaculo(p.x, p.y);
       else cumple = !dentroC || hayObstaculo(p.x, p.y); // defecto: obstáculo
       return neg ? !cumple : cumple;
     }
 
+    let rutaActual = '';
     function registrar(accion, extra) {
-      trazado.push({ accion, x, y, dir, ...(extra || {}) });
+      trazado.push({ accion, x, y, dir, ruta: rutaActual, ...(extra || {}) });
     }
 
     function ejecutarBloque(b, profundidad) {
@@ -122,6 +130,7 @@ window.PJCode = (function () {
       if (profundidad > 4) { fin = true; error.tipo = 'profundidad'; error.mensaje = 'Demasiados bloques anidados.'; return; }
       maxBloquesUsados = Math.max(maxBloquesUsados, profundidad);
 
+      rutaActual = b.ruta;
       switch (b.op) {
         case 'avanzar': {
           pasos++;
@@ -178,13 +187,31 @@ window.PJCode = (function () {
         case 'repetir': {
           const veces = Math.min(Math.max(Number(b.veces) || 0, 0), 50);
           for (let i = 0; i < veces; i++) {
+            rutaActual = b.ruta;
+            registrar('repetir', { vuelta: i + 1, veces });
             for (const sub of (b.bloques || [])) ejecutarBloque(sub, profundidad + 1);
             if (fin) return;
           }
           break;
         }
+        case 'repetir_hasta': {
+          const enMeta = () => meta.has(`${x},${y}`);
+          let vueltas = 0;
+          while (!enMeta() && !fin && pasos < maxPasos && vueltas < 100) {
+            vueltas++;
+            rutaActual = b.ruta;
+            registrar('repetir', { vuelta: vueltas });
+            for (const sub of (b.bloques || [])) { if (enMeta()) break; ejecutarBloque(sub, profundidad + 1); }
+          }
+          if (!fin && !enMeta()) {
+            fin = true; error.tipo = 'bucle'; error.mensaje = 'El bucle no consigue llegar a la meta.';
+            rutaActual = b.ruta; registrar('error', { tipo: 'bucle' });
+          }
+          break;
+        }
         case 'si': {
           const cumple = evaluarCondicion(b.condicion || 'obstaculo', !!b.negado, b.hacia || 'delante');
+          registrar('si', { cumple });
           if (cumple) for (const sub of (b.bloques || [])) ejecutarBloque(sub, profundidad + 1);
           else for (const sub of (b.bloques_no || [])) ejecutarBloque(sub, profundidad + 1);
           break;
@@ -254,7 +281,8 @@ window.PJCode = (function () {
     const ej = ejercicios[Number(ejercicioIdx) || 0] || {};
     const permitidos = ej.bloques_permitidos || contenido.bloques_permitidos;
     if (Array.isArray(permitidos) && permitidos.length) return permitidos;
-    return Object.keys(BLOQUES_CODE);
+    // Los bloques opcionales solo aparecen si el docente los elige.
+    return Object.keys(BLOQUES_CODE).filter(op => !BLOQUES_CODE[op].opcional);
   }
 
   /**

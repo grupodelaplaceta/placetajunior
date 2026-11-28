@@ -26,3 +26,17 @@ body.devai .ok{color:var(--tg);font-weight:600}body.devai .err{color:var(--tr);f
 body.devai .falta{background:#FFF1F3!important;box-shadow:inset 0 0 0 2px var(--tr)!important}
 body.devai #info-campos{margin-top:10px;font:500 14px var(--tf)}
 body.devai input[type=checkbox]{accent-color:var(--tp);width:18px;height:18px}
+
+@media (max-width:640px){.devai .tb-in{flex-wrap:wrap;gap:8px}.devai .tb-nav{display:flex;flex-direction:row;width:100%;overflow-x:auto;gap:6px}.devai .tb-nav a{white-space:nowrap;display:inline-flex;align-items:center;min-height:40px}}
+@media (max-width:820px){.devai .wrap{padding-bottom:96px}}
+
+.devai-intro{background:#5B14C8;color:#fff;border-radius:24px;padding:clamp(18px,3vw,30px);margin-bottom:18px}
+.devai-intro h1{margin:0 0 6px;font-family:'Fredoka One','Fredoka',sans-serif;font-weight:400;font-size:clamp(24px,3.4vw,34px)}
+.devai-intro p{margin:0 0 12px;opacity:.95}.devai-intro a{color:#FFD21F;font-weight:700}
+.devai-pasos{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none;counter-reset:p}
+.devai-pasos li{counter-increment:p;flex:1 1 200px;background:#fff;color:#1D1744;border-radius:16px;padding:12px 14px 12px 52px;position:relative}
+.devai-pasos li::before{content:counter(p);position:absolute;left:12px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:#FFD21F;display:grid;place-items:center;font-weight:800}
+.devai-n{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#FFD21F;color:#1D1744;font-size:17px;margin-right:6px;vertical-align:middle}
+.devai-grande{font-size:17px!important;padding:14px 22px!important}
+.devai-avanzado{margin-top:12px}.devai-avanzado summary{cursor:pointer;color:#5B14C8;font-weight:700}
+.devai-avanzado textarea{margin-top:8px}

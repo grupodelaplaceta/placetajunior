@@ -17,6 +17,7 @@
     saltar: { nombre: 'Saltar', grupo: 'mov', icono: 'flecha-salto' },
     repetir: { nombre: 'Repetir', grupo: 'ctl', icono: 'bucle' },
     si: { nombre: 'Si', grupo: 'ctl', icono: 'diamante' },
+    repetir_hasta: { nombre: 'Repetir hasta la meta', grupo: 'ctl', icono: 'bucle' },
     sonido: { nombre: 'Sonido', grupo: 'snd', icono: 'altavoz' }
   };
   var GRUPO = {
@@ -71,8 +72,9 @@
       parts.push('<polygon points="' + starPoints(mx, my, 7, 3) + '" fill="#ff8a00"/>');
     }
     var ix = pad + (ini.x || 0) * c + c / 2, iy = pad + (ini.y || 0) * c + c / 2;
-    parts.push('<circle cx="' + ix + '" cy="' + iy + '" r="7" fill="#2457bd"/>');
-    parts.push('<polygon points="' + arrowPoints(ix, iy, ini.direccion || 'derecha') + '" fill="#ffffff"/>');
+    parts.push('<circle cx="' + ix + '" cy="' + iy + '" r="8.5" fill="#2457bd"/>');
+    if (window.PJCandela) parts.push('<g transform="translate(' + ix + ' ' + (iy - 1) + ') scale(.2)">' + window.PJCandela.figura(Math.max(0, DIRS.indexOf(ini.direccion || 'derecha'))) + '</g>');
+    else parts.push('<polygon points="' + arrowPoints(ix, iy, ini.direccion || 'derecha') + '" fill="#ffffff"/>');
     var cls = o.clase ? ' class="' + esc(o.clase) + '"' : '';
     return '<svg' + cls + ' viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(o.alt || 'Tablero del reto') + '">' + parts.join('') + '</svg>';
   }

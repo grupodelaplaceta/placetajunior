@@ -41,7 +41,7 @@
 .pp-kb .pp-tile{min-width:42px;height:46px;font-size:20px}
 .pp-svg{max-width:100%;height:auto}
 .pp-bar{width:min(520px,92%);height:12px;border-radius:8px;background:#e9e2ff;overflow:hidden}
-.pp-bar>i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#06d6a0,#ffb703,#ff4d6d);transform-origin:left}
+.pp-bar>i{display:block;height:100%;width:100%;background:#06d6a0;transform-origin:left}
 .pp-vf{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;width:100%}
 .pp-vf button{flex:1 1 180px;max-width:300px;min-height:96px;border:0;border-radius:24px;font:900 26px system-ui;color:#fff;cursor:pointer;box-shadow:0 7px 0 #0003}
 .pp-grid{display:grid;gap:3px;touch-action:manipulation}

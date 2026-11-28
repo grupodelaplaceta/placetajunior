@@ -2,9 +2,64 @@
 Formato Keep a Changelog; versionado semantico.
 
 ## [Sin publicar] - 6.0.0
+### Centros, aulas y actividades (revisión de noviembre)
+- Studio con galería de 18 plantillas completas tipo Canva (filtros por asignatura, búsqueda, «Ver cómo queda»). Abre directamente en la galería.
+- Idioma con banderas en todos los menús; euskera añadido en la portada.
+- Traducción automática de actividades sin traducción revisada, con el traductor integrado del navegador (en el propio dispositivo, sin coste de servidor) y aviso visible. Explicado en Términos (apartado 5 bis).
+- Nueva página pública `/calidad` (Calidad y seguridad), enlazada en el pie y en los textos legales.
+- Accesibilidad: botón dentro del menú (cabecera y barra del juego), panel grande en cuadrícula, «Letra grande» que agranda de verdad, alto contraste real, «Leer» solo lee el contenido y las preferencias ya no se pierden al recargar.
+- Avatares con el estilo de Candela para las cuentas del alumnado (apps de escritorio y con cuenta): 8 peinados, 7 colores de pelo, 6 tonos de piel, 8 colores de ropa y 4 complementos; uno unisex por defecto. Se editan en el panel del centro. El servidor guarda un código corto validado (`p1h0c0r0x0`); las cuentas antiguas pasan al avatar por defecto. En la web pública no se muestra (sin cuentas): la página queda reservada en `docs/reservado/`.
+- Sumas y restas en vertical paso a paso, como en el cuaderno: columna iluminada, el niño escribe lo que suma la columna y ve cómo «me llevo una»; en la resta primero decide «¿puedes quitar…?» y, si no, el de arriba pasa a ser 1x y la llevada se suma abajo (método de los colegios españoles). Papel cuadriculado y letra de cuaderno. Termina como acierto si se corrige con menos de 3 errores.
+- Juegos matemáticos con escena propia: Candela conduce un coche dibujado hacia la meta a cuadros, platillos volantes con extraterrestres, héroe (avatar) contra monstruo con vidas, barras de fracción, puerta del escape room, libreta de pistas y plano de arquitecto. Opciones grandes en dos columnas.
+- Trazo: comprueba de verdad que se repasa la letra (cobertura y salida), con botón para borrar. Retos de eficiencia con pasos como bloques de colores. Ordenar y relacionar con tarjetas grandes. Ábaco de madera con cuentas de colores y el valor de cada varilla. Botones «Atrás» y «Continuar» con flecha.
+- Cinemáticas de entrada en la carrera (semáforo y Candela arrancando) y en la invasión (platillos que bajan y alerta); se pueden saltar y respetan «reducir movimiento».
+- Los minijuegos son ejercicios: al terminar muestran el aviso de acierto o fallo y pasan al siguiente, sin pantalla de partida terminada.
+- Pizzería de fracciones con pizza dibujada por porciones y cliente con avatar aleatorio y bocadillo; la tienda con ticket de caja, pantalla de caja registradora y teclado numérico propio; en móvil cabe sin desplazarse.
+- Sin emoticonos en la web: se sustituyen en pantalla por iconos propios (89 iconos).
+- Juego de iconos propio (`js/pj-iconos.js`, 74 iconos con el mismo trazo y relleno) usado en menús, reproductor, música, sonido, accesibilidad, panel de centros, Studio y portada. Puntos verdes y rojos con el mismo círculo macizo en todas partes. Espaciado vertical uniforme dentro de las actividades.
+- Móvil: el reproductor aprovecha toda la pantalla (sin huecos ni contenido cortado) y «Letra grande» agranda solo los textos dentro de las actividades. Iconos con un único estilo (trazo grueso y relleno suave).
+- Redondeos y animaciones unificados (botones píldora, tarjetas 22px, diálogos animados).
+- Acceso propio de centros en `/edu/acceso`, panel compacto y cuentas del alumnado creadas en la web.
+- Actualización remota de equipos Windows: aviso desde el panel; los equipos consultan, comparan versión y descargan el instalador publicado.
+- Candela redibujada, cinco mapas y bloque «Repetir» que muestra cada vuelta.
+- Fichas en papel para el profesorado, botón «Continuar» grande, selector de unidades y música en Code.
+- Sin pantallas de texto automáticas: solo hay texto si lo escribe el autor; los textos seguidos se unen.
+- Traducción (valenciano/catalán, euskera, inglés) de acceso, panel de centros, inicio de Centros, alta, Studio, Code, taller y misiones. Pendiente: ayudas largas del editor, algunos retos oficiales y textos legales.
+- Studio permite crear 46 tipos de actividad (nuevos: juegos matemáticos, mapas, trazo, teclado, bloques numéricos y secuencia). Botones y menú con más contraste.
+- Fichas PDF en blanco y negro tipo «worksheet»: apartados numerados, líneas y recuadros para escribir, válidas para todos los tipos.
+- Mismo menú y pie en DEVAI, textos legales, detalle y 404. Ficha del profesorado plegada al final del detalle y fuera de la pantalla de inicio del juego. Detalle más sencillo con botón «Jugar» grande. DEVAI en tres pasos guiados. Animaciones suaves.
+- Miniaturas por defecto rediseñadas (color plano por asignatura, icono, título en Fredoka y franja de marca) y márgenes unificados en taller, retos y DEVAI.
+- Tipografías servidas desde la web (Fredoka, licencia OFL-1.1), sin Google Fonts. Contraste, foco visible e iconos.
+- Rutas `/app/windows/…` y `/app/android/…` para actividades, juegos y Code.
+- Cabeceras de seguridad en todo el sitio y filtrado de identificadores de actividad.
+- Contacto: junior@laplaceta.org; urgencias a junta@laplaceta.org.
+- Corregido: «Detectives matemáticos» salía vacío sin datos. Caché del service worker v28.
+### Bloques de programación (editor web y tablero de Candela)
+- Iconos propios para todos los bloques y piezas con forma de encaje.
+- Editor web: arrastre con ratón y dedo, rehacer, atajos de teclado, «Ver paso a paso», fichas de bloque, panel «Ideas que usas», bloques plegables y efectos al añadir, quitar y cumplir requisitos.
+- Tablero: dibujos vectoriales, movimiento animado, bloque en ejecución iluminado, paso a paso, parar, velocidad, ocultar la ruta e ideas de programación.
+- Nuevo bloque opcional «Repetir hasta la meta» (solo si el ejercicio lo incluye en `bloques_permitidos`).
+- Corregido: «Si moneda» ya no cuenta monedas recogidas; «Si estrella» reconoce la meta del objetivo; los controles del programa se bloquean durante la ejecución; el aviso de programa vacío se traduce.
+- Caché del service worker v27.
+### Marca, pantallas e idioma
+- Colores planos en toda la web (sin degradados) y movimiento suave en tarjetas, botones y menú, respetando «reducir movimiento».
+- Editor web y tablero: bloques agrupados en apartados y zona de trabajo ajustada a la pantalla, con barra inferior en móvil.
+- Páginas creadas por el alumnado: nuevo aspecto por defecto y aviso cuando están vacías. El fondo «Degradado» pasa a ser «Dos colores».
+- Selector de idioma (castellano, valenciano, euskera, inglés) en la cabecera, recordado en todo el sitio. Traduce menús y controles principales.
+- Panel de centros reordenado y adaptado a móvil; nombres legibles en la configuración. Corregido el menú móvil partido letra a letra.
+- Nuevos sonidos al cambiar de apartado, abrir bloques y equivocarse.
+
+### Centros, Studio, actividades y diseño compacto
+- Interfaz más compacta y menú inferior tipo app en móvil. Nueva página 404.
+- Primaria: el programa se muestra como piezas encajadas en horizontal. Reproductor más compacto y pantalla final con estrellas.
+- Studio: arrastrar y soltar con ratón y dedo, iconos, desplegables en vez de valores escritos y tableros de Code editables en pantalla.
+- Panel de centros: pestañas Alumnado (identificadores anónimos, nombres solo en el navegador, CSV, borrado), Actualizaciones (guía manual) y Normativa; estadísticas de progreso.
+- API nueva: `GET /api/centros/:org/seguimiento` y `POST /api/centros/:org/progresos/:idAlum/borrar`, solo para administración del centro. Sin migraciones.
+- Corregido: la vista previa del Studio fallaba por no cargar los avisos.
+
 ### Añadido
 - Placeta Junior Code: retos web con requisitos comprobables (conectado, completo, ejecutable, resultado simulado), cinco modalidades y 11 retos oficiales.
-- Más de 30 bloques: estilos (letra, tamaño, color, animación, bordes, sombras, fondos degradados), columnas, variables, campos, condiciones «Si…», temporizador, sonidos y acciones sobre elementos con nombre.
+- Más de 30 bloques: estilos (letra, tamaño, color, animación, bordes, sombras, fondos de dos colores), columnas, variables, campos, condiciones «Si…», temporizador, sonidos y acciones sobre elementos con nombre.
 - Taller libre (`/code/taller`): proyectos propios guardados en el navegador, copia `.json` y descarga de la página como archivo `.html`.
 - Al superar un reto: felicitación y progreso guardado en el navegador (sin comprobantes ni cuentas). Los retos de centro se envían al docente solo cuando el alumno lo decide.
 - Panel de retos para Placeta Junior Centros (crear con plantillas, duplicar, publicar, resultados por código de clase).

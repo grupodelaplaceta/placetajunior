@@ -10,13 +10,13 @@
   const SEMITONO = Math.pow(2, 1 / 12); // ≈1.0595 → +1 semitono
 
   const CANCIONES = {
-    dia: 'sounds/Dia.mp3',
-    noche: 'sounds/Noche.mp3',
-    coding: 'sounds/Coding.mp3',
-    animales: 'sounds/Animales.mp3',
-    mundo: 'sounds/Mundo.mp3',
-    logicamente: 'sounds/Logicamente.mp3',
-    clasico: 'sounds/Clasico.mp3'
+    dia: '/sounds/Dia.mp3',
+    noche: '/sounds/Noche.mp3',
+    coding: '/sounds/Coding.mp3',
+    animales: '/sounds/Animales.mp3',
+    mundo: '/sounds/Mundo.mp3',
+    logicamente: '/sounds/Logicamente.mp3',
+    clasico: '/sounds/Clasico.mp3'
   };
 
   const cache = {};       // url -> AudioBuffer
@@ -64,13 +64,15 @@
   }
 
   /** Cambia la canción con crossfade suave (2s). */
+  let deseada = null;     // última canción pedida: evita que dos cargas se solapen
   async function cambiar(url, clave) {
+    deseada = clave;
     if (clave === claveActual) return;
     const c = asegurarCtx();
     if (!c || !sonidoActivado) return;
     try {
       const buf = await cargarBuffer(url);
-      if (clave === claveActual) return; // ya cambió mientras se cargaba
+      if (clave === claveActual || deseada !== clave) return; // ya cambió mientras se cargaba
 
       const nuevoGain = c.createGain();
       nuevoGain.gain.value = 0;
@@ -127,7 +129,7 @@
 
   function detener() {
     try { if (fuente) fuente.stop(); } catch (e) { /* ok */ }
-    fuente = null; ganancia = null; claveActual = null;
+    fuente = null; ganancia = null; claveActual = null; deseada = null;
   }
 
   // Activa el audio con la primera interacción (política de autoplay).

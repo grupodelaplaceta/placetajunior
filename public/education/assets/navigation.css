@@ -1,4 +1,4 @@
-.education-topbar{position:sticky;top:0;z-index:20;color:#fff;background:linear-gradient(90deg,#4d0db3,#7a2be6);box-shadow:0 3px 14px rgba(60,10,140,.25)}
+.education-topbar{position:sticky;top:0;z-index:20;color:#fff;background:#4d0db3;box-shadow:0 3px 14px rgba(60,10,140,.25)}
 .education-topbar::before{display:block;height:5px;background:linear-gradient(90deg,#ff4b4b 0 20%,#ff8a00 20% 40%,#ffd21f 40% 60%,#2fcb3b 60% 80%,#2e8bff 80%);content:""}
 .education-topbar-inner{display:flex;align-items:center;gap:12px;max-width:1400px;min-height:68px;margin:0 auto;padding:6px clamp(14px,4vw,48px)}
 .education-brand{display:flex;flex:none;align-items:center;text-decoration:none}

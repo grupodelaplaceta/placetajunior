@@ -1,0 +1,27 @@
+/* Estilo único de los iconos de Placeta Junior */
+svg.pji{width:1.25em;height:1.25em;flex:none;display:inline-block;vertical-align:-.25em;overflow:visible;fill:currentColor;fill-opacity:.22;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+svg.pji path:not([d*="z"]):not([d*="Z"]){fill:none}
+svg.pji.lleno{fill-opacity:1}
+/* Puntos de aciertos y fallos: siempre el mismo círculo macizo */
+.pj-punto{display:inline-flex;align-items:center;gap:5px;font-weight:800;font-variant-numeric:tabular-nums}
+.pj-punto::before{content:"";width:.8em;height:.8em;border-radius:50%;background:currentColor;flex:none}
+.pj-punto.verde{color:#1E9E2A}.pj-punto.rojo{color:#E03131}
+
+/* Iconos en botones de la barra del juego y de accesibilidad */
+#juniorAccBtn svg.pji{width:24px;height:24px;fill-opacity:.35}
+#juniorAccPanel .acc-ico svg.pji{width:24px;height:24px}
+.kp-musica svg.pji,#pj-musica svg.pji{width:22px;height:22px}
+.kp-musica[aria-pressed="false"],#pj-musica[aria-pressed="false"]{text-decoration:none!important;opacity:.6}
+.kp-chip-score{display:inline-flex;align-items:center}
+.kp-chip-level svg.pji{width:16px;height:16px}
+/* Puntos del panel de centros: el mismo círculo macizo y el mismo grosor */
+.cp-punto i{width:.8em!important;height:.8em!important;border-radius:50%!important;border:0!important;box-shadow:none!important}
+.cp-punto.verde i{background:#1E9E2A!important}.cp-punto.rojo i{background:#E03131!important}
+.cp-estado i{width:.75em!important;height:.75em!important;border:0!important;box-shadow:none!important}
+
+/* Iconos que sustituyen a los antiguos emoticonos dentro del texto */
+svg.pji.pji-emo{width:1.15em;height:1.15em;margin:0 .12em;vertical-align:-.2em}
+svg.pji.pji-emo.rojo{color:#E03131;fill-opacity:1}
+svg.pji.pji-emo.verde{color:#1E9E2A;fill-opacity:1}
+svg.pji.pji-emo.azul{color:#2E7BEF;fill-opacity:1}
+.kp-fb-ico svg.pji{width:52px!important;height:52px!important;stroke-width:3.2!important}

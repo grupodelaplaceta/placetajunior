@@ -146,7 +146,7 @@ function mostrarSelectorEscritura() {
   });
   const card = popup.querySelector('.pj-escritura-card');
   if (card) {
-    card.style.cssText = 'position:relative; width:min(92vw, 760px); height:min(72vh, 560px); max-height:min(72vh, 560px); overflow:hidden; background:linear-gradient(180deg, #fffefc 0%, #f4f1ff 100%); border:3px solid #f5d861; border-radius:30px; box-shadow:0 24px 55px rgba(52,26,120,.18); padding:18px 18px 20px; color:#1f2937;';
+    card.style.cssText = 'position:relative; width:min(92vw, 760px); height:min(72vh, 560px); max-height:min(72vh, 560px); overflow:hidden; background:#fffefc; border:3px solid #f5d861; border-radius:30px; box-shadow:0 24px 55px rgba(52,26,120,.18); padding:18px 18px 20px; color:#1f2937;';
   }
 
   let idiomaElegido = obtenerIdiomaGuardado();
@@ -332,6 +332,7 @@ function abrirJuego(act) {
   if (window.pjSonido) pjSonido.abrir();
   const esCode = act && (act.tipo === 'code_blocks' || (act.contenido && act.contenido.tipo === 'code_blocks'));
   bloquesJuego = (act && act.contenido && act.contenido.bloques) ? act.contenido.bloques : [];
+  if (esCode && window.PJMusic) { if (!pjMusicaActiva()) PJMusic.setSonido(false); else window.PJMusic.actividad('code'); }
   // RSP puede organizar una actividad en niveles/diapositivas. Se
   // convierten en una secuencia única para reutilizar todos los juegos del
   // reproductor y conservar el avance pantalla a pantalla.
@@ -349,15 +350,15 @@ function abrirJuego(act) {
       const bloques = Array.isArray(contenido.bloques)
         ? contenido.bloques
         : (contenido.tipo ? [contenido] : []);
-      // Cada diapositiva comienza con la misma carátula que la actividad,
-      // como capítulos de una serie; después llegan sus ejercicios.
-      const caratula = { tipo: 'portada', nivelIndex: i, tit: act.titulo || 'Actividad', desc: n.descripcion || '', cat: act.categoria || 'General', edad: act.edad_recomendada || '6-12', dif: act.dificultad || 'media', tiempo: act.tiempo_estimado || 10 };
-      const encabezado = { tipo: 'texto', nivelIndex: i, titulo: `Capítulo ${i + 1}: ${n.titulo || 'Siguiente reto'}`, contenido: n.descripcion || `Completa este capítulo para desbloquear el siguiente. Recompensa: ${Number(n.recompensa || 0)} Pz` };
-      return [caratula, encabezado, ...bloques.map(b => ({ ...b, nivelIndex: i }))];
+      // Cada unidad empieza con una sola pantalla de inicio. La primera usa la portada de la
+      // actividad. Solo hay pantallas de texto si el autor ha escrito texto.
+      const inicio = { tipo: 'portada', nivelIndex: i, unidad: i + 1, tit: n.titulo || act.titulo || 'Actividad', desc: n.descripcion || '', cat: act.categoria || 'General' };
+      return [...(i ? [inicio] : []), ...bloques.map(b => ({ ...b, nivelIndex: i }))];
     });
   }
   // Cobertura adicional para bloques reconstruidos desde contenido en string.
   if (!esCode) pjSaneaImagenes(bloquesJuego);
+  if (!esCode) bloquesJuego = pjCompactarTextos(bloquesJuego);
   if (!esCode && !bloquesJuego.length) { juniorAviso('Esta actividad aún no tiene contenido jugable.', 'error'); return; }
   pantallas = [];
   kpEstado = [];
@@ -425,6 +426,9 @@ function abrirJuego(act) {
           pantallas.push({ tipo: 'test', bi, pi, nPreg: b.preguntas.length });
           kpEstado.push({ respondida: false, sel: null, acierto: null });
         });
+      } else if (b.tipo === 'portada') {
+        pantallas.push({ ...b, bi });
+        kpEstado.push({});
       } else if (b.tipo === 'texto') {
         pantallas.push({ tipo: 'texto', bi });
         kpEstado.push({});
@@ -611,7 +615,7 @@ function abrirJuego(act) {
   } catch (e) { /* sin preferencias guardadas */ }
   if (preferenciasGuardadas) renderPantalla();
   else mostrarSelectorEscritura();
-  try { if (act && act.id && !location.search.includes('jugar=')) history.pushState(null, '', '/?jugar=' + encodeURIComponent(act.id)); } catch (e) { /* sin historial */ }
+  try { if (act && act.id && !act._preview && !location.search.includes('jugar=')) history.pushState(null, '', '/?jugar=' + encodeURIComponent(act.id)); } catch (e) { /* sin historial */ }
 }
 
 function generarOpcionesCalculo(correcta) {
@@ -757,6 +761,18 @@ function verificarVerticales(root) {
   return allOk;
 }
 
+const PJ_NAV = { es: ['Atrás', 'Continuar', 'Música', 'Ficha en papel (profesorado)', 'Elegir otra unidad'], ca: ['Arrere', 'Continuar', 'Música', 'Fitxa en paper (professorat)', 'Triar una altra unitat'], eu: ['Atzera', 'Jarraitu', 'Musika', 'Paperezko fitxa (irakasleak)', 'Beste unitate bat aukeratu'], en: ['Back', 'Continue', 'Music', 'Paper worksheet (teachers)', 'Choose another unit'] };
+function pjNavTexto(i) { let l = 'es'; try { l = String(JSON.parse(localStorage.getItem('junior_acc_web') || '{}').idioma || 'es'); } catch (e) { /* ok */ } return (PJ_NAV[l === 'val' ? 'ca' : l] || PJ_NAV.es)[i]; }
+function pjMusicaActiva() { try { return localStorage.getItem('pj-musica') !== '0'; } catch (e) { return true; } }
+function pjAlternarMusica(boton) {
+  const si = !pjMusicaActiva();
+  try { localStorage.setItem('pj-musica', si ? '1' : '0'); } catch (e) { /* ok */ }
+  boton.setAttribute('aria-pressed', String(si));
+  if (!window.PJMusic) return;
+  PJMusic.setSonido(si);
+  if (si) { const code = actividadActual && (actividadActual.tipo === 'code_blocks' || actividadActual.contenido?.tipo === 'code_blocks'); PJMusic.actividad(code ? 'code' : actividadActual?.categoria || ''); }
+}
+
 function renderPantalla() {
   const s = pantallas[pantallaIdx];
   const est = kpEstado[pantallaIdx] || {};
@@ -811,18 +827,20 @@ function renderPantalla() {
         <span class="kp-progress-label">${esc(etiqueta)}</span>
         <div class="kp-progress-track"><div class="kp-progress-bar" style="width:${pct}%"></div></div>
       </div>
+      ${pjAvatarBarra()}
+      <button type="button" class="kp-nav-btn kp-musica" onclick="pjAlternarMusica(this)" aria-pressed="${pjMusicaActiva()}" title="${pjNavTexto(2)}" aria-label="${pjNavTexto(2)}">${window.PJIco ? PJIco.svg('musica') : '♫'}</button>
       <div class="kp-score-chips" aria-label="Resultado">
-        <span class="kp-chip-level" title="Tu nivel"><span class="material-symbols-rounded" aria-hidden="true">emoji_events</span> Nv ${progNivel}</span>
-        <span class="kp-chip-score ok"><span class="material-symbols-rounded">check_circle</span>${kpScore.verdes}</span>
-        <span class="kp-chip-score bad"><span class="material-symbols-rounded">cancel</span>${kpScore.rojos}</span>
+        <span class="kp-chip-level" title="Tu nivel">${window.PJIco ? PJIco.svg('trofeo') : ''} Nv ${progNivel}</span>
+        <span class="kp-chip-score ok"><span class="pj-punto verde" aria-label="Aciertos">${kpScore.verdes}</span></span>
+        <span class="kp-chip-score bad"><span class="pj-punto rojo" aria-label="Fallos">${kpScore.rojos}</span></span>
       </div>
     </div>
-    <div class="kp-nav-row">
-      <button type="button" class="kp-nav-btn" onclick="pantallaPrev()" ${(pantallaIdx === 0 || s.tipo === 'final') ? 'disabled' : ''} title="Anterior" aria-label="Pantalla anterior"><span class="material-symbols-rounded">chevron_left</span></button>
-      <span class="kp-dots" aria-label="Pantalla ${pantallaIdx + 1} de ${total}">${pantallas.map((_, i) => `<span class="kp-dot ${i === pantallaIdx ? 'on' : ''}" ${i === pantallaIdx ? 'aria-current="step"' : ''}></span>`).join('')}</span>
-      <button type="button" class="kp-nav-btn" onclick="pantallaNext()" ${pantallaIdx === pantallas.length - 1 ? 'disabled' : ''} title="Siguiente" aria-label="Pantalla siguiente"><span class="material-symbols-rounded">chevron_right</span></button>
-    </div>
-    <div class="kp-stage" data-screen-type="${esc(tipoPantalla)}" aria-live="polite">${cuerpo}</div>`;
+    <div class="kp-stage" data-screen-type="${esc(tipoPantalla)}" aria-live="polite">${cuerpo}</div>
+    ${s.tipo === 'final' ? '' : `<div class="kp-nav-row kp-pie-nav">
+      <button type="button" class="kp-nav-btn kp-atras" onclick="pantallaPrev()" ${pantallaIdx === 0 ? 'disabled' : ''} aria-label="${pjNavTexto(0)}">${pjI('atras')}<b>${pjNavTexto(0)}</b></button>
+      <span class="kp-dots" aria-label="Pantalla ${pantallaIdx + 1} de ${total}">${pantallas.map((_, i) => `<span class="kp-dot ${i === pantallaIdx ? 'on' : i < pantallaIdx ? 'hecho' : ''}" ${i === pantallaIdx ? 'aria-current="step"' : ''}></span>`).join('')}</span>
+      <button type="button" class="kp-nav-btn kp-continuar" onclick="pantallaNext()" ${pantallaIdx === pantallas.length - 1 ? 'disabled' : ''} aria-label="${pjNavTexto(1)}"><b>${pjNavTexto(1)}</b>${pjI('adelante')}</button>
+    </div>`}`;
   clearInterval(calcTimer);
   if (s.tipo === 'calculo') iniciarTimerCalculo();
   if (s.tipo === 'juego_matematico') iniciarTimerJuegoMatematico(kpEstado[pantallaIdx]);
@@ -830,7 +848,7 @@ function renderPantalla() {
   if (s.tipo === 'mapa') iniciarMapa(pantallaIdx);
   if (s.tipo === 'espana') iniciarEspana(pantallaIdx);
   if (s.tipo === 'meca') { const mi = document.getElementById('kp-meca-input-' + pantallaIdx); if (mi) setTimeout(function () { try { mi.focus(); } catch (e) { /* ok */ } }, 150); }
-  if (s.tipo === 'portada') cargarPortadaImg(pantallaIdx);
+  if (s.tipo === 'portada' && !s.unidad) cargarPortadaImg(pantallaIdx);
   if (s.tipo === 'code') { kpCodeDibujarEscenario(); kpCodePintarPrograma(); }
   if (s.tipo === 'trazo') iniciarTrazo(pantallaIdx);
   if (s.tipo === 'pp') PJPrimaria.init(s, pantallaIdx);
@@ -838,6 +856,7 @@ function renderPantalla() {
 
   // Accesibilidad: exponer el texto de la pantalla para la lectura con audio
   document.dispatchEvent(new CustomEvent('junior:texto', { detail: textoPantallaWeb(s) }));
+  if (actividadActual && actividadActual._autoTrad && window.PJAutoTraduccion) PJAutoTraduccion.traducir(document.querySelector('.kp-stage'), actividadActual._autoTrad);
 }
 
 // Overlay de feedback (éxito/error) con ARIA y foco accesible
@@ -917,13 +936,13 @@ function mostrarFeedback(acierto, correctaTexto, onNext) {
   window.__kpNext = function () { ocultarFeedback(); if (window.pjSonido) pjSonido.pop(); if (onNext) onNext(); };
   fb.innerHTML = acierto
     ? `<div class="kp-fb-card kp-fb-ok" role="alert">
-        <div class="kp-fb-ico"><span class="material-symbols-rounded">check_circle</span></div>
+        <div class="kp-fb-ico">${pjI('tic')}</div>
         <h3 class="kp-fb-title">${__pjRacha >= 3 ? '🔥 ' + t.streakTitle.replace('{n}', __pjRacha) : pick(t.ok)}</h3>
         <p class="kp-fb-sub">${__pjRacha >= 2 ? t.streak.replace('{n}', __pjRacha) : t.okSub}</p>
         <button type="button" class="kp-btn kp-fb-next" onclick="window.__kpNext()">${t.next}</button>
       </div>`
     : `<div class="kp-fb-card kp-fb-bad" role="alert">
-        <div class="kp-fb-ico"><span class="material-symbols-rounded">cancel</span></div>
+        <div class="kp-fb-ico">${pjI('cerrar')}</div>
         <h3 class="kp-fb-title">${pick(t.bad)}</h3>
         <p class="kp-fb-sub">${correctaTexto ? t.answer.replace('{answer}', esc(correctaTexto)) : t.tryNext}</p>
         <button type="button" class="kp-btn kp-fb-next" onclick="window.__kpNext()">${t.continue}</button>
@@ -1155,7 +1174,7 @@ function screenEsquema(s, est) {
     else if (e.tipo === 'texto') { const fs=Math.max(10,Math.min(64,num(e.tamano,20))), maxChars=Math.max(8,Math.floor(ew/(fs*.55))), words=String(e.texto||'').split(/\s+/), lines=[];let line='';words.forEach(word=>{if((line+' '+word).trim().length>maxChars){if(line)lines.push(line);line=word;}else line=(line+' '+word).trim();});if(line)lines.push(line);body += `<text x="${x}" y="${y+fs}" fill="${color(e.color||'#111111')}" font-family="inherit" font-size="${fs}" font-weight="${e.negrita?'700':'400'}" aria-label="${label}">${lines.slice(0,Math.max(1,Math.floor(eh/(fs*1.25)))).map((l,k)=>`<tspan x="${x}" dy="${k?fs*1.25:0}">${esc(l)}</tspan>`).join('')}</text>`; }
     if (e.accion?.tipo === 'popup') { const hit=e.tipo==='circulo'?`<circle cx="${x}" cy="${y}" r="${Math.max(24,num(e.radio,20)+8)}" fill="transparent"/>`:`<rect x="${x}" y="${y}" width="${Math.max(ew,48)}" height="${Math.max(eh,48)}" fill="transparent"/>`;body += `<g class="pj-schema-action" tabindex="0" role="button" aria-label="${label}" onclick="abrirEsquemaPopup(${s.bi},${i})" onkeydown="if(event.key==='Enter'||event.key===' ')abrirEsquemaPopup(${s.bi},${i})">${hit}</g>`; }
   });
-  return `<div class="kp-screen"><div class="kp-qt"><span class="material-symbols-rounded" aria-hidden="true">extension</span> ${esc(b.titulo || 'Esquema')}</div><div class="pj-esquema" role="group" aria-label="${esc(b.aria_label || b.titulo || 'Esquema visual')}"><svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet" focusable="false" xmlns="http://www.w3.org/2000/svg">${body}</svg></div><div class="kp-hint">👆 Pulsa los elementos destacados para ver más información</div><div style="text-align:center;margin-top:14px;"><button class="kp-check" onclick="pantallaNext()">Continuar →</button></div></div>`;
+  return `<div class="kp-screen"><div class="kp-qt"><span class="material-symbols-rounded" aria-hidden="true">extension</span> ${esc(b.titulo || 'Esquema')}</div><div class="pj-esquema" role="group" aria-label="${esc(b.aria_label || b.titulo || 'Esquema visual')}"><svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet" focusable="false" xmlns="http://www.w3.org/2000/svg">${body}</svg></div><div class="kp-hint">👆 Pulsa los elementos destacados para ver más información</div></div>`;
 }
 
 function screenSecuencia(s, est) {
@@ -1185,29 +1204,77 @@ function kpComprobarSecuencia(bi) {
 }
 function screenTrazo(s, est) {
   const b = bloquesJuego[s.bi] || {}, d = b.datos || b;
-  return `<div class="kp-screen pj-trazo-screen"><div class="kp-qt"><span class="material-symbols-rounded" aria-hidden="true">draw</span> ${esc(b.titulo || 'Repasa el trazo')}</div><p>${esc(d.instrucciones || 'Sigue la guía con el dedo o el ratón.')}</p><div class="pj-trazo-board" data-trazo="${pantallaIdx}"><canvas id="pj-trazo-canvas" width="720" height="420" aria-label="Lienzo para practicar el trazo"></canvas><span class="pj-trazo-guide">${esc(d.guia || d.letra || 'A')}</span></div>${est.respondida ? `<div class="kp-msg ${est.acierto ? 'ok' : 'bad'}">${est.acierto ? '¡Buen trazo!' : 'Prueba a seguir la guía con más calma.'}</div>` : `<button class="kp-btn" onclick="kpComprobarTrazo(${s.bi})" ${est.trazoHecho ? '' : 'disabled'}>Comprobar trazo</button>`}</div>`;
+  const guia = String(d.guia || d.letra || 'A').slice(0, 3);
+  const msgTrazo = est.respondida ? `<div class="kp-msg ${est.acierto ? 'ok' : 'bad'}">${est.acierto ? '¡Buen trazo!' : 'Prueba a seguir la guía con más calma.'}</div>`
+    : est.aviso ? `<div class="kp-msg bad">${esc(est.aviso)}</div>` : '';
+  return `<div class="kp-screen pj-trazo-screen"><div class="kp-qt">${esc(b.titulo || 'Repasa el trazo')}</div><p>${esc(d.instrucciones || 'Pasa el dedo por encima de la letra, sin salirte.')}</p>
+    <div class="pj-trazo-board" data-trazo="${pantallaIdx}" data-guia="${esc(guia)}"><canvas id="pj-trazo-guia" width="720" height="420" aria-hidden="true"></canvas><canvas id="pj-trazo-canvas" width="720" height="420" aria-label="Lienzo para repasar la letra ${esc(guia)}"></canvas></div>
+    ${msgTrazo}${est.respondida ? '' : `<div class="pj-trazo-botones"><button type="button" class="kp-btn pj-trazo-borrar" onclick="kpBorrarTrazo()">Borrar</button><button type="button" class="kp-btn" onclick="kpComprobarTrazo(${s.bi})" ${est.trazoHecho ? '' : 'disabled'}>Comprobar trazo</button></div>`}</div>`;
+}
+// Dibuja la letra guía: relleno suave y contorno de puntos, con el punto de inicio en verde
+function pjDibujarGuia(ctx, guia, modo) {
+  const W = ctx.canvas.width, H = ctx.canvas.height;
+  ctx.clearRect(0, 0, W, H);
+  const tam = guia.length > 1 ? 280 / guia.length + 90 : 340;
+  ctx.font = `${tam}px HandlyCasual, 'Patrick Hand', 'Comic Sans MS', sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  if (modo === 'tolerancia') { ctx.lineWidth = 46; ctx.lineJoin = 'round'; ctx.strokeStyle = '#000'; ctx.fillStyle = '#000'; ctx.fillText(guia, W / 2, H / 2 + 10); ctx.strokeText(guia, W / 2, H / 2 + 10); return; }
+  if (modo === 'nucleo') { ctx.fillStyle = '#000'; ctx.fillText(guia, W / 2, H / 2 + 10); return; }
+  ctx.fillStyle = '#EFE9FF'; ctx.fillText(guia, W / 2, H / 2 + 10);
+  ctx.setLineDash([10, 12]); ctx.lineWidth = 4; ctx.strokeStyle = '#9C86E8'; ctx.strokeText(guia, W / 2, H / 2 + 10); ctx.setLineDash([]);
 }
 function iniciarTrazo(index) {
-  const canvas = document.getElementById('pj-trazo-canvas');
+  const canvas = document.getElementById('pj-trazo-canvas'), guiaCv = document.getElementById('pj-trazo-guia');
   if (!canvas) return;
+  const board = canvas.closest('.pj-trazo-board'), guia = board.dataset.guia || 'A';
+  const pintarGuia = () => pjDibujarGuia(guiaCv.getContext('2d'), guia, 'ver');
+  pintarGuia(); if (document.fonts) document.fonts.load('300px HandlyCasual').then(pintarGuia).catch(() => {});
   const est = kpEstado[index] || {};
   const ctx = canvas.getContext('2d');
-  ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#3f00d8';
+  ctx.lineWidth = 26; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#5B14C8';
   let drawing = false;
   const point = (event) => { const rect = canvas.getBoundingClientRect(); const source = event.touches?.[0] || event; return { x: (source.clientX - rect.left) * canvas.width / rect.width, y: (source.clientY - rect.top) * canvas.height / rect.height }; };
-  const start = (event) => { event.preventDefault(); drawing = true; const p = point(event); ctx.beginPath(); ctx.moveTo(p.x, p.y); est.trazoHecho = true; const button = document.querySelector('.pj-trazo-screen .kp-btn'); if (button) button.disabled = false; };
+  const start = (event) => { event.preventDefault(); drawing = true; const p = point(event); ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + .1, p.y); ctx.stroke(); est.trazoHecho = true; est.aviso = ''; const button = document.querySelector('.pj-trazo-screen .kp-btn:not(.pj-trazo-borrar)'); if (button) button.disabled = false; };
   const move = (event) => { if (!drawing) return; event.preventDefault(); const p = point(event); ctx.lineTo(p.x, p.y); ctx.stroke(); };
   const end = () => { drawing = false; };
   canvas.addEventListener('pointerdown', start); canvas.addEventListener('pointermove', move); canvas.addEventListener('pointerup', end); canvas.addEventListener('pointerleave', end);
 }
+function kpBorrarTrazo() {
+  const c = document.getElementById('pj-trazo-canvas'); if (!c) return;
+  c.getContext('2d').clearRect(0, 0, c.width, c.height);
+  const est = kpEstado[pantallaIdx]; if (est) { est.trazoHecho = false; est.aviso = ''; }
+  const button = document.querySelector('.pj-trazo-screen .kp-btn:not(.pj-trazo-borrar)'); if (button) button.disabled = true;
+}
+// Compara el dibujo con la letra: debe cubrir buena parte de ella sin salirse mucho
+function pjNotaTrazo(canvas, guia) {
+  const W = 180, H = 105, pixeles = (dibujar) => { const c = document.createElement('canvas'); c.width = 720; c.height = 420; dibujar(c.getContext('2d')); const p = document.createElement('canvas'); p.width = W; p.height = H; const x = p.getContext('2d'); x.drawImage(c, 0, 0, W, H); return x.getImageData(0, 0, W, H).data; };
+  const nucleo = pixeles((x) => pjDibujarGuia(x, guia, 'nucleo')), margen = pixeles((x) => pjDibujarGuia(x, guia, 'tolerancia')), dib = pixeles((x) => x.drawImage(canvas, 0, 0));
+  let nN = 0, nCub = 0, nDib = 0, nFuera = 0;
+  for (let i = 3; i < dib.length; i += 4) {
+    const enN = nucleo[i] > 60, enM = margen[i] > 60, d = dib[i] > 60;
+    if (enN) { nN++; if (d) nCub++; }
+    if (d) { nDib++; if (!enM) nFuera++; }
+  }
+  return { cubre: nN ? nCub / nN : 0, fuera: nDib ? nFuera / nDib : 1 };
+}
 function kpComprobarTrazo(bi) {
   const est = kpEstado[pantallaIdx]; if (!est || !est.trazoHecho || est.respondida) return;
+  const c = document.getElementById('pj-trazo-canvas'), guia = c && c.closest('.pj-trazo-board').dataset.guia;
+  const nota = c ? pjNotaTrazo(c, guia || 'A') : { cubre: 1, fuera: 0 };
+  const avisar = (t) => { let m = document.querySelector('.pj-trazo-screen .kp-msg'); if (!m) { m = document.createElement('div'); document.querySelector('.pj-trazo-botones').before(m); } m.className = 'kp-msg bad'; m.textContent = t; if (window.pjSonido) pjSonido.error(); };
+  if (nota.cubre < 0.5) { avisar('Te falta repasar parte de la letra. ¡Sigue la guía hasta el final!'); return; }
+  if (nota.fuera > 0.35) { avisar('Te has salido mucho de la letra. Bórralo y prueba otra vez despacio.'); return; }
   est.respondida = true; est.acierto = true; kpScore.verdes++; renderPantalla(); mostrarFeedback(true, 'el trazo', pantallaNext);
 }
 function screenCodeReto(s, est) {
   const b = bloquesJuego[s.bi] || {}, retos = b.retos || b.datos?.retos || [], reto = retos[s.ri] || {};
   const opciones = reto.opciones || reto.programas || [];
-  return `<div class="kp-screen pj-code-reto-screen"><div class="kp-qt"><span class="material-symbols-rounded" aria-hidden="true">compare_arrows</span> Reto de eficiencia · ${s.ri + 1} / ${s.n}</div><h3>${esc(reto.titulo || '¿Qué programa es mejor?')}</h3><p>${esc(reto.objetivo || reto.instrucciones || 'Elige la solución más clara y eficiente.')}</p><div class="pj-code-options">${opciones.map((option, i) => `<button type="button" class="pj-code-option" onclick="kpResponderCodeReto(${s.bi},${i})" ${est.respondida ? 'disabled' : ''}><strong>${esc(option.nombre || `Programa ${String.fromCharCode(65 + i)}`)}</strong><code>${esc(Array.isArray(option.pasos) ? option.pasos.join(' → ') : option.codigo || option.texto || '')}</code><small>${esc(option.explicacion || '')}</small></button>`).join('')}</div></div>`;
+  return `<div class="kp-screen pj-code-reto-screen"><div class="kp-qt"><span class="material-symbols-rounded" aria-hidden="true">compare_arrows</span> Reto de eficiencia · ${s.ri + 1} / ${s.n}</div><h3>${esc(reto.titulo || '¿Qué programa es mejor?')}</h3><p>${esc(reto.objetivo || reto.instrucciones || 'Elige la solución más clara y eficiente.')}</p><div class="pj-code-options">${opciones.map((option, i) => `<button type="button" class="pj-code-option" onclick="kpResponderCodeReto(${s.bi},${i})" ${est.respondida ? 'disabled' : ''}><strong>${esc((option && option.nombre) || `Programa ${String.fromCharCode(65 + i)}`)}</strong>${pjPasosCodigo(option)}${option && option.explicacion ? `<small>${esc(option.explicacion)}</small>` : ''}</button>`).join('')}</div></div>`;
+}
+// Pasos de un programa como bloques de colores (avanzar, girar, repetir…)
+function pjPasosCodigo(o) {
+  const pasos = typeof o === 'string' ? [o] : Array.isArray(o && o.pasos) ? o.pasos : String((o && (o.codigo || o.texto)) || '').split(/\s*(?:→|->|,|\n)\s*/).filter(Boolean);
+  const color = (p) => /repet|bucle|×|x\d/i.test(p) ? 'naranja' : /gir|izq|der/i.test(p) ? 'azul' : /si\b|si |cond/i.test(p) ? 'morado' : 'verde';
+  return `<span class="pj-code-pasos">${pasos.map((p) => `<span class="pj-code-paso ${color(String(p))}">${esc(String(p))}</span>`).join('')}</span>`;
 }
 function kpResponderCodeReto(bi, optionIndex) {
   const s = pantallas[pantallaIdx], est = kpEstado[pantallaIdx], b = bloquesJuego[bi] || {}, reto = (b.retos || b.datos?.retos || [])[s.ri] || {};
@@ -1285,7 +1352,12 @@ function crearEstadoJuegoMatematico(b) {
         preguntas.push({ a, denA, c, denB, visual: d.representacionVisual !== false && nivel < 3, correcta: a / denA > c / denB ? 0 : 1 });
       }
     }
-  } else if (tipo === 'detective_matematico') { const opciones = d.opciones || []; preguntas.push({ historia: d.historia || '', pistas: d.pistas || [], opciones, correcta: typeof d.correcta === 'string' ? Math.max(0, opciones.indexOf(d.correcta)) : Number(d.correcta || 0) }); }
+  } else if (tipo === 'detective_matematico') {
+    // Sin datos del autor, un caso de ejemplo para que la pantalla nunca salga vacía
+    const caso = (d.opciones || []).length ? d : { historia: 'Alguien se ha llevado las manzanas de la clase. ¿Cuántas faltan?', pistas: ['Por la mañana había 12.', 'Ahora quedan 7.'], opciones: ['4', '5', '6'], correcta: 1 };
+    const opciones = caso.opciones || [];
+    preguntas.push({ historia: caso.historia || '', pistas: caso.pistas || [], opciones, correcta: typeof caso.correcta === 'string' ? Math.max(0, opciones.indexOf(caso.correcta)) : Number(caso.correcta || 0) });
+  }
   else if (tipo === 'numero_misterioso') preguntas.push(pjCrearNumeroMisterioso(d));
   return { tipo, preguntas, indice: 0, aciertos: 0, respondidas: 0, vidasJugador: Number(d.vidasJugador || 4), vidasRival: Number(d.vidasEnemigo || 3), tiempo: Math.max(0, Number(d.timeLimit || d.tiempoMaximo || 0)), terminado: false, victoria: null, recompensa: d.rewards || b.rewards || { xp: 100, coins: 20 }, premiado: false, seleccion: [], pistasResueltas: [], problemaEscape: 0, habitacion: 0 };
 }
@@ -1297,6 +1369,10 @@ function iniciarTimerJuegoMatematico(e) {
 function pjFinalizarJuego(e, victoria) {
   e.terminado = true; e.victoria = !!victoria; clearInterval(pjJuegoTimer); pjJuegoTimer = null;
   if (victoria && !e.premiado) { e.premiado = true; if (window.PJProgreso?.recompensar) { window.PJProgreso.recompensar(e.recompensa, e.tipo); window.dispatchEvent(new CustomEvent('pj:progreso')); } }
+  // Son ejercicios, no minijuegos: al terminar se pasa al siguiente como en cualquier pregunta
+  e.respondida = true; e.acierto = !!victoria; e.completado = true;
+  const idx = pantallaIdx;
+  setTimeout(() => { if (pantallaIdx === idx && typeof mostrarFeedback === 'function') mostrarFeedback(!!victoria, '', pantallaNext); }, 350);
 }
 function pjResponderJuego(bi, respuesta) {
   const e = kpEstado[pantallaIdx], q = e.preguntas[e.indice];
@@ -1341,6 +1417,18 @@ function pjArquitectoCambiar(bi, dimension, delta) {
   e[clave]=Math.max(1,Math.min(10,Number(e[clave]||4)+delta));
   e.error=''; renderPantalla();
 }
+// Teclado de la caja: escribe en la casilla elegida (total o cambio)
+function pjCajaFoco(id) { const e = kpEstado[pantallaIdx]; e.cajaFoco = id; document.querySelectorAll('.pj-caja-campo').forEach((c) => c.classList.toggle('is-activo', c.dataset.campo === id)); }
+function pjCajaTecla(k) {
+  const e = kpEstado[pantallaIdx]; const input = document.getElementById(e.cajaFoco || ''); if (!input) return;
+  let v = input.value;
+  if (k === '⌫') v = v.slice(0, -1);
+  else if (k === ',') { if (!v.includes(',')) v = (v || '0') + ','; }
+  else if (!/,\d{2}$/.test(v) && v.replace(',', '').length < 6) v = (v === '0' ? '' : v) + k;
+  input.value = v;
+  if (input.id.includes('total')) e.totalInput = v; else e.changeInput = v;
+  if (window.pjSonido) pjSonido.clic();
+}
 function pjPizzaSeleccionar(bi, parte) {
   const e = kpEstado[pantallaIdx]; if (e.terminado) return;
   e.seleccion = e.seleccion || [];
@@ -1381,16 +1469,17 @@ function pjEscapeCodigo(bi) {
 function screenJuegoMatematico(s, e) {
   const b = bloquesJuego[s.bi] || {}, d = pjDatosJuego(b), tipo = e.tipo;
   const titulos = { carrera_matematica:'Carrera matemática', batalla_matematica:'Batalla matemática', tienda_matematica:'La tienda', batalla_fracciones:'Batalla de fracciones', escape_room_matematico:'Escape room matemático', detective_matematico:'Detectives matemáticos', arquitectos:'Arquitectos', invasion_alienigena:'Invasión alienígena', pizzeria_fracciones:'Pizzería de fracciones', numero_misterioso:'Número misterioso' };
-  let html = `<div class="kp-screen pj-math-game"><div class="kp-qt">${esc(b.titulo || titulos[tipo])}</div><p>${esc(b.instrucciones || d.instrucciones || '')}</p>`;
+  let html = `<div class="kp-screen pj-math-game" data-juego="${esc(tipo)}"><div class="kp-qt">${esc(b.titulo || titulos[tipo])}</div><p>${esc(b.instrucciones || d.instrucciones || '')}</p>`;
   if (e.terminado) {
     const detalle = tipo === 'batalla_matematica' && !e.victoria ? 'La partida ha terminado. Tu progreso se conserva.' : `Aciertos: ${e.aciertos} de ${e.respondidas || e.aciertos}.`;
-    html += `<div class="pj-game-result ${e.victoria?'is-win':'is-loss'}"><strong>${e.victoria?'¡Reto superado!':'Partida terminada'}</strong><span>${esc(detalle)}</span>${e.victoria?`<span>⭐ ${Number(e.recompensa.xp||0)} XP · 🪙 ${Number(e.recompensa.coins||0)} monedas</span>`:`<button class="kp-btn" onclick="pjReintentarJuego(${s.bi})">Volver a intentarlo</button>`}</div>`;
+    html += `<div class="pj-game-result ${e.victoria?'is-win':'is-loss'}"><span class="pj-result-ico">${pjI(e.victoria?'trofeo':'estrella')}</span><strong>${e.victoria?'¡Reto superado!':'Partida terminada'}</strong><span>${esc(detalle)}</span>${e.victoria?`<span>⭐ ${Number(e.recompensa.xp||0)} XP · 🪙 ${Number(e.recompensa.coins||0)} monedas</span>`:`<button class="kp-btn" onclick="pjReintentarJuego(${s.bi})">Volver a intentarlo</button>`}</div>`;
   } else if (['carrera_matematica','batalla_matematica','invasion_alienigena'].includes(tipo)) {
     const q = e.preguntas[e.indice] || {};
-    html += tipo === 'batalla_matematica' ? `<div class="pj-battle-status"><span>🧙 ${'❤️'.repeat(Math.max(0,e.vidasJugador))}</span><span>👹 ${'❤️'.repeat(Math.max(0,e.vidasRival))}</span></div>` : `<div class="pj-race-status">${tipo==='carrera_matematica'?'🏎️':'👽'} ${e.aciertos} / ${e.preguntas.length} · ⏱ ${e.tiempo || 'sin límite'} s</div>`;
-    html += `<div class="pj-math-question ${tipo==='invasion_alienigena'?'pj-alien-question':''}" style="--alien-speed:${Math.max(1.2,5-e.indice*.25)}s">${esc(q.texto)}</div><div class="pj-math-options">${(q.opciones||[]).map((o,i)=>`<button class="kp-opt" onclick="pjResponderJuego(${s.bi},${o})">${tipo==='invasion_alienigena'?'👽 ':''}${esc(o)}</button>`).join('')}</div>`;
+    html += pjEscenaJuego(tipo, e);
+    if (!e.intro && ['carrera_matematica','invasion_alienigena'].includes(tipo)) html += pjCinematica(tipo, e);
+    html += `<div class="pj-math-question ${tipo==='invasion_alienigena'?'pj-alien-question':''}" style="--alien-speed:${Math.max(1.2,5-e.indice*.25)}s">${esc(q.texto)}</div><div class="pj-math-options">${(q.opciones||[]).map((o,i)=>`<button class="kp-opt" onclick="pjResponderJuego(${s.bi},${o})">${esc(o)}</button>`).join('')}</div>`;
   } else if (tipo === 'batalla_fracciones') {
-    const q=e.preguntas[e.indice], visual=(n,den)=>`<div class="pj-fraction-visual"><span style="background:conic-gradient(#ef795f ${n/den*100}%,#e5e7eb 0)"></span><b>${n}/${den}</b></div>`;
+    const q=e.preguntas[e.indice], visual=(n,den)=>`<div class="pj-fraction-visual"><span class="pj-barra-frac" aria-hidden="true">${Array.from({length:den},(_,k)=>`<i class="${k<n?'on':''}"></i>`).join('')}</span><span class="pj-frac"><b>${n}</b><i></i><b>${den}</b></span></div>`;
     html += `<div class="pj-fraction-compare">${q.visual?visual(q.a,q.denA):''}<strong>${q.operacion?esc(`${q.operacion} = ?`):'¿Cuál es mayor?'}</strong>${q.visual?visual(q.c,q.denB):''}</div><div class="pj-math-options">${(q.opciones||[`${q.a}/${q.denA}`,`${q.c}/${q.denB}`]).map((o,i)=>`<button class="kp-opt" onclick="pjResponderJuego(${s.bi},${i})">${esc(o)}</button>`).join('')}</div>`;
   } else if (tipo === 'detective_matematico' || tipo === 'numero_misterioso') {
     const q=e.preguntas[0];
@@ -1399,16 +1488,32 @@ function screenJuegoMatematico(s, e) {
   } else if (tipo === 'tienda_matematica') {
     const productos=d.productos||[], compra=d.compra||d.compras||[];
     const parse=(x)=>typeof x==='string'?{emoji:x.split('|')[0],nombre:x.split('|')[1],precio:Number(x.split('|')[2])||0}:x;
-    const names=compra.map(i=>{const p=parse(productos[Number(i.producto??i.indice??0)]||{});return `${p.emoji||'🛍️'} ${p.nombre||'Producto'}`;}).join(' + '), pago=Number(d.pagaCon??d.dinero??20);
-    const descuento=Math.max(0,Math.min(100,Number(d.discountPct??d.descuentoPct??0)));
-    html += `<div class="pj-shop-products">${productos.map(x=>{const p=parse(x);return `<span>${esc(p.emoji||'🛍️')} ${esc(p.nombre||'Producto')} · ${Number(p.precio||0).toFixed(2)} €</span>`;}).join('')}</div>${descuento?`<p>Descuento aplicado: ${descuento}%</p>`:''}<p>Compra: <strong>${esc(names)}</strong></p><label>Total <input id="pj-shop-total-${s.bi}" type="number" min="0" step="0.01" inputmode="decimal" value="${esc(e.totalInput||'')}"> €</label><p>Pagas con <strong>${pago.toFixed(2)} €</strong></p><label>Cambio <input id="pj-shop-change-${s.bi}" type="number" min="0" step="0.01" inputmode="decimal" value="${esc(e.changeInput||'')}"> €</label><button class="kp-btn" onclick="pjTiendaComprobar(${s.bi})">Comprobar compra</button>`;
+    const pago=Number(d.pagaCon??d.dinero??20), descuento=Math.max(0,Math.min(100,Number(d.discountPct??d.descuentoPct??0)));
+    const eur=(n)=>Number(n||0).toFixed(2).replace('.',',')+' €';
+    const lineas=compra.map(i=>{const p=parse(productos[Number(i.producto??i.indice??0)]||{});const c=Number(i.cantidad||1);return `<li><span class="pj-tk-ico">${esc(p.emoji||'')}</span><span class="pj-tk-nom">${c>1?c+' × ':''}${esc(p.nombre||'Producto')}</span><span class="pj-tk-pre">${eur(p.precio)}${c>1?' c/u':''}</span></li>`;}).join('');
+    const campo=(id,etq,val)=>`<label class="pj-caja-campo" data-campo="${id}"><span>${etq}</span><span class="pj-caja-lcd"><input id="${id}" inputmode="none" autocomplete="off" readonly value="${esc(val||'')}" placeholder="0,00" onfocus="pjCajaFoco('${id}')" onclick="pjCajaFoco('${id}')"><b>€</b></span></label>`;
+    e.cajaFoco = e.cajaFoco || `pj-shop-total-${s.bi}`;
+    html += `<div class="pj-tienda">
+      <div class="pj-ticket" aria-label="Ticket de la compra"><p class="pj-ticket-cab">TICKET</p><ul>${lineas}</ul>${descuento?`<p class="pj-ticket-dto">Descuento: −${descuento} %</p>`:''}<p class="pj-ticket-pago">Pagas con <span class="pj-billete">${eur(pago)}</span></p></div>
+      <div class="pj-caja">${campo(`pj-shop-total-${s.bi}`,'¿Cuánto cuesta todo?',e.totalInput)}${campo(`pj-shop-change-${s.bi}`,'¿Cuánto te devuelven?',e.changeInput)}
+        <div class="pj-teclado" role="group" aria-label="Teclado numérico">${['1','2','3','4','5','6','7','8','9',',','0','⌫'].map(k=>`<button type="button" onclick="pjCajaTecla('${k}')" aria-label="${k==='⌫'?'Borrar':k}">${k==='⌫'?(window.PJIco?PJIco.svg('atras'):'←'):k}</button>`).join('')}</div>
+        <button class="kp-btn pj-caja-cobrar" onclick="pjTiendaComprobar(${s.bi})">Comprobar</button></div></div>`;
   } else if (tipo === 'arquitectos') {
     const porArea=d.condicion==='area', meta=Number(porArea?d.area||d.objetivo||24:d.perimetro||d.objetivo||20);
     e.ancho=Number(e.ancho??d.anchoInicial??3); e.alto=Number(e.alto??d.altoInicial??3);
-    html += `<div class="pj-architect-grid" style="grid-template-columns:repeat(${e.ancho},minmax(20px,34px))" aria-label="Plano de ${e.ancho} por ${e.alto} unidades">${Array.from({length:e.ancho*e.alto},()=>'<span>⬜</span>').join('')}</div><div class="pj-architect-controls"><div><span>Ancho: ${e.ancho}</span><button type="button" aria-label="Reducir ancho" onclick="pjArquitectoCambiar(${s.bi},'ancho',-1)">−</button><button type="button" aria-label="Aumentar ancho" onclick="pjArquitectoCambiar(${s.bi},'ancho',1)">+</button></div><div><span>Alto: ${e.alto}</span><button type="button" aria-label="Reducir alto" onclick="pjArquitectoCambiar(${s.bi},'alto',-1)">−</button><button type="button" aria-label="Aumentar alto" onclick="pjArquitectoCambiar(${s.bi},'alto',1)">+</button></div></div><p>Construye un rectángulo con ${porArea?'un área de':'un perímetro de'} <strong>${meta}</strong> unidades.</p><button class="kp-btn" onclick="pjArquitectoComprobar(${s.bi})">Comprobar plano</button>`;
+    html += `<div class="pj-architect-grid" style="grid-template-columns:repeat(${e.ancho},minmax(20px,34px))" aria-label="Plano de ${e.ancho} por ${e.alto} unidades">${Array.from({length:e.ancho*e.alto},()=>'<span></span>').join('')}</div><div class="pj-architect-controls"><div><span>Ancho: ${e.ancho}</span><button type="button" aria-label="Reducir ancho" onclick="pjArquitectoCambiar(${s.bi},'ancho',-1)">−</button><button type="button" aria-label="Aumentar ancho" onclick="pjArquitectoCambiar(${s.bi},'ancho',1)">+</button></div><div><span>Alto: ${e.alto}</span><button type="button" aria-label="Reducir alto" onclick="pjArquitectoCambiar(${s.bi},'alto',-1)">−</button><button type="button" aria-label="Aumentar alto" onclick="pjArquitectoCambiar(${s.bi},'alto',1)">+</button></div></div><p>Construye un rectángulo con ${porArea?'un área de':'un perímetro de'} <strong>${meta}</strong> unidades.</p><button class="kp-btn" onclick="pjArquitectoComprobar(${s.bi})">Comprobar plano</button>`;
   } else if (tipo === 'pizzeria_fracciones') {
     const objetivo=pjPizzaObjetivo(d), den=Math.max(2,Math.min(16,objetivo.denominador)), num=objetivo.numerador, pedido=(d.sumandos||[]).map(f=>`${f.numerador}/${f.denominador}`).join(' + ');
-    html += `<p>El cliente quiere <strong>${pedido?`${esc(pedido)} = `:''}${num}/${den}</strong> de pizza.</p><div class="pj-pizza-pieces">${Array.from({length:den},(_,i)=>`<button aria-label="Porción ${i+1}" class="pj-pizza-piece ${e.seleccion.includes(i)?'is-selected':''}" onclick="pjPizzaSeleccionar(${s.bi},${i})">🍕</button>`).join('')}</div><p>Porciones elegidas: ${e.seleccion.length} / ${den}</p><button class="kp-btn" onclick="pjPizzaComprobar(${s.bi})">Servir al cliente</button>`;
+    const frac=(a,b)=>`<span class="pj-frac"><b>${a}</b><i></i><b>${b}</b></span>`;
+    const R=92, porcion=(i)=>{const a0=-Math.PI/2+i*2*Math.PI/den, a1=a0+2*Math.PI/den, p=(a,r)=>`${(r*Math.cos(a)).toFixed(2)} ${(r*Math.sin(a)).toFixed(2)}`, am=(a0+a1)/2;
+      const sel=e.seleccion.includes(i), grande=den<=2?1:0;
+      const topp=sel?[[.55,-.12],[.72,.1],[.4,.14]].map(([r,da],k)=>`<circle cx="${(R*r*Math.cos(am+da*(8/den))).toFixed(1)}" cy="${(R*r*Math.sin(am+da*(8/den))).toFixed(1)}" r="${k===2?6:8}" fill="${k===2?'#2B9348':'#D9382F'}"/>`).join(''):'';
+      return `<g class="pj-porcion${sel?' is-selected':''}" role="button" tabindex="0" aria-pressed="${sel}" aria-label="Porción ${i+1}" onclick="pjPizzaSeleccionar(${s.bi},${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();pjPizzaSeleccionar(${s.bi},${i})}"><path d="M0 0L${p(a0,R)}A${R} ${R} 0 ${grande} 1 ${p(a1,R)}Z"/>${topp}</g>`;};
+    html += `<div class="pj-pizzeria">
+      <div class="pj-cliente"><span class="pj-cliente-cara">${window.PJAvatar?PJAvatar.svg(e.clienteAvatar=e.clienteAvatar||PJAvatar.aleatorio(),'','Cliente'):''}</span><p class="pj-bocadillo">Quiero ${pedido?`${esc(pedido)} = `:''}${frac(num,den)} de pizza, por favor</p></div>
+      <svg class="pj-pizza" viewBox="-104 -104 208 208" aria-label="Pizza dividida en ${den} porciones"><circle r="102" fill="#FFF3D6" stroke="#E6C489" stroke-width="3"/>${Array.from({length:den},(_,i)=>porcion(i)).join('')}</svg>
+      <p class="pj-pizza-cuenta">Has servido ${frac(e.seleccion.length,den)}</p>
+      <button class="kp-btn pj-pizza-servir" onclick="pjPizzaComprobar(${s.bi})">Servir al cliente</button></div>`;
   } else if (tipo === 'escape_room_matematico') {
     const habitaciones=d.habitaciones||[{pruebas:d.pruebas||[],codigo:d.contraseña||''}], room=habitaciones[e.habitacion]||habitaciones[0], prueba=room.pruebas[e.problemaEscape];
     html += `<div class="pj-room-progress">Habitación ${e.habitacion+1} / ${habitaciones.length} · Pistas ${e.pistasResueltas.length} / ${room.pruebas.length}</div>`;
@@ -1483,12 +1588,63 @@ function screenTexto(s, est) {
   if (imagenDePJ(b)) html += kpImg(imagenDePJ(b), b.fuente, b.imagen_alt || b.imagenAlt);
   html += `<div class="kp-explicacion">${formatearTextoJugador(obtenerContenidoTextoPJ(b))}`;
   html += `</div>`;
-  html += `<div style="text-align:center;margin-top:14px;"><button class="kp-check" onclick="pantallaNext()">Continuar →</button></div>`;
   html += `<div class="kp-hint">📖 Lee y luego pulsa Continuar para responder</div></div>`;
   return html;
 }
 
+function pjAvatarBarra() {
+  // La web pública no tiene cuentas: el avatar solo existe en las apps. Se activará si algún día hay cuentas.
+  if (!window.PJ_AVATAR_WEB || !window.PJAvatar) return '';
+  let c = null; try { c = localStorage.getItem('pj-avatar'); } catch (e) { /* sin almacenamiento */ }
+  return `<a class="kp-avatar" href="/mi-avatar" title="Mi avatar" aria-label="Mi avatar">${PJAvatar.svg(PJAvatar.valido(c) ? c : PJAvatar.DEFECTO)}</a>`;
+}
+// Cinemática de entrada (una vez por partida; se puede saltar y respeta «reducir movimiento»)
+function pjCinematica(tipo, e) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { e.intro = true; return ''; }
+  if (!e.introT) e.introT = Date.now();
+  const resta = Math.max(400, 3300 - (Date.now() - e.introT));
+  clearTimeout(window.__pjIntroT); window.__pjIntroT = setTimeout(() => { if (!e.intro && kpEstado[pantallaIdx] === e) pjCerrarIntro(); }, resta);
+  if (tipo === 'carrera_matematica') return `<div class="pj-intro pj-intro-carrera" role="dialog" aria-label="Empieza la carrera" onclick="pjCerrarIntro()">
+      <div class="pj-semaforo"><i class="r"></i><i class="a"></i><i class="v"></i></div>
+      <p class="pj-intro-txt"><span>Preparados…</span><span>Listos…</span><span>¡YA!</span></p>
+      <div class="pj-intro-pista"><span class="pj-intro-coche">${PJ_SVG_COCHE()}</span></div>
+      <button type="button" class="pj-intro-saltar">Saltar</button></div>`;
+  return `<div class="pj-intro pj-intro-espacio" role="dialog" aria-label="Llega la invasión" onclick="pjCerrarIntro()">
+      <div class="pj-intro-ovnis">${[0,1,2,3,4].map((k) => `<span style="--k:${k}">${PJ_SVG_OVNI}</span>`).join('')}</div>
+      <p class="pj-intro-alerta">¡ALERTA!<small>Resuelve las operaciones para salvar la Tierra</small></p>
+      <span class="pj-intro-tierra"></span>
+      <button type="button" class="pj-intro-saltar">Saltar</button></div>`;
+}
+function pjCerrarIntro() {
+  const e = kpEstado[pantallaIdx]; if (e) e.intro = true;
+  const n = document.querySelector('.pj-intro'); if (!n) return;
+  n.classList.add('fuera'); setTimeout(() => n.remove(), 300);
+}
+const PJ_SVG_OVNI = `<svg class="pj-ovni-svg" viewBox="0 0 80 64" aria-hidden="true"><path d="M26 30a14 14 0 0 1 28 0z" fill="#BDE3FF" opacity=".9"/><circle cx="40" cy="25" r="8" fill="#2FCB3B"/><circle cx="36.5" cy="24" r="2.6" fill="#fff"/><circle cx="43.5" cy="24" r="2.6" fill="#fff"/><circle cx="36.8" cy="24.4" r="1.3" fill="#1D1744"/><circle cx="43.8" cy="24.4" r="1.3" fill="#1D1744"/><path d="M37 29q3 2 6 0" stroke="#1D1744" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M35 17l-3-5M45 17l3-5" stroke="#2FCB3B" stroke-width="2" stroke-linecap="round"/><circle cx="32" cy="11" r="2.2" fill="#FFD21F"/><circle cx="48" cy="11" r="2.2" fill="#FFD21F"/><ellipse cx="40" cy="36" rx="34" ry="10" fill="#7C4DD8"/><ellipse cx="40" cy="33" rx="22" ry="5" fill="#9C7BEA"/><circle cx="18" cy="38" r="3" fill="#FFD21F"/><circle cx="40" cy="42" r="3" fill="#FFD21F"/><circle cx="62" cy="38" r="3" fill="#FFD21F"/><path d="M30 46l-6 14h32l-6-14z" fill="#FFD21F" opacity=".25"/></svg>`;
+const PJ_SVG_COCHE = () => `<svg class="pj-coche-svg" viewBox="0 0 120 64" aria-hidden="true"><ellipse cx="60" cy="58" rx="50" ry="5" fill="rgba(0,0,0,.25)"/><path d="M8 44c0-9 5-14 14-15l14-2 14-14c3-3 6-4 10-4h22c5 0 8 2 11 6l10 13 9 2c6 1 8 5 8 10v6H8z" fill="#FF4B4B"/><path d="M46 27l12-12c2-2 4-3 7-3h8v15zM79 12h3c3 0 5 1 7 4l8 11H79z" fill="#BDE3FF"/><path d="M8 47h112v7H8z" fill="#C92A2A"/><circle cx="104" cy="37" r="4" fill="#FFD21F"/><rect x="22" y="33" width="12" height="4" rx="2" fill="#fff" opacity=".7"/><text x="58" y="44" font-family="Fredoka One,sans-serif" font-size="14" fill="#fff">PJ</text><g><circle cx="30" cy="52" r="10" fill="#1D1744"/><circle cx="30" cy="52" r="4" fill="#C9C2E0"/></g><g><circle cx="94" cy="52" r="10" fill="#1D1744"/><circle cx="94" cy="52" r="4" fill="#C9C2E0"/></g>${pjCandelaCoche()}</svg>`;
+function pjCandelaCoche() {
+  if (!window.PJCandela) return '';
+  return PJCandela.retrato('pj-coche-candela').replace('<svg ', '<svg x="60" y="-4" width="26" height="32" ');
+}
+// Escena de cabecera de los juegos de carrera, invasión y batalla
+function pjEscenaJuego(tipo, e) {
+  const total = Math.max(1, e.preguntas.length), pct = Math.round(100 * e.aciertos / total);
+  const reloj = e.tiempo ? `<span class="pj-escena-reloj">${pjI('reloj')} <span>${e.tiempo} s</span></span>` : '';
+  if (tipo === 'carrera_matematica') return `<div class="pj-escena pj-escena-carrera" aria-label="Llevas ${e.aciertos} de ${total}"><div class="pj-pista"><span class="pj-meta">${pjI('bandera')}</span><span class="pj-coche" style="left:${Math.min(80, pct * .8)}%">${PJ_SVG_COCHE()}</span></div><div class="pj-escena-datos"><b>${e.aciertos} / ${total}</b>${reloj}</div></div>`;
+  if (tipo === 'invasion_alienigena') { const quedan = Math.max(0, total - e.aciertos); return `<div class="pj-escena pj-escena-espacio" aria-label="Quedan ${quedan} naves"><div class="pj-aliens">${Array.from({length: Math.min(quedan, 10)}, (_, k) => `<span style="--k:${k}">${PJ_SVG_OVNI}</span>`).join('')}</div><div class="pj-escena-datos"><b>${e.aciertos} / ${total}</b>${reloj}</div></div>`; }
+  const vidas = (n, max) => Array.from({length: max}, (_, k) => `<span class="pj-vida${k < n ? '' : ' perdida'}">${pjI('corazon')}</span>`).join('');
+  if (!e.heroe && window.PJAvatar) e.heroe = PJAvatar.aleatorio();
+  return `<div class="pj-escena pj-escena-batalla"><div class="pj-luchador"><span class="pj-heroe">${window.PJAvatar ? PJAvatar.svg(e.heroe, '', 'Tu héroe') : pjI('persona')}</span><span class="pj-vidas">${vidas(e.vidasJugador, Math.max(e.vidasJugador, 4))}</span></div><span class="pj-vs">VS</span><div class="pj-luchador"><span class="pj-monstruo">${pjI('monstruo')}</span><span class="pj-vidas">${vidas(e.vidasRival, Math.max(e.vidasRival, 3))}</span></div></div>`;
+}
+function pjI(n) { return window.PJIco ? PJIco.svg(n) : ''; }
 function screenPortada(s) {
+  if (s.unidad) return `
+    <div class="kp-screen kp-unidad-inicio">
+      <span class="kp-unidad-num">${s.unidad}</span>
+      <h3 class="kp-title">${esc(s.tit)}</h3>
+      ${s.desc ? `<p class="kp-desc">${esc(s.desc)}</p>` : ''}
+      <button type="button" class="kp-btn kp-start" onclick="pantallaNext()">🚀 ¡Empezar!</button>
+    </div>`;
   // Si hay una partida en curso guardada, ofrecer "Continuar"
   const enCurso = window.PJPartidas && actividadActual && actividadActual.id
     ? PJPartidas.estaEnCurso(actividadActual.id) : false;
@@ -1499,9 +1655,9 @@ function screenPortada(s) {
       <p class="kp-desc">${esc(s.desc)}</p>
       <div class="kp-chips">
         <span class="kp-chip chip-${chipColor(s.cat)}">${esc(s.cat)}</span>
-        <span class="kp-chip">👧 ${esc(s.edad)}</span>
-        <span class="kp-chip">⭐ ${esc(s.dif)}</span>
-        <span class="kp-chip">⏱️ ${esc(s.tiempo)} min</span>
+        <span class="kp-chip">${pjI('nino')} ${esc(s.edad)}</span>
+        <span class="kp-chip">${pjI('estrella')} ${esc(s.dif)}</span>
+        <span class="kp-chip">${pjI('reloj')} ${esc(s.tiempo)} min</span>
       </div>
       ${enCurso ? `<div class="kp-msg ok" style="margin-top:10px;">💾 Tienes una partida en curso. ¡Puedes continuar!</div>` : ''}
       <button type="button" class="kp-btn kp-start" onclick="${enCurso ? 'continuarPartida()' : 'pantallaNext()'}">${enCurso ? '▶ Continuar' : '🚀 ¡Empezar!'}</button>
@@ -1756,6 +1912,15 @@ function maxPuntosDePartida() {
   }, 0);
 }
 
+// Estrellas de la pantalla final según la proporción de aciertos (siempre al menos una)
+function pjEstrellasFinal(verdes, rojos) {
+  const total = verdes + rojos;
+  const n = !total ? 3 : verdes / total >= 0.85 ? 3 : verdes / total >= 0.5 ? 2 : 1;
+  if (window.PJEfectos) setTimeout(() => { if (document.querySelector('.kp-final-estrellas:not(.vista)')) { document.querySelector('.kp-final-estrellas').classList.add('vista'); PJEfectos.fiesta(); PJEfectos.sonar('victoria'); } }, 150);
+  const forma = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l6 12.600 13.600 1.800-10 9.500 2.600 13.600L24 34.800 11.800 41.500l2.600-13.600-10-9.500L18 16.600z"/></svg>';
+  return `<div class="kp-final-estrellas" role="img" aria-label="${n} de 3 estrellas">${[1, 2, 3].map(i => `<span class="${i <= n ? 'si' : 'no'}">${forma}</span>`).join('')}</div>`;
+}
+
 function screenFinal(s) {
   const maxPuntos = pantallas.reduce((total, x) => {
     if (['portada', 'texto', 'final'].includes(x.tipo)) return total;
@@ -1774,6 +1939,7 @@ function screenFinal(s) {
         ${haySiguiente
           ? `<button type="button" class="kp-btn kp-btn-next" onclick="window.pjIrSiguienteUnidad()"><span class="material-symbols-rounded">arrow_forward</span> Ir a la siguiente unidad</button>`
           : ''}
+        ${window.__pjUnidadContext && typeof verInfo === 'function' ? `<button type="button" class="kp-btn kp-btn-ghost" onclick="const u = window.__pjUnidadContext.id; volverAlMenu(); verInfo(u)">▦ ${pjNavTexto(4)}</button>` : ''}
         <button type="button" class="kp-btn ${haySiguiente ? 'kp-btn-ghost' : ''}" onclick="volverAlMenu()"><span class="material-symbols-rounded">home</span> Volver al menú</button>
       </div>`;
   const io = puenteIO();
@@ -1804,7 +1970,7 @@ function screenFinal(s) {
   }
   return `
     <div class="kp-screen">
-      <div class="kp-cover cover-${chipColor(s.cat)}">🎉</div>
+      ${pjEstrellasFinal(kpScore.verdes, kpScore.rojos)}
       <h3 class="kp-title">¡Lo has conseguido!</h3>
       <p class="kp-desc">${esc(s.tit)}</p>
       <div class="kp-score">
@@ -2417,6 +2583,7 @@ const CODE_BLOQUES_INFO = {
   saltar:     { cat: 'mov', nombre: 'SALTAR', clase: 'b-move', color: '#2457bd', params: [], desc: 'Salta 2 casillas', icono: 'flecha-salto' },
   repetir:    { cat: 'ctrl', nombre: 'REPETIR', clase: 'b-control', color: '#9a4f00', params: [{ k: 'veces', n: 1 }], anida: true, desc: 'Repite los pasos de dentro varias veces', icono: 'bucle' },
   si:         { cat: 'ctrl', nombre: 'SI', clase: 'b-control', color: '#9a4f00', params: [{ k: 'condicion', o: ['obstáculo', 'moneda', 'libre'] }], anida: true, desc: 'Comprueba qué hay delante antes de actuar', icono: 'diamante' },
+  repetir_hasta: { cat: 'ctrl', nombre: 'REPETIR HASTA LA META', clase: 'b-control', color: '#9a4f00', params: [], anida: true, desc: 'Repite lo de dentro hasta llegar a la estrella', icono: 'repetir_hasta' },
   sonido:     { cat: 'efe', nombre: 'SONIDO', clase: 'b-sound', color: '#a83358', params: [{ k: 'sonido', o: ['pop', 'clic', 'exito', 'moneda', 'aplauso'] }], desc: 'Reproduce un sonido', icono: 'altavoz' },
 };
 
@@ -2433,7 +2600,9 @@ const CODE_ICONOS_SVG = {
   'diamante': '<path d="M8 2l6 6-6 6-6-6 6-6z" fill="currentColor"/><text x="8" y="10" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">?</text>',
 };
 
+const CODE_ICONOS_NUEVOS = { 'flecha-derecha': 'avanzar', 'flecha-izquierda': 'retroceder', 'flecha-curva': 'girar_180', 'flecha-curva-der': 'girar_der', 'flecha-curva-izq': 'girar_izq', 'flecha-salto': 'saltar', bucle: 'repetir', diamante: 'si', altavoz: 'sonido', repetir_hasta: 'repetir_hasta' };
 function codeIconoSVG(icono, extra) {
+  if (window.PJIconos) return PJIconos.svg(CODE_ICONOS_NUEVOS[icono] || icono, 'blk-icono');
   const s = extra || '';
   const d = CODE_ICONOS_SVG[icono] || CODE_ICONOS_SVG['flecha-derecha'];
   return `<svg class="blk-icono" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true" ${s}>${d}</svg>`;
@@ -2465,6 +2634,29 @@ function pjCodeTexto(key) {
   const lang = pjCodeIdioma();
   const texts = {
     es: {
+      repetirHasta: 'HASTA LA META',
+      descRepeatUntil: 'Repite lo de dentro hasta llegar a la estrella',
+      failLoop: 'El bucle no consigue llegar a la estrella.',
+      preview: 'ruta prevista',
+      showPath: 'Ver ruta',
+      slow: 'Despacio',
+      fast: 'Rápido',
+      stepMode: 'Paso a paso',
+      nextStep: 'Siguiente paso',
+      stop: 'Parar',
+      ideas: 'Ideas de programación',
+      ideaSeq: 'Secuencia',
+      ideaSeqText: 'Candela hace las órdenes de una en una, de arriba abajo.',
+      ideaLoop: 'Bucle',
+      ideaLoopText: 'Un bucle repite órdenes sin escribirlas muchas veces.',
+      ideaIf: 'Condición',
+      ideaIfText: 'Con SI, Candela mira antes de decidir qué hacer.',
+      blocksUsed: 'Bloques: {0}',
+      tipLoop: 'Truco: hay órdenes iguales seguidas. Prueba a juntarlas con REPETIR.',
+      stepOf: 'Paso {0} de {1}',
+      yes: 'sí',
+      no: 'no',
+      lap: 'Vuelta {0}',
       movement: 'Movimiento', control: 'Lógica y control', sound: 'Sonidos',
       addBlocks: '1. Elige tus bloques', paletteHelp: 'Pulsa un bloque para añadirlo. También puedes arrastrarlo.',
       program: 'Tu programa', reorder: 'Usa ↑ y ↓ para ordenar',
@@ -2473,6 +2665,7 @@ function pjCodeTexto(key) {
       empty: 'Elige bloques arriba para construir tu programa.',
       add: 'Añadir', board: 'Tablero del reto de programación',
       avanzar: 'AVANZAR', retroceder: 'RETROCEDER', girar: 'GIRAR',
+      loopHere: 'Pon aquí los pasos que se repiten', loopSame: 'Esto es lo que hace:', loopDone: 'Listo', loopAdd: 'Meter pasos',
       girar180: 'GIRAR 180°', saltar: 'SALTAR', repetir: 'REPETIR', si: 'SI', sonido: 'SONIDO',
       turnRight: 'Gira a la derecha', turnLeft: 'Gira a la izquierda',
       tutOrder: 'Ordena los pasos con ↑ ↓ y quita los que no quieras con ✕.',
@@ -2504,9 +2697,31 @@ function pjCodeTexto(key) {
       failJumpObstacle: 'Candela cayó sobre un obstáculo.', failDepth: 'Hay demasiados bloques anidados.',
       engineMissing: 'El motor de código no está cargado.',
       times: 'veces',
-      preview: 'prevista'
     },
     ca: {
+      repetirHasta: 'FINS A LA META',
+      descRepeatUntil: 'Repetix el que hi ha dins fins a arribar a l’estrela',
+      failLoop: 'El bucle no aconseguix arribar a l’estrela.',
+      preview: 'ruta prevista',
+      showPath: 'Veure la ruta',
+      slow: 'A poc a poc',
+      fast: 'Ràpid',
+      stepMode: 'Pas a pas',
+      nextStep: 'Pas següent',
+      stop: 'Para',
+      ideas: 'Idees de programació',
+      ideaSeq: 'Seqüència',
+      ideaSeqText: 'Candela fa les ordres d’una en una, de dalt a baix.',
+      ideaLoop: 'Bucle',
+      ideaLoopText: 'Un bucle repetix ordres sense escriure-les moltes vegades.',
+      ideaIf: 'Condició',
+      ideaIfText: 'Amb SI, Candela mira abans de decidir què fer.',
+      blocksUsed: 'Blocs: {0}',
+      tipLoop: 'Truc: hi ha ordres iguals seguides. Prova d’ajuntar-les amb REPETIX.',
+      stepOf: 'Pas {0} de {1}',
+      yes: 'sí',
+      no: 'no',
+      lap: 'Volta {0}',
       movement: 'Moviment', control: 'Lògica i control', sound: 'Sons',
       addBlocks: '1. Tria els blocs', paletteHelp: 'Prem un bloc per a afegir-lo. També el pots arrossegar.',
       program: 'El teu programa', reorder: 'Usa ↑ i ↓ per a ordenar',
@@ -2515,6 +2730,7 @@ function pjCodeTexto(key) {
       empty: 'Tria blocs de dalt per a construir el programa.',
       add: 'Afig', board: 'Tauler del repte de programació',
       avanzar: 'AVANÇA', retroceder: 'RETROCEDEIX', girar: 'GIRA',
+      loopHere: 'Posa ací els passos que es repetixen', loopSame: 'Açò és el que fa:', loopDone: 'Fet', loopAdd: 'Afig passos',
       girar180: 'GIRA 180°', saltar: 'SALTA', repetir: 'REPETIX', si: 'SI', sonido: 'SO',
       turnRight: 'Gira a la dreta', turnLeft: 'Gira a l’esquerra',
       tutOrder: 'Ordena els passos amb ↑ ↓ i elimina els que no vulgues amb ✕.',
@@ -2546,9 +2762,31 @@ function pjCodeTexto(key) {
       failJumpObstacle: 'Candela ha caigut damunt d’un obstacle.', failDepth: 'Hi ha massa blocs imbricats.',
       engineMissing: 'No s’ha carregat el motor de codi.',
       times: 'vegades',
-      preview: 'prevista'
     },
     en: {
+      repetirHasta: 'UNTIL THE GOAL',
+      descRepeatUntil: 'Repeat the steps inside until you reach the star',
+      failLoop: 'The loop cannot reach the star.',
+      preview: 'planned path',
+      showPath: 'Show path',
+      slow: 'Slow',
+      fast: 'Fast',
+      stepMode: 'Step by step',
+      nextStep: 'Next step',
+      stop: 'Stop',
+      ideas: 'Coding ideas',
+      ideaSeq: 'Sequence',
+      ideaSeqText: 'Candela follows the instructions one by one, top to bottom.',
+      ideaLoop: 'Loop',
+      ideaLoopText: 'A loop repeats instructions so you write them only once.',
+      ideaIf: 'Condition',
+      ideaIfText: 'With IF, Candela checks before deciding what to do.',
+      blocksUsed: 'Blocks: {0}',
+      tipLoop: 'Tip: some steps repeat in a row. Try grouping them with REPEAT.',
+      stepOf: 'Step {0} of {1}',
+      yes: 'yes',
+      no: 'no',
+      lap: 'Lap {0}',
       movement: 'Movement', control: 'Logic & control', sound: 'Sounds',
       addBlocks: '1. Choose your blocks', paletteHelp: 'Select a block to add it, or drag it into your program.',
       program: 'Your program', reorder: 'Use ↑ and ↓ to reorder',
@@ -2557,6 +2795,7 @@ function pjCodeTexto(key) {
       empty: 'Choose blocks above to build your program.',
       add: 'Add', board: 'Programming challenge board',
       avanzar: 'MOVE FORWARD', retroceder: 'MOVE BACK', girar: 'TURN',
+      loopHere: 'Put the steps to repeat here', loopSame: 'This is what it does:', loopDone: 'Done', loopAdd: 'Add steps',
       girar180: 'TURN 180°', saltar: 'JUMP', repetir: 'REPEAT', si: 'IF', sonido: 'SOUND',
       turnRight: 'Turn right', turnLeft: 'Turn left',
       tutOrder: 'Reorder steps with ↑ ↓ and remove unwanted ones with ✕.',
@@ -2588,9 +2827,31 @@ function pjCodeTexto(key) {
       failJumpObstacle: 'Candela landed on an obstacle.', failDepth: 'There are too many nested blocks.',
       engineMissing: 'The code engine did not load.',
       times: 'times',
-      preview: 'preview'
     },
     eu: {
+      repetirHasta: 'HELMUGARA ARTE',
+      descRepeatUntil: 'Errepikatu barrukoa izarrera iritsi arte',
+      failLoop: 'Begiztak ezin du izarrera iritsi.',
+      preview: 'aurreikusitako bidea',
+      showPath: 'Ikusi bidea',
+      slow: 'Poliki',
+      fast: 'Azkar',
+      stepMode: 'Urratsez urrats',
+      nextStep: 'Hurrengo urratsa',
+      stop: 'Gelditu',
+      ideas: 'Programazio-ideiak',
+      ideaSeq: 'Sekuentzia',
+      ideaSeqText: 'Candelak aginduak banan-banan egiten ditu, goitik behera.',
+      ideaLoop: 'Begizta',
+      ideaLoopText: 'Begizta batek aginduak errepikatzen ditu, behin bakarrik idatzita.',
+      ideaIf: 'Baldintza',
+      ideaIfText: 'BALDIN erabilita, Candelak begiratu egiten du erabaki aurretik.',
+      blocksUsed: 'Blokeak: {0}',
+      tipLoop: 'Trikimailua: agindu berdinak jarraian daude. Elkartu ERREPIKATU erabiliz.',
+      stepOf: '{1}tik {0}. urratsa',
+      yes: 'bai',
+      no: 'ez',
+      lap: '{0}. itzulia',
       movement: 'Mugimendua', control: 'Logika eta kontrola', sound: 'Soinuak',
       addBlocks: '1. Aukeratu blokeak', paletteHelp: 'Sakatu bloke bat gehitzeko, edo arrastatu zure programara.',
       program: 'Zure programa', reorder: 'Erabili ↑ eta ↓ ordenatzeko',
@@ -2599,6 +2860,7 @@ function pjCodeTexto(key) {
       empty: 'Aukeratu goiko blokeak zure programa eraikitzeko.',
       add: 'Gehitu', board: 'Programazio-erronkaren taula',
       avanzar: 'AURRERA', retroceder: 'ATZERA', girar: 'BIRATU',
+      loopHere: 'Jarri hemen errepikatuko diren urratsak', loopSame: 'Hau egiten du:', loopDone: 'Prest', loopAdd: 'Gehitu urratsak',
       girar180: '180° BIRATU', saltar: 'SALTO EGIN', repetir: 'ERREPIKATU', si: 'BALDIN', sonido: 'SOINUA',
       turnRight: 'Biratu eskuinera', turnLeft: 'Biratu ezkerrera',
       tutOrder: 'Ordenatu urratsak ↑ ↓ erabiliz eta kendu nahi ez dituzunak ✕ sakatuz.',
@@ -2630,14 +2892,13 @@ function pjCodeTexto(key) {
       failJumpObstacle: 'Candela oztopo baten gainera erori da.', failDepth: 'Bloke habiaratu gehiegi daude.',
       engineMissing: 'Kode-motorra ez da kargatu.',
       times: 'aldiz',
-      preview: 'aurreikuspena'
     }
   };
   return texts[lang][key] || texts.es[key] || key;
 }
 
 function pjCodeNombreBloque(op, fallback) {
-  const keys = { girar_180: 'girar180' };
+  const keys = { girar_180: 'girar180', repetir_hasta: 'repetirHasta' };
   const key = keys[op] || op;
   const translated = pjCodeTexto(key);
   return translated === key ? fallback : translated;
@@ -2647,7 +2908,7 @@ function pjCodeDescripcionBloque(op) {
   const keys = {
     avanzar: 'descAdvance', retroceder: 'descBack', girar: 'descTurn',
     girar_180: 'descTurn180', saltar: 'descJump', repetir: 'descRepeat',
-    si: 'descIf', sonido: 'descSound'
+    si: 'descIf', sonido: 'descSound', repetir_hasta: 'descRepeatUntil'
   };
   return pjCodeTexto(keys[op] || op);
 }
@@ -2662,7 +2923,8 @@ function pjCodeTraducirFallo(texto) {
     [/^Candela chocó con un obstáculo\./, 'failObstacle'],
     [/^Candela saltó fuera del tablero\./, 'failJumpOutside'],
     [/^Candela cayó sobre un obstáculo\./, 'failJumpObstacle'],
-    [/^Demasiados bloques anidados\./, 'failDepth']
+    [/^Demasiados bloques anidados\./, 'failDepth'],
+    [/^El bucle no consigue llegar a la meta\./, 'failLoop']
   ];
   for (const [pattern, key] of fallos) {
     const match = pattern.exec(texto);
@@ -2695,6 +2957,17 @@ function screenCodeExplica(s) {
     </div>`;
 }
 
+let kpCodeGrupoActivo = 'mov';
+function kpCodeApartado(s) {
+  return s.permitidos.some(op => CODE_BLOQUES_INFO[op]?.cat === kpCodeGrupoActivo) ? kpCodeGrupoActivo : (CODE_BLOQUES_INFO[s.permitidos.find(op => CODE_BLOQUES_INFO[op])]?.cat || 'mov');
+}
+function kpCodeElegirApartado(cat) {
+  kpCodeGrupoActivo = cat;
+  document.querySelectorAll('[data-apartado]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.apartado === cat)));
+  document.querySelectorAll('#kp-code-paleta [data-grupo]').forEach(g => { g.hidden = g.dataset.grupo !== cat; });
+  if (window.pjSonido) pjSonido.clic();
+}
+
 function screenCode(s, est) {
   const obj = s.objetivo || {};
   const pistas = s.pistas || [];
@@ -2707,6 +2980,7 @@ function screenCode(s, est) {
   ];
   const nombresBloque = {
     avanzar: pjCodeTexto('avanzar'), retroceder: pjCodeTexto('retroceder'), girar: pjCodeTexto('girar'),
+    repetir_hasta: pjCodeTexto('repetirHasta'),
     girar_180: pjCodeTexto('girar180'), saltar: pjCodeTexto('saltar'), repetir: pjCodeTexto('repetir'),
     si: pjCodeTexto('si'), sonido: pjCodeTexto('sonido')
   };
@@ -2731,8 +3005,9 @@ function screenCode(s, est) {
       <div class="code-scenario-wrap">
         <svg id="kp-code-escenario" class="code-scenario" viewBox="0 0 600 380" role="img" aria-label="${pjCodeTexto('board')}"></svg>
       </div>
+      <div class="code-narra" id="kp-code-narra" role="status" aria-live="polite" hidden></div>
       <div class="code-chips">
-        <span class="kp-chip chip-blue">🎯 ${obj.posicion ? obj.posicion.x + ',' + obj.posicion.y : '—'}</span>
+        ${obj.posicion ? '<span class="kp-chip chip-blue">⭐ 1</span>' : ''}
         ${obj.monedas ? `<span class="kp-chip chip-green">🪙 ${obj.monedas}</span>` : ''}
         ${obj.max_pasos ? `<span class="kp-chip chip-orange">⏱ ${obj.max_pasos} ${pjCodeTexto('steps')}</span>` : ''}
       </div>
@@ -2740,10 +3015,11 @@ function screenCode(s, est) {
         <div class="code-workbench-head">
           <div><h3 class="code-section-title">${pjCodeTexto('addBlocks')}</h3><p class="code-section-help">${pjCodeTexto('paletteHelp')}</p></div>
         </div>
+        <div class="code-apartados" role="group" aria-label="${pjCodeTexto('editor')}">${grupos.filter(g => s.permitidos.some(op => CODE_BLOQUES_INFO[op]?.cat === g.cat)).map(g => `<button type="button" data-apartado="${g.cat}" aria-pressed="${g.cat === kpCodeApartado(s)}" onclick="kpCodeElegirApartado('${g.cat}')">${codeIconoSVG({ mov: 'flecha-derecha', ctrl: 'repetir', efe: 'sonido' }[g.cat])}<span>${g.nombre}</span></button>`).join('')}</div>
         <div class="code-palette" id="kp-code-paleta">
           ${grupos.map(g => {
             const ops = s.permitidos.filter(op => CODE_BLOQUES_INFO[op]?.cat === g.cat);
-            return ops.length ? `<section class="code-palette-group" aria-label="${pjCodeTexto('add')} ${g.nombre.toLowerCase()}"><h4>${g.nombre}</h4><div class="code-palette-items">${ops.map(pintarBloquePaleta).join('')}</div></section>` : '';
+            return ops.length ? `<section class="code-palette-group" data-grupo="${g.cat}" ${g.cat === kpCodeApartado(s) ? '' : 'hidden'} aria-label="${pjCodeTexto('add')} ${g.nombre.toLowerCase()}"><h4>${g.nombre}</h4><div class="code-palette-items">${ops.map(pintarBloquePaleta).join('')}</div></section>` : '';
           }).join('')}
         </div>
         <div class="code-line-wrap">
@@ -2753,92 +3029,97 @@ function screenCode(s, est) {
       </section>
       <div class="code-acciones">
         <button type="button" class="code-run-btn" id="kp-code-run" onclick="kpCodeEjecutar()" disabled><span aria-hidden="true">▶</span> ${pjCodeTexto('run')}</button>
+        <button type="button" class="code-step-btn" id="kp-code-step" onclick="kpCodePaso()" disabled>${codeIconoSVG('paso')} <span>${pjCodeTexto('stepMode')}</span></button>
+        <button type="button" class="code-stop-btn" id="kp-code-stop" onclick="kpCodeParar()" hidden>${codeIconoSVG('parar')} ${pjCodeTexto('stop')}</button>
+        <button type="button" class="code-speed-btn" id="kp-code-speed" onclick="kpCodeVelocidad()" aria-pressed="${kpCodeRapido}">${kpCodeRapido ? pjCodeTexto('fast') : pjCodeTexto('slow')}</button>
+        <button type="button" class="code-path-btn" id="kp-code-path" onclick="kpCodeRuta()" aria-pressed="${kpCodeVerRuta}">${pjCodeTexto('showPath')}</button>
         <button type="button" class="code-undo-btn" id="kp-code-undo" onclick="kpCodeDeshacer()" disabled><span aria-hidden="true">↶</span> ${pjCodeTexto('undo')}</button>
         <button type="button" class="code-clear-btn" id="kp-code-clear" onclick="kpCodeVaciar()" disabled><span aria-hidden="true">⌫</span> ${pjCodeTexto('reset')}</button>
       </div>
       <div class="code-pistas">
+        <details class="code-ideas"><summary>${codeIconoSVG('ayuda')} ${pjCodeTexto('ideas')}</summary><div id="kp-code-ideas"></div></details>
         ${pistas.length ? `<details><summary>💡 ${pjCodeTexto('hints')}</summary><ul>${pistas.map(p => `<li>${esc(p)}</li>`).join('')}</ul></details>` : ''}
       </div>
       <div class="kp-hint">${pjCodeTexto('hint')}</div>
     </div>`;
 }
 
-// Dibuja a Candela (círculo + cara) con un indicador de dirección MUY claro:
-// una flecha triangular que sobresale del borde y rota según hacia dónde mira
-// (derecha/abajo/izquierda/arriba), para que se entienda perfectamente cuando gira.
-function kpCandelaSVG(cxPx, cyPx, cell, dirIdx, fill) {
-  const r = cell * 0.34;
-  let h = `<circle cx="${cxPx}" cy="${cyPx}" r="${r}" fill="${fill}"/>`;
-  h += `<text x="${cxPx}" y="${cyPx + 5}" text-anchor="middle" font-size="14">👧</text>`;
-  if (dirIdx != null) {
-    const ang = ({ 0: 0, 1: 90, 2: 180, 3: 270 })[dirIdx] ?? 0;
-    // Punta de flecha triangular en el borde; con rotate() apunta a la dirección
-    h += `<g transform="rotate(${ang} ${cxPx} ${cyPx})">`;
-    h += `<path d="M${cxPx + r * 0.85} ${cyPx - 6} L${cxPx + r + 11} ${cyPx} L${cxPx + r * 0.85} ${cyPx + 6} Z" fill="#1a2b6b" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/>`;
-    h += `</g>`;
-  }
-  return h;
+// Candela: personaje con una punta que indica hacia dónde mira.
+const CODE_DIRS = ['derecha', 'abajo', 'izquierda', 'arriba'];
+let kpCodeRapido = false, kpCodeVerRuta = true, kpCodeSiguiente = null;
+
+function kpCandelaSVG(cell, fill, dir) { return PJCandela.personaje(cell, fill, dir); }
+
+function kpCodeEstrella(R) {
+  return Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, k = i % 2 ? R * 0.48 : R; return `${(Math.cos(a) * k).toFixed(1)},${(Math.sin(a) * k).toFixed(1)}`; }).join(' ');
 }
 
-// Dibuja el escenario de code completo (tablero) con Candela en una posición.
-// `cx`/`cy` = posición de Candela; `dirIdx` = índice de dirección (0..3).
-// Si `extra` tiene `marcador`, muestra "i/n" en la esquina (reproducción).
-function kpCodeTableroHTML(cx, cy, dirIdx, extra) {
-  const s = pantallas[pantallaIdx];
-  const esc = (s && s.escenario) || {};
-  const obj = (s && s.objetivo) || {};
-  const W = 600, H = 380;
-  const ancho = esc.ancho || 6, alto = esc.alto || 6;
+function kpCodeMedidas() {
+  const esc = (pantallas[pantallaIdx] || {}).escenario || {};
+  const W = 600, H = 380, ancho = esc.ancho || 6, alto = esc.alto || 6;
   const cell = Math.min((W - 40) / ancho, (H - 40) / alto);
   const ox = (W - cell * ancho) / 2, oy = (H - cell * alto) / 2;
-  let html = `<rect x="0" y="0" width="${W}" height="${H}" fill="#eef0fa" rx="12"/>`;
-  for (let r = 0; r < alto; r++) for (let c = 0; c < ancho; c++) {
-    html += `<rect x="${ox + c * cell}" y="${oy + r * cell}" width="${cell - 2}" height="${cell - 2}" rx="6" fill="#ffffff" stroke="#d6d9ea" stroke-width="1"/>`;
+  return { W, H, ancho, alto, cell, px: x => ox + x * cell + cell / 2, py: y => oy + y * cell + cell / 2 };
+}
+
+// Tablero completo (dibujos vectoriales propios). Candela se coloca aparte para poder animarla.
+function kpCodeTableroHTML() {
+  const s = pantallas[pantallaIdx] || {}, esc = s.escenario || {}, obj = s.objetivo || {};
+  const m = kpCodeMedidas(), c = m.cell;
+  const t = PJCandela.tema(esc, s.identificador || s.titulo);
+  const ox = m.px(0) - c / 2, oy = m.py(0) - c / 2, bw = c * m.ancho, bh = c * m.alto;
+  let html = `<rect x="0" y="0" width="${m.W}" height="${m.H}" fill="${t.fondo}" rx="14"/><rect x="${ox - 6}" y="${oy - 6}" width="${bw + 12}" height="${bh + 12}" rx="${c * 0.2}" fill="${t.borde}"/>`;
+  // Adornos en el margen, fuera del camino
+  if (ox > 36) [[ox / 2, 48], [m.W - ox / 2, 100], [ox / 2, m.H - 90], [m.W - ox / 2, m.H - 44], [ox / 2, m.H / 2]].forEach(([x, y]) => { html += `<g transform="translate(${x} ${y}) scale(1.7)">${t.adorno}</g>`; });
+  for (let r = 0; r < m.alto; r++) for (let k = 0; k < m.ancho; k++) {
+    html += `<rect x="${m.px(k) - c / 2 + 1.5}" y="${m.py(r) - c / 2 + 1.5}" width="${c - 3}" height="${c - 3}" rx="${c * 0.16}" fill="${(r + k) % 2 ? t.a : t.b}"/>`;
   }
+  const ini = s.inicio || {};
+  html += `<circle cx="${m.px(ini.x ?? 0)}" cy="${m.py(ini.y ?? 0)}" r="${c * 0.4}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="6 7" stroke-linecap="round"/>`;
   (esc.obstaculos || []).forEach(o => {
-    html += `<rect x="${ox + o.x * cell}" y="${oy + o.y * cell}" width="${cell - 2}" height="${cell - 2}" rx="6" fill="#4a1a1a" stroke="#7a3030"/>`;
-    html += `<text x="${ox + o.x * cell + cell / 2}" y="${oy + o.y * cell + cell / 2 + 6}" text-anchor="middle" font-size="18">🚧</text>`;
-  });
-  (esc.monedas || []).forEach(m => {
-    html += `<text x="${ox + m.x * cell + cell / 2}" y="${oy + m.y * cell + cell / 2 + 6}" text-anchor="middle" font-size="16">🪙</text>`;
+    html += `<g transform="translate(${m.px(o.x)} ${m.py(o.y)}) scale(${c / 100})">${t.obst}</g>`;
   });
   if (obj.posicion) {
-    const px = obj.posicion.x, py = obj.posicion.y;
-    html += `<circle cx="${ox + px * cell + cell / 2}" cy="${oy + py * cell + cell / 2}" r="${cell * 0.42}" fill="#ffd166" opacity="0.35"/>`;
-    html += `<text x="${ox + px * cell + cell / 2}" y="${oy + py * cell + cell / 2 + 6}" text-anchor="middle" font-size="22">⭐</text>`;
+    html += `<g transform="translate(${m.px(obj.posicion.x)} ${m.py(obj.posicion.y)})"><circle r="${c * 0.42}" fill="#ffe27a" opacity=".55" class="cd-halo"/><polygon points="${kpCodeEstrella(c * 0.34)}" fill="#ffb300" stroke="#a85f00" stroke-width="2.5" stroke-linejoin="round" class="cd-estrella"/></g>`;
   }
-  // Candela en (cx, cy) con indicador de dirección claro
-  // (salvo que extra.sinCandela lo desactive)
-  const fill = (extra && extra.fill) || '#3a7dff';
-  if (!(extra && extra.sinCandela)) {
-    html += kpCandelaSVG(ox + cx * cell + cell / 2, oy + cy * cell + cell / 2, cell, dirIdx, fill);
-  }
-  // Marcador de paso (reproducción)
-  if (extra && extra.marcador) {
-    html += `<text x="${W - 16}" y="22" text-anchor="end" font-size="15" font-weight="800" fill="#4E3B70">${extra.marcador}</text>`;
-  }
+  (esc.monedas || []).forEach(o => {
+    html += `<g class="cd-moneda-pos" data-moneda="${Number(o.x)},${Number(o.y)}" transform="translate(${m.px(o.x)} ${m.py(o.y)})"><g class="cd-moneda"><circle r="${c * 0.2}" fill="#ffd21f" stroke="#a86b00" stroke-width="3"/><circle r="${c * 0.1}" fill="none" stroke="#fff3b0" stroke-width="3"/></g></g>`;
+  });
   return html;
+}
+
+// Coloca a Candela; el giro se acumula para que rote por el camino corto.
+function kpCodeMoverCandela(x, y, dir, fill) {
+  const svg = document.getElementById('kp-code-escenario');
+  if (!svg) return null;
+  const m = kpCodeMedidas();
+  let g = svg.querySelector('.cd-candela');
+  if (!g) {
+    svg.insertAdjacentHTML('beforeend', `<g class="cd-candela"><g class="cd-salto">${kpCandelaSVG(m.cell, fill, Math.max(0, dir))}</g></g>`);
+    g = svg.querySelector('.cd-candela');
+  }
+  const objetivo = Math.max(0, dir) * 90, previo = g.dataset.ang === undefined ? objetivo : Number(g.dataset.ang);
+  const ang = previo + ((((objetivo - previo) % 360) + 540) % 360 - 180);
+  g.dataset.ang = ang;
+  g.style.transform = `translate(${m.px(x)}px, ${m.py(y)}px)`;
+  g.querySelector('.cd-giro').style.transform = `rotate(${ang}deg)`;
+  g.querySelector('.cd-cuerpo ellipse').setAttribute('fill', fill);
+  PJCandela.mirar(g, Math.max(0, dir) % 4);
+  return g;
 }
 
 // Dibuja el escenario de code en el SVG del player (estado actual)
 function kpCodeDibujarEscenario() {
   const s = pantallas[pantallaIdx];
   if (!s || s.tipo !== 'code') return;
-  const esc = s.escenario || {};
-  const ini = s.inicio || {};
-  const est = kpEstado[pantallaIdx] || {};
+  const est = kpEstado[pantallaIdx] || {}, ini = s.inicio || {}, res = est.resultado;
   const svg = document.getElementById('kp-code-escenario');
   if (!svg) return;
-  // Posición final (resultado) o inicio
-  const res = est.resultado;
-  const px = res ? res.posicion_final.x : (ini.x ?? 0);
-  const py = res ? res.posicion_final.y : (ini.y ?? 0);
-  const dirIdx = res
-    ? ['derecha', 'abajo', 'izquierda', 'arriba'].indexOf(res.direccion_final)
-    : ['derecha', 'abajo', 'izquierda', 'arriba'].indexOf(ini.direccion || 'derecha');
-  const fill = res ? (est.superado ? '#2ecc71' : '#ff5a5a') : '#3a7dff';
-  // Tras la reproducción no mostramos la flecha si ya hay resultado
-  svg.innerHTML = kpCodeTableroHTML(px, py, res ? null : dirIdx, { fill });
+  svg.innerHTML = kpCodeTableroHTML();
+  if (res) (res.monedas_recogidas || []).forEach(k => svg.querySelectorAll(`[data-moneda="${k}"]`).forEach(n => n.remove()));
+  const pos = res ? res.posicion_final : { x: ini.x ?? 0, y: ini.y ?? 0 };
+  const dir = CODE_DIRS.indexOf(res ? res.direccion_final : (ini.direccion || 'derecha'));
+  kpCodeMoverCandela(pos.x, pos.y, dir, res ? (est.superado ? '#16a34a' : '#e0383e') : '#2f6fe4');
 }
 
 // Pinta el programa como UNA LÍNEA de código (bloques redondeados en fila)
@@ -2852,16 +3133,22 @@ function kpCodePintarPrograma() {
   const abierto = est.contenedorAbierto;
   const ejecutando = !!est.ejecutando;
   cont.innerHTML = '';
+  // En primaria (e infantil) el programa es una cadena de piezas encajadas de izquierda a derecha
+  const eso = /eso|secund/i.test(String(s.etapa || '') || document.body.dataset.pjEtapa || '');
+  cont.classList.toggle('en-cadena', !eso);
   if (!programa.length) {
-    cont.innerHTML = '<div class="code-vacio" role="status">Elige bloques arriba para construir tu programa.</div>';
+    cont.innerHTML = `<div class="code-vacio" role="status">${pjCodeTexto('empty')}</div>`;
   }
-  function dibujarBloque(item, idx, profundidad, esContenedorAbierto, destino, arr) {
+  function dibujarBloque(item, idx, profundidad, esContenedorAbierto, destino, arr, ruta) {
+    const miRuta = ruta === undefined ? String(idx) : ruta;
     const lista = arr || programa;
     const b = CODE_BLOQUES_INFO[item.op] || { nombre: item.op, clase: 'b-move', color: '#4c8dff', params: [], flecha: '➡️' };
     const color = b.color || '#4c8dff';
     const chip = document.createElement('span');
     chip.className = 'cute-chip' + (esContenedorAbierto ? ' abierto' : '') + (item.bloques !== undefined ? ' contenedor' : '');
     chip.setAttribute('role', 'listitem');
+    chip.dataset.ruta = miRuta;
+    if (est.recien === item) { chip.classList.add('nuevo'); est.recien = null; }
     chip.style.setProperty('--blk', color);
     // Icono SVG descriptivo + nombre
     const etiq = document.createElement('span');
@@ -2884,22 +3171,20 @@ function kpCodePintarPrograma() {
       };
       chip.appendChild(dirBtn);
     } else if (item.op === 'repetir') {
-      const veces = document.createElement('input');
-      veces.type = 'number'; veces.min = 1; veces.max = 50;
-      veces.value = item.veces != null ? item.veces : 1;
-      veces.className = 'cute-param';
-      veces.inputMode = 'numeric';
-      veces.title = pjCodeTexto('repeatCount');
-      veces.setAttribute('aria-label', veces.title);
-      veces.onchange = () => {
-        item.veces = Math.min(50, Math.max(1, parseInt(veces.value, 10) || 1));
-        kpCodeGuardarPrograma(); kpCodePintarPrograma();
+      // Contador grande con − y ＋: sin teclado y con la cifra siempre a la vista
+      const caja = document.createElement('span'); caja.className = 'bucle-veces';
+      const actual = Math.min(50, Math.max(1, Number(item.veces) || 1));
+      const paso = (delta, simbolo) => {
+        const bt = document.createElement('button'); bt.type = 'button'; bt.textContent = simbolo;
+        bt.setAttribute('aria-label', `${pjCodeTexto('repeatCount')} ${delta > 0 ? '+1' : '-1'}`);
+        bt.disabled = actual + delta < 1 || actual + delta > 50;
+        bt.onclick = () => { item.veces = actual + delta; if (window.pjSonido) pjSonido.clic(); kpCodeGuardarPrograma(); kpCodePintarPrograma(); };
+        return bt;
       };
-      chip.appendChild(veces);
-      const vecesLbl = document.createElement('span');
-      vecesLbl.className = 'cute-chip-explica';
-      vecesLbl.textContent = pjCodeTexto('times');
-      chip.appendChild(vecesLbl);
+      const num = document.createElement('output'); num.className = 'cute-param'; num.textContent = String(actual);
+      const vecesLbl = document.createElement('span'); vecesLbl.className = 'cute-chip-explica'; vecesLbl.textContent = pjCodeTexto('times');
+      caja.append(paso(-1, '−'), num, paso(1, '+'), vecesLbl);
+      chip.appendChild(caja);
     } else if (item.op === 'sonido') {
       const sel = document.createElement('select');
       ['pop', 'clic', 'exito', 'moneda', 'aplauso'].forEach(o => { const op = document.createElement('option'); op.value = o; op.textContent = o === 'aplauso' ? '👏 aplausos' : '🔊 ' + o; sel.appendChild(op); });
@@ -2976,17 +3261,19 @@ function kpCodePintarPrograma() {
       };
       chip.appendChild(boton);
     };
-    ordenar(-1, '↑', 'Subir');
-    ordenar(1, '↓', 'Bajar');
+    const enCadena = cont.classList.contains('en-cadena');
+    ordenar(-1, enCadena ? '←' : '↑', 'Subir');
+    ordenar(1, enCadena ? '→' : '↓', 'Bajar');
     // Botón contenedor (solo para repetir/si): + para añadir pasos dentro, ✓ para cerrar
     if (item.bloques !== undefined) {
       const cerrar = document.createElement('button');
       cerrar.className = 'cute-cerrar';
+      if (item.op !== 'si') cerrar.classList.add('bucle-boton');
       if (esContenedorAbierto) {
-        cerrar.textContent = '✓';
+        cerrar.textContent = item.op === 'si' ? '✓' : '✓ ' + pjCodeTexto('loopDone');
         cerrar.title = pjCodeTexto('close');
       } else {
-        cerrar.textContent = '+';
+        cerrar.textContent = item.op === 'si' ? '+' : '+ ' + pjCodeTexto('loopAdd');
         cerrar.title = pjCodeTexto('addInside');
       }
       cerrar.onclick = () => {
@@ -2998,7 +3285,7 @@ function kpCodePintarPrograma() {
       chip.appendChild(cerrar);
     }
     // Etiqueta de ayuda para contenedores con pasos dentro
-    if (item.bloques !== undefined && (item.bloques || []).length > 0) {
+    if (item.op === 'si' && (item.bloques || []).length > 0) {
       const dentro = document.createElement('span');
       dentro.className = 'cute-chip-explica';
       dentro.textContent = `(${item.bloques.length} ${pjCodeTexto(item.bloques.length === 1 ? 'step' : 'steps')} ${pjCodeTexto('inside')})`;
@@ -3025,8 +3312,13 @@ function kpCodePintarPrograma() {
       const sub = document.createElement('span');
       sub.className = 'cute-sub';
       sub.setAttribute('role', 'list');
-      (item.bloques || []).forEach((sb, si) => dibujarBloque(sb, si, profundidad + 1, false, sub, item.bloques));
+      (item.bloques || []).forEach((sb, si) => dibujarBloque(sb, si, profundidad + 1, false, sub, item.bloques, miRuta + '.b' + si));
+      if (item.op !== 'si' && !(item.bloques || []).length) {
+        const hueco = document.createElement('span'); hueco.className = 'bucle-hueco'; hueco.textContent = '⬇ ' + pjCodeTexto('loopHere');
+        sub.appendChild(hueco);
+      }
       chip.appendChild(sub);
+      if (item.op !== 'si') chip.appendChild(kpCodeBucle(item));
       if (item.op === 'si' && Array.isArray(item.bloques_no) && item.bloques_no.length) {
         const subNo = document.createElement('span');
         subNo.className = 'cute-sub cute-sub-no';
@@ -3035,14 +3327,19 @@ function kpCodePintarPrograma() {
         labelNo.className = 'cute-chip-explica';
         labelNo.textContent = pjCodeTexto('else');
         subNo.appendChild(labelNo);
-        item.bloques_no.forEach((sb, si) => dibujarBloque(sb, si, profundidad + 1, false, subNo, item.bloques_no));
+        item.bloques_no.forEach((sb, si) => dibujarBloque(sb, si, profundidad + 1, false, subNo, item.bloques_no, miRuta + '.n' + si));
         chip.appendChild(subNo);
       }
     }
     (destino || cont).appendChild(chip);
   }
-  cont.querySelectorAll('button, input, select').forEach(control => { control.disabled = ejecutando; });
   programa.forEach((item, idx) => dibujarBloque(item, idx, 0, abierto === idx));
+  if (ejecutando) cont.querySelectorAll('button, input, select').forEach(control => { control.disabled = true; });
+  const paso = document.getElementById('kp-code-step');
+  if (paso) { paso.disabled = !programa.length; paso.querySelector('span').textContent = pjCodeTexto(ejecutando ? 'nextStep' : 'stepMode'); }
+  const parar = document.getElementById('kp-code-stop');
+  if (parar) parar.hidden = !ejecutando;
+  kpCodePintarIdeas();
   const run = document.getElementById('kp-code-run');
   if (run) run.disabled = !programa.length || ejecutando;
   const undo = document.getElementById('kp-code-undo');
@@ -3058,6 +3355,37 @@ function kpCodePintarPrograma() {
   document.querySelectorAll('#kp-code-paleta button').forEach(boton => { boton.disabled = ejecutando; });
 }
 
+// «Esto es lo que hace»: el bucle desplegado, una caja por vuelta, con las mismas flechas
+function kpCodeBucle(item) {
+  const caja = document.createElement('span'); caja.className = 'bucle-igual';
+  const pasos = item.bloques || [];
+  const vuelta = document.createElement('strong'); vuelta.className = 'bucle-vuelta'; caja.appendChild(vuelta);
+  if (!pasos.length) return caja;
+  const titulo = document.createElement('small'); titulo.textContent = pjCodeTexto('loopSame'); caja.appendChild(titulo);
+  const total = item.op === 'repetir' ? Math.max(1, Number(item.veces) || 1) : 2;
+  for (let v = 1; v <= Math.min(total, 6); v++) {
+    const grupo = document.createElement('span'); grupo.className = 'bucle-grupo'; grupo.dataset.vuelta = v;
+    const n = document.createElement('b'); n.textContent = v; grupo.appendChild(n);
+    pasos.forEach(p => {
+      const info = CODE_BLOQUES_INFO[p.op]; if (!info) return;
+      const i = document.createElement('i'); i.style.setProperty('--blk', info.color);
+      i.title = pjCodeNombreBloque(p.op, info.nombre);
+      i.innerHTML = codeIconoSVG(p.op === 'girar' ? (String(p.dir).startsWith('izq') ? 'flecha-curva-izq' : 'flecha-curva-der') : info.icono);
+      grupo.appendChild(i);
+    });
+    caja.appendChild(grupo);
+  }
+  if (total > 6 || item.op === 'repetir_hasta') { const mas = document.createElement('small'); mas.textContent = item.op === 'repetir' ? `… ×${total}` : '… ⭐'; caja.appendChild(mas); }
+  return caja;
+}
+function kpCodeContarVuelta(t) {
+  const chip = [...document.querySelectorAll('#kp-code-programa [data-ruta]')].find(c => c.dataset.ruta === String(t.ruta));
+  if (!chip) return;
+  const marca = chip.querySelector('.bucle-vuelta');
+  if (marca) marca.textContent = pjCodeTexto('lap').replace('{0}', t.vuelta) + (t.veces ? ' / ' + t.veces : '');
+  chip.querySelectorAll('.bucle-grupo').forEach(g => g.classList.toggle('ahora', Number(g.dataset.vuelta) === t.vuelta));
+}
+
 // Añade un bloque al programa; si hay un contenedor (repetir/si) abierto,
 // el bloque de movimiento se mete DENTRO de él.
 function kpCodeAñadir(op, opts) {
@@ -3069,6 +3397,7 @@ function kpCodeAñadir(op, opts) {
   const b = CODE_BLOQUES_INFO[op];
   if (!b || !s.permitidos.includes(op)) return;
   const item = { op };
+  est.recien = item;
   if (b.params) b.params.forEach(p => { item[p.k] = (opts && opts[p.k] != null) ? opts[p.k] : (p.n ? 1 : (p.o ? p.o[0] : '')); });
   if (b.anida) {
     item.bloques = [];
@@ -3078,7 +3407,7 @@ function kpCodeAñadir(op, opts) {
   if (est.contenedorAbierto != null) {
     const cont = est.programa[est.contenedorAbierto];
     if (cont && Array.isArray(cont.bloques)) {
-      if (op === 'repetir' || op === 'si') {
+      if (b.anida) {
         // Contenedores no se anidan: se añaden al nivel raíz y se abren
         est.programa.push(item);
         est.contenedorAbierto = est.programa.length - 1;
@@ -3094,7 +3423,7 @@ function kpCodeAñadir(op, opts) {
     }
   }
   est.programa.push(item);
-  if (op === 'repetir' || op === 'si') est.contenedorAbierto = est.programa.length - 1;
+  if (b.anida) est.contenedorAbierto = est.programa.length - 1;
   est.ramaSi = op === 'si' ? 'bloques' : null;
   if (window.pjSonido) pjSonido.colocarBloque();
   kpCodeGuardarPrograma();
@@ -3107,53 +3436,30 @@ function kpCodeGuardarPrograma() {
   const est = kpEstado[pantallaIdx] || {};
   if (est.ejecutando) return;
   est.resultado = null; est.superado = false;
+  const narra = document.getElementById('kp-code-narra'); if (narra) narra.hidden = true;
   guardarPartidaLocal();
   // Previsualización en vivo: muestra el camino que haría Candela con el
   // programa actual (sin animar, solo orientación mientras programas).
   kpCodePrevisualizar();
 }
 
-// Dibuja una vista previa del recorrido de Candela con el programa actual.
+// Vista previa: Candela se queda en la salida; la ruta y su «sombra» muestran dónde acabaría.
 function kpCodePrevisualizar() {
   const s = pantallas[pantallaIdx];
   if (!s || s.tipo !== 'code') return;
   const est = kpEstado[pantallaIdx] || {};
   if (est.ejecutando) return;
+  kpCodeDibujarEscenario();
   const svg = document.getElementById('kp-code-escenario');
-  if (!svg) return;
   const programa = est.programa || [];
-  if (!programa.length || !window.PJCode) {
-    kpCodeDibujarEscenario();
-    return;
-  }
-  const resultado = PJCode.ejecutarCode(s.escenario, s.inicio, kpCodeSerializar(programa), { maxPasos: (s.max_bloques || 10) * 20 });
-  const trazado = (resultado.trazado || []).filter(t => t.accion !== 'inicio' && t.accion !== 'error' && t.accion !== 'si');
-  if (!trazado.length) { kpCodeDibujarEscenario(); return; }
-  const esc = s.escenario || {};
-  const W = 600, H = 380;
-  const ancho = esc.ancho || 6, alto = esc.alto || 6;
-  const cell = Math.min((W - 40) / ancho, (H - 40) / alto);
-  const ox = (W - cell * ancho) / 2, oy = (H - cell * alto) / 2;
-  // Tablero base SIN Candela (para pintar el camino y a Candela al final)
-  let html = kpCodeTableroHTML(trazado[0].x, trazado[0].y, trazado[0].dir, { sinCandela: true });
-  // Camino punteado por todas las posiciones
-  const puntos = trazado.map(t => `${ox + t.x * cell + cell / 2},${oy + t.y * cell + cell / 2}`);
-  const ultimo = trazado[trazado.length - 1];
-  html += `<polyline points="${puntos.join(' ')}" fill="none" stroke="#4c8dff" stroke-width="3" stroke-dasharray="6 5" opacity="0.6"/>`;
-  // Pequeños puntos en cada posición visitada
-  trazado.forEach((t, i) => {
-    if (i === trazado.length - 1) return;
-    html += `<circle cx="${ox + t.x * cell + cell / 2}" cy="${oy + t.y * cell + cell / 2}" r="5" fill="#4c8dff" opacity="0.45"/>`;
-  });
-  // Candela final con color según si llegaría a la estrella
-  const obj = s.objetivo || {};
-  const llega = obj.posicion && ultimo.x === Number(obj.posicion.x) && ultimo.y === Number(obj.posicion.y);
-  const fillFinal = llega ? '#2ecc71' : '#4c8dff';
-  // Candela final con su flecha de dirección (para ver hacia dónde queda mirando)
-  html += kpCandelaSVG(ox + ultimo.x * cell + cell / 2, oy + ultimo.y * cell + cell / 2, cell, ultimo.dir, fillFinal);
-  // Etiqueta de vista previa
-  html += `<text x="${W - 16}" y="22" text-anchor="end" font-size="13" font-weight="800" fill="#8a93b8">👀 ${pjCodeTexto('preview')}</text>`;
-  svg.innerHTML = html;
+  if (!svg || !kpCodeVerRuta || !programa.length || !window.PJCode) return;
+  const resultado = PJCode.ejecutarCode(s.escenario, s.inicio, kpCodeSerializar(programa), { maxPasos: (s.max_bloques || 10) * 20, meta: s.objetivo?.posicion });
+  const trazado = (resultado.trazado || []).filter(t => t.accion !== 'error');
+  if (trazado.length < 2) return;
+  const m = kpCodeMedidas(), ultimo = trazado[trazado.length - 1];
+  const puntos = trazado.map(t => `${m.px(t.x)},${m.py(t.y)}`).join(' ');
+  const html = `<polyline class="cd-ruta" points="${puntos}"/><g transform="translate(${m.px(ultimo.x)} ${m.py(ultimo.y)})" opacity=".35"><g transform="rotate(${ultimo.dir * 90})"><path d="M${m.cell * 0.26} ${-m.cell * 0.16} L${m.cell * 0.48} 0 L${m.cell * 0.26} ${m.cell * 0.16} Z" fill="#1a2b6b"/></g><circle r="${m.cell * 0.31}" fill="#2f6fe4"/></g><text x="${m.W - 14}" y="${m.H - 8}" text-anchor="end" font-size="13" font-weight="800" fill="#3d6b34">${pjCodeTexto('preview')}</text>`;
+  svg.querySelector('.cd-candela').insertAdjacentHTML('beforebegin', html);
 }
 
 function kpCodeVaciar() {
@@ -3164,6 +3470,7 @@ function kpCodeVaciar() {
   est.programa = []; est.contenedorAbierto = null; est.ramaSi = null; est.resultado = null; est.superado = false;
   if (window.pjSonido) pjSonido.quitarBloque();
   kpCodePintarPrograma(); kpCodeDibujarEscenario();
+  document.getElementById('kp-code-msg')?.remove();
   guardarPartidaLocal();
 }
 
@@ -3198,65 +3505,141 @@ function kpCodeSerializar(prog) {
   });
 }
 
-// Ejecuta el programa y REPRODUCE la ejecución paso a paso (animación)
-async function kpCodeEjecutar() {
+function kpCodeVelocidad() {
+  kpCodeRapido = !kpCodeRapido;
+  const b = document.getElementById('kp-code-speed');
+  if (b) { b.textContent = pjCodeTexto(kpCodeRapido ? 'fast' : 'slow'); b.setAttribute('aria-pressed', String(kpCodeRapido)); }
+}
+function kpCodeRuta() {
+  kpCodeVerRuta = !kpCodeVerRuta;
+  document.getElementById('kp-code-path')?.setAttribute('aria-pressed', String(kpCodeVerRuta));
+  const est = kpEstado[pantallaIdx] || {};
+  if (!est.resultado) kpCodePrevisualizar();
+}
+function kpCodePaso() {
+  const est = kpEstado[pantallaIdx] || {};
+  if (est.ejecutando) { if (kpCodeSiguiente) kpCodeSiguiente(true); return; }
+  kpCodeEjecutar(true);
+}
+function kpCodeParar() {
+  const est = kpEstado[pantallaIdx] || {};
+  est.cancelar = true;
+  if (kpCodeSiguiente) kpCodeSiguiente(false);
+}
+
+// Ilumina en el programa el bloque que se está ejecutando.
+function kpCodeIluminar(ruta, clase) {
+  document.querySelectorAll('#kp-code-programa .ejecutando').forEach(n => n.classList.remove('ejecutando'));
+  const n = ruta ? document.querySelector(`#kp-code-programa [data-ruta="${ruta}"]`) : null;
+  if (n) n.classList.add(clase || 'ejecutando');
+}
+function kpCodeNarrar(t, i, n) {
+  const caja = document.getElementById('kp-code-narra');
+  if (!caja) return;
+  const s = pantallas[pantallaIdx], est = kpEstado[pantallaIdx] || {};
+  let texto = '';
+  if (t.accion === 'si') texto = `${pjCodeNombreBloque('si', 'SI')} → ${pjCodeTexto(t.cumple ? 'yes' : 'no')}`;
+  else if (t.accion === 'repetir') texto = `${pjCodeNombreBloque('repetir', 'REPETIR')} · ${pjCodeTexto('lap').replace('{0}', t.vuelta)}${t.veces ? ' / ' + t.veces : ''}`;
+  else if (t.accion === 'error') texto = pjCodeTraducirFallo((est.resultado?.error?.mensaje) || pjCodeTexto('tryAgain'));
+  else texto = pjCodeNombreBloque(t.accion, String(t.accion).toUpperCase());
+  caja.hidden = !s;
+  caja.textContent = `${pjCodeTexto('stepOf').replace('{0}', i).replace('{1}', n)}: ${texto}`;
+}
+
+// Ideas practicadas y número de bloques del programa.
+function kpCodeContar(lista, usados) {
+  return (lista || []).reduce((n, b) => { usados.add(b.op); return n + 1 + kpCodeContar(b.bloques, usados) + kpCodeContar(b.bloques_no, usados); }, 0);
+}
+function kpCodePintarIdeas() {
+  const s = pantallas[pantallaIdx], cont = document.getElementById('kp-code-ideas');
+  if (!s || !cont) return;
+  const usados = new Set(), total = kpCodeContar((kpEstado[pantallaIdx] || {}).programa, usados);
+  const ideas = [
+    ['Seq', 'secuencia', total >= 2, true],
+    ['Loop', 'repetir', usados.has('repetir') || usados.has('repetir_hasta'), s.permitidos.some(op => op.startsWith('repetir'))],
+    ['If', 'si', usados.has('si'), s.permitidos.includes('si')]
+  ];
+  cont.innerHTML = ideas.filter(i => i[3]).map(([k, icono, usada]) => `<p class="code-idea${usada ? ' usada' : ''}">${codeIconoSVG(icono)}<span><b>${pjCodeTexto('idea' + k)}</b> ${pjCodeTexto('idea' + k + 'Text')}</span></p>`).join('')
+    + `<p class="code-contador">${pjCodeTexto('blocksUsed').replace('{0}', total + (s.max_bloques ? ' / ' + s.max_bloques : ''))}</p>`;
+}
+// ¿Hay tres órdenes iguales seguidas que podrían ir en un bucle?
+function kpCodeSeRepite(lista) {
+  return (lista || []).some((b, i) => (i >= 2 && !b.bloques && [lista[i - 1], lista[i - 2]].every(o => o.op === b.op && o.dir === b.dir)) || kpCodeSeRepite(b.bloques) || kpCodeSeRepite(b.bloques_no));
+}
+
+// Ejecuta el programa y REPRODUCE la ejecución (animada o paso a paso)
+async function kpCodeEjecutar(porPasos) {
   const s = pantallas[pantallaIdx];
   if (!s || s.tipo !== 'code') return;
   const est = kpEstado[pantallaIdx] || {};
   const programa = est.programa || [];
-  if (!programa.length) return;
-  const run = document.getElementById('kp-code-run');
-  if (run && run.disabled) return; // evita doble ejecución (dobles toques)
-  est.ejecutando = true;
-  kpCodePintarPrograma();
-  const idxInicial = pantallaIdx; // no avanzar si el usuario navegó durante la animación
-  if (!window.PJCode) {
-    est.ejecutando = false;
-    kpCodePintarPrograma();
-    kpCodeMostrarMsg(pjCodeTexto('engineMissing'), false);
-    return;
-  }
+  if (!programa.length || est.ejecutando) return; // evita doble ejecución (dobles toques)
+  if (!window.PJCode) { kpCodeMostrarMsg(pjCodeTexto('engineMissing'), false); return; }
+  const idxInicial = pantallaIdx; // se abandona si el usuario navega durante la animación
+  document.getElementById('kp-code-msg')?.remove();
 
   // 1) Evaluación LOCAL (funciona sin red ni DIP)
-  const resultado = PJCode.ejecutarCode(s.escenario, s.inicio, kpCodeSerializar(programa), { maxPasos: (s.max_bloques || 10) * 20 });
+  const resultado = PJCode.ejecutarCode(s.escenario, s.inicio, kpCodeSerializar(programa), { maxPasos: (s.max_bloques || 10) * 20, meta: s.objetivo?.posicion });
   const evalRes = PJCode.evaluarCode(s.escenario, s.inicio, s.objetivo, kpCodeSerializar(programa), resultado);
+  est.ejecutando = true; est.cancelar = false; est.resultado = null; est.superado = false;
+  kpCodePintarPrograma();
+  kpCodeDibujarEscenario();
   est.resultado = resultado;
-  est.superado = evalRes.superado;
+  const stop = document.getElementById('kp-code-stop'); if (stop) stop.hidden = false;
 
-  // 2) Reproducción paso a paso con sonidos distintos
+  // 2) Reproducción con sonidos, efectos y bloque iluminado
   const trazado = (resultado.trazado || []).filter(t => t.accion !== 'inicio');
   const n = trazado.length;
-  let monedasCogidas = 0;
+  let monedasCogidas = 0, manual = !!porPasos;
   for (let i = 0; i < n; i++) {
     const t = trazado[i];
-    kpCodeDibujarPaso(t, i + 1, n, est.superado);
+    if (i > 0 || !manual) await new Promise(res => {
+      const listo = () => { kpCodeSiguiente = null; res(); };
+      if (manual) kpCodeSiguiente = listo; else { const id = setTimeout(listo, i ? (kpCodeRapido ? 170 : 480) : 60); kpCodeSiguiente = () => { clearTimeout(id); listo(); }; }
+    });
+    if (pantallaIdx !== idxInicial || est.cancelar) break;
+    kpCodeDibujarPaso(t);
+    kpCodeIluminar(t.ruta, t.accion === 'error' ? 'fallo' : 'ejecutando');
+    kpCodeNarrar(t, i + 1, n);
+    if (t.accion === 'repetir') kpCodeContarVuelta(t);
     if (window.pjSonido) {
       if (t.accion === 'girar') pjSonido.girar();
       else if (t.accion === 'saltar') pjSonido.saltar();
       else if (t.accion === 'error') pjSonido.golpe();
       else if (t.accion === 'sonido') pjSonidoReproducir(t.s || 'pop');
       else if (t.moneda) pjSonido.moneda();
-      else pjSonido.paso();
+      else if (t.accion === 'avanzar' || t.accion === 'retroceder') pjSonido.paso();
     }
-    // Las monedas también suman puntos verdes (mientras se reproducen)
-    if (t.moneda) {
-      kpScore.verdes++;
-      monedasCogidas++;
-      if (window.PJProgreso) { PJProgreso.sumar(1, 0); try { window.dispatchEvent(new CustomEvent('pj:progreso')); } catch (e) { /* ok */ } }
-    }
-    await new Promise(res => setTimeout(res, 360));
+    if (t.moneda) monedasCogidas++;
   }
-  // Estado final
-  kpCodeDibujarEscenario();
+  kpCodeSiguiente = null;
+  est.ejecutando = false;
+  if (est.cancelar || pantallaIdx !== idxInicial) {
+    est.cancelar = false; est.resultado = null;
+    if (pantallaIdx === idxInicial) { document.getElementById('kp-code-narra').hidden = true; kpCodePintarPrograma(); kpCodePrevisualizar(); }
+    return;
+  }
+  est.superado = evalRes.superado;
+  // Las monedas también suman puntos verdes (solo si la ejecución llega al final)
+  if (monedasCogidas) {
+    kpScore.verdes += monedasCogidas;
+    if (window.PJProgreso) { PJProgreso.sumar(monedasCogidas, 0); try { window.dispatchEvent(new CustomEvent('pj:progreso')); } catch (e) { /* ok */ } }
+  }
+  kpCodePintarPrograma();
+  if (resultado.error) kpCodeIluminar(trazado[n - 1]?.ruta, 'fallo');
 
+  const svg = document.getElementById('kp-code-escenario');
   if (evalRes.superado) {
     kpScore.verdes++;
     if (window.pjSonido) pjSonido.exito();
+    kpCodeDibujarEscenario();
+    if (window.PJEfectos && svg) PJEfectos.chispas(svg.querySelector('.cd-candela'), { cantidad: 70, fuerza: 10, dura: 1500 });
     const esUltimo = s.ejercicio >= (s.total_ejercicios || 1) - 1;
     const extraMonedas = monedasCogidas > 0 ? ` +${monedasCogidas} 🪙` : '';
-    kpCodeMostrarMsg(esUltimo
+    const truco = s.permitidos.includes('repetir') && kpCodeSeRepite(programa) ? ' ' + pjCodeTexto('tipLoop') : '';
+    kpCodeMostrarMsg((esUltimo
       ? `🎉 ${pjCodeTexto('completed')} +1 ${pjCodeTexto('greenPoint')}` + extraMonedas
-      : `🎉 ${pjCodeTexto('exercisePassed').replace('{0}', String((s.ejercicio || 0) + 1))}` + extraMonedas, true);
+      : `🎉 ${pjCodeTexto('exercisePassed').replace('{0}', String((s.ejercicio || 0) + 1))}` + extraMonedas) + truco, true);
     // Guarda el progreso (local); solo se marca completada al superar el último
     if (actividadActual && actividadActual.id && window.PJPartidas) {
       if (esUltimo) {
@@ -3267,7 +3650,7 @@ async function kpCodeEjecutar() {
     }
     // Guardar también en el servidor si hay DIP (best effort, no bloquea)
     guardarCodeEnServidor(s, programa, evalRes).catch(() => {});
-    setTimeout(() => { if (pantallaIdx === idxInicial && pantallaIdx < pantallas.length - 1) { pantallaIdx++; renderPantalla(); } }, 1200);
+    setTimeout(() => { if (pantallaIdx === idxInicial && pantallaIdx < pantallas.length - 1) { pantallaIdx++; renderPantalla(); } }, truco ? 4200 : 1900);
   } else {
     kpScore.rojos++;
     if (window.pjSonido) pjSonido.error();
@@ -3275,19 +3658,21 @@ async function kpCodeEjecutar() {
     kpCodeMostrarMsg('💪 ' + primerFallo, false);
     guardarPartidaLocal();
   }
-  est.ejecutando = false;
-  if (pantallaIdx === idxInicial) kpCodePintarPrograma();
 }
 
-// Dibuja a Candela en el paso indicado del trazado (animación por pasos).
-// Dibuja SIEMPRE el tablero completo (cuadrícula, obstáculos, monedas, estrella).
-function kpCodeDibujarPaso(t, i, n, superado) {
-  const s = pantallas[pantallaIdx];
-  if (!s || s.tipo !== 'code') return;
+// Anima un paso del trazado sobre el tablero ya dibujado.
+function kpCodeDibujarPaso(t) {
   const svg = document.getElementById('kp-code-escenario');
   if (!svg) return;
-  const fill = t.accion === 'error' ? '#ff5a5a' : (superado ? '#2ecc71' : '#4c8dff');
-  svg.innerHTML = kpCodeTableroHTML(t.x, t.y, t.dir, { fill, marcador: i + '/' + n });
+  const g = kpCodeMoverCandela(t.x, t.y, t.dir, t.accion === 'error' ? '#e0383e' : '#2f6fe4');
+  if (!g) return;
+  const salto = g.querySelector('.cd-salto');
+  salto.classList.remove('salta', 'choca');
+  if (t.accion === 'saltar' || t.accion === 'error') { void salto.getBoundingClientRect(); salto.classList.add(t.accion === 'saltar' ? 'salta' : 'choca'); }
+  if (t.moneda) {
+    const moneda = svg.querySelector(`[data-moneda="${t.x},${t.y}"]`);
+    if (moneda) { if (window.PJEfectos) PJEfectos.chispas(moneda, { cantidad: 20, color: '#ffc400', fuerza: 6 }); moneda.remove(); }
+  }
 }
 
 // Muestra un mensaje en la pantalla de code
@@ -3378,6 +3763,22 @@ async function canjearPuntos(tipo) {
     msg.className = 'kp-msg ok';
     msg.textContent = `✅ Canje completado: +${data.placetas_obtenidas} Placetas.`;
   } catch (e) { msg.className = 'kp-msg bad'; msg.textContent = `❌ ${e.message || 'Error de conexión'}`; }
+}
+
+// Quita los textos vacíos o de plantilla y une los seguidos en una sola pantalla.
+function pjCompactarTextos(bloques) {
+  const PLANTILLA = /^(escribe aqu[ií]|a[ñn]ade aqu[ií]|lee cada concepto con atenci[oó]n\.?$)/i;
+  return bloques.reduce((lista, b) => {
+    if (!b || b.tipo !== 'texto') return lista.concat([b]);
+    const texto = String(obtenerContenidoTextoPJ(b)).trim();
+    if ((!texto || PLANTILLA.test(texto)) && !imagenDePJ(b)) return lista;
+    const previo = lista[lista.length - 1];
+    if (previo && previo.tipo === 'texto' && previo.nivelIndex === b.nivelIndex && !imagenDePJ(previo) && !imagenDePJ(b)) {
+      lista[lista.length - 1] = { ...previo, contenido: String(obtenerContenidoTextoPJ(previo)).trim() + '\n' + texto };
+      return lista;
+    }
+    return lista.concat([b]);
+  }, []);
 }
 
 function obtenerContenidoTextoPJ(b) {

@@ -10,20 +10,28 @@
   <link rel="icon" type="image/png" href="favijunior.png" />
   <link rel="stylesheet" href="/css/accesibilidad.css" />
   <link rel="preconnect" href="https://admin-placeta.vercel.app" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
 
   <meta name="robots" content="noindex" />
   <style>#pj-back{position:fixed;top:max(10px,env(safe-area-inset-top));left:10px;z-index:9;display:none;align-items:center;gap:6px;border:0;border-radius:999px;background:#5B14C8;color:#fff;font:600 15px system-ui,sans-serif;padding:10px 16px;box-shadow:0 3px 0 rgba(0,0,0,.2);cursor:pointer}body:not(.mostrando-juego):not(.mostrando-detalle) #pj-back{display:flex}.hidden-stub{display:none!important}</style>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/player-skin.css?v=1" />
   <link rel="stylesheet" href="css/actividades/primaria-nueva.css?v=20261028-hints" />
   <link rel="stylesheet" href="css/ui-polish.css?v=20261028-brand" />
   <link rel="stylesheet" href="/code/responsive.css?v=education-code-folders-1" />
   <link rel="stylesheet" href="/code/visual.css?v=pj-code-visual-2" />
+  <link rel="stylesheet" href="/code/tablero.css?v=4" />
+  <link rel="stylesheet" href="/css/player-compacto.css" />
+  <link rel="stylesheet" href="/css/ficha.css" />
 <script src="/js/pj-icons-ready.js" defer></script>
+<link rel="stylesheet" href="/css/pj-system.css?v=10">
+<link rel="stylesheet" href="/css/pj-pulido.css?v=1">
+<link rel="stylesheet" href="/css/fuentes.css?v=1">
+<link rel="stylesheet" href="/css/pj-iconos.css?v=1">
+<script src="/js/pj-iconos.js?v=1"></script>
+<link rel="stylesheet" href="/css/pj-avatar.css?v=1">
+<script src="/js/pj-avatar.js?v=1"></script>
 </head>
-<body class="pj-home">
+<body class="pj-home" data-activo="actividades" data-sub="no">
+<script src="/js/pj-shell.js?v=12"></script>
   <!-- Entrada única (se retira cuando el juego ya está pintado) -->
   <div id="pj-loading" class="pj-splash" role="status" aria-live="polite" aria-label="Cargando">
     <div class="pj-splash-in"><img src="img/PJ-BLANCO-LOGO.png" alt="Placeta Junior" width="200" height="87"><div class="pj-splash-dots" aria-hidden="true"><i></i><i></i><i></i></div></div>
@@ -67,7 +75,7 @@
   <script src="js/mapa-mundi.js?v=20260902-espana"></script>
   <script src="js/partidas.js?v=20260822"></script>
   <script src="js/music.js?v=20260822"></script>
-  <script src="/code/engine.js?v=education-code-folders-1"></script>
+  <script src="/code/iconos.js?v=8"></script><script src="/code/efectos.js?v=8"></script><script src="/code/candela.js?v=1"></script><script src="/code/engine.js?v=education-code-folders-1"></script>
   <script src="js/modalidades.js?v=20261028-pn"></script>
   <script src="js/app.js?v=touch-code-worksheets-1"></script>
   <script src="js/player.js?v=touch-code-worksheets-1"></script>
@@ -145,5 +153,7 @@
       var bk = document.getElementById('pj-back'); if (bk && bk.lastChild) bk.lastChild.nodeValue = ' ' + (T['Volver'] ? T['Volver'][K] : 'Volver');
     })();
   </script>
+  <script src="/js/pj-traductor.js?v=2"></script>
+<script src="/js/pj-autotraduccion.js?v=1"></script>
 </body>
 </html>

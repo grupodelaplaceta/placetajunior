@@ -8,15 +8,32 @@
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   let cfg = null;
 
-  const token = () => sessionStorage.getItem(CLAVE);
+  // Un token caducado se descarta antes de pintar nada: así no hay cargas que acaban en error
+  const caducado = (t) => { try { return JSON.parse(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).exp * 1000 < Date.now(); } catch { return false; } };
+  const token = () => { const t = sessionStorage.getItem(CLAVE); if (t && caducado(t)) { sessionStorage.removeItem(CLAVE); return null; } return t; };
   document.querySelectorAll('[data-requiere-sesion]').forEach((el) => {
     el.hidden = !token();
   });
   function cerrarSesion() {
     sessionStorage.removeItem(CLAVE);
     if (window.google && google.accounts && google.accounts.id) google.accounts.id.disableAutoSelect();
-    location.href = '/edu/alta';
+    location.href = '/edu/acceso';
   }
+  // Pantalla de espera: pasos visibles, aviso si tarda y botón para reintentar
+  const espera = {
+    paso(n) {
+      const caja = $('#cargando'); if (!caja) return;
+      caja.querySelectorAll('[data-paso]').forEach((li) => { const i = Number(li.dataset.paso); li.className = i < n ? 'hecho' : i === n ? 'ahora' : ''; });
+    },
+    fin() { clearTimeout(this.lento); const c = $('#cargando'); if (c) c.hidden = true; },
+    error(texto) {
+      clearTimeout(this.lento); const c = $('#cargando'); if (!c) return;
+      c.hidden = false; c.classList.add('con-error');
+      const p = c.querySelector('[data-espera-texto]'); if (p) p.textContent = texto; else c.textContent = texto;
+      const b = c.querySelector('[data-reintentar]'); if (b) { b.hidden = false; b.onclick = () => location.reload(); }
+    },
+    lento: setTimeout(() => { const p = $('#cargando [data-espera-lento]'); if (p) p.hidden = false; }, 6000)
+  };
 
   async function config() {
     if (!cfg) {
@@ -62,6 +79,15 @@
     bd_tabla_no_encontrada: 'Falta el esquema de Centros en Supabase. Ejecuta la migración 0001_pj27_centros.sql antes de volver a probar.',
     bd_no_disponible: 'No se pudo conectar con Supabase. Comprueba el estado del proyecto y SUPABASE_URL en Vercel.'
   };
+  Object.assign(MENSAJES, {
+    nombre_no_valido: 'Escribe un nombre o alias de hasta 40 caracteres, sin correos ni números largos.',
+    nombre_repetido: 'Ya hay una cuenta con ese nombre en el centro.',
+    grupo_no_valido: 'El grupo admite hasta 30 caracteres.',
+    lote_no_valido: 'Puedes crear entre 1 y 40 cuentas cada vez.',
+    limite_de_cuentas: 'El centro ha llegado al máximo de cuentas.',
+    pin_no_valido: 'El PIN debe tener de 4 a 12 letras o números.',
+    sin_equipos: 'No hay equipos conectados a los que avisar.'
+  });
   const mensaje = (e) => MENSAJES[e.codigo] || 'Ha ocurrido un error. Inténtalo de nuevo.';
 
   // Google devuelve un token de identidad firmado por Google. Se guarda y se envía en cada petición;
@@ -270,90 +296,338 @@
     }
   }
 
+  // ── Acceso de centros: entrar sin pasar por el alta ───────────────
+  const destinoSeguro = () => {
+    const v = new URLSearchParams(location.search).get('volver') || '';
+    return /^\/edu\/(centros|studio)(\/retos)?(\?org=[0-9a-zA-Z-]+)?$/.test(v) ? v : null;
+  };
+
+  async function paginaAcceso() {
+    if (!token()) {
+      espera.paso(1);
+      const c = await config();
+      $('#entrar').hidden = false;
+      espera.fin();
+      montarBotonGoogle(c.googleClientId).catch(() => { $('#error-google').textContent = 'No se ha podido cargar el inicio de sesión con Google. Revisa tu conexión y recarga la página.'; });
+      return;
+    }
+    espera.paso(2);
+    const mi = await api('/api/centros/mi');
+    const volver = destinoSeguro();
+    if (mi.organizaciones.length && volver) return location.replace(volver);
+    if (mi.organizaciones.length === 1) return location.replace(`/edu/centros?org=${encodeURIComponent(mi.organizaciones[0].id)}`);
+    if (mi.organizaciones.length) return location.replace('/edu/centros');
+    const pendiente = mi.solicitudes.find((s) => s.estado === 'pendiente');
+    $('#sin-centro').hidden = false;
+    $('#sin-centro-titulo').textContent = pendiente ? 'Tu solicitud está en revisión' : 'Esta cuenta aún no tiene centro';
+    $('#sin-centro-texto').textContent = pendiente
+      ? 'Cuando se apruebe, entrarás directamente a tu panel desde esta página.'
+      : 'Comprueba que has usado la cuenta correcta o solicita el alta de tu centro.';
+    $('#sin-centro-alta').hidden = !!pendiente;
+    $('#otra-cuenta').onclick = cerrarSesion;
+    espera.fin();
+  }
+
   // ── Panel del centro ──────────────────────────────────────────────
+  function el(t, a, h) {
+    const n = document.createElement(t);
+    Object.entries(a || {}).forEach(([k, v]) => {
+      if (v === false || v == null) return;
+      if (k === 'text') n.textContent = v;
+      else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+      else n.setAttribute(k, v === true ? '' : v);
+    });
+    [].concat(h ?? []).flat().forEach((c) => c != null && c !== false && n.append(c));
+    return n;
+  }
+  const poner = (z, ...h) => { if (z) z.replaceChildren(...h.flat().filter(Boolean)); };
+  const titulo = (t, s, extra) => el('div', { class: 'cp-cab' }, [el('div', {}, [el('h2', { text: t }), s ? el('p', { class: 'nota', text: s }) : null]), extra]);
+  const vacio = (t, accion) => el('div', { class: 'cp-vacio' }, [el('p', { text: t }), accion]);
+  const boton = (texto, alPulsar, clase = '') => el('button', { type: 'button', class: `cp-btn ${clase}`, onclick: alPulsar, text: texto });
+  // Puntos verdes y rojos: el mismo marcador de aciertos y fallos que ven los niños
+  const puntos = (verdes, rojos) => el('span', { class: 'cp-puntos' }, [
+    el('span', { class: 'cp-punto verde', title: 'Aciertos' }, [el('i', { 'aria-hidden': 'true' }), el('b', { text: String(verdes) }), el('span', { class: 'pjs-oculto', text: 'aciertos' })]),
+    el('span', { class: 'cp-punto rojo', title: 'Fallos' }, [el('i', { 'aria-hidden': 'true' }), el('b', { text: String(rojos) }), el('span', { class: 'pjs-oculto', text: 'fallos' })])]);
+  const estadoPunto = (tono, texto) => el('span', { class: `cp-estado ${tono}` }, [el('i', { 'aria-hidden': 'true' }), el('span', { text: texto })]);
+  const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
+  const barra = (v) => el('span', { class: 'cp-barra' }, [el('progress', { max: 100, value: v, 'aria-label': `${v} %` }), el('b', { text: `${v} %` })]);
+  // Avatar con el estilo de Candela (public/js/pj-avatar.js); el SVG lo genera el propio módulo, sin datos externos
+  const avatar = (codigo) => { const n = el('span', { class: 'cp-avatar', 'aria-hidden': 'true' }); n.innerHTML = window.PJAvatar ? PJAvatar.svg(codigo) : ''; return n; };
+
+  function descargarCsv(nombre, filas) {
+    const celda = (v) => { let s = String(v ?? ''); if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`; return `"${s.replace(/"/g, '""')}"`; };
+    const url = URL.createObjectURL(new Blob(['﻿' + filas.map((f) => f.map(celda).join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8' }));
+    const a = el('a', { href: url, download: nombre }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function ventana(tituloVentana, cuerpo, alEnviar, textoEnviar = 'Guardar') {
+    const aviso = el('p', { class: 'error', role: 'alert' });
+    const enviar = el('button', { type: 'submit', class: 'cp-btn principal', text: textoEnviar });
+    const d = el('dialog', { class: 'cp-dialogo', 'aria-label': tituloVentana });
+    const cerrar = () => { d.close(); d.remove(); };
+    d.append(el('form', { method: 'dialog', onsubmit: async (ev) => {
+      ev.preventDefault(); enviar.disabled = true; aviso.textContent = '';
+      try { await alEnviar(ev.target); cerrar(); } catch (e) { aviso.textContent = mensaje(e); enviar.disabled = false; }
+    } }, [el('h3', { text: tituloVentana }), ...[].concat(cuerpo), aviso, el('div', { class: 'cp-dialogo-pie' }, [boton('Cancelar', cerrar), enviar])]));
+    d.addEventListener('close', () => d.remove());
+    document.body.append(d); d.showModal();
+    return cerrar;
+  }
+
+  const estadoPanel = { orgId: null, datos: null, filtro: '', grupo: '', ver: 60, reloj: null };
+  const rutaOrg = (resto) => `/api/centros/${encodeURIComponent(estadoPanel.orgId)}${resto}`;
+  async function cambiar(resto, cuerpo) { await api(rutaOrg(resto), { metodo: 'POST', cuerpo }); await cargarGestionDispositivos(estadoPanel.orgId); }
+
+  const progresoDe = (idAlum) => estadoPanel.datos.seguimiento.alumnos.find((a) => a.idAlum === idAlum);
+
+  function pintarInicio() {
+    const { dispositivos, alumnos, seguimiento } = estadoPanel.datos;
+    const activos = dispositivos.filter((d) => d.estado === 'activo');
+    const hoy = activos.filter((d) => d.ultimoContacto && Date.now() - Date.parse(d.ultimoContacto) < 7 * 86400000);
+    const v = seguimiento.alumnos.reduce((n, a) => n + a.verdes, 0), r = seguimiento.alumnos.reduce((n, a) => n + a.rojos, 0);
+    const kpi = (vista, nombre, valor, detalle) => el('button', { type: 'button', class: `dashboard-kpi cp-kpi ${vista}`, onclick: () => irA(vista) }, [el('span', { text: nombre }), el('strong', {}, valor), el('small', {}, detalle)]);
+    poner($('#resumen-dispositivos'),
+      kpi('dispositivos', 'Equipos vinculados', String(activos.length), estadoPunto(hoy.length ? 'verde' : 'rojo', `${hoy.length} activos esta semana`)),
+      kpi('alumnado', 'Alumnado', String(alumnos.length), `${alumnos.filter((a) => a.activo).length} cuentas activas`),
+      kpi('estadisticas', 'Actividades completadas', String(seguimiento.alumnos.reduce((n, a) => n + a.completadas, 0)), seguimiento.permitido ? `${seguimiento.alumnos.length} perfiles con progreso` : 'Envío de progreso desactivado'),
+      kpi('estadisticas', 'Aciertos', `${pct(v, v + r)} %`, puntos(v, r)));
+    const pasos = [
+      ['Vincula el primer equipo', activos.length > 0, 'dispositivos'],
+      ['Crea las cuentas del alumnado', alumnos.length > 0, 'alumnado'],
+      ['Revisa qué datos se guardan', estadoPanel.datos.revision > 1, 'configuracion']
+    ];
+    const quedan = pasos.filter((p) => !p[1]).length;
+    const recientes = [...activos].sort((a, b) => (b.ultimoContacto || '').localeCompare(a.ultimoContacto || '')).slice(0, 5);
+    poner($('#inicio-centro'),
+      el('section', { class: 'cp-caja' }, [el('h3', { text: quedan ? 'Primeros pasos' : 'Todo preparado' }),
+        el('ol', { class: 'cp-pasos' }, pasos.map(([t, hecho, vista]) => el('li', { class: hecho ? 'hecho' : '' }, boton(t, () => irA(vista), 'paso'))))]),
+      el('section', { class: 'cp-caja' }, [el('h3', { text: 'Últimos contactos' }),
+        recientes.length ? el('ul', { class: 'cp-lista' }, recientes.map((d) => el('li', {}, [estadoPunto(Date.now() - Date.parse(d.ultimoContacto) < 7 * 86400000 ? 'verde' : 'rojo', d.nombre), el('small', { text: formatFecha(d.ultimoContacto) })])))
+          : el('p', { class: 'nota', text: 'Todavía no hay equipos.' })]));
+  }
+
+  function formularioCuenta(a) {
+    const anonimo = estadoPanel.datos.config.identificacion === 'anonimo';
+    const elegido = a?.avatar || (window.PJAvatar ? PJAvatar.DEFECTO : 'p1h0c0r0x0');
+    return [
+      anonimo ? el('p', { class: 'nota', text: 'El centro usa identificación anónima: la cuenta recibe un alias automático. Puedes cambiarlo en Ajustes.' })
+        : el('label', {}, ['Nombre o alias', el('input', { name: 'nombre', maxlength: 40, required: true, value: a?.nombre, autocomplete: 'off' })]),
+      el('label', {}, ['Grupo (opcional)', el('input', { name: 'grupo', maxlength: 30, value: a?.grupo, placeholder: '3.º A', autocomplete: 'off' })]),
+      (() => { const oculto = el('input', { type: 'hidden', name: 'avatar', value: elegido }); const caja = el('div', { class: 'cp-avatar-editor' });
+        if (window.PJAvatar) PJAvatar.editor(caja, elegido, (v) => { oculto.value = v; });
+        return el('fieldset', { class: 'cp-avatares' }, [el('legend', { text: 'Avatar' }), caja, oculto]); })(),
+      el('label', {}, [a?.conPin ? 'Cambiar PIN (vacío = conservar)' : 'PIN (opcional)', el('input', { name: 'pin', type: 'password', minlength: 4, maxlength: 12, inputmode: 'numeric', autocomplete: 'new-password' })])
+    ];
+  }
+
+  function nuevasCuentas() {
+    const anonimo = estadoPanel.datos.config.identificacion === 'anonimo';
+    ventana('Añadir alumnado', [
+      anonimo ? el('label', {}, ['¿Cuántas cuentas?', el('input', { name: 'cuantas', type: 'number', min: 1, max: 40, value: 25, required: true })])
+        : el('label', {}, ['Nombres o alias, uno por línea (máximo 40)', el('textarea', { name: 'nombres', rows: 7, required: true, placeholder: 'Nora\nLeo\nAitana' })]),
+      el('label', {}, ['Grupo (opcional)', el('input', { name: 'grupo', maxlength: 30, placeholder: '3.º A' })]),
+      el('p', { class: 'nota', text: 'Guarda solo lo imprescindible: sin apellidos, correos ni documentos.' })
+    ], async (f) => {
+      const grupo = f.grupo.value;
+      const lista = anonimo ? Array.from({ length: Number(f.cuantas.value) }, () => ({ grupo }))
+        : f.nombres.value.split('\n').map((n) => n.trim()).filter(Boolean).map((nombre) => ({ nombre, grupo }));
+      await cambiar('/alumnos', { alumnos: lista });
+    }, 'Crear cuentas');
+  }
+
+  function editarCuenta(a) {
+    const p = progresoDe(a.idAlum);
+    const nombreActivo = el('label', { class: 'check' }, [el('input', { type: 'checkbox', name: 'activo', checked: a.activo }), 'Cuenta activa en los equipos']);
+    const cerrar = ventana(a.nombre, [...formularioCuenta(a), nombreActivo,
+      a.conPin ? el('label', { class: 'check' }, [el('input', { type: 'checkbox', name: 'quitarPin' }), 'Quitar el PIN']) : null,
+      p ? el('details', {}, [el('summary', { text: 'Ver actividades' }), el('ul', { class: 'cp-lista' }, p.actividades.map((x) => el('li', {}, [el('span', { text: x.id }), puntos(x.verdes, x.rojos)])))]) : null,
+      boton('Eliminar cuenta y progreso', async () => {
+        if (!window.confirm('¿Eliminar esta cuenta y su progreso? No se puede deshacer.')) return;
+        try { await cambiar(`/alumnos/${a.idAlum}/eliminar`, {}); cerrar(); } catch (e) { $('#aviso-dispositivos').textContent = mensaje(e); }
+      }, 'peligro')
+    ].filter(Boolean), (f) => cambiar(`/alumnos/${a.idAlum}`, {
+      nombre: f.nombre?.value, grupo: f.grupo.value, avatar: f.avatar.value, activo: f.activo.checked,
+      pin: f.pin.value || undefined, quitarPin: !!f.quitarPin?.checked
+    }));
+  }
+
+  function pintarAlumnado() {
+    const { alumnos, seguimiento } = estadoPanel.datos;
+    const zona = $('#alumnado-centro');
+    const lista = el('div', { class: 'cp-alumnos' });
+    const sueltos = seguimiento.alumnos.filter((p) => !alumnos.some((a) => a.idAlum === p.idAlum));
+    function listar() {
+      const q = estadoPanel.filtro.toLowerCase();
+      const filtrados = alumnos.filter((a) => (!estadoPanel.grupo || a.grupo === estadoPanel.grupo) && `${a.nombre} ${a.grupo}`.toLowerCase().includes(q));
+      poner(lista, filtrados.slice(0, estadoPanel.ver).map((a) => {
+        const p = progresoDe(a.idAlum);
+        return el('button', { type: 'button', class: `cp-alumno${a.activo ? '' : ' inactivo'}`, onclick: () => editarCuenta(a) }, [avatar(a.avatar),
+          el('span', { class: 'cp-alumno-datos' }, [el('strong', { text: a.nombre }), el('small', { text: [a.grupo || 'Sin grupo', a.conPin ? '🔒' : '', a.activo ? '' : 'Desactivada'].filter(Boolean).join(' · ') })]),
+          p ? puntos(p.verdes, p.rojos) : el('small', { class: 'nota', text: 'Sin progreso' })]);
+      }), filtrados.length > estadoPanel.ver ? boton('Ver más', () => { estadoPanel.ver += 60; listar(); }) : null,
+      !filtrados.length && alumnos.length ? vacio('Ninguna cuenta coincide con la búsqueda.') : null);
+    }
+    const buscar = el('input', { type: 'search', placeholder: 'Buscar', value: estadoPanel.filtro, 'aria-label': 'Buscar alumnado', oninput: (e) => { estadoPanel.filtro = e.target.value; listar(); } });
+    const grupos = [...new Set(alumnos.map((a) => a.grupo).filter(Boolean))].sort();
+    const selector = el('select', { 'aria-label': 'Grupo', onchange: (e) => { estadoPanel.grupo = e.target.value; listar(); } }, [el('option', { value: '', text: 'Todos los grupos' }), ...grupos.map((g) => el('option', { value: g, text: g, selected: g === estadoPanel.grupo }))]);
+    listar();
+    poner(zona, titulo('Alumnado', 'Las cuentas se crean aquí y los equipos vinculados las descargan solos.', boton('＋ Añadir', nuevasCuentas, 'principal')),
+      !seguimiento.permitido ? el('p', { class: 'cp-aviso' }, ['El progreso no se envía al centro. ', boton('Cambiar en Ajustes', () => irA('configuracion'), 'enlace')]) : null,
+      alumnos.length ? [el('div', { class: 'cp-herramientas' }, [buscar, selector, boton('Descargar CSV', () => descargarCsv('alumnado.csv', [['Nombre', 'Grupo', 'Identificador', 'Activa', 'Completadas', 'Aciertos', 'Fallos']].concat(alumnos.map((a) => { const p = progresoDe(a.idAlum) || {}; return [a.nombre, a.grupo, a.idAlum, a.activo ? 'Sí' : 'No', p.completadas || 0, p.verdes || 0, p.rojos || 0]; }))))]), lista]
+        : vacio('Aún no hay cuentas. Crea las de tu primera clase.', boton('Añadir alumnado', nuevasCuentas, 'principal')),
+      sueltos.length ? el('details', { class: 'cp-caja' }, [el('summary', { text: `Perfiles creados en los equipos (${sueltos.length})` }),
+        el('ul', { class: 'cp-lista' }, sueltos.map((p) => el('li', {}, [el('span', { text: `${p.idAlum.slice(5, 11).toUpperCase()} · ${p.dispositivo || 'equipo desvinculado'}` }), puntos(p.verdes, p.rojos),
+          boton('Borrar progreso', async () => { if (window.confirm('¿Borrar este progreso del servidor?')) await cambiar(`/progresos/${p.idAlum}/borrar`, {}).catch((e) => { $('#aviso-dispositivos').textContent = mensaje(e); }); }, 'peligro')])))]) : null);
+  }
+
+  function pintarEquipos() {
+    const { dispositivos } = estadoPanel.datos;
+    poner($('#lista-dispositivos'), dispositivos.length ? el('div', { class: 'cp-equipos' }, dispositivos.map((d) => el('article', { class: 'cp-equipo' }, [
+      estadoPunto(d.estado === 'activo' ? 'verde' : 'rojo', d.estado === 'activo' ? 'Conectado' : 'Desvinculado'),
+      el('div', {}, [el('strong', { text: d.nombre }), el('small', { text: etiquetaPlataforma(d.plataforma) }), el('small', { text: `${d.appVersion ? `Versión ${d.appVersion}` : 'Versión no informada'} · ${formatFecha(d.ultimoContacto)}` })]),
+      d.estado === 'activo' ? el('button', { type: 'button', class: 'cp-btn', 'data-desvincular': d.id, 'aria-label': `Desvincular ${d.nombre}`, text: 'Desvincular' }) : null])))
+      : vacio('Aún no hay equipos vinculados. Escribe el código del centro en cada equipo.'));
+  }
+
+  const ESTADOS_ORDEN = { pendiente: ['gris', 'Esperando a que se conecte'], recibida: ['ambar', 'Aviso recibido'], descargando: ['ambar', 'Descargando'], instalando: ['ambar', 'Instalando'], instalada: ['verde', 'Actualizado'], sin_novedades: ['verde', 'Ya estaba al día'], error: ['rojo', 'Ha fallado'] };
+  function pintarActualizaciones() {
+    const { dispositivos, actualizacion, instalador } = estadoPanel.datos;
+    const activos = dispositivos.filter((d) => d.estado === 'activo');
+    const pedir = async (cuerpo, ev) => { ev.target.disabled = true; try { await cambiar('/actualizacion', cuerpo); } catch (e) { $('#aviso-dispositivos').textContent = mensaje(e); ev.target.disabled = false; } };
+    poner($('#actualizaciones-centro'),
+      titulo('Actualizaciones', 'Pulsa una vez: los equipos conectados reciben el aviso y los apagados, al encenderse.',
+        activos.length ? boton('Actualizar todos', (ev) => pedir({ equipos: 'todos' }, ev), 'principal') : null),
+      el('p', { class: 'cp-aviso' }, estadoPunto(instalador?.disponible ? 'verde' : 'rojo', instalador?.disponible ? `Instalador de Windows publicado: versión ${instalador.version}` : 'Todavía no hay instalador de Windows publicado en el servidor.')),
+      activos.length ? el('div', { class: 'cp-equipos' }, activos.map((d) => {
+        const e = actualizacion?.equipos?.[d.id];
+        const [tono, texto] = e ? ESTADOS_ORDEN[e.estado] || ['gris', e.estado] : ['gris', 'Sin aviso pendiente'];
+        return el('article', { class: 'cp-equipo' }, [estadoPunto(tono, texto), el('div', {}, [el('strong', { text: d.nombre }), el('small', { text: d.appVersion ? `Versión ${d.appVersion}` : 'Versión no informada' })]), boton('Actualizar', (ev) => pedir({ equipos: [d.id] }, ev))]);
+      })) : vacio('No hay equipos conectados.'),
+      actualizacion ? boton('Cancelar avisos pendientes', (ev) => pedir({ cancelar: true }, ev)) : null,
+      el('p', { class: 'nota', text: 'Los Chromebook se actualizan desde Google Play.' }));
+    clearTimeout(estadoPanel.reloj);
+    const enMarcha = actualizacion && Object.values(actualizacion.equipos).some((e) => !['instalada', 'sin_novedades', 'error'].includes(e.estado));
+    // Mientras haya avisos en marcha se refresca solo si la pestaña está a la vista
+    if (enMarcha) estadoPanel.reloj = setTimeout(() => { if (!document.hidden && !$('[data-centro-panel="actualizaciones"]').hidden && !document.querySelector('dialog')) cargarGestionDispositivos(estadoPanel.orgId); else pintarActualizaciones(); }, 20000);
+  }
+
+  function pintarEstadisticas() {
+    const { dispositivos, seguimiento } = estadoPanel.datos;
+    const al = seguimiento.alumnos, porAct = new Map(), versiones = new Map();
+    al.forEach((a) => a.actividades.forEach((x) => { const o = porAct.get(x.id) || { v: 0, r: 0 }; o.v += x.verdes; o.r += x.rojos; porAct.set(x.id, o); }));
+    dispositivos.filter((d) => d.estado === 'activo').forEach((d) => { const v = d.appVersion || 'No informada'; versiones.set(v, (versiones.get(v) || 0) + 1); });
+    const dificiles = [...porAct].sort((a, b) => pct(a[1].v, a[1].v + a[1].r) - pct(b[1].v, b[1].v + b[1].r)).slice(0, 8);
+    poner($('#estadisticas-centro'), titulo('Progreso', 'Dónde necesita ayuda tu alumnado.'),
+      el('div', { class: 'cp-dos' }, [
+        el('section', { class: 'cp-caja' }, [el('h3', { text: 'Actividades que más cuestan' }), dificiles.length ? el('ul', { class: 'cp-lista' }, dificiles.map(([id, o]) => el('li', {}, [el('span', { text: id }), puntos(o.v, o.r), barra(pct(o.v, o.v + o.r))]))) : el('p', { class: 'nota', text: 'Sin datos de progreso que mostrar.' })]),
+        el('section', { class: 'cp-caja' }, [el('h3', { text: 'Versiones instaladas' }), versiones.size ? el('ul', { class: 'cp-lista' }, [...versiones].map(([v, n]) => el('li', {}, [el('span', { text: v }), el('b', { text: String(n) })]))) : el('p', { class: 'nota', text: 'Todavía no hay versiones registradas.' })])
+      ]),
+      el('p', { class: 'stats-disclaimer', text: 'El progreso solo aparece si el centro ha activado su envío en Ajustes.' }));
+  }
+
+  const NORMAS = [
+    ['Reglamento (UE) 2016/679 (RGPD)', 'https://eur-lex.europa.eu/eli/reg/2016/679/oj'],
+    ['Ley Orgánica 3/2018 (LOPDGDD). El artículo 7 regula el consentimiento de menores: 14 años', 'https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673'],
+    ['AEPD: preguntas frecuentes sobre menores y educación', 'https://www.aepd.es/es/preguntas-frecuentes/10-menores-y-educacion']
+  ];
+  const TAREAS = ['Hemos identificado la base legal para tratar datos del alumnado.', 'Las familias han recibido la información sobre el tratamiento.', 'Para menores de 14 años, cuando la base es el consentimiento, consta el de madre, padre o tutor.', 'El plazo de conservación configurado es el que ha decidido el centro.', 'La persona delegada de protección de datos conoce esta configuración.'];
+  function pintarNormativa() {
+    const { seguimiento } = estadoPanel.datos;
+    const clave = `pj-centro-normativa-${estadoPanel.orgId}`;
+    let hechos = {}; try { hechos = JSON.parse(localStorage.getItem(clave) || '{}') || {}; } catch { /* sin almacenamiento */ }
+    poner($('#normativa-centro'), titulo('Normativa', 'Documentos de tu centro y referencias oficiales. Es una ayuda, no asesoramiento jurídico.'),
+      el('div', { class: 'cp-dos' }, [
+        el('section', { class: 'cp-caja' }, [el('h3', { text: 'Documentos de tu centro' }), seguimiento.documentos.length ? el('ul', { class: 'cp-lista' }, seguimiento.documentos.map((d) => el('li', {}, [el('span', { text: `${d.titulo} · v${d.version}` }),
+          d.requiereAceptacion || d.requiereLectura ? estadoPunto(d.equiposConformes >= seguimiento.equiposActivos && seguimiento.equiposActivos ? 'verde' : 'rojo', `${d.equiposConformes} de ${seguimiento.equiposActivos} equipos`) : el('small', { text: 'Informativo' })]))) : el('p', { class: 'nota', text: 'No hay documentos publicados para este centro.' }),
+          el('h3', { text: 'Referencias oficiales' }), el('ul', {}, NORMAS.map(([t, u]) => el('li', {}, el('a', { href: u, target: '_blank', rel: 'noopener', text: t }))))]),
+        el('section', { class: 'cp-caja' }, [el('h3', { text: 'Lista de comprobación' }), el('p', { class: 'nota', text: `Las marcas se guardan solo en este navegador. Conservación configurada: ${seguimiento.conservacionDias} días.` }),
+          ...TAREAS.map((t, i) => el('label', { class: 'check' }, [el('input', { type: 'checkbox', checked: Boolean(hechos[i]), onchange: (e) => { hechos[i] = e.target.checked; try { localStorage.setItem(clave, JSON.stringify(hechos)); } catch { /* sin almacenamiento */ } } }), t]))])
+      ]));
+  }
+
+  const ICONOS = {
+    inicio: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z', alumnado: 'M12 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM4 21a8 8 0 0 1 16 0',
+    dispositivos: 'M3 5h18v11H3zM8 20h8M12 16v4', actualizaciones: 'M20 11a8 8 0 1 0-2 6M20 4v7h-7',
+    estadisticas: 'M5 20v-8M12 20V4M19 20v-11', normativa: 'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM9 12l2 2 4-4',
+    configuracion: 'M4 7h10M18 7h2M4 17h2M10 17h10M16 4v6M8 14v6', acceso: 'M14 8a4 4 0 1 0-4 4l-6 6v3h4v-2h2v-2h2l2-2'
+  };
+  const VISTAS = { inicio: 'Inicio', alumnado: 'Alumnado', dispositivos: 'Equipos', actualizaciones: 'Actualizar', estadisticas: 'Progreso', normativa: 'Normativa', configuracion: 'Ajustes', acceso: 'Accesos' };
+  function icono(nombre) {
+    if (window.PJIco) return PJIco.el(nombre);
+    const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true');
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', ICONOS[nombre]); s.append(p);
+    return s;
+  }
+  function irA(vista) {
+    if (!VISTAS[vista]) vista = 'inicio';
+    document.querySelectorAll('[data-centro-vista]').forEach((x) => { const si = x.dataset.centroVista === vista; x.classList.toggle('activa', si); x.setAttribute('aria-current', si ? 'page' : 'false'); });
+    document.querySelectorAll('[data-centro-panel]').forEach((p) => { p.hidden = p.dataset.centroPanel !== vista; });
+    history.replaceState(null, '', `${location.pathname}${location.search}#${vista}`);
+  }
+
   async function paginaPanel() {
-    $('#cargando').hidden = true;
-    if (!token()) { location.href = '/edu/alta'; return; }
+    if (!token()) { location.replace(`/edu/acceso?volver=${encodeURIComponent(location.pathname.replace(/\/$/, '') + location.search)}`); return; }
     $('#cerrar').hidden = false;
     $('#cerrar').onclick = cerrarSesion;
     const id = new URLSearchParams(location.search).get('org');
     const contenido = $('#contenido');
-    contenido.hidden = false;
+    espera.paso(2);
     try {
       const datos = id ? await api(`/api/centros/${encodeURIComponent(id)}`) : null;
       if (!datos) {
         const mi = await api('/api/centros/mi');
+        if (mi.organizaciones.length === 1) return location.replace(`/edu/centros?org=${encodeURIComponent(mi.organizaciones[0].id)}`);
         contenido.innerHTML = mi.organizaciones.length
           ? '<div class="centros-list-heading"><div><h1>Tus centros</h1><p class="nota">Abre un centro para consultar su actividad y configuración.</p></div><a class="add-center-card" href="/edu/alta?tipo=centro" aria-label="Añadir otro centro"><span aria-hidden="true">+</span><strong>Añadir otro centro</strong></a></div><div class="centros-list-grid">' + mi.organizaciones.map((o) => `<a class="center-list-card" href="/edu/centros?org=${encodeURIComponent(o.id)}"><span class="center-list-mark" aria-hidden="true">${esc(String(o.nombre || 'C').slice(0, 1).toUpperCase())}</span><span><strong>${esc(o.nombre)}</strong><small>${esc(o.rol === 'administrador' ? 'Administrador' : 'Miembro')} · ${esc(o.estado)}</small></span><span class="center-list-arrow" aria-hidden="true">→</span></a>`).join('') + '</div>'
           : '<h1>Panel del centro</h1><p>Todavía no tienes ningún centro activo. Cuando se apruebe tu solicitud, aparecerá aquí.</p>';
-        return;
+        contenido.hidden = false; espera.fin(); return;
       }
       const o = datos.organizacion;
+      estadoPanel.orgId = o.id;
+      contenido.classList.add('cp');
       contenido.innerHTML = `
-        <div class="dashboard-head">
-          <div><p class="centro-eyebrow">DASHBOARD DEL CENTRO</p><h1>${esc(o.nombre)}</h1><p class="dashboard-subtitle">Gestiona equipos, consulta su actividad reciente y ajusta la configuración del centro.</p></div>
-          <div class="dashboard-code"><span>CÓDIGO DEL CENTRO</span><strong>${esc(o.codigoCentro)}</strong><button type="button" class="btn-copy" id="copiar-codigo" aria-label="Copiar código del centro" title="Copiar código">Copiar</button></div>
-        </div>
-        <div id="resumen-dispositivos" class="dashboard-kpis"><div class="kpi-skeleton"></div><div class="kpi-skeleton"></div><div class="kpi-skeleton"></div></div>
-        <nav class="dashboard-tabs" aria-label="Vistas del centro">
-          <button type="button" class="activa" data-centro-vista="dispositivos">Dispositivos</button>
-          <button type="button" data-centro-vista="estadisticas">Estadísticas</button>
-          <button type="button" data-centro-vista="configuracion">Configuración</button>
-          <button type="button" data-centro-vista="acceso">Accesos</button>
-        </nav>
-        <section class="dashboard-view" data-centro-panel="dispositivos">
-          <div class="view-heading"><div><h2>Equipos del centro</h2><p class="nota">Estado de vinculación y último contacto de cada dispositivo.</p></div><span class="codigo">${esc(o.codigoCentro)}</span></div>
+        <header class="cp-top">
+          <h1>${esc(o.nombre)}</h1>
+          <button type="button" class="cp-codigo" id="copiar-codigo" title="Copiar código del centro"><small>Código de vinculación</small><strong>${esc(o.codigoCentro)}</strong><span id="copiado">Copiar</span></button>
+        </header>
+        <nav class="cp-nav" aria-label="Vistas del centro"></nav>
+        <div class="cp-cuerpo">
           <p id="aviso-dispositivos" class="aviso" role="status"></p>
-          <p id="ayuda-actualizaciones" class="nota">No existe una API autorizada para consultar ni lanzar actualizaciones desde este panel. Windows requiere su instalador oficial firmado; Chromebook se actualiza desde Google Play solo si se instaló desde Play Store.</p>
-          <div id="lista-dispositivos"><p class="nota">Cargando equipos…</p></div>
-        </section>
-        <section class="dashboard-view" data-centro-panel="estadisticas" hidden><div id="estadisticas-centro"></div></section>
-        <section class="dashboard-view" data-centro-panel="configuracion" hidden><div id="config-dispositivos"></div></section>
-        <section class="dashboard-view" data-centro-panel="acceso" hidden>
-          <div class="view-heading"><div><h2>Personas con acceso</h2><p class="nota">Cuentas asociadas a este centro.</p></div></div>
-          <div class="tabla"><table><thead><tr><th>Correo</th><th>Rol</th></tr></thead><tbody>
-          ${datos.miembros.map((m) => `<tr><td>${esc(m.email)}</td><td>${esc(m.rol)}</td></tr>`).join('')}</tbody></table></div>
-        </section>`;
-      contenido.querySelectorAll('[data-centro-vista]').forEach((boton) => boton.addEventListener('click', () => {
-        contenido.querySelectorAll('[data-centro-vista]').forEach((x) => x.classList.toggle('activa', x === boton));
-        contenido.querySelectorAll('[data-centro-panel]').forEach((panel) => { panel.hidden = panel.dataset.centroPanel !== boton.dataset.centroVista; });
-      }));
+          <section data-centro-panel="inicio"><div id="resumen-dispositivos" class="dashboard-kpis"></div><div id="inicio-centro" class="cp-dos"></div></section>
+          <section data-centro-panel="alumnado" hidden><div id="alumnado-centro"></div></section>
+          <section data-centro-panel="dispositivos" hidden><div class="cp-cab"><div><h2>Equipos</h2><p class="nota">Escribe el código del centro en cada equipo para vincularlo.</p></div></div><div id="lista-dispositivos"></div></section>
+          <section data-centro-panel="actualizaciones" hidden><div id="actualizaciones-centro"></div></section>
+          <section data-centro-panel="estadisticas" hidden><div id="estadisticas-centro"></div></section>
+          <section data-centro-panel="normativa" hidden><div id="normativa-centro"></div></section>
+          <section data-centro-panel="configuracion" hidden><div id="config-dispositivos"></div></section>
+          <section data-centro-panel="acceso" hidden><div class="cp-cab"><div><h2>Personas con acceso</h2><p class="nota">Cuentas asociadas a este centro.</p></div></div>
+            <div class="tabla"><table><thead><tr><th>Correo</th><th>Rol</th></tr></thead><tbody>${datos.miembros.map((m) => `<tr><td>${esc(m.email)}</td><td>${esc(m.rol)}</td></tr>`).join('')}</tbody></table></div></section>
+        </div>`;
+      poner(contenido.querySelector('.cp-nav'), Object.entries(VISTAS).map(([k, t]) => el('button', { type: 'button', 'data-centro-vista': k, onclick: () => irA(k) }, [icono(k), el('span', { text: t })])));
       $('#copiar-codigo').addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText(o.codigoCentro);
-          $('#copiar-codigo').textContent = 'Copiado';
-          setTimeout(() => { const btn = $('#copiar-codigo'); if (btn) btn.textContent = 'Copiar'; }, 1600);
-        } catch { $('#aviso-dispositivos').textContent = 'No se pudo copiar el código. Selecciónalo para copiarlo manualmente.'; }
+        try { await navigator.clipboard.writeText(o.codigoCentro); $('#copiado').textContent = 'Copiado'; setTimeout(() => { const s = $('#copiado'); if (s) s.textContent = 'Copiar'; }, 1600); }
+        catch { $('#aviso-dispositivos').textContent = 'No se pudo copiar el código. Selecciónalo para copiarlo manualmente.'; }
       });
-      if (datos.tuRol === 'administrador') await cargarGestionDispositivos(o.id);
-      else $('#aviso-dispositivos').textContent = 'Solo las personas administradoras del centro pueden gestionar los dispositivos.';
+      if (datos.tuRol === 'administrador') { espera.paso(3); await cargarGestionDispositivos(o.id); irA(location.hash.slice(1)); }
+      else { irA('acceso'); contenido.querySelector('.cp-nav').hidden = true; $('#aviso-dispositivos').textContent = 'Solo las personas administradoras del centro pueden gestionar los dispositivos.'; }
+      contenido.hidden = false; espera.fin();
     } catch (e) {
-      contenido.innerHTML = `<p class="error">${esc(mensaje(e))}</p>`;
+      espera.error(mensaje(e));
     }
   }
 
   async function cargarGestionDispositivos(orgId) {
     const aviso = $('#aviso-dispositivos');
     try {
-      const ruta = `/api/centros/${encodeURIComponent(orgId)}/dispositivos`;
-      const datos = await api(ruta);
-      renderResumen(datos.dispositivos);
-      renderEstadisticas(datos.dispositivos);
-      $('#lista-dispositivos').innerHTML = datos.dispositivos.length
-        ? `<div class="device-list">${datos.dispositivos.map((d) => `<article class="device-row">
-          <span class="device-glyph" aria-hidden="true">${d.estado === 'activo' ? '●' : '○'}</span>
-          <div class="device-main"><strong>${esc(d.nombre)}</strong><span>${esc(etiquetaPlataforma(d.plataforma))}</span><span>${esc(d.appVersion ? `Placeta Junior IO ${d.appVersion}` : 'Versión no informada')}</span></div>
-          <span class="insignia ${d.estado === 'activo' ? 'ok' : 'mal'}">${esc(d.estado === 'activo' ? 'Conectado' : 'Desvinculado')}</span>
-          <div class="device-seen"><small>ÚLTIMO CONTACTO</small><span>${formatFecha(d.ultimoContacto)}</span></div>
-          <div class="device-actions">
-            ${d.estado === 'activo' ? `<button type="button" class="device-action" data-desvincular="${esc(d.id)}" title="Desvincular dispositivo" aria-label="Desvincular ${esc(d.nombre)}">Desvincular</button>` : ''}
-            <button type="button" class="device-action device-update-action" disabled aria-describedby="ayuda-actualizaciones">Actualizar</button>
-          </div>
-        </article>`).join('')}</div>`
-        : '<p class="empty-state">Aún no hay equipos vinculados. Cuando un dispositivo se vincule con el código del centro aparecerá aquí.</p>';
+      const datos = await api(`/api/centros/${encodeURIComponent(orgId)}/panel`);
+      estadoPanel.datos = datos;
+      aviso.textContent = '';
+      [pintarInicio, pintarAlumnado, pintarEquipos, pintarActualizaciones, pintarEstadisticas, pintarNormativa].forEach((f) => f());
       dibujarConfigDispositivos(orgId, datos.config);
     } catch (e) {
       aviso.textContent = mensaje(e);
+      if (!estadoPanel.datos) throw e;
     }
   }
 
@@ -361,7 +635,7 @@
     if (!valor) return 'Sin actividad registrada';
     const fecha = new Date(valor);
     if (Number.isNaN(fecha.getTime())) return 'Sin actividad registrada';
-    return new Intl.DateTimeFormat('es', { dateStyle: 'medium', timeStyle: 'short' }).format(fecha);
+    return new Intl.DateTimeFormat(document.documentElement.lang || 'es', { dateStyle: 'medium', timeStyle: 'short' }).format(fecha);
   }
 
   function etiquetaPlataforma(plataforma) {
@@ -371,40 +645,15 @@
     })[plataforma] || 'Plataforma sin identificar';
   }
 
-  function renderResumen(dispositivos) {
-    const ahora = Date.now();
-    const activos = dispositivos.filter((d) => d.estado === 'activo');
-    const recientes = activos.filter((d) => d.ultimoContacto && ahora - new Date(d.ultimoContacto).getTime() <= 7 * 86400000);
-    const ultimo = dispositivos.map((d) => d.ultimoContacto).filter(Boolean).sort().at(-1);
-    $('#resumen-dispositivos').innerHTML = [
-      ['Equipos vinculados', dispositivos.length, 'En este centro'],
-      ['Activos', activos.length, `${dispositivos.length - activos.length} desvinculados`],
-      ['Activos últimos 7 días', recientes.length, ultimo ? `Último contacto: ${formatFecha(ultimo)}` : 'Todavía sin contactos']
-    ].map(([titulo, valor, detalle]) => `<article class="dashboard-kpi"><span>${esc(titulo)}</span><strong>${esc(valor)}</strong><small>${esc(detalle)}</small></article>`).join('');
-  }
+  document.addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-desvincular]');
+    if (!b) return;
+    if (!confirm('¿Desvincular este dispositivo? Dejará de recibir la configuración del centro.')) return;
+    try { await cambiar(`/dispositivos/${encodeURIComponent(b.dataset.desvincular)}/desvincular`, {}); }
+    catch (e2) { $('#aviso-dispositivos').textContent = mensaje(e2); }
+  });
 
-  function renderEstadisticas(dispositivos) {
-    const ahora = Date.now();
-    const activos = dispositivos.filter((d) => d.estado === 'activo');
-    const recientes = activos.filter((d) => d.ultimoContacto && ahora - new Date(d.ultimoContacto).getTime() <= 7 * 86400000);
-    const versionMap = new Map();
-    for (const dispositivo of activos) {
-      const version = dispositivo.appVersion || 'No informada';
-      versionMap.set(version, (versionMap.get(version) || 0) + 1);
-    }
-    const ordenados = [...dispositivos].sort((a, b) => (b.ultimoContacto || '').localeCompare(a.ultimoContacto || ''));
-    $('#estadisticas-centro').innerHTML = `
-      <div class="view-heading"><div><h2>Estadísticas del centro</h2><p class="nota">Resumen operativo calculado a partir de los contactos de los dispositivos.</p></div><span class="stat-period">Últimos 7 días</span></div>
-      <div class="stats-grid">
-        <article class="stat-panel"><span class="stat-label">Actividad reciente</span><strong class="stat-value">${recientes.length}<small> / ${activos.length} activos</small></strong><p class="nota">Equipos que han consultado su política en los últimos siete días.</p></article>
-        <article class="stat-panel"><span class="stat-label">Dispositivos vinculados</span><strong class="stat-value">${dispositivos.length}</strong><p class="nota">${activos.length} conectados · ${dispositivos.length - activos.length} desvinculados.</p></article>
-      </div>
-      <div class="stats-lower">
-        <section class="stats-section"><h3>Versiones instaladas</h3>${versionMap.size ? `<ul class="stats-versions">${[...versionMap.entries()].sort((a, b) => b[1] - a[1]).map(([version, total]) => `<li><span>${esc(version)}</span><strong>${total}</strong></li>`).join('')}</ul>` : '<p class="empty-state">Todavía no hay versiones registradas.</p>'}</section>
-        <section class="stats-section"><h3>Último contacto por equipo</h3>${ordenados.length ? `<ul class="stats-activity">${ordenados.map((d) => `<li><span class="activity-dot ${d.estado === 'activo' ? 'is-active' : ''}"></span><span><strong>${esc(d.nombre)}</strong><small>${formatFecha(d.ultimoContacto)}</small></span></li>`).join('')}</ul>` : '<p class="empty-state">Sin datos de dispositivos.</p>'}</section>
-      </div>
-      <p class="stats-disclaimer">Estas estadísticas reflejan conexión y versión de los equipos. Aún no hay analítica de actividades, juegos ni respuestas.</p>`;
-  }
+  const ETIQUETAS = { actividades: 'Actividades', juegos: 'Juegos', biblioteca: 'Biblioteca', ajustes: 'Ajustes', infantil: 'Infantil', primaria: 'Primaria' };
 
   function dibujarConfigDispositivos(orgId, config) {
     const c = config;
@@ -413,10 +662,10 @@
       <p class="nota">Se aplica a los equipos de este centro al actualizar su política.</p>
       <form id="form-config-centro">
         <fieldset><legend>Herramientas</legend>
-          ${['actividades', 'juegos', 'biblioteca', 'ajustes'].map((k) => `<label class="check"><input type="checkbox" name="herramienta_${k}" ${c.herramientas[k] ? 'checked' : ''}> ${k}</label>`).join('')}
+          ${['actividades', 'juegos', 'biblioteca', 'ajustes'].map((k) => `<label class="check"><input type="checkbox" name="herramienta_${k}" ${c.herramientas[k] ? 'checked' : ''}> ${ETIQUETAS[k]}</label>`).join('')}
         </fieldset>
         <fieldset><legend>Etapas</legend>
-          ${['infantil', 'primaria'].map((k) => `<label class="check"><input type="checkbox" name="etapa_${k}" ${c.contenido.etapas.includes(k) ? 'checked' : ''}> ${k}</label>`).join('')}
+          ${['infantil', 'primaria'].map((k) => `<label class="check"><input type="checkbox" name="etapa_${k}" ${c.contenido.etapas.includes(k) ? 'checked' : ''}> ${ETIQUETAS[k]}</label>`).join('')}
         </fieldset>
         <fieldset><legend>Uso e interfaz</legend>
           <label>Máximo de minutos por sesión (vacío = sin límite)<input type="number" name="tiempoMaxMinutos" min="5" max="240" value="${c.restricciones.tiempoMaxMinutos ?? ''}"></label>
@@ -462,18 +711,7 @@
     });
   }
 
-  document.addEventListener('click', async (e) => {
-    const boton = e.target.closest('[data-desvincular]');
-    if (!boton) return;
-    if (!confirm('¿Desvincular este dispositivo? Dejará de recibir la configuración del centro.')) return;
-    const orgId = new URLSearchParams(location.search).get('org');
-    try {
-      await api(`/api/centros/${encodeURIComponent(orgId)}/dispositivos/${encodeURIComponent(boton.dataset.desvincular)}/desvincular`, { metodo: 'POST', cuerpo: {} });
-      await cargarGestionDispositivos(orgId);
-    } catch (e2) { $('#aviso-dispositivos').textContent = mensaje(e2); }
-  });
-
   const pagina = document.body.dataset.pagina;
-  const inicio = { registro: paginaRegistro, panel: paginaPanel }[pagina];
-  if (inicio) inicio().catch((e) => { $('#cargando').textContent = mensaje(e); });
+  const inicio = { registro: paginaRegistro, panel: paginaPanel, acceso: paginaAcceso }[pagina];
+  if (inicio) inicio().catch((e) => espera.error(mensaje(e)));
 })();

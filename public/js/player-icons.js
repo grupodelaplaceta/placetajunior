@@ -1,5 +1,8 @@
 (function () {
   const paths = {
+    co_present: 'M3 4h18v10H3zM12 18a2 2 0 1 0 0-.1M6 21a6 4 0 0 1 12 0',
+    military_tech: 'M8 3h8l-2 7h-4zM12 11a5 5 0 1 1 0 10 5 5 0 0 1 0-10z',
+    shield: 'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z',
     close: 'M6 6l12 12M18 6 6 18',
     arrow_back: 'M19 12H5m7 7-7-7 7-7',
     arrow_forward: 'M5 12h14m-7-7 7 7-7 7',
@@ -72,6 +75,7 @@
     icons.forEach((icon) => {
       if (icon.classList.contains('pj-icon-svg')) return;
       const name = icon.textContent.trim();
+      if (window.PJIco && PJIco.tiene(name)) { icon.replaceChildren(PJIco.el(name)); icon.classList.add('pj-icon-svg'); return; }
       const path = paths[name];
       const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
       svg.setAttribute('viewBox', '0 0 24 24');
