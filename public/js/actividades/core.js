@@ -263,7 +263,7 @@
 
     texto(s) {
       const def = REG[s.k];
-      return t(TITULO[s.k] || 'geo.title') + '. ' + (def && def.texto ? def.texto(s) : '');
+      return (TITULO[s.k] ? t(TITULO[s.k]) + '. ' : '') + (def && def.texto ? def.texto(s) : '');
     }
   };
 

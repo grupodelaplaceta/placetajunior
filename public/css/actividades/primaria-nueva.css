@@ -298,3 +298,44 @@ button.pn-tcell:hover { filter: brightness(1.05); transform: translateY(-2px); }
 .pn-bead.corte{margin-bottom:18px}
 .pn-rval{display:grid;place-items:center;width:38px;height:30px;border-radius:10px;background:#1D1744;color:#7CF29A;font:400 20px 'Fredoka One','Fredoka',sans-serif}
 .pn-rlab{color:#6E4319!important}
+
+/* ── Hundir la flota pirata ── */
+.pn-bat-cab{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;max-width:520px;margin:0 auto}
+.pn-bat-yo{width:72px;flex:none}.pn-bat-yo svg{width:100%;height:auto}
+.pn-bat-q{flex:1;margin:0!important;padding:10px 14px;border-radius:18px;background:#1D1744;color:#fff!important;font:400 clamp(26px,6vw,36px) 'Fredoka One','Fredoka',sans-serif!important;text-align:center}
+.pn-bat-cuenta{display:flex;flex-direction:column;gap:4px}
+.pn-bat-cuenta i{width:28px;height:10px;border-radius:5px;background:#C9C2E0}.pn-bat-cuenta i.on{background:#E03131}
+.pn-ola{animation:pn-ola 1.6s ease-in-out infinite}
+@keyframes pn-ola{50%{transform:translateX(-6px)}}
+.pn-board.pn-mar{gap:4px!important;padding:8px;border-radius:18px;background:#1C6FD1;background-image:repeating-linear-gradient(170deg,rgba(255,255,255,.08) 0 8px,transparent 8px 22px);width:min(100%,46vh,420px)!important;margin:0 auto;box-shadow:0 6px 0 #0F4C99}
+.pn-mar .pn-bcell{position:relative;aspect-ratio:1;border:0!important;border-radius:10px!important;background:#2E8BFF!important;box-shadow:inset 0 -4px 0 rgba(0,0,0,.15)!important;display:grid;place-items:center;overflow:visible}
+.pn-mar .pn-bcell b{font:400 clamp(14px,3.4vw,20px) 'Fredoka One','Fredoka',sans-serif;color:#fff;opacity:.85}
+.pn-mar .pn-bcell.miss{background:#5AA9FF!important}
+.pn-mar .pn-bcell.hit{background:#8A5530!important;box-shadow:inset 0 -4px 0 #5C3418!important}
+.pn-mar .pn-bcell.sunk{background:#5C3418!important}
+.pn-salpica{position:absolute;inset:18%;border-radius:50%;border:3px solid #fff;opacity:.85}
+.pn-fuego{position:absolute;left:22%;right:22%;bottom:22%;height:56%;border-radius:50% 50% 40% 40%;background:#FF8A00;box-shadow:0 0 0 4px #FFD21F inset}
+.pn-bcell.sunk .pn-fuego{background:#3A3460;box-shadow:none;height:30%}
+/* Disparo nuevo: la bala cae, explota o salpica */
+.pn-bala{position:absolute;width:30%;height:30%;border-radius:50%;background:#1D1744;animation:pn-cae .5s cubic-bezier(.5,0,1,.6) both;z-index:3}
+@keyframes pn-cae{from{transform:translate(-160px,-260px) scale(1.6)}to{transform:none;opacity:0}}
+.pn-bcell.nuevo.hit{animation:pn-boom .6s .45s ease both}
+.pn-bcell.nuevo.hit::after{content:"";position:absolute;inset:-30%;border-radius:50%;background:radial-gradient(circle,#FFD21F 0 30%,#FF8A00 31% 55%,transparent 56%);animation:pn-explota .6s .45s ease-out both;z-index:4}
+@keyframes pn-explota{from{transform:scale(.2);opacity:1}to{transform:scale(1.6);opacity:0}}
+@keyframes pn-boom{30%{transform:scale(1.18) rotate(-4deg)}}
+.pn-bcell.nuevo.miss::after{content:"";position:absolute;inset:-25%;border-radius:50%;border:5px solid #fff;animation:pn-onda .7s .45s ease-out both}
+.pn-bcell.nuevo.miss .pn-salpica{animation:pn-gota .6s .45s ease-out both}
+@keyframes pn-onda{from{transform:scale(.2);opacity:1}to{transform:scale(1.7);opacity:0}}
+@keyframes pn-gota{from{transform:translateY(0) scale(.3)}50%{transform:translateY(-14px) scale(1.1)}}
+/* Cinemática: el barco de Candela entra navegando */
+.pn-bat-intro{position:fixed;inset:0;z-index:200;display:grid;grid-template-rows:1fr auto auto;justify-items:center;overflow:hidden;cursor:pointer;background:#7CC6FF;animation:pj-intro-in .25s ease both}
+.pn-bat-intro.fuera{animation:pj-intro-out .35s ease forwards}
+.pn-bat-cielo{position:absolute;inset:0;background:radial-gradient(circle at 80% 18%,#FFD21F 0 6%,transparent 6.5%),radial-gradient(ellipse at 20% 22%,#fff 0 8%,transparent 8.5%),radial-gradient(ellipse at 30% 18%,#fff 0 6%,transparent 6.5%)}
+.pn-bat-barco{grid-row:1;align-self:end;width:min(60vw,300px);position:relative;z-index:2;animation:pn-navega 2.4s cubic-bezier(.2,.8,.2,1) both,pn-mece 1.4s 2.4s ease-in-out infinite}
+.pn-bat-barco svg{width:100%;height:auto}
+@keyframes pn-navega{from{transform:translateX(-110vw) rotate(-6deg)}}
+@keyframes pn-mece{50%{transform:rotate(3deg) translateY(4px)}}
+.pn-bat-grito{grid-row:2;position:relative;z-index:3;margin:12px 0;padding:10px 20px;border-radius:20px;background:#1D1744;color:#FFD21F;text-align:center;font:400 44px 'Fredoka One','Fredoka',sans-serif;animation:pj-alerta .5s 1.6s ease both}
+.pn-bat-grito small{display:block;font:700 16px 'Outfit',sans-serif;color:#fff}
+.pn-bat-mar{grid-row:3;width:100%;height:28vh;background:#1C6FD1;background-image:repeating-linear-gradient(170deg,rgba(255,255,255,.12) 0 10px,transparent 10px 26px);border-top:8px solid #5AA9FF}
+@media(prefers-reduced-motion:reduce){.pn-bat-intro{display:none}.pn-bala,.pn-bcell.nuevo::after,.pn-ola{animation:none!important}}

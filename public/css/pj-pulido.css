@@ -149,3 +149,10 @@ details[open]>*:not(summary){animation:pj-entra .25s var(--pj-curva) both}
 .kp-avatar svg{width:100%;height:100%}
 .rb.avb{display:grid;place-items:center;width:42px;height:42px;padding:0!important;border-radius:50%!important;overflow:hidden;border:3px solid #fff!important;background:#EFE9FF!important}
 .rb.avb svg{width:100%;height:100%}
+
+.pjs-son{display:grid;place-items:center;width:42px;height:42px;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;cursor:pointer}
+.pjs-son svg.pji{width:22px;height:22px}
+.pjs-der .pjs-pill svg.pji{width:18px;height:18px;margin-right:4px}
+/* Cabecera idéntica a la de la portada: mismo ancho y mismo orden (idioma, sonido, código, accesibilidad) */
+.pjs-top .pjs-wrap.pjs-bar{max-width:1040px;padding-inline:18px!important}
+.pjs-der .pjs-idiomas{order:1}.pjs-der .pjs-son{order:2}.pjs-der .pjs-pill{order:3}.pjs-der #juniorAccBtn{order:9}

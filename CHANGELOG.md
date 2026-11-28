@@ -3,9 +3,12 @@ Formato Keep a Changelog; versionado semantico.
 
 ## [Sin publicar] - 6.0.0
 ### Centros, aulas y actividades (revisión de noviembre)
+- Nuevas actividades: Laboratorio musical (repetir melodía, nota, agudo o grave, instrumentos, taller de ritmos y componer, con sonidos sintetizados), Conecta las sílabas, Cartas de mates (mismo resultado, número → operación, operación → número y parejas; + − × ÷; 1 a 3 cifras), Viste con colores (complementarios, análogos, cálidos, fríos y según el tiempo; tienda, pasarela, carnaval, playa y nieve) y Laboratorio de pintura (mezclar hasta un tono, primarios de un color, primario o secundario). Disponibles en Studio, DEVAI y fichas PDF.
+- Música de fondo más variada según la asignatura (Lengua, Plástica y Música tienen la suya; el resto alterna entre varias canciones).
+- Traducción automática sin depender del navegador: si el navegador no trae traductor, las actividades se traducen con `/api/traducir` (servidor compatible con LibreTranslate mediante `TRADUCTOR_URL`/`TRADUCTOR_CLAVE`, o el servicio público MyMemory por defecto; `TRADUCTOR_EMAIL` opcional). Solo se envían textos de actividades, nunca datos del alumnado.
 - Studio con galería de 18 plantillas completas tipo Canva (filtros por asignatura, búsqueda, «Ver cómo queda»). Abre directamente en la galería.
 - Idioma con banderas en todos los menús; euskera añadido en la portada.
-- Traducción automática de actividades sin traducción revisada, con el traductor integrado del navegador (en el propio dispositivo, sin coste de servidor) y aviso visible. Explicado en Términos (apartado 5 bis).
+- Traducción automática de actividades sin traducción revisada, con el traductor del navegador o, si no existe, el del servidor, y aviso visible. Explicado en Términos (apartado 5 bis).
 - Nueva página pública `/calidad` (Calidad y seguridad), enlazada en el pie y en los textos legales.
 - Accesibilidad: botón dentro del menú (cabecera y barra del juego), panel grande en cuadrícula, «Letra grande» que agranda de verdad, alto contraste real, «Leer» solo lee el contenido y las preferencias ya no se pierden al recargar.
 - Avatares con el estilo de Candela para las cuentas del alumnado (apps de escritorio y con cuenta): 8 peinados, 7 colores de pelo, 6 tonos de piel, 8 colores de ropa y 4 complementos; uno unisex por defecto. Se editan en el panel del centro. El servidor guarda un código corto validado (`p1h0c0r0x0`); las cuentas antiguas pasan al avatar por defecto. En la web pública no se muestra (sin cuentas): la página queda reservada en `docs/reservado/`.

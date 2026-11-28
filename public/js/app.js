@@ -632,7 +632,7 @@ function fichaGenericaPdf(b, textoPdf) {
   return html;
 }
 
-const PRIM_PDF_TIPOS = new Set(['reloj', 'recta_numerica', 'grafico', 'balanza', 'ahorcado', 'anagrama', 'patrones', 'simetria', 'silabas', 'vf_rapido', 'ruleta_preguntas', 'geometria', 'dinero', 'vertical', 'abaco', 'calculo_mental', 'horas', 'dados', 'tesoro', 'simetria_dibujo', 'patron_visual', 'batalla', 'tangram']);
+const PRIM_PDF_TIPOS = new Set(['cartas_mates', 'silabas_conectar', 'musica', 'colorimetria', 'pintura', 'reloj', 'recta_numerica', 'grafico', 'balanza', 'ahorcado', 'anagrama', 'patrones', 'simetria', 'silabas', 'vf_rapido', 'ruleta_preguntas', 'geometria', 'dinero', 'vertical', 'abaco', 'calculo_mental', 'horas', 'dados', 'tesoro', 'simetria_dibujo', 'patron_visual', 'batalla', 'tangram']);
 function fichaPrimariaPdf(b, h) {
   const wsImg = h.wsImg, textoPdf = h.textoPdf, d = Object.assign({}, b, b.datos || {}), A = (v) => Array.isArray(v) ? v : [], T = (t) => esc(textoPdf(t));
   const sec = (tit, cuerpo) => '<div class="ws-sec"><h4>' + T(tit) + '</h4>' + wsImg(b.imagen_url, b.fuente) + cuerpo + '</div>';
@@ -804,6 +804,23 @@ function fichaPrimariaPdf(b, h) {
   if (b.tipo === 'patron_visual') {
     const sequence = d.modo === 'num' ? ['3', '6', '9', '____', '15'] : ['●', '◆', '●', '◆', '____'];
     return sec('Patrones visuales', line(1, sequence.join(' &nbsp; ') + '<br>' + T('Dibuja o escribe qué elemento continúa el patrón.')));
+  }
+  if (b.tipo === 'cartas_mates') {
+    const ops = ['3 + 5', '10 - 2', '4 + 4', '2 × 4', '9 - 3', '6 + 2', '16 ÷ 2', '1 + 6'];
+    return sec('Cartas de mates', '<p>' + T('Rodea todas las cartas que dan 8.') + '</p><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">' + ops.map(o => '<div style="width:80px;height:110px;border:2px solid #333;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700">' + o + '</div>').join('') + '</div>');
+  }
+  if (b.tipo === 'silabas_conectar') {
+    const ps = (Array.isArray(d.palabras) && d.palabras.length ? d.palabras : ['ca-sa', 'me-sa', 'pe-lo-ta', 'lu-na']).slice(0, 6).map(p => String(p).split('-'));
+    const izq = ps.map(p => p[0]), der = ps.map(p => p.slice(1).join('')).sort();
+    return sec('Conecta las sílabas', '<p>' + T('Une con una línea cada principio con su final.') + '</p><table style="margin:auto;font-size:20px;font-weight:700">' + izq.map((x, i) => '<tr><td style="padding:8px 50px 8px 0">' + esc(x) + ' ●</td><td style="padding:8px 0 8px 50px">● ' + esc(der[i]) + '</td></tr>').join('') + '</table>');
+  }
+  if (b.tipo === 'musica') {
+    return sec('Laboratorio musical', '<p>' + T('Escribe el nombre de cada nota y colorea las teclas: Do rojo, Re naranja, Mi amarillo, Fa verde, Sol turquesa, La azul, Si morado.') + '</p><div style="display:flex;justify-content:center">' + ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si', 'Do'].map(() => '<div style="width:46px;height:150px;border:2px solid #333;margin-left:-2px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px">____</div>').join('') + '</div>' + line(1, T('Inventa un ritmo: dibuja ● para golpe y ○ para silencio en 8 casillas.')));
+  }
+  if (b.tipo === 'colorimetria' || b.tipo === 'pintura') {
+    const rueda = '<svg viewBox="0 0 200 200" width="200"><g fill="none" stroke="#333" stroke-width="2">' + Array.from({ length: 12 }, (_, k) => { const a0 = (k * 30 - 90) * Math.PI / 180, a1 = ((k + 1) * 30 - 90) * Math.PI / 180, p = (a, r) => (100 + r * Math.cos(a)).toFixed(1) + ' ' + (100 + r * Math.sin(a)).toFixed(1); return '<path d="M' + p(a0, 40) + 'L' + p(a0, 90) + 'A90 90 0 0 1 ' + p(a1, 90) + 'L' + p(a1, 40) + 'A40 40 0 0 0 ' + p(a0, 40) + 'Z"/>'; }).join('') + '</g></svg>';
+    if (b.tipo === 'pintura') return sec('Laboratorio de pintura', '<div style="text-align:center">' + rueda + '</div>' + line(1, T('Rojo + amarillo = __________')) + line(2, T('Amarillo + azul = __________')) + line(3, T('Rojo + azul = __________')) + line(4, T('Colorea la rueda: primarios, secundarios y mezclas.')));
+    return sec('Viste con colores', '<div style="text-align:center">' + rueda + '</div>' + line(1, T('Colorea la rueda de colores.')) + line(2, T('Dibuja un personaje y vístelo con colores complementarios (opuestos en la rueda).')) + line(3, T('Escribe tres colores cálidos y tres fríos.')));
   }
   if (b.tipo === 'batalla') {
     const exercises = [[25, 17, '+'], [63, 28, '-'], [8, 7, '×'], [72, 9, '÷']];

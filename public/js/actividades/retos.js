@@ -309,22 +309,42 @@
     });
   }
 
+  // Barco pirata de Candela (dibujo propio) y efectos de agua para «Hundir la flota»
+  const SOMBRERO = '<path d="M-30-30q30-22 60 0q-8 6-30 6t-30-6z" fill="#1D1744"/><path d="M-6-36l6-6 6 6-6 5z" fill="#fff"/><path d="M-30-30q30 10 60 0" fill="none" stroke="#FFD21F" stroke-width="3"/>';
+  function barcoPirata() {
+    const cara = window.PJCandela ? PJCandela.retrato('').replace('<svg ', '<svg x="16" y="22" width="40" height="49" ') : '';
+    return `<svg class="pn-pirata" viewBox="0 0 120 110" aria-hidden="true">
+      <path d="M82 4v66" stroke="#6B3F22" stroke-width="5"/><path d="M84 10q30 16 0 42z" fill="#fff" stroke="#C9C2E0" stroke-width="2"/>
+      <path d="M82 2l18 6-18 6z" fill="#1D1744"/><circle cx="89" cy="7" r="2" fill="#fff"/>
+      ${cara}<g transform="translate(36 30) scale(.5)">${SOMBRERO}</g>
+      <path d="M8 66h104l-14 30H22z" fill="#8A5530" stroke="#5C3418" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M14 74h92" stroke="#5C3418" stroke-width="3"/><circle cx="34" cy="82" r="4" fill="#1D1744"/><circle cx="60" cy="82" r="4" fill="#1D1744"/><circle cx="86" cy="82" r="4" fill="#1D1744"/>
+      <path class="pn-ola" d="M0 98q10-8 20 0t20 0 20 0 20 0 20 0 20 0v12H0z" fill="#2E8BFF"/></svg>`;
+  }
   function rBatalla(s, e, idx) {
     // Disparos de esta partida: pantallas anteriores de la misma batalla (y la actual si ya está resuelta)
     const tiros = {};
     for (let j = idx - s.qi; j <= idx; j++) { const x = st(j); if (x && x.disparo != null) tiros[x.disparo] = true; }
     const flota = new Set(s.ships.flat());
     const hundidos = s.ships.filter(sh => sh.every(c => tiros[c])).length;
-    let tablero = `<div class="pn-board" style="grid-template-columns:repeat(${s.N},1fr)">`;
+    const ultimo = e.respondida ? e.disparo : null;
+    let tablero = `<div class="pn-board pn-mar" style="grid-template-columns:repeat(${s.N},1fr)">`;
     for (let c = 1; c <= s.N * s.N; c++) {
-      const disparado = !!tiros[c], cls = disparado ? (flota.has(c) ? 'hit' : 'miss') : '';
-      tablero += `<span class="pn-bcell ${cls}" aria-label="${esc(t('bat.cell', { n: c }))}"><b>${disparado ? '' : c}</b></span>`;
+      const disparado = !!tiros[c], tocado = disparado && flota.has(c);
+      const hundido = tocado && s.ships.some(sh => sh.includes(c) && sh.every(x => tiros[x]));
+      const cls = (disparado ? (tocado ? 'hit' : 'miss') : '') + (hundido ? ' sunk' : '') + (c === ultimo ? ' nuevo' : '');
+      tablero += `<span class="pn-bcell ${cls}" aria-label="${esc(t('bat.cell', { n: c }))}">${disparado ? (tocado ? '<i class="pn-fuego"></i>' : '<i class="pn-salpica"></i>') : `<b>${c}</b>`}${c === ultimo ? '<i class="pn-bala"></i>' : ''}</span>`;
     }
     tablero += '</div>';
-    return cab('batalla', t('bat.q')) + `<p class="pn-big">${esc(s.txt)}</p>` + tablero +
-      `<p class="pn-stat">${esc(t('bat.stat', { a: hundidos, b: s.ships.length }))}</p>` +
-      opts(idx, e, s.op, s.cor, 'pn_q', v => esc(String(v)), true) +
-      `<div class="pn-row">${btn('pn_show', idx, t('show'), 'ghost')}</div>` + msg(e);
+    const est = st(idx - s.qi) || e;
+    const intro = s.qi === 0 && !est.introBat ? (est.introBat = true, `<div class="pn-bat-intro" onclick="this.remove()" role="dialog" aria-label="¡Al abordaje!">
+        <div class="pn-bat-cielo"></div><div class="pn-bat-barco">${barcoPirata()}</div>
+        <p class="pn-bat-grito">¡Al abordaje!<small>Resuelve cada operación para disparar a esa casilla</small></p>
+        <div class="pn-bat-mar"></div><button type="button" class="pj-intro-saltar">Saltar</button></div>`) : '';
+    if (intro && typeof setTimeout === 'function') setTimeout(() => { const n = document.querySelector('.pn-bat-intro'); if (n) { n.classList.add('fuera'); setTimeout(() => n.remove(), 350); } }, 3200);
+    return intro + `<div class="pn-bat-cab"><span class="pn-bat-yo">${barcoPirata()}</span><p class="pn-big pn-bat-q">${esc(s.txt)}</p>
+        <span class="pn-bat-cuenta" aria-label="${esc(t('bat.stat', { a: hundidos, b: s.ships.length }))}">${s.ships.map((sh, i) => `<i class="${i < hundidos ? 'on' : ''}"></i>`).join('')}</span></div>` + tablero +
+      opts(idx, e, s.op, s.cor, 'pn_q', v => esc(String(v)), true) + msg(e);
   }
 
   /* =========================================================

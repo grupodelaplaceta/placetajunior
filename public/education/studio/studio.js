@@ -26,6 +26,9 @@ const TYPES = [
     ['tesoro', 'Búsqueda del tesoro', 'explore', 'Lógica y atención'], ['simetria_dibujo', 'Dibuja la simetría', 'flip', 'Lógica y atención'],
     ['patron_visual', 'Patrones visuales', 'pattern', 'Lógica y atención'], ['batalla', 'Batalla matemática', 'sailing', 'Matemáticas'],
     ['tangram', 'Tangram', 'extension', 'Matemáticas'],
+    ['cartas_mates', 'Cartas de mates', 'style', 'Matemáticas'], ['silabas_conectar', 'Conecta las sílabas', 'link', 'Lengua'],
+    ['musica', 'Laboratorio musical', 'music_note', 'Música'], ['colorimetria', 'Viste con colores', 'checkroom', 'Plástica'],
+    ['pintura', 'Laboratorio de pintura', 'palette', 'Plástica'],
     ['secuencia_visual', 'Ordena la secuencia', '≡', 'Lógica y atención'],
     ['trazo', 'Repasa el trazo', '✎', 'Lengua'],
     ['mecanografia', 'Escribe con el teclado', '⌨', 'Lengua'],
@@ -76,7 +79,12 @@ const PRIMARY_DEFAULTS = {
     simetria_dibujo: { eje: 'v', cantidad: 3, nivel: 1 },
     patron_visual: { modo: 'formas', cantidad: 4, nivel: 1 },
     batalla: { nivel: 1 },
-    tangram: { modo: 'completar', estilo: 'clasico', cantidad: 4 }
+    tangram: { modo: 'completar', estilo: 'clasico', cantidad: 4 },
+    cartas_mates: { modo: 'iguales', operaciones: ['suma', 'resta'], cifras: 1, cantidad: 4 },
+    silabas_conectar: { palabras: ['ca-sa', 'me-sa', 'pe-lo-ta', 'lu-na', 'ma-ri-po-sa', 'za-pa-to', 'to-ma-te', 'ra-na'] },
+    musica: { modo: 'repetir', instrumento: 'piano', nivel: 1, cantidad: 4 },
+    colorimetria: { modo: 'complementario', escenario: 'tienda', cantidad: 4 },
+    pintura: { modo: 'mezclar', nivel: 1, cantidad: 4 }
   };
 const PRIMARY_HELP = {
     reloj: 'Cambia la hora o el modo. Usa HH:MM en formato de 24 horas; 16:30 se representa como 4:30 en el reloj analógico.',
@@ -101,7 +109,12 @@ const PRIMARY_HELP = {
     simetria_dibujo: 'Elige el eje de simetría y cuántos dibujos crear.',
     patron_visual: 'Elige practicar patrones con figuras o con números.',
     batalla: 'Ajusta la dificultad de las operaciones y del tablero.',
-    tangram: 'Elige el reto y la paleta de color de las piezas.'
+    tangram: 'Elige el reto y la paleta de color de las piezas.',
+    cartas_mates: 'Elige el juego de cartas, las operaciones (suma, resta, multiplicación, división) y las cifras (1, 2 o 3).',
+    silabas_conectar: 'Escribe palabras separando las sílabas con guiones, por ejemplo ca-sa o ma-ri-po-sa. Se unen de 4 en 4.',
+    musica: 'Elige el modo: repetir melodía, adivinar la nota, agudo o grave, instrumentos, taller de ritmos o componer una canción.',
+    colorimetria: 'Elige qué se trabaja (complementarios, análogos, cálidos, fríos o según el tiempo) y el escenario.',
+    pintura: 'Elige mezclar pintura hasta un tono, descubrir los primarios de un color o clasificar primarios y secundarios.'
   };
 const TEMPLATES = [
     // Plantillas completas: el docente solo cambia los textos si quiere.
@@ -569,6 +582,7 @@ const TEMPLATES = [
       case 'carrera_matematica': case 'batalla_matematica': case 'tienda_matematica': case 'batalla_fracciones': case 'escape_room_matematico': case 'detective_matematico': case 'arquitectos': case 'invasion_alienigena': case 'pizzeria_fracciones': case 'numero_misterioso': return 1;
       default: {
         const datos = block.datos || {};
+        if (PRIMARY_DEFAULTS[block.tipo]) { const lista = Object.values(datos).find((v) => Array.isArray(v) && v.length); return Number(datos.cantidad) || (lista ? lista.length : 1); }
         const primera = Object.values(datos).find(Array.isArray);
         return primera ? primera.length : 0;
       }

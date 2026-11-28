@@ -6,7 +6,7 @@
    ═══════════════════════════════════════════════════════════════════ */
 // Versionar la caché fuerza la actualización del reproductor y estilos en
 // dispositivos que ya visitaron la web.
-const CACHE = 'placetajunior-assets-v28';
+const CACHE = 'placetajunior-assets-v29';
 
 const ASSETS = [
   '/css/styles.css',
@@ -86,7 +86,7 @@ const ASSETS = [
   '/js/topojson-client.min.js',
   '/js/modalidades.js',
   '/js/leaflet.js',
-  '/fonts/handly_casual.ttf',
+  '/fonts/handly_casual.woff2',
   '/fonts/plus_jakarta_regular.woff2',
   '/fonts/plus_jakarta_bold.woff2',
   '/data/countries-110m.json',

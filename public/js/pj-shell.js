@@ -36,7 +36,7 @@
   document.documentElement.lang = idioma;
   var T = {
     'Inicio': ['Inici', 'Hasiera', 'Home'], 'Actividades': ['Activitats', 'Jarduerak', 'Activities'], 'Juegos': ['Jocs', 'Jolasak', 'Games'], 'Centros': ['Centres', 'Ikastetxeak', 'Schools'], 'Familias': ['Famílies', 'Familiak', 'Families'],
-    'Acceso centros': ['Accés centres', 'Ikastetxeen sarbidea', 'School sign-in'], 'Salir': ['Ix', 'Irten', 'Sign out'], 'Tengo un código': ['Tinc un codi', 'Kode bat daukat', 'I have a code'],
+    'Acceso centros': ['Accés centres', 'Ikastetxeen sarbidea', 'School sign-in'], 'Salir': ['Ix', 'Irten', 'Sign out'], 'Sonido': ['So', 'Soinua', 'Sound'], 'Tengo un código': ['Tinc un codi', 'Kode bat daukat', 'I have a code'],
     'Resumen': ['Resum', 'Laburpena', 'Overview'], 'Mis centros': ['Els meus centres', 'Nire ikastetxeak', 'My schools'], 'Retos Code': ['Reptes Code', 'Code erronkak', 'Code challenges'], 'Misiones de Candela': ['Missions de Candela', 'Candelaren misioak', 'Candela missions'], 'Alta de centro': ['Alta de centre', 'Ikastetxea eman alta', 'Register a school'],
     'Privacidad': ['Privacitat', 'Pribatutasuna', 'Privacy'], 'Calidad y seguridad': ['Qualitat i seguretat', 'Kalitatea eta segurtasuna', 'Quality and safety'], 'Términos': ['Termes', 'Baldintzak', 'Terms'], 'Aviso legal': ['Avís legal', 'Lege-oharra', 'Legal notice'], 'Idioma': ['Idioma', 'Hizkuntza', 'Language'], 'Saltar al contenido': ['Salta al contingut', 'Joan edukira', 'Skip to content'],
     'Retos': ['Reptes', 'Erronkak', 'Challenges'], 'Bloques': ['Blocs', 'Blokeak', 'Blocks'], 'Vista': ['Vista', 'Ikuspegia', 'Preview'], 'Proyectos': ['Projectes', 'Proiektuak', 'Projects'], 'Requisitos': ['Requisits', 'Baldintzak', 'Goals'],
@@ -106,7 +106,21 @@
     der.appendChild(enlace('/edu/acceso', 'Acceso centros', { class: 'pjs-pill blanca', id: 'pjs-acceso', hidden: sesion }));
     der.appendChild(el('button', { class: 'pjs-pill blanca', id: 'cerrar', type: 'button', 'data-pjs-salir': true, hidden: !sesion, text: tr('Salir') }));
   } else if (activo === 'code') {
-    der.appendChild(enlace('/code#tengo-codigo', 'Tengo un código', { class: 'pjs-pill blanca' }));
+    var cod = enlace('/code#tengo-codigo', 'Tengo un código', { class: 'pjs-pill blanca' });
+    if (window.PJIco) cod.insertBefore(PJIco.el('llave'), cod.firstChild);
+    der.appendChild(cod);
+  }
+  /* Música y sonido como en la portada (no en Centros, que es para el profesorado) */
+  if (activo !== 'centros' && !document.querySelector('script[src*="/code/musica.js"]')) {
+    var leerAcc = function () { return leer('junior_acc_web') || {}; };
+    var sonBtn = el('button', { type: 'button', class: 'pjs-son', 'aria-label': tr('Sonido'), title: tr('Sonido') });
+    var pintarSon = function () { var on = leerAcc().sonido !== false; sonBtn.setAttribute('aria-pressed', String(on)); sonBtn.replaceChildren(window.PJIco ? PJIco.el(on ? 'sonido' : 'silencio') : document.createTextNode(on ? '♪' : '×')); };
+    sonBtn.addEventListener('click', function (ev) {
+      ev.stopPropagation(); var a = leerAcc(); a.sonido = a.sonido === false; try { localStorage.setItem('junior_acc_web', JSON.stringify(a)); var p = leer('pj2'); if (p) { p.s = a.sonido ? 1 : 0; localStorage.setItem('pj2', JSON.stringify(p)); } } catch (e) { /* ok */ }
+      pintarSon(); if (window.PJMusic) { PJMusic.setSonido(a.sonido); if (a.sonido) PJMusic.menu(); }
+    });
+    pintarSon(); der.appendChild(sonBtn);
+    if (!window.PJMusic) { var sm = document.createElement('script'); sm.src = '/js/music.js?v=3'; sm.onload = function () { if (leerAcc().sonido === false) PJMusic.setSonido(false); }; document.head.appendChild(sm); }
   }
 
   /* Idioma con banderas: los niños las reconocen antes que los nombres */

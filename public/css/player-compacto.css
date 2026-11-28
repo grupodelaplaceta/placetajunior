@@ -409,3 +409,18 @@ body .kp-pie-nav button.kp-atras::before{content:none!important}
 .pj-intro-txt span:nth-child(3){font-size:62px!important;color:#FFD21F!important}
 .pj-intro-alerta{font:400 50px 'Fredoka One','Fredoka',sans-serif!important;color:#FF4B4B!important;width:auto;text-align:center}
 .pj-intro-alerta small{font:700 17px 'Outfit',sans-serif!important;color:#fff!important;margin-top:4px}
+/* Barra superior: salir · progreso (ocupa el centro) · grupo de botones a la derecha, todo alineado */
+body.pj-home .kp-top{display:flex!important;align-items:center!important;gap:10px!important;justify-content:flex-start!important}
+body.pj-home .kp-top>.kp-progress{flex:1 1 auto!important;min-width:0;max-width:none!important;margin:0 6px!important}
+body.pj-home .kp-top>.kp-musica{margin-left:auto!important;order:5}
+body.pj-home .kp-top>.kp-score-chips{order:6;margin:0!important}
+body.pj-home .kp-top>#juniorAccBtn{order:7;margin:0!important}
+body.pj-home .kp-top>.kp-avatar{order:4}
+/* Encabezado de pregunta compacto cuando la pantalla es baja */
+@media (max-height:820px){
+  .pn-screen .pn-head,.pn-cab,.kp-qcard{padding:10px 14px!important}
+  .pn-head h3,.pn-cab h3{font-size:clamp(16px,2.6vh,20px)!important}
+  .kp-stage>.kp-screen::before{display:none!important}
+}
+.pn-clock{width:min(260px,70vw,34vh)!important}
+.pj-trazo-board{max-height:42vh}

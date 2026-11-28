@@ -39,11 +39,21 @@
     if (c.includes('natur') || c.includes('cien') || c.includes('bio') || c.includes('animal')) return CANCIONES.animales;
     if (c.includes('geo') || c.includes('hist') || c.includes('social') || c.includes('mundo')) return CANCIONES.mundo;
     if (c.includes('mate') || c.includes('lóg') || c.includes('log') || c.includes('razon')) return CANCIONES.logicamente;
-    return CANCIONES.clasico;
+    if (c.includes('lengua') || c.includes('lect') || c.includes('ingl') || c.includes('idioma') || c.includes('catal')) return CANCIONES.noche;
+    if (c.includes('músic') || c.includes('music') || c.includes('plást') || c.includes('plast') || c.includes('arte')) return CANCIONES.clasico;
+    // Resto: alterna entre varias canciones para que no suene siempre la misma
+    const varias = [CANCIONES.clasico, CANCIONES.noche, CANCIONES.mundo, CANCIONES.animales];
+    return varias[[...c].reduce((a, ch) => a + ch.charCodeAt(0), new Date().getDate()) % varias.length];
   }
 
+  const enCurso = {};
   async function cargarBuffer(url) {
     if (cache[url]) return cache[url];
+    if (enCurso[url]) return enCurso[url];
+    enCurso[url] = cargarBuffer2(url).finally(() => { delete enCurso[url]; });
+    return enCurso[url];
+  }
+  async function cargarBuffer2(url) {
     const res = await fetch(url);
     const arr = await res.arrayBuffer();
     const buf = await ctx.decodeAudioData(arr);
@@ -65,6 +75,20 @@
 
   /** Cambia la canción con crossfade suave (2s). */
   let deseada = null;     // última canción pedida: evita que dos cargas se solapen
+  // Continuidad entre páginas: se guarda qué suena y por dónde va al salir
+  let inicioReloj = 0, desdeSeg = 0;
+  function guardarPunto() {
+    try {
+      if (!claveActual || !fuente || !ctx) return;
+      const dur = fuente.buffer ? fuente.buffer.duration : 0;
+      const seg = dur ? (desdeSeg + (ctx.currentTime - inicioReloj) * SEMITONO) % dur : 0;
+      sessionStorage.setItem('pj-musica-punto', JSON.stringify({ k: claveActual, s: seg, t: Date.now() }));
+    } catch (e) { /* sin almacenamiento */ }
+  }
+  function puntoGuardado(clave) {
+    try { const p = JSON.parse(sessionStorage.getItem('pj-musica-punto') || 'null'); if (p && p.k === clave && Date.now() - p.t < 20000) return p.s || 0; } catch (e) { /* ok */ }
+    return 0;
+  }
   async function cambiar(url, clave) {
     deseada = clave;
     if (clave === claveActual) return;
@@ -83,7 +107,8 @@
       nuevo.loop = true;
       nuevo.playbackRate.value = SEMITONO; // +1 semitono
       nuevo.connect(nuevoGain);
-      nuevo.start();
+      desdeSeg = claveActual === null ? puntoGuardado(clave) : 0;
+      nuevo.start(0, desdeSeg % buf.duration); inicioReloj = c.currentTime;
 
       // Crossfade: baja la actual y sube la nueva (2s)
       const actualGain = ganancia;
@@ -146,7 +171,9 @@
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState !== 'visible') detener();
   });
-  window.addEventListener('pagehide', detener);
+  window.addEventListener('pagehide', () => { guardarPunto(); detener(); });
+  // Si viene de otra página con música, se intenta seguir sin esperar a un toque
+  try { const p = JSON.parse(sessionStorage.getItem('pj-musica-punto') || 'null'); if (p && Date.now() - p.t < 20000) setTimeout(() => { if (sonidoActivado && !claveActual) { contextoActivo = true; menu(); } }, 50); } catch (e) { /* ok */ }
 
   window.PJMusic = {
     menu, actividad, detener, setSonido, esDeDia,

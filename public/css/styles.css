@@ -8,7 +8,7 @@
 
 @font-face {
   font-family: 'HandlyCasual';
-  src: url('../fonts/handly_casual.ttf') format('truetype');
+  src: url('/fonts/handly_casual.woff2') format('woff2'),url('/fonts/handly_casual.ttf') format('truetype');
   font-weight: 400;
   font-display: swap;
 }
@@ -29,19 +29,19 @@
    Aristotelica se aplica automáticamente al añadir el .otf a fonts/. */
 @font-face {
   font-family: 'Outfit';
-  src: url('../fonts/outfit_regular.ttf') format('truetype');
+  src: url('/fonts/outfit_regular.woff2') format('woff2'),url('/fonts/outfit_regular.ttf') format('truetype');
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: 'Outfit';
-  src: url('../fonts/outfit_medium.ttf') format('truetype');
+  src: url('/fonts/outfit_medium.woff2') format('woff2'),url('/fonts/outfit_medium.ttf') format('truetype');
   font-weight: 500;
   font-display: swap;
 }
 @font-face {
   font-family: 'Outfit';
-  src: url('../fonts/outfit_bold.ttf') format('truetype');
+  src: url('/fonts/outfit_bold.woff2') format('woff2'),url('/fonts/outfit_bold.ttf') format('truetype');
   font-weight: 700;
   font-display: swap;
 }
@@ -1320,7 +1320,7 @@ body { background: var(--pj-white); }
    ═══════════════════════════════════════════════════════════════════ */
 @font-face {
   font-family: 'HandlyCasual';
-  src: url('../fonts/handly_casual.ttf') format('truetype');
+  src: url('/fonts/handly_casual.woff2') format('woff2'),url('/fonts/handly_casual.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
   font-display: swap;

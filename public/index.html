@@ -276,7 +276,7 @@ details{padding:0 16px;margin-bottom:8px}summary{padding:10px 0;font-size:16px}
 @media(max-width:420px){#play #bar{gap:6px;padding:14px 8px 8px}#play #gi{display:none}#play .b{min-width:40px;height:40px;padding:0 10px}}
 .sndb{padding:0;width:40px;justify-content:center}
 .ag{white-space:nowrap} footer .lgl a{font-size:14px;opacity:.92}footer p a{color:#fff;text-underline-offset:3px}footer p a:hover{color:var(--y,#FFD21F)} @media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px}.grid .card{padding:8px;border-radius:20px}.grid .card .cover{aspect-ratio:16/10;border-radius:14px}.grid .gt{font-size:15px;gap:6px;line-height:1.15}.grid .gt .ib{width:26px;height:26px;flex:none}.grid .gt .ib .ic{width:15px;height:15px}.grid .play{padding:7px 8px;font-size:14px;gap:5px;min-height:0}.grid .play .ic{width:15px;height:15px}} .card{position:relative}.infb{position:absolute;top:18px;right:18px;z-index:2;width:34px;height:34px;border-radius:50%;border:0;background:#fffe;color:var(--purple);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.25)}.infb .ic{width:20px;height:20px}.infb:hover{background:var(--yellow);color:#1D1744} .cover .cfb{position:absolute;inset:0;display:grid;place-items:center;color:var(--c);opacity:.55}.cover .cfb .ic{width:38%;height:auto;max-height:70%;stroke-width:1.6}
-#actp{position:fixed;inset:0;z-index:200;background:var(--bg)}#actp iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg)}
+#actp{position:fixed;inset:0;z-index:200;background:#4D0DB3}.actp-carga{position:absolute;inset:0;z-index:2;display:grid;place-content:center;justify-items:center;gap:22px;background:#4D0DB3;transition:opacity .3s}.actp-carga::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,#FF4B4B 0 20%,#FF8A00 20% 40%,#FFD21F 40% 60%,#2FCB3B 60% 80%,#2E8BFF 80%)}.actp-carga img{width:min(52vw,220px);height:auto}.actp-carga.fuera{opacity:0}.actp-puntos{display:flex;gap:10px}.actp-puntos i{width:14px;height:14px;border-radius:50%;background:#FFD21F;animation:actp-p 1s infinite ease-in-out}.actp-puntos i:nth-child(2){animation-delay:.15s;background:#fff}.actp-puntos i:nth-child(3){animation-delay:.3s;background:#2FCB3B}@keyframes actp-p{50%{transform:translateY(-8px);opacity:.5}}#actp iframe.actp-oculto{visibility:hidden}#actp iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg)}
 /* ===== Juegos: filtros, insignia NUEVO, entrada escalonada y efectos táctiles ===== */
 .gfil{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;padding:4px 2px 12px;margin:0 0 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .gfil::-webkit-scrollbar{display:none}
@@ -308,6 +308,10 @@ main button:active{transform:scale(.97)}
 <link rel="stylesheet" href="css/education-visual.css">
 <link rel="stylesheet" href="css/ui-polish.css?v=20261028-brand">
 <link rel="stylesheet" href="/css/pj-pulido.css?v=1">
+<link rel="preload" href="/fonts/fredoka_one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/outfit_bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/outfit_regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fredoka-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/fuentes.css?v=1">
 <link rel="stylesheet" href="/css/pj-iconos.css?v=1">
 <script src="/js/pj-iconos.js?v=1"></script>
@@ -822,7 +826,7 @@ if(FS==='all'){var pop=A.filter(okA).sort(function(a,b){return b[6]-a[6]});if(po
 SJ.forEach(function(s){if(FS!=='all'&&FS!==s[0])return;var l=A.filter(function(a){return a[1]===s[0]&&okA(a)});if(l.length)h+=rowx(s[3][li],s[1],s[2],l,'#/s/'+s[0])});
 return h||'<p class="sub" role="status">'+t(ST==='load'?'load':ST==='err'?'err':'nores')+'</p>'}
 function filters(){return '<div class="fil"><div class="ages" role="group" aria-label="'+t('fa')+'">'+['all','6-8','9-12','12+'].map(function(x){return '<button class="chip" data-a="fa" data-v="'+x+'" aria-pressed="'+(FA===x)+'">'+(x==='all'?t('all'):x+' '+t('yrs'))+'</button>'}).join('')+'</div><select class="sel" id="fs" aria-label="'+t('fs')+'"><option value="all">'+t('as')+'</option>'+SJ.map(function(s){return '<option value="'+s[0]+'"'+(FS===s[0]?' selected':'')+'>'+s[3][li]+'</option>'}).join('')+'</select></div>'}
-function nav(r){var nv=[['#/','n1','home'],['#/actividades','n2','play'],['#/juegos','n3','joy'],['/code','pjcodeNav','star'],['/edu','ednav','users']];
+function nav(r){var nv=[['#/','n1','home'],['#/actividades','n2','play'],['#/juegos','n3','joy'],['/code','pjcodeNav','code'],['/edu','ednav','users']];
 return '<nav class="mn" aria-label="Menu">'+nv.map(function(x){return '<a href="'+x[0]+'"'+(r===x[0]||(x[0]==='/edu'&&r==='#/educacion')?' aria-current="page"':'')+'>'+ic(x[2])+'<span>'+t(x[1])+'</span></a>'}).join('')+'</nav>'}
 function header(r){
 return '<header class="top"><div class="wrap bar"><a class="logo" href="#/" aria-label="Placeta Junior"><img src="'+LOGO+'" alt="Placeta Junior"></a>'+nav(r)+
@@ -877,11 +881,12 @@ function subj(id){var s=sj(id),l=s?A.filter(function(a){return a[1]===id}):A.sli
 return '<section class="sec"><div class="wrap">'+crumb('#/actividades')+'<div class="sh" style="--c:'+hs[2]+'"><span class="ib">'+ic(hs[1])+'</span><h1 style="font-size:22px;margin:0;flex:1">'+hs[3][li]+'</h1><span style="font:400 14px var(--f1);color:var(--mute);padding:0 10px">'+l.length+' '+t('acts')+'</span></div><div class="grid" style="margin-top:14px">'+l.map(card).join('')+'</div></div></section>'}
 function openAct(id,m){m=m||'a';var a=A.filter(function(x){return x[0]===id})[0],o=document.getElementById('actp');if(o&&o.dataset.id===m+id)return;if(o)o.remove();
 o=document.createElement('div');o.id='actp';o.dataset.id=m+id;o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
-o.innerHTML='<iframe src="jugar.html?'+(m==='i'?'id':'jugar')+'='+encodeURIComponent(id)+'" title="'+(a?a[3][li].replace(/"/g,'&quot;'):'Placeta Junior')+'" allow="fullscreen; autoplay; microphone" allowfullscreen></iframe>';
-document.body.appendChild(o);document.body.style.overflow='hidden';if(a)document.title=a[3][li]+' · Placeta Junior'}
+o.innerHTML='<div class="actp-carga" role="status" aria-label="Cargando"><img src="/img/PJ-BLANCO-LOGO.png" alt="" width="200" height="87"><span class="actp-puntos"><i></i><i></i><i></i></span></div><iframe class="actp-oculto" src="jugar.html?'+(m==='i'?'id':'jugar')+'='+encodeURIComponent(id)+'" title="'+(a?a[3][li].replace(/"/g,'&quot;'):'Placeta Junior')+'" allow="fullscreen; autoplay; microphone" allowfullscreen></iframe>';
+document.body.appendChild(o);document.body.style.overflow='hidden';setTimeout(function(){actpListo(o)},9000);if(a)document.title=a[3][li]+' · Placeta Junior'}
 function musica(g,a){try{if(!window.PJMusic)return;PJMusic.setSonido(S.s!==0&&g===null&&a===null)}catch(e){}}
+function actpListo(o){if(!o||!o.isConnected)return;var f=o.querySelector('iframe'),c=o.querySelector('.actp-carga');if(f)f.classList.remove('actp-oculto');if(c){c.classList.add('fuera');setTimeout(function(){c.remove()},350)}}
 function closeAct(){var o=document.getElementById('actp');if(o){o.remove();document.body.style.overflow=''}}
-window.addEventListener('message',function(e){if(e.origin!==location.origin||!e.data||!e.data.pjClose)return;if(stack.length>1)history.back();else location.hash='#/actividades'});
+window.addEventListener('message',function(e){if(e.origin===location.origin&&e.data&&e.data.pjListo){actpListo(document.getElementById('actp'));return}if(e.origin!==location.origin||!e.data||!e.data.pjClose)return;if(stack.length>1)history.back();else location.hash='#/actividades'});
 function snap(){return {y:window.scrollY,tr:[].map.call(document.querySelectorAll('.track[id]'),function(el){return [el.id,el.scrollLeft]})}}
 function route(nv,rest){var p=(location.hash.replace(/^#/,'')||'/').split('/').filter(Boolean),v,r,name='page',anc=null,gi=null,ai=null,am='a',skip=false;
 if(!p[0]){name='home';r='#/'}else if(p[0]==='actividades'){name='home';r='#/actividades';anc='#actividades'}
@@ -962,6 +967,6 @@ var bar=b.parentNode,root=bar.parentNode;bar.querySelectorAll('.gchip').forEach(
 root.querySelectorAll('.gsec').forEach(function(sec){sec.style.display=(f==='all'||sec.getAttribute('data-g')===f)?'':'none'});
 var h=root.querySelector('.hw-inf');if(h)h.style.display=f==='all'?'':'none'});
 </script>
-<script src="/js/pj-autotraduccion.js?v=1"></script>
+<script src="/js/pj-autotraduccion.js?v=2"></script>
 </body>
 </html>

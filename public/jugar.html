@@ -14,7 +14,7 @@
   <meta name="robots" content="noindex" />
   <style>#pj-back{position:fixed;top:max(10px,env(safe-area-inset-top));left:10px;z-index:9;display:none;align-items:center;gap:6px;border:0;border-radius:999px;background:#5B14C8;color:#fff;font:600 15px system-ui,sans-serif;padding:10px 16px;box-shadow:0 3px 0 rgba(0,0,0,.2);cursor:pointer}body:not(.mostrando-juego):not(.mostrando-detalle) #pj-back{display:flex}.hidden-stub{display:none!important}</style>
   <link rel="stylesheet" href="css/player-skin.css?v=1" />
-  <link rel="stylesheet" href="css/actividades/primaria-nueva.css?v=20261028-hints" />
+  <link rel="stylesheet" href="css/actividades/primaria-nueva.css?v=20261028-hints" /><link rel="stylesheet" href="css/actividades/creativas.css?v=1">
   <link rel="stylesheet" href="css/ui-polish.css?v=20261028-brand" />
   <link rel="stylesheet" href="/code/responsive.css?v=education-code-folders-1" />
   <link rel="stylesheet" href="/code/visual.css?v=pj-code-visual-2" />
@@ -24,6 +24,10 @@
 <script src="/js/pj-icons-ready.js" defer></script>
 <link rel="stylesheet" href="/css/pj-system.css?v=10">
 <link rel="stylesheet" href="/css/pj-pulido.css?v=1">
+<link rel="preload" href="/fonts/fredoka_one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/outfit_bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/outfit_regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fredoka-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/fuentes.css?v=1">
 <link rel="stylesheet" href="/css/pj-iconos.css?v=1">
 <script src="/js/pj-iconos.js?v=1"></script>
@@ -84,6 +88,7 @@
   <script src="js/actividades/core.js?v=20261028-hints"></script>
   <script src="js/actividades/matematicas.js?v=20261028-hints"></script>
   <script src="js/actividades/retos.js?v=20261028-review"></script>
+  <script src="js/actividades/creativas.js?v=1"></script>
   <script src="js/accesibilidad.js?v=20260902-ico"></script>
   <script src="js/player-icons.js"></script>
   <script>
@@ -93,6 +98,7 @@
       var splash = function () { return document.getElementById('pj-loading'); };
       function quitarSplash() {
         if (fin) return; fin = true;
+        try { if (parent !== window) parent.postMessage({ pjListo: 1 }, location.origin); } catch (e) { /* sin página principal */ }
         var s = splash(); if (!s) return;
         s.classList.add('is-hidden'); setTimeout(function () { if (s.parentNode) s.remove(); }, 450);
       }
@@ -103,7 +109,7 @@
       var abierto = false;
       new MutationObserver(function () {
         var on = document.body.classList.contains('mostrando-juego') || document.body.classList.contains('mostrando-detalle');
-        if (on) { abierto = true; clearTimeout(t); setTimeout(quitarSplash, 120); return; }
+        if (on) { abierto = true; clearTimeout(t); var listo = document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(function (r) { setTimeout(r, 1500); })]) : Promise.resolve(); listo.then(function () { setTimeout(quitarSplash, 120); }); return; }
         if (!abierto) return;
         clearTimeout(t);
         t = setTimeout(function () { if (!document.body.classList.contains('mostrando-juego') && !document.body.classList.contains('mostrando-detalle')) cerrar(); }, 500);
@@ -154,6 +160,6 @@
     })();
   </script>
   <script src="/js/pj-traductor.js?v=2"></script>
-<script src="/js/pj-autotraduccion.js?v=1"></script>
+<script src="/js/pj-autotraduccion.js?v=2"></script>
 </body>
 </html>

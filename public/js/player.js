@@ -856,6 +856,7 @@ function renderPantalla() {
 
   // Accesibilidad: exponer el texto de la pantalla para la lectura con audio
   document.dispatchEvent(new CustomEvent('junior:texto', { detail: textoPantallaWeb(s) }));
+  pjAjustarPantalla();
   if (actividadActual && actividadActual._autoTrad && window.PJAutoTraduccion) PJAutoTraduccion.traducir(document.querySelector('.kp-stage'), actividadActual._autoTrad);
 }
 
@@ -1636,6 +1637,23 @@ function pjEscenaJuego(tipo, e) {
   if (!e.heroe && window.PJAvatar) e.heroe = PJAvatar.aleatorio();
   return `<div class="pj-escena pj-escena-batalla"><div class="pj-luchador"><span class="pj-heroe">${window.PJAvatar ? PJAvatar.svg(e.heroe, '', 'Tu héroe') : pjI('persona')}</span><span class="pj-vidas">${vidas(e.vidasJugador, Math.max(e.vidasJugador, 4))}</span></div><span class="pj-vs">VS</span><div class="pj-luchador"><span class="pj-monstruo">${pjI('monstruo')}</span><span class="pj-vidas">${vidas(e.vidasRival, Math.max(e.vidasRival, 3))}</span></div></div>`;
 }
+// Que la actividad quepa en la pantalla sin desplazarse: si sobra poco, se reduce un poco todo
+function pjAjustarPantalla() {
+  const stage = document.querySelector('.kp-stage'), scr = stage && stage.querySelector(':scope > .kp-screen');
+  if (!scr || stage.dataset.screenType === 'code') return;
+  scr.style.zoom = '';
+  const ajustar = () => {
+    if (!scr.isConnected) return;
+    scr.style.zoom = '';
+    const cs = getComputedStyle(stage), pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+    const libre = stage.clientHeight - pad - 4, alto = scr.getBoundingClientRect().height;
+    if (stage.scrollHeight <= stage.clientHeight + 2) return;
+    const z = Math.max(0.62, libre / alto);
+    scr.style.zoom = z.toFixed(3);
+  };
+  requestAnimationFrame(() => { ajustar(); setTimeout(ajustar, 250); });
+}
+window.addEventListener('resize', () => { clearTimeout(window.__pjAjT); window.__pjAjT = setTimeout(pjAjustarPantalla, 150); });
 function pjI(n) { return window.PJIco ? PJIco.svg(n) : ''; }
 function screenPortada(s) {
   if (s.unidad) return `

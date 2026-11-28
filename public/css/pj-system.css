@@ -5,9 +5,9 @@
    Compatible con CSP 'self' (sin @import, sin estilos en línea).
    ═══════════════════════════════════════════════════════════════════ */
 @font-face{font-family:'Fredoka One';src:url('/fonts/fredoka_one.woff2') format('woff2');font-display:swap}
-@font-face{font-family:'Outfit';src:url('/fonts/outfit_regular.ttf') format('truetype');font-weight:400;font-display:swap}
-@font-face{font-family:'Outfit';src:url('/fonts/outfit_medium.ttf') format('truetype');font-weight:500;font-display:swap}
-@font-face{font-family:'Outfit';src:url('/fonts/outfit_bold.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'Outfit';src:url('/fonts/outfit_regular.woff2') format('woff2'),url('/fonts/outfit_regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Outfit';src:url('/fonts/outfit_medium.woff2') format('woff2'),url('/fonts/outfit_medium.ttf') format('truetype');font-weight:500;font-display:swap}
+@font-face{font-family:'Outfit';src:url('/fonts/outfit_bold.woff2') format('woff2'),url('/fonts/outfit_bold.ttf') format('truetype');font-weight:700;font-display:swap}
 
 :root{
   --bg:#F7F6FD;--card:#fff;--ink:#1D1744;--mute:#5A5680;--line:#E6E2F6;
@@ -100,7 +100,7 @@ select.pjs-idioma option{color:#1D1744;background:#fff}
 .pjs-blob{position:absolute;border-radius:50%;pointer-events:none}
 .pjs-kicker{display:inline-flex;align-items:center;gap:8px;background:var(--card);color:var(--purple);border-radius:var(--r-pill);padding:5px 14px 5px 10px;font:400 13px var(--f1);box-shadow:0 2px 8px rgba(60,20,140,.1);margin-bottom:14px;text-transform:uppercase;letter-spacing:.04em}
 :root[data-theme="dark"] .pjs-kicker{color:var(--yellow)}
-.pjs-hero h1{font-size:clamp(30px,5.4vw,52px);text-transform:uppercase}
+.pjs-hero h1{font-size:clamp(30px,5.4vw,52px)}
 .pjs-hero h1 em{font-style:normal;color:var(--purple)}
 :root[data-theme="dark"] .pjs-hero h1 em{color:var(--yellow)}
 .pjs-lead{color:var(--mute);font-size:clamp(16px,2vw,19px);max-width:56ch;margin:14px 0 20px}
@@ -109,7 +109,7 @@ select.pjs-idioma option{color:#1D1744;background:#fff}
 
 /* ── Secciones, títulos, tarjetas ── */
 .pjs-sec{padding:clamp(18px,3.2vw,30px) 0}
-.pjs-titulo{font-size:clamp(22px,3vw,30px);margin-bottom:12px;display:flex;align-items:center;gap:10px;text-transform:uppercase}
+.pjs-titulo{font-size:clamp(22px,3vw,30px);margin-bottom:12px;display:flex;align-items:center;gap:10px}
 .pjs-titulo .pjs-ic{color:var(--purple)}
 :root[data-theme="dark"] .pjs-titulo .pjs-ic{color:var(--yellow)}
 .pjs-sub{color:var(--mute);margin:0 0 18px;max-width:62ch}
