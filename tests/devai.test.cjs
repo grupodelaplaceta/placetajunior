@@ -18,7 +18,7 @@ test('DevAI conserva todas las traducciones raíz o anidadas al publicar', () =>
   assert.match(html, /const traducciones = \{\s*\.\.\.\(contenido\.traducciones \|\| \{\}\),\s*\.\.\.\(obj\.traducciones \|\| \{\}\)\s*\}/);
   assert.match(html, /if \(hayTraducciones\) contenido\.traducciones = traducciones/);
   assert.match(html, /\.\.\.\(hayTraducciones \? \{ traducciones \} : \{\}\)/);
-  assert.match(html, /Puedes incluir `traducciones` \(ca, val y en\) en el mismo objeto/);
+  assert.match(html, /Si incluye <code>traducciones<\/code> \(ca, val y en\), se conservan al publicar/);
 });
 
 test('DevAI incluye Pensamiento computacional y sus nombres regionales en traducciones', () => {
@@ -32,7 +32,7 @@ test('DevAI ofrece una plantilla ejecutable de Placeta Junior Code para Primaria
   const start = html.indexOf('    function plantillaCode() {');
   const end = html.indexOf('    function plantillaPrim(tipo) {', start);
   assert.ok(start >= 0 && end > start, 'debe estar definida la plantilla antes de las plantillas de Primaria');
-  assert.match(html, /onclick="plantillaCode\(\)">Placeta Junior Code · 8 retos/);
+  assert.match(html, /onclick="plantillaCode\(\)">Cargar 8 retos/);
   assert.match(html, /href="\/edu\/studio">Abrir en Studio/);
   assert.match(html, /CODE_BLOCKS \(Placeta Junior Code\)[\s\S]*`bloques_no` \(rama SI NO\)/);
 

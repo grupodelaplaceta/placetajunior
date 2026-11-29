@@ -65,7 +65,7 @@
   <script src="/js/accesibilidad.js" defer></script>
   <script src="js/mapa-mundi.js"></script>
 <link rel="stylesheet" href="css/tools.css?v=2" />
-<link rel="stylesheet" href="css/devai-skin.css?v=1" />
+<link rel="stylesheet" href="css/devai-skin.css?v=3" />
 <link rel="stylesheet" href="/css/pj-system.css?v=10">
 <link rel="stylesheet" href="/css/pj-pulido.css?v=1">
 <link rel="stylesheet" href="/css/fuentes.css?v=1">
@@ -183,111 +183,66 @@ Reglas:
     </div>
 
     <div class="card devai-formatos">
-      <h2>¿Sin IA? Empieza con un ejemplo</h2>
-      <p class="sub">Elige una plantilla, edítala y pulsa <strong>Previsualizar</strong> para abrir el reproductor real.</p>
-      <div class="row">
-        <button class="btn btn-outline" onclick="plantilla('construir_frase')">Frases</button>
-        <button class="btn btn-outline" onclick="plantilla('clasificar_palabras')">Clasificar</button>
-        <button class="btn btn-outline" onclick="plantilla('completar_palabra')">Ortografía</button>
-        <button class="btn btn-outline" onclick="plantilla('cazador_errores')">Errores</button>
-        <button class="btn btn-outline" onclick="plantilla('lectura_interactiva')">Lectura</button>
-        <button class="btn btn-outline" onclick="plantilla('dinero_euro')">Euros</button>
-      </div>
-      <h3>Placeta Junior Code</h3>
-      <p class="sub">Crea retos de pensamiento computacional para Primaria y Secundaria con bloques, bucles y decisiones.</p>
-      <div class="row">
-        <button class="btn btn-outline" onclick="plantillaCode()">Placeta Junior Code · 8 retos</button>
-        <a class="btn btn-outline" href="/edu/studio">Abrir en Studio</a>
-      </div>
-      <h3>Juegos matemáticos</h3>
-      <div class="row">
-        <button class="btn btn-outline" onclick="plantillaJuego('carrera_matematica')">Carrera</button>
-        <button class="btn btn-outline" onclick="plantillaJuego('batalla_matematica')">Batalla</button>
-        <button class="btn btn-outline" onclick="plantillaJuego('tienda_matematica')">Tienda</button>
-        <button class="btn btn-outline" onclick="plantillaJuego('batalla_fracciones')">Fracciones</button>
-        <button class="btn btn-outline" onclick="plantillaJuego('escape_room_matematico')">Escape room</button>
-        <button class="btn btn-outline" onclick="plantillaJuego('detective_matematico')">Detectives</button>
-        <button class="btn btn-outline" onclick="plantillaJuego('arquitectos')">Arquitectos</button>
-        <button class="btn btn-outline" onclick="plantillaJuego('invasion_alienigena')">Invasión</button>
-        <button class="btn btn-outline" onclick="plantillaJuego('pizzeria_fracciones')">Pizzería</button>
-        <button class="btn btn-outline" onclick="plantillaJuego('numero_misterioso')">Número misterioso</button>
-      
-      </div>
-      <h3>Retos de Primaria</h3>
-      <div class="row">
-        <button class="btn btn-outline" onclick="plantillaPrim('reloj')">Reloj analógico</button>
-        <button class="btn btn-outline" onclick="plantillaPrim('horas')">Reloj digital o analógico</button>
-        <button class="btn btn-outline" onclick="plantillaPrim('recta_numerica')">Recta numérica</button>
-        <button class="btn btn-outline" onclick="plantillaPrim('grafico')">Gráfico</button>
-        <button class="btn btn-outline" onclick="plantillaPrim('balanza')">Balanza</button>
-        <button class="btn btn-outline" onclick="plantillaPrim('ahorcado')">Ahorcado</button>
-        <button class="btn btn-outline" onclick="plantillaPrim('anagrama')">Anagrama</button>
-        <button class="btn btn-outline" onclick="plantillaPrim('patrones')">Patrones</button>
-        <button class="btn btn-outline" onclick="plantillaPrim('simetria')">Simetría</button>
-        <button class="btn btn-outline" onclick="plantillaPrim('silabas')">Sílabas</button>
-        <button class="btn btn-outline" onclick="plantillaPrim('vf_rapido')">Verdadero o falso</button>
-        <button class="btn btn-outline" onclick="plantillaPrim('ruleta_preguntas')">Ruleta</button>
-        <button class="btn btn-outline" onclick="plantillaPrim('geometria')">Medir formas</button>
-        <button class="btn btn-outline" onclick="plantillaPrim('dinero')">Euros y cambio</button>
-        <button class="btn btn-outline" onclick="plantillaPrim('vertical')">Sumas y restas</button>
-        <button class="btn btn-outline" onclick="plantillaPrim('abaco')">Ábaco</button>
-        <button class="btn btn-outline" onclick="plantillaPrim('calculo_mental')">Cálculo mental</button>
-        <button class="btn btn-outline" onclick="plantillaPrim('dados')">Retos con dados</button>
-        <button class="btn btn-outline" onclick="plantillaPrim('tesoro')">Mapa del tesoro</button>
-        <button class="btn btn-outline" onclick="plantillaPrim('simetria_dibujo')">Dibuja simetrías</button>
-        <button class="btn btn-outline" onclick="plantillaPrim('patron_visual')">Patrones visuales</button>
-        <button class="btn btn-outline" onclick="plantillaPrim('batalla')">Batalla matemática</button>
-        <button class="btn btn-outline" onclick="plantillaPrim('tangram')">Tangram</button>
-        <button class="btn btn-outline" onclick="plantillaPrim('cartas_mates')">Cartas de mates</button>
-        <button class="btn btn-outline" onclick="plantillaPrim('calendario')">El calendario</button>
-        <button class="btn btn-outline" onclick="plantillaPrim('silabas_conectar')">Conecta sílabas</button>
-        <button class="btn btn-outline" onclick="plantillaPrim('musica')">Laboratorio musical</button>
-        <button class="btn btn-outline" onclick="plantillaPrim('colorimetria')">Viste con colores</button>
-        <button class="btn btn-outline" onclick="plantillaPrim('pintura')">Laboratorio de pintura</button>
-      </div>
+      <div class="dv-cab-fila"><div><h2>¿Sin IA? Empieza con una plantilla</h2>
+      <p class="sub">Elige una plantilla, se carga en el paso 2 y puedes cambiar los textos. Pulsa <strong>Previsualizar</strong> para verla en el reproductor real.</p></div>
+      <label class="dv-buscar"><span class="pj-ico" data-ico="buscar"></span><input id="dv-buscar" type="search" placeholder="Buscar plantilla (reloj, sílabas, colores…)" aria-label="Buscar plantilla"></label></div>
+      <div class="dv-tabs" role="tablist" aria-label="Tipos de plantilla"><button type="button" role="tab" class="dv-tab on" data-grupo="0" aria-selected="true"><span class="pj-ico" data-ico="lengua"></span>Lengua <small>9</small></button><button type="button" role="tab" class="dv-tab" data-grupo="1" aria-selected="false"><span class="pj-ico" data-ico="mates"></span>Números y cálculo <small>11</small></button><button type="button" role="tab" class="dv-tab" data-grupo="2" aria-selected="false"><span class="pj-ico" data-ico="clock"></span>Medida, tiempo y dinero <small>8</small></button><button type="button" role="tab" class="dv-tab" data-grupo="3" aria-selected="false"><span class="pj-ico" data-ico="psychology"></span>Formas y lógica <small>4</small></button><button type="button" role="tab" class="dv-tab" data-grupo="4" aria-selected="false"><span class="pj-ico" data-ico="pincel"></span>Arte y música <small>3</small></button><button type="button" role="tab" class="dv-tab" data-grupo="5" aria-selected="false"><span class="pj-ico" data-ico="juegos"></span>Juegos matemáticos <small>10</small></button></div>
+      <div class="dv-grupo" role="tabpanel" data-grupo="0"><button type="button" class="dv-plantilla" data-buscar="frases lengua" onclick="plantilla('construir_frase')"><span class="dv-pl-ico pj-ico" data-ico="lengua"></span><b>Frases</b></button><button type="button" class="dv-plantilla" data-buscar="clasificar lengua" onclick="plantilla('clasificar_palabras')"><span class="dv-pl-ico pj-ico" data-ico="lengua"></span><b>Clasificar</b></button><button type="button" class="dv-plantilla" data-buscar="ortografía lengua" onclick="plantilla('completar_palabra')"><span class="dv-pl-ico pj-ico" data-ico="lengua"></span><b>Ortografía</b></button><button type="button" class="dv-plantilla" data-buscar="errores lengua" onclick="plantilla('cazador_errores')"><span class="dv-pl-ico pj-ico" data-ico="lengua"></span><b>Errores</b></button><button type="button" class="dv-plantilla" data-buscar="lectura lengua" onclick="plantilla('lectura_interactiva')"><span class="dv-pl-ico pj-ico" data-ico="lengua"></span><b>Lectura</b></button><button type="button" class="dv-plantilla" data-buscar="ahorcado lengua" onclick="plantillaPrim('ahorcado')"><span class="dv-pl-ico pj-ico" data-ico="lengua"></span><b>Ahorcado</b></button><button type="button" class="dv-plantilla" data-buscar="anagrama lengua" onclick="plantillaPrim('anagrama')"><span class="dv-pl-ico pj-ico" data-ico="lengua"></span><b>Anagrama</b></button><button type="button" class="dv-plantilla" data-buscar="sílabas lengua" onclick="plantillaPrim('silabas')"><span class="dv-pl-ico pj-ico" data-ico="lengua"></span><b>Sílabas</b></button><button type="button" class="dv-plantilla" data-buscar="conecta sílabas lengua" onclick="plantillaPrim('silabas_conectar')"><span class="dv-pl-ico pj-ico" data-ico="lengua"></span><b>Conecta sílabas</b></button></div><div class="dv-grupo" role="tabpanel" data-grupo="1" hidden><button type="button" class="dv-plantilla" data-buscar="recta numérica números y cálculo" onclick="plantillaPrim('recta_numerica')"><span class="dv-pl-ico pj-ico" data-ico="mates"></span><b>Recta numérica</b></button><button type="button" class="dv-plantilla" data-buscar="balanza números y cálculo" onclick="plantillaPrim('balanza')"><span class="dv-pl-ico pj-ico" data-ico="mates"></span><b>Balanza</b></button><button type="button" class="dv-plantilla" data-buscar="patrones números y cálculo" onclick="plantillaPrim('patrones')"><span class="dv-pl-ico pj-ico" data-ico="mates"></span><b>Patrones</b></button><button type="button" class="dv-plantilla" data-buscar="verdadero o falso números y cálculo" onclick="plantillaPrim('vf_rapido')"><span class="dv-pl-ico pj-ico" data-ico="mates"></span><b>Verdadero o falso</b></button><button type="button" class="dv-plantilla" data-buscar="ruleta números y cálculo" onclick="plantillaPrim('ruleta_preguntas')"><span class="dv-pl-ico pj-ico" data-ico="mates"></span><b>Ruleta</b></button><button type="button" class="dv-plantilla" data-buscar="sumas y restas números y cálculo" onclick="plantillaPrim('vertical')"><span class="dv-pl-ico pj-ico" data-ico="mates"></span><b>Sumas y restas</b></button><button type="button" class="dv-plantilla" data-buscar="ábaco números y cálculo" onclick="plantillaPrim('abaco')"><span class="dv-pl-ico pj-ico" data-ico="mates"></span><b>Ábaco</b></button><button type="button" class="dv-plantilla" data-buscar="cálculo mental números y cálculo" onclick="plantillaPrim('calculo_mental')"><span class="dv-pl-ico pj-ico" data-ico="mates"></span><b>Cálculo mental</b></button><button type="button" class="dv-plantilla" data-buscar="retos con dados números y cálculo" onclick="plantillaPrim('dados')"><span class="dv-pl-ico pj-ico" data-ico="mates"></span><b>Retos con dados</b></button><button type="button" class="dv-plantilla" data-buscar="batalla matemática números y cálculo" onclick="plantillaPrim('batalla')"><span class="dv-pl-ico pj-ico" data-ico="mates"></span><b>Batalla matemática</b></button><button type="button" class="dv-plantilla" data-buscar="cartas de mates números y cálculo" onclick="plantillaPrim('cartas_mates')"><span class="dv-pl-ico pj-ico" data-ico="mates"></span><b>Cartas de mates</b></button></div><div class="dv-grupo" role="tabpanel" data-grupo="2" hidden><button type="button" class="dv-plantilla" data-buscar="euros medida, tiempo y dinero" onclick="plantilla('dinero_euro')"><span class="dv-pl-ico pj-ico" data-ico="clock"></span><b>Euros</b></button><button type="button" class="dv-plantilla" data-buscar="reloj analógico medida, tiempo y dinero" onclick="plantillaPrim('reloj')"><span class="dv-pl-ico pj-ico" data-ico="clock"></span><b>Reloj analógico</b></button><button type="button" class="dv-plantilla" data-buscar="reloj digital o analógico medida, tiempo y dinero" onclick="plantillaPrim('horas')"><span class="dv-pl-ico pj-ico" data-ico="clock"></span><b>Reloj digital o analógico</b></button><button type="button" class="dv-plantilla" data-buscar="gráfico medida, tiempo y dinero" onclick="plantillaPrim('grafico')"><span class="dv-pl-ico pj-ico" data-ico="clock"></span><b>Gráfico</b></button><button type="button" class="dv-plantilla" data-buscar="medir formas medida, tiempo y dinero" onclick="plantillaPrim('geometria')"><span class="dv-pl-ico pj-ico" data-ico="clock"></span><b>Medir formas</b></button><button type="button" class="dv-plantilla" data-buscar="euros y cambio medida, tiempo y dinero" onclick="plantillaPrim('dinero')"><span class="dv-pl-ico pj-ico" data-ico="clock"></span><b>Euros y cambio</b></button><button type="button" class="dv-plantilla" data-buscar="mapa del tesoro medida, tiempo y dinero" onclick="plantillaPrim('tesoro')"><span class="dv-pl-ico pj-ico" data-ico="clock"></span><b>Mapa del tesoro</b></button><button type="button" class="dv-plantilla" data-buscar="el calendario medida, tiempo y dinero" onclick="plantillaPrim('calendario')"><span class="dv-pl-ico pj-ico" data-ico="clock"></span><b>El calendario</b></button></div><div class="dv-grupo" role="tabpanel" data-grupo="3" hidden><button type="button" class="dv-plantilla" data-buscar="simetría formas y lógica" onclick="plantillaPrim('simetria')"><span class="dv-pl-ico pj-ico" data-ico="psychology"></span><b>Simetría</b></button><button type="button" class="dv-plantilla" data-buscar="dibuja simetrías formas y lógica" onclick="plantillaPrim('simetria_dibujo')"><span class="dv-pl-ico pj-ico" data-ico="psychology"></span><b>Dibuja simetrías</b></button><button type="button" class="dv-plantilla" data-buscar="patrones visuales formas y lógica" onclick="plantillaPrim('patron_visual')"><span class="dv-pl-ico pj-ico" data-ico="psychology"></span><b>Patrones visuales</b></button><button type="button" class="dv-plantilla" data-buscar="tangram formas y lógica" onclick="plantillaPrim('tangram')"><span class="dv-pl-ico pj-ico" data-ico="psychology"></span><b>Tangram</b></button></div><div class="dv-grupo" role="tabpanel" data-grupo="4" hidden><button type="button" class="dv-plantilla" data-buscar="laboratorio musical arte y música" onclick="plantillaPrim('musica')"><span class="dv-pl-ico pj-ico" data-ico="pincel"></span><b>Laboratorio musical</b></button><button type="button" class="dv-plantilla" data-buscar="viste con colores arte y música" onclick="plantillaPrim('colorimetria')"><span class="dv-pl-ico pj-ico" data-ico="pincel"></span><b>Viste con colores</b></button><button type="button" class="dv-plantilla" data-buscar="laboratorio de pintura arte y música" onclick="plantillaPrim('pintura')"><span class="dv-pl-ico pj-ico" data-ico="pincel"></span><b>Laboratorio de pintura</b></button></div><div class="dv-grupo" role="tabpanel" data-grupo="5" hidden><button type="button" class="dv-plantilla" data-buscar="carrera juegos matemáticos" onclick="plantillaJuego('carrera_matematica')"><span class="dv-pl-ico pj-ico" data-ico="juegos"></span><b>Carrera</b></button><button type="button" class="dv-plantilla" data-buscar="batalla juegos matemáticos" onclick="plantillaJuego('batalla_matematica')"><span class="dv-pl-ico pj-ico" data-ico="juegos"></span><b>Batalla</b></button><button type="button" class="dv-plantilla" data-buscar="tienda juegos matemáticos" onclick="plantillaJuego('tienda_matematica')"><span class="dv-pl-ico pj-ico" data-ico="juegos"></span><b>Tienda</b></button><button type="button" class="dv-plantilla" data-buscar="fracciones juegos matemáticos" onclick="plantillaJuego('batalla_fracciones')"><span class="dv-pl-ico pj-ico" data-ico="juegos"></span><b>Fracciones</b></button><button type="button" class="dv-plantilla" data-buscar="escape room juegos matemáticos" onclick="plantillaJuego('escape_room_matematico')"><span class="dv-pl-ico pj-ico" data-ico="juegos"></span><b>Escape room</b></button><button type="button" class="dv-plantilla" data-buscar="detectives juegos matemáticos" onclick="plantillaJuego('detective_matematico')"><span class="dv-pl-ico pj-ico" data-ico="juegos"></span><b>Detectives</b></button><button type="button" class="dv-plantilla" data-buscar="arquitectos juegos matemáticos" onclick="plantillaJuego('arquitectos')"><span class="dv-pl-ico pj-ico" data-ico="juegos"></span><b>Arquitectos</b></button><button type="button" class="dv-plantilla" data-buscar="invasión juegos matemáticos" onclick="plantillaJuego('invasion_alienigena')"><span class="dv-pl-ico pj-ico" data-ico="juegos"></span><b>Invasión</b></button><button type="button" class="dv-plantilla" data-buscar="pizzería juegos matemáticos" onclick="plantillaJuego('pizzeria_fracciones')"><span class="dv-pl-ico pj-ico" data-ico="juegos"></span><b>Pizzería</b></button><button type="button" class="dv-plantilla" data-buscar="número misterioso juegos matemáticos" onclick="plantillaJuego('numero_misterioso')"><span class="dv-pl-ico pj-ico" data-ico="juegos"></span><b>Número misterioso</b></button></div>
+      <p class="dv-sin" hidden>No hay plantillas con ese nombre.</p>
+      <div class="dv-code-aviso"><span class="pj-ico" data-ico="code"></span><div><b>Placeta Junior Code</b><span>Retos de pensamiento computacional con bloques, bucles y decisiones.</span></div><button class="btn btn-outline" onclick="plantillaCode()">Cargar 8 retos</button><a class="btn btn-outline" href="/edu/studio">Abrir en Studio</a></div>
     </div>
 
-    <div class="grid2">
-      <div class="card">
-        <h2>Opción sin IA: escribe tus preguntas</h2>
-        <p class="sub">Una pregunta por línea con su respuesta detrás de «->». Pulsa «Generar» y se rellena el paso 2.</p>
-        <textarea id="texto" placeholder="Ej:&#10;Actividad: El sistema solar (8 años)&#10;Preguntas:&#10;¿Cuál es el planeta rojo? -> Marte&#10;¿Qué estrella da luz a la Tierra? -> El Sol&#10;Relaciona:&#10;Sol -> Estrella&#10;Luna -> Satélite"></textarea>
-        <div class="row" style="margin-top:10px;">
-          <button class="btn btn-purple" onclick="generar()">Generar código</button>
+    <div class="card dv-paso2">
+      <h2><span class="devai-n">2</span> Revisa la actividad y sus datos</h2>
+      <div class="dv-paso2-grid">
+        <div class="dv-editor">
+          <div class="dv-tabs dv-tabs-peq" role="tablist" aria-label="Cómo crear el contenido">
+            <button type="button" role="tab" class="dv-tab on" data-modo="ia" aria-selected="true">Respuesta de la IA</button>
+            <button type="button" role="tab" class="dv-tab" data-modo="mano" aria-selected="false">Escribir a mano</button>
+          </div>
+          <div class="dv-modo" data-modo="ia">
+            <p class="sub">Pega aquí lo que te ha dado la IA (o una plantilla). Si incluye <code>traducciones</code> (ca, val y en), se conservan al publicar.</p>
+            <textarea id="codigo" spellcheck="false" aria-label="Código de la actividad" placeholder='Pega aquí la respuesta de la IA…'></textarea>
+            <div id="info-campos" aria-live="polite"></div>
+          </div>
+          <div class="dv-modo" data-modo="mano" hidden>
+            <p class="sub">Una pregunta por línea con su respuesta detrás de «->». Pulsa «Convertir» y pasa a la pestaña de la IA ya preparada.</p>
+            <textarea id="texto" aria-label="Preguntas escritas a mano" placeholder="Ej:&#10;Actividad: El sistema solar (8 años)&#10;Preguntas:&#10;¿Cuál es el planeta rojo? -> Marte&#10;¿Qué estrella da luz a la Tierra? -> El Sol&#10;Relaciona:&#10;Sol -> Estrella&#10;Luna -> Satélite"></textarea>
+            <div class="row"><button class="btn btn-purple" onclick="generar();dvModo('ia')">Convertir</button></div>
+          </div>
         </div>
+        <aside class="dv-datos">
+          <fieldset><legend>Datos básicos</legend>
+            <div class="field"><label for="titulo" class="campo-lbl">Título <span class="req">*</span></label><input id="titulo" placeholder="Si no está en el código" /></div>
+            <div class="field"><label for="descripcion" class="campo-lbl">Descripción <span class="req">*</span></label><input id="descripcion" placeholder="Qué se aprende" /></div>
+            <div class="dv-fila3">
+              <div class="field"><label for="categoria">Asignatura</label>
+                <select id="categoria">
+                  <option>Matemáticas</option><option>Lengua</option><option>Ciencias</option><option>Geografía</option>
+                  <option>Tecnología</option><option>Lógica</option><option>Pensamiento computacional</option><option>Arte y música</option><option>Cultura</option><option selected>General</option>
+                </select></div>
+              <div class="field"><label for="edad">Edad</label><input id="edad" value="6-12" /></div>
+              <div class="field"><label for="dificultad">Dificultad</label>
+                <select id="dificultad"><option value="facil">Fácil</option><option value="media" selected>Media</option><option value="dificil">Difícil</option></select></div>
+            </div>
+            <div class="field"><label for="tiempo">Tiempo aproximado (minutos)</label><input id="tiempo" type="number" min="1" value="10" /></div>
+          </fieldset>
+          <details class="dv-puntos"><summary>Puntos y precio (Pz)</summary>
+            <div class="dv-fila3">
+              <div class="field"><label for="precio-licencia">Licencia</label><input id="precio-licencia" type="number" min="0" value="0" /></div>
+              <div class="field"><label for="precio-intento">Intento</label><input id="precio-intento" type="number" min="0" value="0" /></div>
+              <div class="field"><label for="recompensa">Recompensa</label><input id="recompensa" type="number" min="0" value="0" /></div>
+            </div>
+            <label class="dv-check"><input id="subvencionada" type="checkbox" /> Subvencionada</label>
+          </details>
+          <fieldset class="pjm-abrir dv-mini"><legend>Miniatura</legend><img id="mini-prev" alt="Miniatura de la actividad" hidden><button type="button" class="btn btn-outline" id="mini-btn">Crear miniatura</button><small>Se crea en todos los idiomas y se envía a revisión con la actividad.</small></fieldset>
+        </aside>
       </div>
-
-      <div class="card">
-        <h2><span class="devai-n">2</span> Pega aquí la respuesta de la IA</h2>
-        <p class="sub">Edita o pega aquí el JSON (el de la IA o el generado). Puedes incluir `traducciones` (ca, val y en) en el mismo objeto; se conservarán al publicar. Con "Previsualizar" lo ves renderizado y con "Publicar" lo envías a revisión.</p>
-        <textarea id="codigo" spellcheck="false" placeholder='Pega aquí el JSON de la actividad... o pulsa "Generar código" en el paso 2.'></textarea>
-        <div class="meta">
-          <div class="field"><label for="titulo" class="campo-lbl">Título <span class="req">*</span></label><input id="titulo" placeholder="Título (si no está en el JSON)" /></div>
-          <div class="field"><label for="descripcion" class="campo-lbl">Descripción <span class="req">*</span></label><input id="descripcion" placeholder="Descripción" /></div>
-          <div class="field"><label for="categoria">Categoría</label>
-            <select id="categoria">
-              <option>Matemáticas</option><option>Lengua</option><option>Ciencias</option><option>Geografía</option>
-              <option>Tecnología</option><option>Lógica</option><option>Pensamiento computacional</option><option>Arte y música</option><option>Cultura</option><option selected>General</option>
-            </select>
-          </div>
-          <div class="field"><label for="edad">Edad</label><input id="edad" value="6-12" /></div>
-          <div class="field"><label for="dificultad">Dificultad</label>
-            <select id="dificultad"><option>facil</option><option selected>media</option><option>dificil</option></select>
-          </div>
-          <div class="field"><label for="tiempo">Tiempo (min)</label><input id="tiempo" type="number" value="10" /></div>
-          <div class="field"><label for="precio-licencia">Precio licencia (Pz)</label><input id="precio-licencia" type="number" min="0" value="0" /></div>
-          <div class="field"><label for="precio-intento">Precio intento (Pz)</label><input id="precio-intento" type="number" min="0" value="0" /></div>
-          <div class="field"><label for="recompensa">Recompensa (Pz)</label><input id="recompensa" type="number" min="0" value="0" /></div>
-          <div class="field"><label class="check" style="display:flex;align-items:center;gap:6px;"><input id="subvencionada" type="checkbox" /> 🎁 Subvencionada</label></div>
-          <div class="field pjm-abrir"><label>Miniatura</label><img id="mini-prev" alt="Miniatura de la actividad" hidden><button type="button" class="btn btn-outline" id="mini-btn">Crear miniatura</button><small>Se crea en todos los idiomas y se envía a revisión con la actividad.</small></div>
-        </div>
-        <div id="info-campos" aria-live="polite"></div>
-        <div class="row">
-          <button class="btn btn-purple" onclick="copiar('codigo')">Copiar código</button>
-          <button class="btn btn-outline" onclick="previsualizar()">Previsualizar</button>
-          <button class="btn btn-green" onclick="publicar()">Publicar a revisión</button>
-        </div>
-        <div id="mensaje" style="margin-top:10px;font-size:13px;"></div>
+      <div class="dv-acciones">
+        <div id="mensaje" role="status"></div>
+        <button class="btn btn-outline" onclick="copiar('codigo')">Copiar código</button>
+        <button class="btn btn-purple" onclick="previsualizar()">Previsualizar</button>
+        <button class="btn btn-green" onclick="publicar()">Publicar a revisión</button>
       </div>
     </div>
 
@@ -500,7 +455,7 @@ Reglas:
       const el = $(id); el.select();
       navigator.clipboard.writeText(el.value).then(() => {
         const b = document.activeElement; if (b && b.tagName === 'BUTTON') { const t = b.textContent; b.textContent = '¡Copiado! Ahora pégalo en tu IA'; setTimeout(() => { b.textContent = t; }, 2500); }
-        const m = $('mensaje'); if (m) { m.className = 'ok'; m.textContent = '✅ Copiado al portapapeles.'; }
+        const m = $('mensaje'); if (m) { m.className = 'ok'; m.textContent = 'Copiado al portapapeles.'; }
       });
     }
 
@@ -617,12 +572,12 @@ Reglas:
       const m = $('mensaje'); m.textContent = ''; m.className = '';
       let obj;
       try { obj = parsearCodigoJSON(); }
-      catch (e) { aviso('❌ El código no es JSON válido: ' + e.message, true); return; }
+      catch (e) { aviso('El código no es JSON válido: ' + e.message, true); return; }
       if (pjSaneaImagenes(obj) > 0) $('codigo').value = JSON.stringify(obj, null, 2);
       const contenido = (obj.contenido && typeof obj.contenido === 'object') ? obj.contenido : obj;
       const niveles = Array.isArray(contenido.niveles) ? contenido.niveles : (Array.isArray(contenido.diapositivas) ? contenido.diapositivas : []);
       const bloquesRaiz = Array.isArray(contenido.bloques) ? contenido.bloques : [];
-      if (!bloquesRaiz.length && !niveles.length) { aviso('❌ Falta contenido.bloques o contenido.niveles en el JSON.', true); return; }
+      if (!bloquesRaiz.length && !niveles.length) { aviso('Falta contenido.bloques o contenido.niveles en el JSON.', true); return; }
       // El preview usa la misma secuencia que el reproductor: portada,
       // diapositivas ordenadas y sus bloques, para detectar errores antes de publicar.
       const bloques = niveles.length
@@ -645,7 +600,7 @@ Reglas:
         + '<label class="prev-meta-field"><span>Precio licencia</span><input type="number" min="0" class="meta-input" data-meta-path="precio_licencia" value="' + esc(String(obj.precio_licencia ?? 0)) + '"></label>'
         + '<label class="prev-meta-field"><span>Precio intento</span><input type="number" min="0" class="meta-input" data-meta-path="precio_intento" value="' + esc(String(obj.precio_intento ?? 0)) + '"></label>'
         + '<label class="prev-meta-field"><span>Recompensa máx</span><input type="number" min="0" class="meta-input" data-meta-path="recompensa" value="' + esc(String(obj.recompensa ?? 0)) + '"></label>'
-        + '<label class="prev-meta-field check"><input type="checkbox" class="meta-input" data-meta-path="subvencionada"' + (obj.subvencionada ? ' checked' : '') + '> 🎁 Subvencionada (gratis)</label>'
+        + '<label class="prev-meta-field check"><input type="checkbox" class="meta-input" data-meta-path="subvencionada"' + (obj.subvencionada ? ' checked' : '') + '> Subvencionada (gratis)</label>'
         + '</div></div>';
 
       bloques.forEach((b, i) => {
@@ -655,7 +610,7 @@ Reglas:
           b.preguntas.forEach((p, k) => {
             html += '<div><b>' + esc(p.pregunta || '¿?') + '</b></div>';
             if (p.imagen_url) html += imgPrev(p.imagen_url, p.imagen_alt, p.fuente, pathBase + '.' + i + '.preguntas.' + k + '.imagen_alt', pathBase + '.' + i + '.preguntas.' + k + '.fuente');
-            (p.opciones || []).forEach((op, k) => { html += '<div style="margin-left:14px;">' + (k === p.correcta ? '✅ ' : '○ ') + esc(op) + '</div>'; });
+            (p.opciones || []).forEach((op, k) => { html += '<div style="margin-left:14px;">' + (k === p.correcta ? '' : '○ ') + esc(op) + '</div>'; });
           });
         } else if (b.tipo === 'relacionar' && Array.isArray(b.pares)) {
           b.pares.forEach((p, k) => {
@@ -698,7 +653,7 @@ Reglas:
     // y mismas animaciones que verá el alumno.
     function previsualizarMotor() {
       let obj;
-      try { obj = parsearCodigoJSON(); } catch (e) { aviso('❌ El código no es JSON válido: ' + e.message, true); return true; }
+      try { obj = parsearCodigoJSON(); } catch (e) { aviso('El código no es JSON válido: ' + e.message, true); return true; }
       const contenido = obj.contenido && typeof obj.contenido === 'object' ? obj.contenido : { version: 2, bloques: obj.bloques || [] };
       const activity = { id: 'preview-' + Date.now(), titulo: obj.titulo || 'Mi actividad', descripcion: obj.descripcion || '', categoria: obj.categoria || 'General', edad_recomendada: obj.edad_recomendada || '6-12', dificultad: obj.dificultad || 'media', contenido };
       const previewJson = JSON.stringify(activity);
@@ -731,7 +686,7 @@ Reglas:
       const m = $('mensaje'); m.textContent = ''; m.className = '';
       let obj;
       try { obj = parsearCodigoJSON(); }
-      catch (e) { aviso('❌ El código no es JSON válido: ' + e.message, true); return; }
+      catch (e) { aviso('El código no es JSON válido: ' + e.message, true); return; }
       if (pjSaneaImagenes(obj) > 0) $('codigo').value = JSON.stringify(obj, null, 2);
        const contenido = (obj.contenido && typeof obj.contenido === 'object') ? obj.contenido : { version: 2, bloques: obj.bloques || [] };
        // Acepta tanto el nombre que usa DevAI como el histórico del Studio.
@@ -742,13 +697,13 @@ Reglas:
        }
       const nivelesPublicar = Array.isArray(contenido.niveles) ? contenido.niveles : [];
       const bloques = contenido.bloques || [];
-      if (!bloques.length && !nivelesPublicar.length) { aviso('❌ No hay bloques ni diapositivas para publicar.', true); return; }
+      if (!bloques.length && !nivelesPublicar.length) { aviso('No hay bloques ni diapositivas para publicar.', true); return; }
       const titulo = (obj.titulo || $('titulo').value || '').trim();
       const descripcion = (obj.descripcion || $('descripcion').value || '').trim();
-      if (!titulo || !descripcion) { aviso('❌ Faltan título y descripción.', true); return; }
+      if (!titulo || !descripcion) { aviso('Faltan título y descripción.', true); return; }
       const fuentesTraducciones = [contenido.traducciones, obj.traducciones];
       if (fuentesTraducciones.some(traducciones => traducciones != null && (typeof traducciones !== 'object' || Array.isArray(traducciones)))) {
-        aviso('❌ Las traducciones deben ser un objeto con una entrada por idioma (ca, val, en).', true);
+        aviso('Las traducciones deben ser un objeto con una entrada por idioma (ca, val, en).', true);
         return;
       }
       const traducciones = { ...(contenido.traducciones || {}), ...(obj.traducciones || {}) };
@@ -772,7 +727,7 @@ Reglas:
         ...(hayTraducciones ? { traducciones } : {}),
         ...(miniatura ? { miniaturas: miniatura.miniaturas } : {})
       };
-      m.textContent = '⏳ Enviando…'; m.className = '';
+      m.textContent = 'Enviando…'; m.className = '';
       try {
         const res = await fetch(API_BASE + '/actividades', {
           method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
@@ -783,14 +738,14 @@ Reglas:
         catch (e) { throw new Error('La API devolvió una respuesta no JSON (HTTP ' + res.status + ').'); }
         if (res.ok && data.success) {
           m.className = 'ok';
-          m.textContent = '✅ ¡Publicada! ' + (data.mensaje || 'Enviada a revisión del Filtro de Placeta Junior.');
+          m.textContent = '¡Publicada! ' + (data.mensaje || 'Enviada a revisión del Filtro de Placeta Junior.');
         } else {
           m.className = 'err';
-          m.textContent = '❌ ' + (data.error || data.mensaje || 'No se pudo publicar.');
+          m.textContent = '' + (data.error || data.mensaje || 'No se pudo publicar.');
         }
       } catch (e) {
         m.className = 'err';
-        m.textContent = '❌ Error de conexión: ' + e.message;
+        m.textContent = 'Error de conexión: ' + e.message;
       }
     }
 
@@ -805,6 +760,23 @@ Reglas:
         onGuardar: (r) => { miniatura = r; const i = $('mini-prev'); i.src = r.miniaturas.es; i.hidden = false; $('mini-btn').textContent = 'Editar miniatura'; aviso('Miniatura lista en todos los idiomas. Se enviará con la actividad.'); }
       });
     });
+
+    // ── Galería de plantillas y pestañas ──
+    function dvModo(m) { document.querySelectorAll('.dv-paso2 .dv-tab').forEach(b => { const on = b.dataset.modo === m; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); }); document.querySelectorAll('.dv-modo').forEach(p => { p.hidden = p.dataset.modo !== m; }); }
+    window.dvModo = dvModo;
+    document.querySelectorAll('.dv-paso2 .dv-tab').forEach(b => b.addEventListener('click', () => dvModo(b.dataset.modo)));
+    document.querySelectorAll('.devai-formatos .dv-tab').forEach(b => b.addEventListener('click', () => {
+      $('dv-buscar').value = ''; document.querySelectorAll('.devai-formatos .dv-tab').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); });
+      document.querySelectorAll('.dv-grupo').forEach(p => { p.hidden = p.dataset.grupo !== b.dataset.grupo; p.querySelectorAll('.dv-plantilla').forEach(c => { c.hidden = false; }); }); document.querySelector('.dv-sin').hidden = true;
+    }));
+    $('dv-buscar').addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase(); let vistos = 0;
+      document.querySelectorAll('.dv-grupo').forEach(p => { let n = 0; p.querySelectorAll('.dv-plantilla').forEach(c => { const ok = !q || c.dataset.buscar.includes(q); c.hidden = !ok; if (ok) n++; }); p.hidden = q ? !n : p.dataset.grupo !== (document.querySelector('.devai-formatos .dv-tab.on') || {}).dataset?.grupo; vistos += n; });
+      document.querySelector('.dv-tabs').classList.toggle('apagadas', !!q); document.querySelector('.dv-sin').hidden = !!vistos || !q;
+    });
+    // Al elegir una plantilla, se baja al paso 2
+    document.querySelectorAll('.dv-plantilla, .dv-code-aviso button').forEach(b => b.addEventListener('click', () => { dvModo('ia'); setTimeout(() => document.querySelector('.dv-paso2').scrollIntoView({ behavior: 'smooth', block: 'start' }), 60); }));
+    if (window.PJIco) document.querySelectorAll('.pj-ico[data-ico]').forEach(n => { n.innerHTML = PJIco.svg(n.dataset.ico); });
 
     function aviso(msg, esError) {
       const m = $('mensaje');
@@ -872,10 +844,10 @@ Reglas:
         if (info) {
           if (falta.length) {
             info.style.color = '#dc2626';
-            info.innerHTML = '⚠️ Código detectado (' + (cambiados || 'sin cambios') + ' campo/s rellenado/s). Faltan por rellenar para enviar: <b>' + falta.join(', ') + '</b>.';
+            info.innerHTML = 'Código detectado (' + (cambiados || 'sin cambios') + ' campo/s rellenado/s). Faltan por rellenar para enviar: <b>' + falta.join(', ') + '</b>.';
           } else {
             info.style.color = 'var(--pj-green)';
-            info.innerHTML = '✅ Código detectado: ' + (bloques.length || niveles.length) + (niveles.length ? ' nivel(es)' : ' bloque(s)') + ' y campos listos. Pulsa <b>🚀 Publicar a revisión</b>.';
+            info.innerHTML = 'Código detectado: ' + (bloques.length || niveles.length) + (niveles.length ? ' nivel(es)' : ' bloque(s)') + ' y campos listos. Pulsa <b>🚀 Publicar a revisión</b>.';
           }
         }
       }
