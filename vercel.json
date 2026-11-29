@@ -284,6 +284,10 @@
       }
     },
     {
+      "src": "/navidad/?$",
+      "dest": "/public/navidad.html"
+    },
+    {
       "src": "/jugar",
       "dest": "/public/jugar.html"
     },
