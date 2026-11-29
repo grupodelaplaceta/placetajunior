@@ -328,7 +328,7 @@ main button:active{transform:scale(.97)}
 <dialog id="cd" aria-labelledby="ct"></dialog>
 <div id="live" class="sr" aria-live="polite" style="position:absolute;left:-9999px"></div>
 <div id="play" role="dialog" aria-modal="true"><div id="bar"><button class="b" id="pjb" type="button"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M15 4l-8 8 8 8" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div id="gi" style="width:44px;height:44px;flex:none" aria-hidden="true"></div><div id="t"></div><button class="b" id="rp" type="button"></button><button class="b" id="mu" type="button"></button><div class="b sc"><span id="st" style="width:22px;height:22px" aria-hidden="true"></span><span id="n">0</span></div></div><div id="g"></div></div>
-<script src="js/music.js?v=7"></script>
+<script src="js/music.js?v=8"></script>
 <script src="js/juegos-miniaturas.js?v=20261129"></script>
 <script src="js/infantil/sprites.js"></script>
 <script src="js/infantil/trazos.js"></script>
@@ -839,7 +839,7 @@ return '<nav class="mn" aria-label="Menu">'+nv.map(function(x){return '<a href="
 function header(r){
 return '<header class="top"><div class="wrap bar"><a class="logo" href="#/" aria-label="Placeta Junior"><img src="'+LOGO+'" alt="Placeta Junior"></a>'+nav(r)+
 '<div class="lang"><button class="rb" data-a="menu" aria-haspopup="true" aria-expanded="false" aria-label="'+t('wl')+'">'+FL[S.l]+'</button><div class="menu" id="lm">'+L.map(function(l){return '<button data-a="lang" data-v="'+l+'" aria-pressed="'+(l===S.l)+'" aria-label="'+LN[l]+'" title="'+LN[l]+'">'+FL[l]+'</button>'}).join('')+'<hr><button data-a="case" data-v="uc" aria-pressed="'+(S.c==='uc')+'">'+t('uc')+'</button><button data-a="case" data-v="lc" aria-pressed="'+(S.c==='lc')+'">'+t('lc')+'</button></div></div>'+
-pjAvatarCab()+'<button class="rb sndb" data-a="snd" aria-pressed="'+(S.s!==0)+'" aria-label="'+t('snd')+'">'+ic(S.s!==0?'vol':'mutei')+'</button>'+
+pjAvatarCab()+'<button class="rb sndb" data-a="snd" aria-pressed="'+sOn()+'" aria-label="'+t('snd')+'">'+ic(sOn()?'vol':'mutei')+'</button>'+
 '<button class="btn b-wh" data-a="code" aria-label="'+t('code')+'">'+ic('key')+'<span>'+t('code')+'</span></button></div></header>'}
 function footer(){return '<footer><div class="wrap"><img class="fl" src="'+LOGO+'" alt="Placeta Junior"><nav aria-label="Footer"><a href="#/actividades">'+t('n2')+'</a><a href="#/juegos">'+t('n3')+'</a><a href="/edu">'+t('ednav')+'</a><a href="#/familias">'+t('n4')+'</a><a href="#/info">'+t('n5')+'</a><a href="https://laplaceta.org">laplaceta.org</a></nav><nav class="lgl" aria-label="Legal"><a href="aviso-legal.html">'+t('lgA')+'</a><a href="privacidad.html">'+t('lgP')+'</a><a href="terminos.html">'+t('lgT')+'</a><a href="cookies.html">'+t('lgC')+'</a></nav><p>© 2026 Placeta Junior · Grupo de La Placeta · NIF G27566900 · <a href="mailto:junior@laplaceta.org">junior@laplaceta.org</a> · Urgencias: <a href="mailto:junta@laplaceta.org">junta@laplaceta.org</a></p></div></footer>'}
 function slides(){return '<div class="photo"><div class="slides" role="group" aria-roledescription="carousel" aria-label="Placeta Junior">'+HS.map(function(u,i){return '<div class="slide'+(i===hx?' on':'')+'" role="group" aria-roledescription="slide" aria-label="'+(i+1)+' / '+HS.length+'">'+(u?'<img src="'+u+'" alt="'+(HA[i]||'').replace(/"/g,'&quot;')+'"'+(i?' loading="lazy"':'')+'>':'')+'</div>'}).join('')+'</div><div class="dots">'+HS.map(function(u,i){return '<button data-a="slide" data-v="'+i+'" aria-label="'+t('slide')+' '+(i+1)+'" aria-current="'+(i===hx)+'"></button>'}).join('')+'</div></div>'}
@@ -891,6 +891,7 @@ function openAct(id,m){if(/^pjw-/.test(id)&&window.PJCodeOficiales){var w=PJCode
 o=document.createElement('div');o.id='actp';o.dataset.id=m+id;o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
 o.innerHTML='<div class="actp-carga" role="status" aria-label="Cargando"><img src="/img/PJ-BLANCO-LOGO.png" alt="" width="200" height="87"><span class="actp-puntos"><i></i><i></i><i></i></span></div><iframe class="actp-oculto" src="jugar.html?'+(m==='i'?'id':'jugar')+'='+encodeURIComponent(id)+'" title="'+(a?a[3][li].replace(/"/g,'&quot;'):'Placeta Junior')+'" allow="fullscreen; autoplay; microphone" allowfullscreen></iframe>';
 document.body.appendChild(o);document.body.style.overflow='hidden';setTimeout(function(){actpListo(o)},9000);if(a)document.title=a[3][li]+' · Placeta Junior'}
+function sOn(){try{return S.s!==0&&!(window.PJMusic&&PJMusic.quitada&&PJMusic.quitada())}catch(e){return S.s!==0}}
 function musica(g,a){try{if(!window.PJMusic)return;PJMusic.setSonido(S.s!==0&&g===null&&a===null)}catch(e){}}
 function actpListo(o){if(!o||!o.isConnected)return;var f=o.querySelector('iframe'),c=o.querySelector('.actp-carga');if(f)f.classList.remove('actp-oculto');if(c){c.classList.add('fuera');setTimeout(function(){c.remove()},350)}}
 function closeAct(){var o=document.getElementById('actp');if(o){o.remove();document.body.style.overflow=''}}
@@ -925,7 +926,7 @@ var a=b.dataset.a,v=b.dataset.v;
 if(a==='menu'){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o)}
 else if(a==='lang'){S.l=v;apply(true)}else if(a==='case'){S.c=v;apply(true)}
 else if(a==='info'){e.preventDefault();e.stopPropagation();location.hash='#/i/'+encodeURIComponent(v)}
-else if(a==='snd'){S.s=S.s===0?1:0;if(S.s!==0){try{localStorage.removeItem('pj-musica')}catch(e){}}apply(true);if(S.s!==0)PJG.sfx('good',{v:.5})}
+else if(a==='snd'){S.s=sOn()?0:1;if(S.s!==0){try{localStorage.removeItem('pj-musica')}catch(e){}}apply(true);if(S.s!==0)PJG.sfx('good',{v:.5})}
 else if(a==='back'){if(stack.length>1){e.preventDefault();history.back()}}
 else if(a==='fa'){FA=v;document.querySelectorAll('[data-a=fa]').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.v===FA)});$('#acts').innerHTML=actRows()}
 else if(a==='slide'){setSlide(+v);startHero()}

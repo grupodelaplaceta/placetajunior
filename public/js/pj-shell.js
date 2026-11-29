@@ -122,7 +122,7 @@
       pintarSon(); if (window.PJMusic) { PJMusic.setSonido(a.sonido); if (a.sonido) PJMusic.menu(); }
     });
     pintarSon(); der.appendChild(sonBtn);
-    if (!window.PJMusic) { var sm = document.createElement('script'); sm.src = '/js/music.js?v=7'; sm.onload = function () { if (leerAcc().sonido === false) PJMusic.setSonido(false); }; document.head.appendChild(sm); }
+    if (!window.PJMusic) { var sm = document.createElement('script'); sm.src = '/js/music.js?v=8'; sm.onload = function () { if (leerAcc().sonido === false) PJMusic.setSonido(false); }; document.head.appendChild(sm); }
   }
 
   /* Idioma con banderas: los niños las reconocen antes que los nombres */

@@ -143,7 +143,7 @@
       nuevo.loop = true;
       nuevo.playbackRate.value = ritmo(url);
       nuevo.connect(nuevoGain);
-      desdeSeg = claveActual === null ? puntoGuardado(clave) : 0;
+      desdeSeg = puntoGuardado(clave);
       nuevo.start(0, desdeSeg % buf.duration); inicioReloj = c.currentTime;
 
       // Cambio sin solapes: TODO lo que sonaba se apaga en 0,3 s y la nueva entra después
@@ -205,8 +205,12 @@
   );
 
   // Nunca mantener audio reproduciéndose fuera de la web visible.
+  // Al volver a la pestaña sigue la misma canción (si no se ha quitado la música)
+  let alVolver = null;
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState !== 'visible') detener();
+    if (document.visibilityState !== 'visible') { if (claveActual) { guardarPunto(); alVolver = [claveActual === 'dia' || claveActual === 'noche' ? CANCIONES[claveActual] : claveActual, claveActual]; } detener(); }
+    else if (alVolver && sonidoActivado && !musicaQuitada()) { const v = alVolver; alVolver = null; claveActual = null; cambiar(v[0], v[1]); }
+    else alVolver = null;
   });
   window.addEventListener('pagehide', () => { guardarPunto(); detener(); });
   // Si viene de otra página con música, se intenta seguir sin esperar a un toque
