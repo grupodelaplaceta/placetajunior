@@ -19,7 +19,7 @@
     fondo: 'diseno', color_texto: 'diseno', tema: 'diseno', cambiar_fondo: 'diseno', cambiar_color: 'diseno', animar: 'diseno', cambiar_texto: 'secuencia', mostrar_ocultar: 'secuencia',
     caja: 'estructura', columnas: 'estructura', separador: 'estructura',
     repetir: 'bucle', temporizador: 'bucle', repetir_hasta: 'bucle', si: 'condicion',
-    variable: 'variable', entrada: 'variable', casilla: 'variable', mostrar_variable: 'variable', sumar: 'variable', poner: 'variable', azar: 'variable', icono: 'secuencia', cambiar_imagen: 'evento'
+    variable: 'variable', entrada: 'variable', casilla: 'variable', mostrar_variable: 'variable', sumar: 'variable', poner: 'variable', azar: 'variable', calcular: 'variable', guardar_texto: 'variable', repetir_acciones: 'bucle', icono: 'secuencia', cambiar_imagen: 'evento'
   };
   function de(tipo) { return DE_BLOQUE[tipo] || 'secuencia'; }
   return { CONCEPTOS: CONCEPTOS, DE_BLOQUE: DE_BLOQUE, de: de };

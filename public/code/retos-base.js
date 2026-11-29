@@ -90,7 +90,7 @@
       ]
     },
     {
-      codigo: 'WEB-007', etapa: 'kids', modalidad: 'proyecto', dificultad: 'avanzada', origen: 'oficial',
+      codigo: 'WEB-007', etapa: 'kids', modalidad: 'proyecto', dificultad: 'media', origen: 'oficial',
       nombre: 'Cuento que cambia',
       objetivo: 'Haz un cuento corto: al pulsar, cambia el texto, cambia el dibujo y aparece un final escondido.',
       instrucciones: 'Pon nombre a los elementos para poder cambiarlos. Usa «Mostrar u ocultar…» para el final.',
@@ -216,6 +216,89 @@
         { id: 'r2', tipo: 'bloque', bloque: 'si', params: { comparador: { distintoDe: 'mayor' } }, etiqueta: 'Comprueba la respuesta con «es igual a»' },
         { id: 'r3', tipo: 'bloque', bloque: 'sumar', etiqueta: 'Suma un punto' },
         { id: 'r4', tipo: 'bloque', bloque: 'mostrar_variable', etiqueta: 'Enseña los puntos' },
+        { id: 'r5', tipo: 'resultado', resultado: 'contraste_legible', etiqueta: 'Texto legible' }
+      ]
+    },
+    {
+      codigo: 'WEB-110', etapa: 'pro', modalidad: 'proyecto', dificultad: 'avanzada', origen: 'oficial',
+      min_bloques: 9,
+      nombre: 'Calculadora de la compra',
+      objetivo: 'Escribe el precio y la cantidad, y al pulsar calcula el total y lo enseña en una frase.',
+      instrucciones: 'Dos campos guardan «precio» y «cantidad». Con «Poner variable a…» copias el precio en «total» y con «Calcular» lo multiplicas por {cantidad}. Termina con «Guardar texto».',
+      requisitos: [
+        { id: 'r1', tipo: 'bloque', bloque: 'entrada', etiqueta: 'Campos para escribir los datos' },
+        { id: 'r2', tipo: 'bloque', bloque: 'calcular', params: { operacion: { igual: 'multiplicar' } }, etiqueta: 'Multiplica con «Calcular»', pista: 'Elige «por (×)» y escribe {cantidad}.' },
+        { id: 'r3', tipo: 'bloque', bloque: 'calcular', params: { valor: { contiene: '{' } }, etiqueta: 'Calcula usando otra variable entre llaves' },
+        { id: 'r4', tipo: 'bloque', bloque: 'guardar_texto', etiqueta: 'Una frase con el resultado' },
+        { id: 'r5', tipo: 'bloque', bloque: 'mostrar_variable', etiqueta: 'Enseña el resultado' }
+      ]
+    },
+    {
+      codigo: 'WEB-111', etapa: 'pro', modalidad: 'proyecto', dificultad: 'avanzada', origen: 'oficial',
+      min_bloques: 11,
+      nombre: 'Adivina el número',
+      objetivo: 'La página piensa un número del 1 al 20. Escribes tu intento y te dice «más alto», «más bajo» o «¡acertaste!», y cuenta los intentos.',
+      instrucciones: 'Al abrir, «Número al azar» guarda el secreto. Al pulsar, tres «Si…» comparan tu intento con {secreto}: menor, mayor e igual.',
+      requisitos: [
+        { id: 'r1', tipo: 'bloque', bloque: 'azar', etiqueta: 'Elige un número secreto al azar' },
+        { id: 'r2', tipo: 'bloque', bloque: 'si', params: { comparador: { igual: 'menor' } }, etiqueta: 'Un «Si…» para «más alto»' },
+        { id: 'r3', tipo: 'bloque', bloque: 'si', params: { comparador: { igual: 'mayor' } }, etiqueta: 'Un «Si…» para «más bajo»' },
+        { id: 'r4', tipo: 'bloque', bloque: 'si', params: { valor: { contiene: '{' } }, etiqueta: 'Compara con otra variable: {secreto}' },
+        { id: 'r5', tipo: 'bloque', bloque: 'sumar', etiqueta: 'Cuenta los intentos' }
+      ]
+    },
+    {
+      codigo: 'WEB-112', etapa: 'pro', modalidad: 'proyecto', dificultad: 'avanzada', origen: 'oficial',
+      nombre: 'Cuenta atrás',
+      objetivo: 'Un contador baja de 10 a 0, un segundo cada vez. Al llegar a 0, cambia el fondo y avisa.',
+      instrucciones: '«Cada cierto tiempo» resta 1 con «Sumar a variable» (−1). Un «Si…» con «es menor que» 1 cambia el fondo y muestra un mensaje.',
+      requisitos: [
+        { id: 'r1', tipo: 'bloque', bloque: 'temporizador', etiqueta: 'Usa «Cada cierto tiempo»' },
+        { id: 'r2', tipo: 'bloque', bloque: 'sumar', params: { cantidad: { igual: '-1' } }, etiqueta: 'Resta 1 cada vez', pista: 'Escribe −1 en la cantidad.' },
+        { id: 'r3', tipo: 'bloque', bloque: 'si', etiqueta: 'Comprueba si ha llegado a 0' },
+        { id: 'r4', tipo: 'bloque', bloque: 'cambiar_fondo', etiqueta: 'Cambia el fondo al terminar' },
+        { id: 'r5', tipo: 'bloque', bloque: 'mostrar_variable', etiqueta: 'Enseña el contador' }
+      ]
+    },
+    {
+      codigo: 'WEB-113', etapa: 'pro', modalidad: 'proyecto', dificultad: 'avanzada', origen: 'oficial',
+      min_bloques: 12,
+      nombre: 'Piedra, papel o tijera',
+      objetivo: 'Pulsas tu jugada, la página elige otra al azar con su dibujo y dice quién gana.',
+      instrucciones: '«Número al azar» del 1 al 3 decide la jugada de la página. Con «Si…» cambias el dibujo y escribes el resultado con «Cambiar texto de…».',
+      requisitos: [
+        { id: 'r1', tipo: 'bloque', bloque: 'azar', etiqueta: 'La página elige al azar' },
+        { id: 'r2', tipo: 'bloque', bloque: 'cambiar_imagen', etiqueta: 'Enseña la jugada con un dibujo' },
+        { id: 'r3', tipo: 'bloque', bloque: 'si', etiqueta: 'Decide quién gana con «Si…»' },
+        { id: 'r4', tipo: 'bloque', bloque: 'cambiar_texto', etiqueta: 'Escribe el resultado' },
+        { id: 'r5', tipo: 'bloque', bloque: 'boton', params: { icono: { distintoDe: '' } }, etiqueta: 'Botones con icono para cada jugada' }
+      ]
+    },
+    {
+      codigo: 'WEB-114', etapa: 'pro', modalidad: 'proyecto', dificultad: 'avanzada', origen: 'oficial',
+      min_bloques: 10,
+      nombre: 'Tabla de multiplicar',
+      objetivo: 'Escribe un número y al pulsar la página enseña su tabla del 1 al 10.',
+      instrucciones: 'Usa «Repetir acciones» 10 veces: suma 1 al contador, calcula el resultado y añade una línea con «Guardar texto» ({tabla} {n} × {i} = {r}).',
+      requisitos: [
+        { id: 'r1', tipo: 'bloque', bloque: 'repetir_acciones', etiqueta: 'Usa «Repetir acciones»' },
+        { id: 'r2', tipo: 'bloque', bloque: 'calcular', etiqueta: 'Calcula cada resultado' },
+        { id: 'r3', tipo: 'bloque', bloque: 'guardar_texto', params: { texto: { contiene: '{' } }, etiqueta: 'Une textos y variables' },
+        { id: 'r4', tipo: 'bloque', bloque: 'entrada', etiqueta: 'Un campo para el número' },
+        { id: 'r5', tipo: 'resultado', resultado: 'efecto', efecto: 'variable', etiqueta: 'Al pulsar se calcula la tabla' }
+      ]
+    },
+    {
+      codigo: 'WEB-115', etapa: 'pro', modalidad: 'evaluacion', dificultad: 'avanzada', origen: 'oficial',
+      umbral: 80, min_bloques: 12,
+      nombre: 'Evaluación: marcador del partido',
+      objetivo: 'Haz un marcador con dos equipos: cada uno tiene su botón para sumar, hay un botón para reiniciar y un aviso cuando un equipo llega a 10.',
+      instrucciones: 'En una evaluación solo ves el resultado al entregar.',
+      requisitos: [
+        { id: 'r1', tipo: 'bloque', bloque: 'variable', etiqueta: 'Variables para los dos equipos' },
+        { id: 'r2', tipo: 'bloque', bloque: 'sumar', etiqueta: 'Botones que suman puntos' },
+        { id: 'r3', tipo: 'bloque', bloque: 'poner', etiqueta: 'Un botón para reiniciar' },
+        { id: 'r4', tipo: 'bloque', bloque: 'si', etiqueta: 'Aviso al llegar a 10' },
         { id: 'r5', tipo: 'resultado', resultado: 'contraste_legible', etiqueta: 'Texto legible' }
       ]
     }

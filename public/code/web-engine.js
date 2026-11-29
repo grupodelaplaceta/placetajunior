@@ -179,7 +179,8 @@
     fondoTipo: [['liso', 'Liso'], ['degradado', 'Dos colores'], ['puntos', 'Puntos'], ['rayas', 'Rayas']],
     listaEstilo: [['puntos', 'Con puntos'], ['numeros', 'Numerada'], ['sin', 'Sin marcas']],
     sonido: [['pip', 'Pip'], ['ding', 'Ding'], ['tada', '¡Tachán!'], ['boing', 'Boing']],
-    comp: [['igual', 'es igual a'], ['mayor', 'es mayor que'], ['menor', 'es menor que']],
+    comp: [['igual', 'es igual a'], ['distinto', 'es distinto de'], ['mayor', 'es mayor que'], ['menor', 'es menor que'], ['contiene', 'contiene el texto']],
+    oper: [['sumar', 'más (+)'], ['restar', 'menos (−)'], ['multiplicar', 'por (×)'], ['dividir', 'entre (÷)'], ['resto', 'resto de dividir entre']],
     modo: [['alternar', 'Alternar'], ['mostrar', 'Mostrar'], ['ocultar', 'Ocultar']],
     cols: [['2', '2 columnas'], ['3', '3 columnas']],
     nivel: [['1', 'Muy grande'], ['2', 'Grande'], ['3', 'Mediano']],
@@ -198,12 +199,12 @@
   function VAR(k, nombre) { return { k: k, t: 'var', req: true, def: 'puntos', nombre: nombre || 'Variable' }; }
   function req(p) { p.req = true; return p; }
 
-  var ACCIONES = ['mostrar_mensaje', 'cambiar_fondo', 'cambiar_texto', 'cambiar_color', 'mostrar_ocultar', 'animar', 'sonido', 'sumar', 'poner', 'cambiar_imagen', 'azar'];
+  var ACCIONES = ['mostrar_mensaje', 'cambiar_fondo', 'cambiar_texto', 'cambiar_color', 'mostrar_ocultar', 'animar', 'sonido', 'sumar', 'poner', 'cambiar_imagen', 'azar', 'calcular', 'guardar_texto', 'repetir_acciones'];
   var ACC_SI = ACCIONES.concat(['si']);
   var CONTENIDO = ['titulo', 'parrafo', 'imagen', 'boton', 'fondo', 'color_texto', 'tema', 'lista', 'enlace', 'caja', 'columnas', 'repetir',
     'separador', 'variable', 'entrada', 'casilla', 'mostrar_variable', 'temporizador', 'icono'];
   var KP = ['kids', 'pro'];
-  var EVT = ['al_pulsar', 'al_cambiar', 'temporizador', 'si'];
+  var EVT = ['al_pulsar', 'al_cambiar', 'temporizador', 'si', 'repetir_acciones'];
   var IMG_LBL = (function () { var o = {}; Object.keys(IMAGENES).forEach(function (k) { o[k] = IMAGENES[k][1]; }); return o; })();
   function ICO(k, nombre, def) { return { k: k, t: 'sel', ico: true, op: [''].concat(Object.keys(ICONOS)), lbl: ICO_LBL, def: def || '', nombre: nombre }; }
 
@@ -285,6 +286,12 @@
       REF('objetivo'), { k: 'fuente', t: 'sel', dib: true, req: true, op: Object.keys(IMAGENES), lbl: IMG_LBL, def: 'estrella', nombre: 'Nuevo dibujo' }] },
     azar: { cat: 'datos', etiqueta: 'Número al azar', ayuda: 'Guarda en una variable un número al azar entre dos valores. Sirve para dados y sorteos.', etapas: ['pro'], soloEn: EVT, params: [
       VAR('variable', 'Guardar en la variable'), req(N('min', 'Desde', 1, -99, 999)), req(N('max', 'Hasta', 6, -99, 999))] },
+    calcular: { cat: 'datos', etiqueta: 'Calcular', ayuda: 'Hace una operación con una variable: sumar, restar, multiplicar, dividir o el resto. El número puede ser otra variable: {precio}.', etapas: ['pro'], soloEn: EVT, params: [
+      VAR('variable', 'Variable'), S('operacion', 'Operación', 'oper', 'multiplicar'), req(T('valor', 'Número o {variable}', '2'))] },
+    guardar_texto: { cat: 'datos', etiqueta: 'Guardar texto', ayuda: 'Guarda en una variable un texto que puede unir otras: {nombre} tiene {edad} años.', etapas: ['pro'], soloEn: EVT, params: [
+      VAR('variable', 'Guardar en la variable'), req(T('texto', 'Texto', 'Hola {nombre}'))] },
+    repetir_acciones: { cat: 'control', etiqueta: 'Repetir acciones', ayuda: 'Hace las acciones de dentro varias veces seguidas.', etapas: ['pro'], soloEn: EVT, hijos: ACC_SI, params: [
+      req(N('veces', 'Veces (1 a 20)', 3, 1, 20))] },
     poner: { cat: 'datos', etiqueta: 'Poner variable a…', ayuda: 'Da un valor a una variable.', etapas: ['pro'], soloEn: EVT, params: [
       VAR('variable', 'Variable'), T('valor', 'Valor', '0')] }
   };
@@ -435,6 +442,9 @@
           case 'sumar': ok(); destino.push({ tipo: 'sumar', variable: p.variable, cantidad: Number(p.cantidad) }); break;
           case 'icono': ok(); destino.push(base(b, 'icono', { icono: p.icono, color: val(b, 'color') })); break;
           case 'cambiar_imagen': ok(); destino.push({ tipo: 'imagen', objetivo: p.objetivo, fuente: p.fuente }); break;
+          case 'calcular': ok(); destino.push({ tipo: 'calcular', variable: p.variable, operacion: val(b, 'operacion'), valor: p.valor }); break;
+          case 'guardar_texto': ok(); destino.push({ tipo: 'guardar_texto', variable: p.variable, texto: p.texto }); break;
+          case 'repetir_acciones': { ok(); var ra = { tipo: 'repetir', veces: Math.max(1, Math.min(20, Number(p.veces) || 1)), acciones: [] }; destino.push(ra); hijos(ra.acciones); break; }
           case 'azar': { ok(); var lo = Number(p.min), hi = Number(p.max); destino.push({ tipo: 'azar', variable: p.variable, min: Math.min(lo, hi), max: Math.max(lo, hi) }); break; }
           case 'poner': ok(); destino.push({ tipo: 'poner', variable: p.variable, valor: p.valor == null ? '' : p.valor }); break;
           case 'caja': { ok(); var cj = base(b, 'caja', { color: val(b, 'color'), hijos: [] }); destino.push(cj); hijos(cj.hijos); break; }
@@ -460,7 +470,10 @@
       var x = Number(a), y = Number(b), num = String(a) !== '' && String(b) !== '' && !isNaN(x) && !isNaN(y);
       if (op === 'mayor') return num ? x > y : String(a) > String(b);
       if (op === 'menor') return num ? x < y : String(a) < String(b);
-      return num ? x === y : String(a) === String(b);
+      var ta = String(a).trim().toLowerCase(), tb = String(b).trim().toLowerCase();
+      if (op === 'contiene') return ta.indexOf(tb) >= 0;
+      var igual = num ? x === y : ta === tb;
+      return op === 'distinto' ? !igual : igual;
     }
     function estadoInicial(salida) {
       var v = {};
@@ -480,8 +493,15 @@
           case 'sumar': { var x = Number(st.vars[a.variable]); x = (isNaN(x) ? 0 : x) + Number(a.cantidad); st.vars[a.variable] = x; ef.push({ t: 'variable', n: a.variable, v: x }); break; }
           case 'imagen': ef.push({ t: 'imagen', n: a.objetivo, v: a.fuente }); break;
           case 'azar': { var r = a.min + Math.floor(Math.random() * (a.max - a.min + 1)); st.vars[a.variable] = r; ef.push({ t: 'variable', n: a.variable, v: r }); break; }
-          case 'poner': st.vars[a.variable] = a.valor; ef.push({ t: 'variable', n: a.variable, v: a.valor }); break;
-          case 'si': if (cond(Object.prototype.hasOwnProperty.call(st.vars, a.variable) ? st.vars[a.variable] : 0, a.comparador, a.valor)) aplicar(a.acciones, st, ef); break;
+          case 'poner': st.vars[a.variable] = plantilla(a.valor, st.vars); ef.push({ t: 'variable', n: a.variable, v: st.vars[a.variable] }); break;
+          case 'si': if (cond(Object.prototype.hasOwnProperty.call(st.vars, a.variable) ? st.vars[a.variable] : 0, a.comparador, plantilla(a.valor, st.vars))) aplicar(a.acciones, st, ef); break;
+          case 'repetir': for (var ri = 0; ri < a.veces && ef.length < 400; ri++) aplicar(a.acciones, st, ef); break;
+          case 'guardar_texto': st.vars[a.variable] = plantilla(a.texto, st.vars); ef.push({ t: 'variable', n: a.variable, v: st.vars[a.variable] }); break;
+          case 'calcular': {
+            var c0 = Number(st.vars[a.variable]), c1 = Number(plantilla(a.valor, st.vars)); c0 = isNaN(c0) ? 0 : c0; c1 = isNaN(c1) ? 0 : c1;
+            var cr = a.operacion === 'sumar' ? c0 + c1 : a.operacion === 'restar' ? c0 - c1 : a.operacion === 'multiplicar' ? c0 * c1 : a.operacion === 'dividir' ? (c1 === 0 ? c0 : c0 / c1) : (c1 === 0 ? c0 : c0 % c1);
+            cr = Math.round(cr * 100) / 100; st.vars[a.variable] = cr; ef.push({ t: 'variable', n: a.variable, v: cr }); break;
+          }
           default: break;
         }
       });

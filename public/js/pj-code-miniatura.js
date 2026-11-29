@@ -37,7 +37,76 @@
     const boton = (x, y, w, t, c) => { P.push(`<rect x="${x}" y="${y}" width="${w}" height="54" rx="27" fill="${c || '#5B14C8'}"/>`); txt(x + w / 2, y + 36, t, 22, '#fff', 700, 1); };
     const gato = (x, y, k) => P.push(`<g transform="translate(${x} ${y}) scale(${k || 1})"><path d="M-40 -30l8-30 22 18zM40 -30l-8-30-22 18z" fill="#FFB74D"/><circle r="48" fill="#FFB74D"/><circle cx="-17" cy="-6" r="7" fill="#1D1744"/><circle cx="17" cy="-6" r="7" fill="#1D1744"/><path d="M-16 16q16 14 32 0" stroke="#1D1744" stroke-width="5" fill="none" stroke-linecap="round"/></g>`);
     const cod = r.codigo || '';
-    if (bl.has('entrada')) {                       // formulario que saluda
+    const burbuja = (x, y, w, t, c) => { P.push(`<rect x="${x}" y="${y}" width="${w}" height="64" rx="22" fill="${c || '#2EC4B6'}"/>`); txt(x + 24, y + 42, t, 26, '#fff'); };
+    const campo = (x, y, w, t) => { P.push(`<rect x="${x}" y="${y}" width="${w}" height="56" rx="16" fill="#fff" stroke="#C9C2E0" stroke-width="3"/>`); txt(x + 20, y + 36, t, 24, '#1D1744', 600); };
+    const ESO = {
+      'WEB-107': () => {   // dado mágico
+        txt(70, 130, titulo, 40, '#1D1744');
+        P.push('<rect x="90" y="165" width="210" height="210" rx="40" fill="#fff" stroke="#5B14C8" stroke-width="8"/>');
+        [[140, 215], [250, 215], [140, 270], [250, 270], [140, 325], [250, 325]].forEach(([x, y]) => P.push(`<circle cx="${x}" cy="${y}" r="17" fill="#5B14C8"/>`));
+        boton(350, 190, 230, 'Tirar el dado'); burbuja(350, 280, 230, '¡Premio!', '#FF8A00');
+      },
+      'WEB-108': () => {   // semáforo
+        txt(70, 130, titulo, 40, '#1D1744');
+        P.push('<rect x="250" y="155" width="150" height="300" rx="40" fill="#1D1744"/><rect x="310" y="455" width="30" height="40" fill="#1D1744"/>');
+        [['#FF4B4B', .35], ['#FFC21F', .35], ['#2FCB3B', 1]].forEach(([c, o], i) => P.push(`<circle cx="325" cy="${210 + i * 92}" r="38" fill="${c}" opacity="${o}"/>`));
+        txt(460, 300, 'cada 2 s', 26, '#6B6290', 700, 1);
+      },
+      'WEB-109': () => {   // mini quiz
+        txt(70, 130, '¿Cuál es la capital de Francia?', 32, '#1D1744');
+        campo(70, 165, 330, 'París'); boton(420, 166, 170, 'Comprobar');
+        burbuja(70, 260, 380, '¡Correcto! +1 punto', '#2FCB3B');
+        P.push('<rect x="470" y="255" width="120" height="80" rx="20" fill="#fff"/>'); txt(530, 310, '3', 44, '#5B14C8', 700, 1);
+      },
+      'WEB-110': () => {   // calculadora de la compra
+        txt(70, 130, titulo, 38, '#1D1744');
+        txt(70, 185, 'Precio', 22, '#6B6290', 600); campo(70, 195, 230, '2,50 €');
+        txt(330, 185, 'Cantidad', 22, '#6B6290', 600); campo(330, 195, 150, '4');
+        boton(500, 196, 110, '×', '#FF8A00');
+        burbuja(70, 290, 440, 'Total: 4 × 2,50 = 10 €', '#5B14C8');
+      },
+      'WEB-111': () => {   // adivina el número
+        P.push('<circle cx="170" cy="250" r="100" fill="#5B14C8"/>'); txt(170, 290, '?', 120, '#fff', 700, 1);
+        txt(320, 150, titulo, 34, '#1D1744');
+        campo(320, 180, 150, '12'); boton(480, 181, 130, 'Probar');
+        burbuja(320, 265, 220, 'Más alto', '#FF8A00'); txt(320, 380, 'Intentos: 3', 24, '#6B6290', 700);
+      },
+      'WEB-112': () => {   // cuenta atrás
+        txt(70, 130, titulo, 40, '#1D1744');
+        P.push('<circle cx="330" cy="290" r="120" fill="#fff"/><circle cx="330" cy="290" r="120" fill="none" stroke="#E7E2F4" stroke-width="22"/><path d="M330 170a120 120 0 0 1 104 180" fill="none" stroke="#FF4B4B" stroke-width="22" stroke-linecap="round"/>');
+        txt(330, 335, '3', 120, '#1D1744', 700, 1);
+      },
+      'WEB-113': () => {   // piedra, papel o tijera
+        txt(70, 120, titulo, 34, '#1D1744');
+        const ficha = (x, c, d) => P.push(`<rect x="${x}" y="150" width="200" height="180" rx="28" fill="#fff"/><g transform="translate(${x + 100} 240)" fill="${c}">${d}</g>`);
+        ficha(70, '#9C94BF', '<path d="M-55 20q-10-50 40-62 45-8 65 25 12 40-25 55-55 12-80-18z"/>');
+        ficha(390, '#FF4B4B', '<circle cx="-30" cy="35" r="20" fill="none" stroke="#FF4B4B" stroke-width="10"/><circle cx="30" cy="35" r="20" fill="none" stroke="#FF4B4B" stroke-width="10"/><path d="M-18 18 40-55M18 18-40-55" stroke="#FF4B4B" stroke-width="12" stroke-linecap="round"/>');
+        txt(330, 255, 'contra', 26, '#6B6290', 700, 1); burbuja(200, 350, 260, '¡Ganas tú!', '#2FCB3B');
+      },
+      'WEB-114': () => {   // tabla de multiplicar
+        txt(70, 120, titulo, 36, '#1D1744');
+        campo(70, 150, 120, '7'); boton(210, 151, 170, 'Ver tabla');
+        P.push('<rect x="410" y="110" width="210" height="320" rx="24" fill="#fff"/>');
+        for (let i = 1; i <= 7; i++) txt(435, 120 + i * 42, `7 × ${i} = ${7 * i}`, 24, i % 2 ? '#5B14C8' : '#1D1744', 700);
+        P.push('<path d="M90 270q120-60 290-10" fill="none" stroke="#FF8A00" stroke-width="6" stroke-dasharray="4 14" stroke-linecap="round"/>');
+      },
+      'WEB-115': () => {   // marcador
+        txt(70, 120, titulo, 36, '#1D1744');
+        [['Rojos', '#FF4B4B', '3'], ['Azules', '#2E7BE6', '2']].forEach(([n, c, v], i) => {
+          const x = 70 + i * 280; P.push(`<rect x="${x}" y="145" width="250" height="210" rx="26" fill="#fff"/><rect x="${x}" y="145" width="250" height="50" rx="20" fill="${c}"/>`);
+          txt(x + 125, 180, n, 24, '#fff', 700, 1); txt(x + 125, 300, v, 96, c, 700, 1); boton(x + 45, 370, 160, '+1', c);
+        });
+      }
+    };
+    if (ESO[cod]) ESO[cod]();
+    else if (bl.has('icono') || bl.has('cambiar_imagen')) {   // botones con iconos / cuento que cambia
+      txt(70, 130, titulo, 38, '#1D1744');
+      P.push('<rect x="70" y="160" width="230" height="230" rx="30" fill="#fff"/>'); gato(185, 280, 1.3);
+      P.push('<path d="M330 275h60m-18-18 18 18-18 18" stroke="#5B14C8" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>');
+      P.push('<rect x="410" y="160" width="200" height="230" rx="30" fill="#fff"/><path d="M510 210l14 30 33 4-24 23 6 33-29-16-29 16 6-33-24-23 33-4z" fill="#FFC21F"/>');
+      boton(410, 400, 200, 'Cambiar');
+    }
+    else if (bl.has('entrada')) {                       // formulario que saluda
       txt(70, 130, titulo, 40, '#1D1744');
       P.push('<rect x="70" y="170" width="360" height="56" rx="16" fill="#fff" stroke="#C9C2E0" stroke-width="3"/>'); txt(92, 206, 'Lucía', 24, '#1D1744', 600);
       boton(450, 171, 160, 'Saludar');
