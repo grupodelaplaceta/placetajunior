@@ -1748,12 +1748,7 @@ function cargarPortadaImg(idx) {
     const em = el.querySelector('.kp-cover-emoji');
     if (em) em.remove();
   };
-  const portada = a && (a.portada_url || a.portadaUrl || a.contenido?.__rspPortadaUrl || a.contenido?.__rsp_portada_url);
-  if (portada) fill(portada);
-  else if (window.PJCodeMini && a && PJCodeMini.esCode(a)) PJCodeMini.generar(a).then(fill);
-  else if (typeof generarCaratula === 'function') {
-    generarCaratula({ cat: s.cat, tit: s.tit, tipo: a ? a.tipo : '' }).then(fill);
-  }
+  if (window.PJPortada) PJPortada.de(a || { titulo: s.tit, categoria: s.cat }).then(fill);
 }
 
 function screenTest(s, est) {

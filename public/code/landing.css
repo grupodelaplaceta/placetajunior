@@ -49,3 +49,4 @@
 @media (max-width:600px){.pjc2-grid{grid-template-columns:1fr 1fr;gap:10px}.pjc2-cuerpo{padding:10px}.pjc2-cuerpo h3{font-size:15px}.pjc2-meta{font-size:12px}.pjc2-sep{display:none}}
 
 body.pjs .pjc2-codigo input{background:transparent!important;border:0!important;box-shadow:none!important;color:#fff!important}
+.pjc2-card .pjc2-meta span{white-space:nowrap}.pjc2-card .pjc2-meta{flex-wrap:wrap}

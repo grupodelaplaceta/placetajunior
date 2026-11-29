@@ -58,6 +58,7 @@
         else if (e.t === 'ocultar') els.forEach(function (x) { x.hidden = e.v; });
         else if (e.t === 'animar') els.forEach(function (x) { x.className = x.className.replace(/\bpv-an-\w+/g, '').trim(); void x.offsetWidth; x.classList.add('pv-an-' + e.v); });
         else if (e.t === 'sonido') M.sonar(e.v);
+        else if (e.t === 'imagen') els.forEach(function (x) { if (x.tagName === 'IMG') { x.src = W.imgSrc(e.v); x.alt = (W.IMAGENES[e.v] || ['', 'Dibujo'])[1]; } });
       });
       pintarVars();
     }
@@ -69,11 +70,12 @@
         case 'titulo': e = doc.createElement('h' + Math.min(3, Math.max(1, parseInt(n.nivel, 10) || 1))); e.textContent = n.texto; cls(e, est); color(e, est.color); break;
         case 'parrafo': e = doc.createElement('p'); e.textContent = M.plantilla(n.texto, st.vars); e.setAttribute('data-pj-t', ''); cls(e, est); color(e, est.color); break;
         case 'imagen': e = doc.createElement('img'); e.src = W.imgSrc(n.fuente); e.alt = n.alt || (W.IMAGENES[n.fuente] || ['', 'Dibujo'])[1]; e.width = 120; e.height = 120; cls(e, est, ['pv-img']); if (est.forma && est.forma !== 'cuadrada') e.classList.add('pv-forma-' + est.forma); break;
+        case 'icono': e = doc.createElement('img'); e.src = W.icoSrc(n.icono, n.color); e.alt = String(n.icono).replace(/_/g, ' '); e.width = 96; e.height = 96; cls(e, est, ['pv-ico']); break;
         case 'lista': e = doc.createElement(est.estilo === 'numeros' ? 'ol' : 'ul'); e.className = 'pv-lista' + (est.estilo === 'sin' ? ' pv-lista-sin' : ''); n.items.forEach(function (t) { var li = doc.createElement('li'); li.textContent = t; e.appendChild(li); }); color(e, est.color); break;
         case 'enlace': e = doc.createElement('a'); e.href = n.destino === 'abajo' ? '#pj-fin' : '#pj-inicio'; e.textContent = n.texto; break;
         case 'separador': e = doc.createElement('hr'); e.className = 'pv-sep'; color(e, est.color, 'borderTopColor'); break;
         case 'var': { e = doc.createElement('p'); e.className = 'pv-var'; cls(e, est); vars.push({ el: e, variable: n.variable, etiqueta: n.etiqueta }); break; }
-        case 'boton': e = doc.createElement('button'); e.type = 'button'; e.textContent = n.texto; cls(e, est, ['pv-boton']); if (est.forma === 'cuadrado') e.classList.add('pv-forma-cuadrado'); color(e, n.color, 'background'); e.addEventListener('click', function () { lanzar(n.acciones); }); break;
+        case 'boton': e = doc.createElement('button'); e.type = 'button'; if (n.icono && W.ICONOS[n.icono]) { var bi = doc.createElement('img'); bi.src = W.icoSrc(n.icono, '#FFFFFF'); bi.alt = ''; bi.width = 24; bi.height = 24; bi.className = 'pv-bico'; e.appendChild(bi); } var bt = doc.createElement('span'); bt.setAttribute('data-pj-t', ''); bt.textContent = n.texto; e.appendChild(bt); cls(e, est, ['pv-boton']); if (est.forma === 'cuadrado') e.classList.add('pv-forma-cuadrado'); color(e, n.color, 'background'); e.addEventListener('click', function () { lanzar(n.acciones); }); break;
         case 'caja': e = doc.createElement('div'); cls(e, est, ['pv-caja']); if (est.redondeo && est.redondeo !== 'medio') e.classList.add('pv-r-' + est.redondeo); if (est.borde && est.borde !== 'no') e.classList.add('pv-b-' + est.borde); if (est.sombra && est.sombra !== 'no') e.classList.add('pv-s-' + est.sombra); if (est.relleno && est.relleno !== 'normal') e.classList.add('pv-p-' + est.relleno); color(e, n.color, 'background'); n.hijos.forEach(function (h) { e.appendChild(construir(h)); }); break;
         case 'columnas': e = doc.createElement('div'); e.className = 'pv-cols' + (n.n === 3 ? ' pv-cols-3' : ''); n.hijos.forEach(function (h) { e.appendChild(construir(h)); }); break;
         case 'entrada': { e = doc.createElement('label'); e.className = 'pv-campo'; var sp = doc.createElement('span'); sp.textContent = n.etiqueta; var i = doc.createElement('input'); i.type = 'text'; i.maxLength = 80; i.placeholder = n.guia || ''; e.appendChild(sp); e.appendChild(i); i.addEventListener('input', function () { st.vars[n.variable] = i.value; lanzar(n.acciones); }); break; }

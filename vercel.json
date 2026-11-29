@@ -23,6 +23,13 @@
       "continue": true
     },
     {
+      "src": "/fonts/(.*)",
+      "headers": {
+        "Access-Control-Allow-Origin": "*"
+      },
+      "continue": true
+    },
+    {
       "src": "/app/windows/actividades/?$",
       "status": 307,
       "headers": {

@@ -185,3 +185,13 @@ body.rt-fijo .pjs-main,body.rt-fijo #rt-app,body.rt-fijo .pjs-main .pjs-wrap{pad
   body.rt-fijo #rt-tabs .pjs-tab{min-height:38px}
 }
 @media(max-width:700px){body.pjs.rt-fijo{padding-bottom:0}body.rt-fijo #juniorAccBtn{bottom:74px}}
+
+/* Galería de iconos y dibujos */
+.bl-params .bl-p-gal{grid-column:1/-1}
+.bl-gal{display:flex;flex-direction:column;gap:6px}
+.bl-gal-b{border:2px solid #E7E2F4;border-radius:999px;padding:6px 12px;font:600 14px "Plus Jakarta Sans",sans-serif;max-width:240px}
+.bl-gal-r{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;max-height:156px;overflow-y:auto;padding:2px}
+.bl-gal-r button{min-height:44px;border:2px solid #E7E2F4;border-radius:12px;background:#fff;display:grid;place-items:center;cursor:pointer;padding:4px}
+.bl-gal-r button[aria-pressed="true"]{border-color:#5B14C8;background:#F3EEFF;box-shadow:0 0 0 2px #5B14C8 inset}
+.bl-gal-r button:focus-visible{outline:3px solid #FFD21F;outline-offset:2px}
+.bl-gal-sin{font:700 11px "Plus Jakarta Sans",sans-serif;color:#4A4270;line-height:1.1;text-align:center}

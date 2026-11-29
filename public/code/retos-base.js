@@ -78,6 +78,31 @@
       ]
     },
     {
+      codigo: 'WEB-006', etapa: 'kids', modalidad: 'proyecto', dificultad: 'media', origen: 'oficial',
+      nombre: 'Botones con iconos',
+      objetivo: 'Pon un icono grande y un botón con icono que cambie un dibujo.',
+      instrucciones: 'Ponle nombre al dibujo («Más opciones») y usa «Cambiar dibujo de…» dentro de «Al pulsar».',
+      requisitos: [
+        { id: 'r1', tipo: 'bloque', bloque: 'icono', etiqueta: 'Pon un icono de la biblioteca' },
+        { id: 'r2', tipo: 'bloque', bloque: 'boton', params: { icono: { distintoDe: '' } }, etiqueta: 'Un botón con icono', pista: 'Elige un icono en el bloque «Botón».' },
+        { id: 'r3', tipo: 'bloque', bloque: 'cambiar_imagen', etiqueta: 'Usa «Cambiar dibujo de…»' },
+        { id: 'r4', tipo: 'resultado', resultado: 'efecto', efecto: 'imagen', etiqueta: 'Al pulsar cambia el dibujo' }
+      ]
+    },
+    {
+      codigo: 'WEB-007', etapa: 'kids', modalidad: 'proyecto', dificultad: 'avanzada', origen: 'oficial',
+      nombre: 'Cuento que cambia',
+      objetivo: 'Haz un cuento corto: al pulsar, cambia el texto, cambia el dibujo y aparece un final escondido.',
+      instrucciones: 'Pon nombre a los elementos para poder cambiarlos. Usa «Mostrar u ocultar…» para el final.',
+      min_bloques: 8,
+      requisitos: [
+        { id: 'r1', tipo: 'bloque', bloque: 'cambiar_texto', etiqueta: 'Cambia un texto' },
+        { id: 'r2', tipo: 'bloque', bloque: 'cambiar_imagen', etiqueta: 'Cambia un dibujo' },
+        { id: 'r3', tipo: 'bloque', bloque: 'mostrar_ocultar', etiqueta: 'Muestra u oculta algo' },
+        { id: 'r4', tipo: 'resultado', resultado: 'efecto', efecto: 'texto', etiqueta: 'Al pulsar cambia el cuento' }
+      ]
+    },
+    {
       codigo: 'WEB-101', etapa: 'pro', modalidad: 'obligatorio', dificultad: 'media', origen: 'oficial',
       nombre: 'Un botón que responde',
       objetivo: 'Haz que al pulsar un botón aparezca un mensaje.',
@@ -147,11 +172,51 @@
       instrucciones: 'Juega con «Estilo de la página», «Fondo», «Columnas» y «Caja».',
       min_bloques: 8,
       requisitos: [
-        { id: 'r1', tipo: 'bloque', bloque: 'tema', params: { fuente: { distintoDe: 'sistema' } }, etiqueta: 'Elige una letra especial', pista: 'Cambia la letra en «Estilo de la página».' },
+        { id: 'r1', tipo: 'bloque', bloque: 'tema', params: { fuente: { distintoDe: 'jakarta' } }, etiqueta: 'Elige una letra especial', pista: 'Cambia la letra en «Estilo de la página».' },
         { id: 'r2', tipo: 'bloque', bloque: 'fondo', params: { tipo: { distintoDe: 'liso' } }, etiqueta: 'Usa un fondo que no sea liso' },
         { id: 'r3', tipo: 'bloque', bloque: 'columnas', etiqueta: 'Usa columnas' },
         { id: 'r4', tipo: 'bloque', bloque: 'caja', params: { borde: { distintoDe: 'no' } }, etiqueta: 'Una caja con borde' },
         { id: 'r5', tipo: 'resultado', resultado: 'contraste_legible', etiqueta: 'Los textos se leen bien' }
+      ]
+    },
+    {
+      codigo: 'WEB-107', etapa: 'pro', modalidad: 'proyecto', dificultad: 'avanzada', origen: 'oficial',
+      nombre: 'Dado mágico',
+      objetivo: 'Un botón con icono de dado saca un número al azar del 1 al 6. Si sale 6, aparece un mensaje de premio.',
+      instrucciones: 'Usa «Número al azar», «Mostrar variable» y un «Si…» que compruebe si el número es igual a 6.',
+      requisitos: [
+        { id: 'r1', tipo: 'bloque', bloque: 'azar', etiqueta: 'Usa «Número al azar»' },
+        { id: 'r2', tipo: 'bloque', bloque: 'mostrar_variable', etiqueta: 'Enseña el número en la página' },
+        { id: 'r3', tipo: 'bloque', bloque: 'si', params: { comparador: { distintoDe: 'mayor' } }, etiqueta: 'Un «Si…» que compare con 6', pista: 'Elige «es igual a» y escribe 6.' },
+        { id: 'r4', tipo: 'bloque', bloque: 'boton', params: { icono: { distintoDe: '' } }, etiqueta: 'El botón lleva un icono' },
+        { id: 'r5', tipo: 'resultado', resultado: 'efecto', efecto: 'variable', etiqueta: 'Al pulsar cambia el número' }
+      ]
+    },
+    {
+      codigo: 'WEB-108', etapa: 'pro', modalidad: 'proyecto', dificultad: 'avanzada', origen: 'oficial',
+      nombre: 'Semáforo automático',
+      objetivo: 'Cada 2 segundos el semáforo cambia de color: verde, amarillo y rojo, y vuelve a empezar.',
+      instrucciones: 'Un «Cada cierto tiempo» suma 1 a una variable «paso». Con varios «Si…» cambias el color, y cuando llega a 3 la pones a 0.',
+      min_bloques: 10,
+      requisitos: [
+        { id: 'r1', tipo: 'bloque', bloque: 'temporizador', etiqueta: 'Usa «Cada cierto tiempo»' },
+        { id: 'r2', tipo: 'bloque', bloque: 'sumar', etiqueta: 'Suma 1 al paso' },
+        { id: 'r3', tipo: 'bloque', bloque: 'si', etiqueta: 'Decide el color con «Si…»' },
+        { id: 'r4', tipo: 'bloque', bloque: 'poner', etiqueta: 'Vuelve a empezar con «Poner variable a…»' },
+        { id: 'r5', tipo: 'bloque', bloque: 'cambiar_color', etiqueta: 'Cambia el color de la luz' }
+      ]
+    },
+    {
+      codigo: 'WEB-109', etapa: 'pro', modalidad: 'evaluacion', dificultad: 'avanzada', origen: 'oficial', umbral: 80,
+      nombre: 'Evaluación: mini quiz',
+      objetivo: 'Haz una pregunta. Si la respuesta es correcta, suma un punto y felicita; si no, anima a probar otra vez.',
+      instrucciones: 'Campo de texto + botón + dos «Si…» (es igual a la respuesta / no). En una evaluación solo ves el resultado al entregar.',
+      requisitos: [
+        { id: 'r1', tipo: 'bloque', bloque: 'entrada', etiqueta: 'Un campo para responder' },
+        { id: 'r2', tipo: 'bloque', bloque: 'si', params: { comparador: { distintoDe: 'mayor' } }, etiqueta: 'Comprueba la respuesta con «es igual a»' },
+        { id: 'r3', tipo: 'bloque', bloque: 'sumar', etiqueta: 'Suma un punto' },
+        { id: 'r4', tipo: 'bloque', bloque: 'mostrar_variable', etiqueta: 'Enseña los puntos' },
+        { id: 'r5', tipo: 'resultado', resultado: 'contraste_legible', etiqueta: 'Texto legible' }
       ]
     }
   ];

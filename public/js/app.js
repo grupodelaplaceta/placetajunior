@@ -150,7 +150,7 @@ const colorMaterial = (cat = '') => {
 // ── Portada de la actividad (carátula generada automáticamente) ────
 function coverHTML(a, badgeProg = '') {
   const bloqueada = esBloqueada(a);
-  const portada = a.portada_url || a.portadaUrl || a.contenido?.__rspPortadaUrl || a.contenido?.__rsp_portada_url || '';
+  const portada = window.PJPortada ? PJPortada.guardada(a) : (a.portada_url || a.portadaUrl || '');
   const badge = a.es_examen
     ? '<span class="badge-tag badge-examen"><span class="material-symbols-rounded b-ico">school</span>Examen</span>'
     : (bloqueada
@@ -215,67 +215,8 @@ function roundRectPath(ctx, x, y, w, h, r) {
   ctx.arcTo(x, y, x + w, y, r);
   ctx.closePath();
 }
-// Carátula por defecto con la imagen de marca: color plano por asignatura, formas planas,
-// icono vectorial en una ficha blanca y título con la tipografía de Placeta Junior.
-const CARATULA_TEMAS = [
-  [/code|progra|inform|computacional|botxifra|stem|robot/i, '#5B14C8', '#FFD21F', 'M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5M13.5 5l-3 14'],
-  [/mate|calc|n[uú]mer|geom/i, '#2E7BEF', '#FFD21F', 'M5 4h14v16H5zM8 8h8M8 12h2M12 12h2M16 12h0M8 16h2M12 16h2'],
-  [/leng|lect|idiom|castell|valenc|catal|euskar|literat|escrit/i, '#E8590C', '#FFE08A', 'M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4zM20 5h-4a3 3 0 0 0-3 3'],
-  [/ingl|english/i, '#D6336C', '#FFD21F', 'M4 5h16v11H9l-5 4zM8 9h8M8 12h5'],
-  [/cien|natur|bio|medio|animal|f[ií]sic|qu[ií]m/i, '#2B9348', '#FFE08A', 'M9 3h6M10 3v6L5 19a1 1 0 0 0 1 2h12a1 1 0 0 0 1-2l-5-10V3M7.5 14h9'],
-  [/geo|hist|social|mundo|mapa/i, '#E03131', '#FFE08A', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18'],
-  [/arte|pl[aá]st|dib|m[uú]sic/i, '#F08C00', '#FFFFFF', 'M12 3a9 9 0 0 0 0 18c1.5 0 2-1 2-2s-1-2 0-3 4 0 5-2a9 9 0 0 0-7-11zM8 10h0M12 7h0M16 10h0']
-];
-function temaCaratula(cat, tipo) {
-  const txt = `${cat || ''} ${tipo === 'code_blocks' ? 'code' : ''}`;
-  const t = CARATULA_TEMAS.find(([re]) => re.test(txt));
-  return t ? t.slice(1) : ['#5B14C8', '#FFD21F', 'M12 3l2.7 5.6 6.1.8-4.5 4.2 1.2 6-5.5-3-5.5 3 1.2-6-4.5-4.2 6.1-.8z'];
-}
-async function generarCaratula(a) {
-  try {
-    if (document.fonts && document.fonts.load) await Promise.race([document.fonts.load('400 40px "Fredoka One"'), new Promise((r) => setTimeout(r, 900))]);
-    const W = 640, H = 360;
-    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
-    const ctx = cv.getContext('2d');
-    const [fondo, acento, icono] = temaCaratula(a.cat, a.tipo);
-    ctx.fillStyle = fondo; ctx.fillRect(0, 0, W, H);
-    // Formas planas de marca (sin degradados ni sombras)
-    ctx.fillStyle = acento; ctx.beginPath(); ctx.arc(W - 40, 30, 92, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = 'rgba(255,255,255,.14)'; ctx.beginPath(); ctx.arc(40, H + 10, 130, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.arc(W - 130, H - 60, 26, 0, Math.PI * 2); ctx.fill();
-    // Franja de colores de la marca
-    ['#FF4B4B', '#FF8A00', '#FFD21F', '#2FCB3B', '#2E8BFF'].forEach((c, i) => { ctx.fillStyle = c; ctx.fillRect(i * W / 5, H - 12, W / 5 + 1, 12); });
-    // Ficha blanca con el icono de la asignatura
-    const fx = 44, fy = 52, fs = 132;
-    ctx.fillStyle = 'rgba(0,0,0,.18)'; roundRectPath(ctx, fx, fy + 8, fs, fs, 30); ctx.fill();
-    ctx.fillStyle = '#FFFFFF'; roundRectPath(ctx, fx, fy, fs, fs, 30); ctx.fill();
-    ctx.save(); ctx.translate(fx + 22, fy + 22); ctx.scale(88 / 24, 88 / 24);
-    ctx.strokeStyle = fondo; ctx.lineWidth = 2.2; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    ctx.stroke(new Path2D(icono)); ctx.restore();
-    // Título (hasta 3 líneas) en Fredoka One
-    const titulo = String(a.tit || 'Actividad').trim();
-    const maxW = W - fx - fs - 40 - 110, x = fx + fs + 30; // deja libre el círculo de la esquina
-    let tam = 44, lineas = [];
-    for (; tam >= 26; tam -= 2) {
-      ctx.font = `400 ${tam}px "Fredoka One","Fredoka","Outfit",sans-serif`;
-      lineas = []; let l = '';
-      titulo.split(/\s+/).forEach((p) => { const pr = l ? `${l} ${p}` : p; if (l && ctx.measureText(pr).width > maxW) { lineas.push(l); l = p; } else l = pr; });
-      if (l) lineas.push(l);
-      if (lineas.length <= 3) break;
-    }
-    if (lineas.length > 3) { lineas.length = 3; lineas[2] = lineas[2].replace(/\s*\S*$/, '') + '…'; }
-    ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-    const alto = tam * 1.1, y0 = fy + fs / 2 - (lineas.length * alto) / 2 + tam * .82;
-    lineas.forEach((t, i) => ctx.fillText(t, x, y0 + i * alto, maxW));
-    // Etiqueta de asignatura
-    const cat = String(a.cat || 'General').toUpperCase();
-    ctx.font = '700 18px "Outfit","Plus Jakarta Sans",sans-serif';
-    const cw = Math.min(W - 88, ctx.measureText(cat).width + 36);
-    ctx.fillStyle = '#FFFFFF'; roundRectPath(ctx, fx, 238, cw, 40, 20); ctx.fill();
-    ctx.fillStyle = fondo; ctx.textBaseline = 'middle'; ctx.fillText(cat, fx + 18, 259, cw - 36);
-    return cv.toDataURL('image/png');
-  } catch (e) { return ''; }
-}
+function temaCaratula(cat, tipo) { return PJPortada.temaCaratula(cat, tipo); }
+function generarCaratula(a) { return window.PJPortada ? PJPortada.generarCaratula(a) : Promise.resolve(''); }
 function generarCaratulasEn(cont) {
   if (!cont) return;
   cont.querySelectorAll('.card-cover[data-gen="1"]').forEach((el) => {
@@ -506,23 +447,14 @@ function verInfo(id) {
     </div>
     <details class="detail-profes"><summary><span class="material-symbols-rounded" aria-hidden="true">co_present</span> Para el profesorado</summary>
       <div class="detail-profes-cuerpo"><p>Ficha en papel para hacerla con lápiz en clase. ${unidades.length > 1 ? 'Incluye todas las unidades.' : 'Lista para imprimir o guardar en PDF.'}</p>
-      <button class="btn btn-primary" type="button" onclick="mostrarSelectorPdf('${a.id}')">🖨️ ${unidades.length > 1 ? 'Descargar todas las unidades (PDF)' : 'Descargar ficha (PDF)'}</button></div></details>
+      <button class="btn btn-primary" type="button" onclick="mostrarSelectorPdf('${a.id}')">${unidades.length > 1 ? 'Descargar todas las unidades (PDF)' : 'Descargar ficha (PDF)'}</button></div></details>
   `;
   document.body.classList.add('mostrando-detalle');
   document.title = `${a.titulo} | Placeta Junior`;
   try { if (!location.search.includes('id=')) history.pushState(null, '', '/?id=' + encodeURIComponent(a.id)); } catch (e) { /* sin historial */ }
   window.scrollTo(0, 0);
   const coverEl = document.getElementById('detail-cover');
-  const portadaDetalle = a.portada_url || a.portadaUrl || a.contenido?.__rspPortadaUrl || a.contenido?.__rsp_portada_url || '';
-  if (portadaDetalle) {
-    coverEl.style.backgroundImage = `url('${String(portadaDetalle).replace(/'/g, '%27')}')`;
-  } else if (window.PJCodeMini && PJCodeMini.esCode(a)) {
-    PJCodeMini.generar(a).then(url => { if (url) coverEl.style.backgroundImage = `url('${url}')`; });
-  } else {
-    generarCaratula({ cat: a.categoria, tit: a.titulo, tipo: a.tipo }).then(url => {
-      if (url) coverEl.style.backgroundImage = `url('${url}')`;
-    });
-  }
+  if (window.PJPortada) PJPortada.de(a).then(url => { if (url) coverEl.style.backgroundImage = `url('${String(url).replace(/'/g, '%27')}')`; });
 }
 function cerrarDetalle() {
   document.body.classList.remove('mostrando-detalle');

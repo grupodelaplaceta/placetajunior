@@ -392,6 +392,9 @@ const TEMPLATES = [
       difficulty: state.difficulty,
       reward: state.reward,
       blocks: state.blocks,
+      // Solo el diseño (pequeño): las imágenes por idioma se vuelven a generar al abrir el editor
+      miniaturaDiseno: state.miniatura ? state.miniatura.diseno : null,
+      miniaturaTitulo: state.miniatura ? state.miniatura.titulo : '',
       updatedAt: new Date().toISOString()
     };
   }
@@ -419,8 +422,10 @@ const TEMPLATES = [
       Object.assign(state, {
         title: draft.title || '', description: draft.description || '', category: draft.category || 'General',
         age: draft.age || '6-12', difficulty: draft.difficulty || 'media', reward: Number(draft.reward) || 0,
-        blocks: clonar(draft.blocks || []), selected: draft.blocks?.length ? 0 : -1
+        blocks: clonar(draft.blocks || []), selected: draft.blocks?.length ? 0 : -1,
+        miniatura: draft.miniaturaDiseno ? { diseno: draft.miniaturaDiseno, miniaturas: null, titulo: draft.miniaturaTitulo || '' } : null
       });
+      setTimeout(pintarMiniatura, 0);
     }
     resetHistory();
     paintAll();
@@ -1098,14 +1103,19 @@ const TEMPLATES = [
   // Miniatura de la actividad (editor de marca en todos los idiomas)
   function pintarMiniatura() {
     const img = $('meta-mini'), btn = $('meta-mini-btn'); if (!img || !btn) return;
-    const m = state.miniatura && state.miniatura.miniaturas;
-    img.hidden = !m; if (m) img.src = m.es; btn.textContent = m ? 'Editar miniatura' : 'Crear miniatura';
+    const m = state.miniatura && state.miniatura.miniaturas, txt = $('meta-mini-txt');
+    img.hidden = !m; if (m) img.src = m.es;
+    btn.textContent = m ? 'Editar miniatura' : state.miniatura ? 'Terminar miniatura guardada' : 'Crear miniatura';
+    if (txt) txt.textContent = !state.miniatura ? 'Hazla tú: se crea en todos los idiomas y se envía a revisión con la actividad. El equipo la revisa y, si hace falta, la retoca antes de publicar.'
+      : !m ? 'Tienes un diseño guardado. Ábrelo y pulsa Guardar para generar las imágenes en todos los idiomas.'
+      : state.miniatura.titulo && state.miniatura.titulo !== state.title ? 'Has cambiado el título: abre la miniatura para actualizarla.'
+      : 'Miniatura lista. Es la que se verá en la web, en la ficha y al empezar la actividad.';
   }
   document.addEventListener('click', (e) => {
     if (!e.target.closest('#meta-mini-btn') || !window.PJMiniaturas) return;
     PJMiniaturas.abrir({
       titulo: state.title, categoria: state.category, edad: state.age, diseno: state.miniatura && state.miniatura.diseno,
-      onGuardar: (r) => { state.miniatura = r; pintarMiniatura(); notice('Miniatura lista en todos los idiomas. Se enviará con la actividad.', 'ok'); }
+      onGuardar: (r) => { state.miniatura = { ...r, titulo: state.title }; pintarMiniatura(); saveDraft(); notice('Miniatura lista en todos los idiomas. Se enviará con la actividad.', 'ok'); }
     });
   });
 
@@ -1117,6 +1127,13 @@ const TEMPLATES = [
       notice(error, 'error');
       if (!state.title.trim()) $('meta-title').focus();
       return;
+    }
+    // La miniatura la hace quien crea la actividad; sin ella se usaría la carátula automática de marca
+    if (state.miniatura && !state.miniatura.miniaturas) { notice('Termina la miniatura antes de enviar: ábrela y pulsa Guardar.', 'error'); $('meta-mini-btn')?.focus(); return; }
+    if (!state.miniatura && !state.avisoMiniatura) {
+      state.avisoMiniatura = true;
+      notice('Aún no has creado la miniatura. Te recomendamos hacerla («Crear miniatura»). Si prefieres enviar sin ella, pulsa Enviar otra vez y se usará la carátula automática.', 'error');
+      $('meta-mini-btn')?.focus(); return;
     }
     const autor = state.identityKind === 'centro' ? state.center?.nombre : state.authorName;
     if (!autor) { notice('No se encontró el nombre de autoría de esta cuenta.', 'error'); return; }
@@ -1248,7 +1265,7 @@ const TEMPLATES = [
       if (importa) importarRetos(importa.dataset.codeImport);
     });
 
-    $('meta-title').addEventListener('input', (e) => { state.title = e.target.value; saveDraft(); });
+    $('meta-title').addEventListener('input', (e) => { state.title = e.target.value; saveDraft(); pintarMiniatura(); });
     $('meta-description').addEventListener('input', (e) => { state.description = e.target.value; saveDraft(); });
     $('meta-category').addEventListener('change', (e) => { state.category = e.target.value; touch(); });
     $('meta-age').addEventListener('change', (e) => { state.age = e.target.value; touch(); });
