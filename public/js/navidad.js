@@ -53,21 +53,14 @@
     }[k] || '';
   }
   const svgAdorno = (k, c, tam) => `<svg viewBox="-22 -22 44 44" width="${tam || 44}" height="${tam || 44}" aria-hidden="true">${dibujo(k, c)}</svg>`;
-  // Vecinos de la villa: personajes propios sencillos
-  function vecino(abrigo, piel, gorro, x, y, s) {
-    return `<g transform="translate(${x} ${y}) scale(${s || 1})" class="nv-vecino"><ellipse cy="64" rx="22" ry="6" fill="rgba(0,0,0,.15)"/>
-      <path d="M-18 60q0-40 18-40t18 40z" fill="${abrigo}"/><path d="M-12 22h24v8h-24z" fill="#fff" opacity=".9"/>
-      <circle cy="6" r="15" fill="${piel}"/><circle cx="-5" cy="5" r="2" fill="#1D1744"/><circle cx="5" cy="5" r="2" fill="#1D1744"/><path d="M-4 11q4 3 8 0" fill="none" stroke="#1D1744" stroke-width="2" stroke-linecap="round"/>
-      <path d="M-15 0q0-18 15-18t15 18z" fill="${gorro}"/><rect x="-16" y="-3" width="32" height="6" rx="3" fill="#fff"/><circle cy="-19" r="5" fill="#fff"/></g>`;
-  }
-  function casa(x, y, ancho, color, tejado, nombre, accion, cerrada, icono) {
+  function casa(x, y, ancho, color, tejado, nombre, accion, cerrada, icono, noche) {
     const alto = ancho * .78;
     return `<a href="#" class="nv-casa${cerrada ? ' cerrada' : ''}" data-a="${accion}" aria-label="${esc(nombre)}${cerrada ? ' (todavía cerrada)' : ''}" transform="translate(${x} ${y})">
       <rect x="${-ancho / 2}" y="${-alto}" width="${ancho}" height="${alto}" rx="6" fill="${color}"/>
       <path d="M${-ancho / 2 - 14} ${-alto + 4}L0 ${-alto - ancho * .46}L${ancho / 2 + 14} ${-alto + 4}z" fill="${tejado}"/>
       <path d="M${-ancho / 2 - 14} ${-alto + 4}L0 ${-alto - ancho * .46}L${ancho / 2 + 14} ${-alto + 4}" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round" opacity=".95"/>
       <rect x="-15" y="-46" width="30" height="46" rx="4" fill="#6D4C41"/><circle cx="8" cy="-22" r="2.5" fill="#FFC107"/>
-      <rect x="${-ancho / 2 + 12}" y="${-alto + 18}" width="26" height="24" rx="3" fill="#FFE082" class="nv-ventana"/><rect x="${ancho / 2 - 38}" y="${-alto + 18}" width="26" height="24" rx="3" fill="#FFE082" class="nv-ventana"/>
+      <rect x="${-ancho / 2 + 12}" y="${-alto + 18}" width="26" height="24" rx="3" fill="${noche ? '#FFD54F' : '#BFE6FF'}" class="${noche ? 'nv-ventana' : ''}"/><rect x="${ancho / 2 - 38}" y="${-alto + 18}" width="26" height="24" rx="3" fill="${noche ? '#FFD54F' : '#BFE6FF'}" class="${noche ? 'nv-ventana' : ''}"/>
       <g transform="translate(0 ${-alto - ancho * .16})"><circle r="20" fill="#fff"/><g transform="translate(-12 -12) scale(1)" class="nv-casa-ico">${icono}</g></g>
       <g transform="translate(0 22)"><rect x="${-Math.max(70, nombre.length * 5.4)}" y="-15" width="${Math.max(140, nombre.length * 10.8)}" height="30" rx="15" fill="#1D1744"/><text y="6" text-anchor="middle" class="nv-casa-txt">${esc(nombre)}</text></g>
       ${cerrada ? `<g transform="translate(${ancho / 2 - 4} ${-alto + 2})"><circle r="15" fill="#1D1744"/><g transform="translate(-9 -9) scale(.75)" class="nv-candado">${ico('candado').replace('<svg', '<svg width="24" height="24"')}</g></g>` : ''}</a>`;
@@ -79,32 +72,63 @@
     return `<header class="nv-cab">${volver ? `<button type="button" class="nv-volver" data-a="villa">${ico('atras')} La villa</button>` : `<a class="nv-volver" href="/">${ico('atras')} Placeta Junior</a>`}
       <h1>${esc(titulo)}</h1><span class="nv-contador" title="Días completados">${svgAdorno('estrella', null, 26)} ${nHechos()}/24</span></header>${vistaPrevia && !abierto ? '<p class="nv-previa">Vista previa oculta: el evento se abre al público el 1 de diciembre.</p>' : ''}`;
   }
+  const SALUDOS = ['¡Hola! ¿Has abierto ya la ventanita de hoy?', '¡Qué frío hace! Menos mal que llevo bufanda.', '¿Me ayudas a decorar el árbol?', 'He visto un reno por el bosque.', '¡Me encanta la nieve!', 'Huele a chocolate caliente.', 'Mañana pasarán cosas nuevas en la villa.', '¿Juegas conmigo a la memoria?'];
+  function escenaVilla() {
+    const V = window.PJVilla, f = hoy, h = f.getHours(), mom = V.momento(h), [ev, evTxt] = V.evento(f), R = V.azar(f.getDate() * 100 + f.getMonth() * 3000 + h);
+    const noche = mom === 'noche' || mom === 'atardecer', [c1, c2] = V.CIELOS[mom];
+    const dia = f.getMonth() === 11 ? f.getDate() : 0, arbolPuesto = dia >= 8 || f.getMonth() === 0, regalos = ['navidad', 'reyes', 'regalos'].includes(ev);
+    const luces = noche || ev === 'alumbrado' || ev === 'nochebuena';
+    const P = (o, x, y, s, extra) => `<g transform="translate(${x} ${y}) scale(${s || 1.15})" class="nv-pj${extra || ''}" data-a="saludo" data-v="${esc(o.nombre || 'Candela')}" role="button" aria-label="${esc(o.nombre || 'Candela')}"><ellipse cy="42" rx="24" ry="6" fill="rgba(0,0,0,.16)"/>${V.personaje(o)}</g>`;
+    // poses de los vecinos según el evento
+    const poses = { bolas: [['lanza', 'bola'], ['salta'], ['lanza', 'bola']], patinaje: [['patina'], ['patina'], ['saluda']], coro: [['canta', 'partitura'], ['canta', 'partitura'], ['canta']], mercado: [['lleva', 'castanas'], ['lleva', 'taza'], ['saluda']],
+      galletas: [['lleva', 'galletas'], ['aplaude'], ['lleva', 'galletas']], munecos: [['saluda'], ['aplaude'], ['salta']], nochebuena: [['aplaude'], ['lleva', 'taza'], ['canta']], navidad: [['salta', 'regalo'], ['lleva', 'regalo'], ['salta']],
+      reyes: [['salta', 'regalo'], ['lleva', 'regalo'], ['aplaude']], nochevieja: [['salta'], ['aplaude'], ['salta']], anionuevo: [['salta'], ['saluda'], ['aplaude']], cabalgata: [['saluda'], ['salta'], ['aplaude']],
+      inocentes: [['saluda'], ['aplaude'], ['quieto']], regalos: [['lleva', 'regalo'], ['lleva', 'regalo'], ['saluda']], solsticio: [['quieto', 'farol'], ['saluda'], ['quieto', 'farol']], alumbrado: [['aplaude'], ['salta'], ['aplaude']],
+      arbolplaza: [['lleva', 'regalo'], ['saluda'], ['aplaude']], nevada: [['salta'], ['saluda'], ['quieto']] }[ev] || [['saluda'], ['quieto'], ['salta']];
+    const huecos = [[150, 540], [300, 565], [740, 572], [900, 556], [1060, 545], [330, 505], [860, 505], [1150, 590]];
+    const cuantos = mom === 'noche' && !['nochebuena', 'nochevieja', 'solsticio', 'cabalgata'].includes(ev) ? 3 : 6;
+    const vecinos = V.VECINOS.slice().sort(() => R() - .5).slice(0, cuantos);
+    const sitios = huecos.slice().sort(() => R() - .5);
+    let gente = vecinos.map((v, i) => { const [pose, lleva] = poses[i % poses.length]; const [x, y] = sitios[i]; return P(Object.assign({}, v, { pose, lleva: lleva || (mom === 'noche' && R() < .5 ? 'farol' : '') }), x, y, 1.05 + (y - 500) / 300); }).join('');
+    const posesCandela = { bolas: 'lanza', patinaje: 'patina', coro: 'canta', navidad: 'salta', reyes: 'salta', nochevieja: 'salta', anionuevo: 'salta', alumbrado: 'saluda' };
+    const candela = P(Object.assign({}, V.CANDELA, { nombre: 'Candela', pose: posesCandela[ev] || (h % 2 ? 'saluda' : 'quieto'), lleva: ev === 'galletas' ? 'galletas' : ev === 'mercado' ? 'taza' : ev === 'bolas' ? 'bola' : ev === 'coro' ? 'partitura' : '' }), 470, 560, 1.45, ' candela');
+    // decorados del evento
+    const decor = [];
+    if (ev === 'mercado' || ev === 'galletas') [[250, '#E53935'], [950, '#1E88E5']].forEach(([x, c]) => decor.push(`<g transform="translate(${x} 478)"><rect x="-60" y="-50" width="120" height="70" fill="#8D6E63"/><path d="M-70-50h140l-10-30h-120z" fill="${c}"/><path d="M-70-50h140" stroke="#fff" stroke-width="6" stroke-dasharray="20 20"/><rect x="-55" y="-8" width="110" height="10" fill="#6D4C41"/></g>`));
+    if (ev === 'patinaje') decor.push('<ellipse cx="420" cy="560" rx="230" ry="42" fill="#BFE6FF" stroke="#8EC5EA" stroke-width="4"/><path d="M260 556q60-14 120 0M480 566q60-12 110 0" stroke="#fff" stroke-width="3" fill="none"/>');
+    if (ev === 'munecos' || ev === 'nevada') [[110, 520], [1110, 520], [690, 600]].forEach(([x, y]) => decor.push(`<g transform="translate(${x} ${y}) scale(2.2)">${dibujo('muneco')}</g>`));
+    if (ev === 'nochebuena') decor.push('<g transform="translate(600 600)"><rect x="-260" y="-18" width="520" height="22" rx="8" fill="#B71C1C"/><rect x="-250" y="4" width="10" height="30" fill="#6D4C41"/><rect x="240" y="4" width="10" height="30" fill="#6D4C41"/>' + [-200, -100, 0, 100, 200].map((x) => `<g transform="translate(${x} -26)">${dibujo('vela')}</g>`).join('') + '</g>');
+    if (ev === 'coro') for (let i = 0; i < 7; i++) decor.push(`<text x="${200 + i * 130}" y="${360 + (i % 3) * 30}" class="nv-nota n${i % 3}">${i % 2 ? '♪' : '♫'}</text>`);
+    if ((ev === 'nochevieja' && noche) || ev === 'anionuevo') [[220, 120, '#FFD21F'], [520, 80, '#FF4B4B'], [820, 130, '#2EC4B6'], [1040, 90, '#FF8A00']].forEach(([x, y, c], i) => decor.push(`<g transform="translate(${x} ${y})"><g class="nv-fuego f${i}">${Array.from({ length: 12 }, (_, k) => { const a = k * Math.PI / 6; return `<path d="M0 0L${(Math.cos(a) * 46).toFixed(0)} ${(Math.sin(a) * 46).toFixed(0)}" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`; }).join('')}</g></g>`));
+    if (ev === 'cabalgata') decor.push(`<g transform="translate(950 520)" class="nv-carroza"><rect x="-90" y="-40" width="180" height="60" rx="14" fill="#FFC107"/><circle cx="-55" cy="24" r="16" fill="#6D4C41"/><circle cx="55" cy="24" r="16" fill="#6D4C41"/><g transform="translate(0 -78) scale(1.1)">${V.personaje({ piel: '#C98E62', pelo: '#1D1744', abrigo: '#8E24AA', bufanda: '#FFC107', gorro: 'corona', barba: '#1D1744', pose: 'saluda' })}</g></g>`);
+    if (ev === 'inocentes') decor.push('<g transform="translate(628 520) rotate(-10)"><path d="M0 0l14 6-14 6 4-6z" fill="#fff" stroke="#9E9E9E"/></g>');
+    if (ev === 'bolas') for (let i = 0; i < 5; i++) decor.push(`<circle cx="${300 + i * 150}" cy="${430 + (i % 2) * 30}" r="7" fill="#fff" stroke="#B9DBF2" class="nv-bolanieve b${i % 3}"/>`);
+    const arbol = `<g transform="translate(640 548) scale(.62)"><path d="M0-200L70-100H38L100-20H58L130 70H-130L-58-20H-100L-38-100H-70z" fill="#2E7D32" stroke="#1B5E20" stroke-width="6" stroke-linejoin="round"/><rect x="-16" y="70" width="32" height="30" fill="#6D4C41"/>
+      ${arbolPuesto ? [[-40, -90, '#E53935'], [30, -60, '#FFC107'], [-60, 0, '#1E88E5'], [50, 20, '#E53935'], [-10, -20, '#8E24AA'], [80, 60, '#FFC107'], [-90, 55, '#43A047']].map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="11" fill="${c}" class="${luces ? 'nv-luz d' + ((x + 200) % 4) : ''}"/>`).join('') + `<g transform="translate(0 -205) scale(1.6)">${dibujo('estrella')}</g>` : '<text y="-210" text-anchor="middle" class="nv-txt-peq">El árbol se decora el día 8</text>'}
+      ${regalos ? [[-110, 92, '#1E88E5'], [-60, 96, '#E53935'], [70, 94, '#8E24AA'], [120, 92, '#43A047']].map(([x, y, c]) => `<g transform="translate(${x} ${y}) scale(1.4)"><rect x="-13" y="-12" width="26" height="22" rx="3" fill="${c}"/><path d="M0-12v22M-13 0h26" stroke="#FFC107" stroke-width="4"/></g>`).join('') : ''}</g>`;
+    const estrellas = noche ? `<g fill="#fff" opacity=".9">${Array.from({ length: ev === 'solsticio' ? 110 : 50 }, (_, i) => `<circle cx="${(i * 233) % 1200}" cy="${(i * 97) % 300}" r="${(i % 3) + 1}" class="${i % 4 ? '' : 'nv-tintineo'}"/>`).join('')}</g>` : '';
+    const astro = mom === 'noche' ? '<circle cx="1060" cy="90" r="42" fill="#FFF3C4"/><circle cx="1078" cy="80" r="40" fill="' + c1 + '"/>' : mom === 'atardecer' ? '<circle cx="1050" cy="330" r="70" fill="#FFB74D" opacity=".9"/>' : '<circle cx="1050" cy="110" r="55" fill="#FFE082"/><circle cx="1050" cy="110" r="80" fill="#FFE082" opacity=".25"/>';
+    const nieve = ev === 'nevada' || noche || ev === 'solsticio' ? 34 : 14;
+    return { mom, ev, evTxt, svg: `<svg viewBox="0 0 1200 640" preserveAspectRatio="xMidYMax slice" class="nv-villa ${mom}" role="img" aria-label="La Villa de Navidad ${V.NOMBRE_MOMENTO[mom]}">
+      <defs><linearGradient id="nv-cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
+      <rect width="1200" height="640" fill="url(#nv-cielo)"/>${estrellas}${astro}
+      <path d="M0 330L160 220 300 300 460 200 640 310 820 210 980 290 1200 200V640H0z" fill="${noche ? '#5B4AA8' : '#9FB7E0'}" opacity=".6"/>
+      <path d="M0 400Q300 330 600 380T1200 360V640H0z" fill="#E8F1FB"/><path d="M0 470Q300 430 600 460T1200 450V640H0z" fill="#fff"/>
+      <g class="nv-guirnalda"><path d="M40 160Q600 250 1160 160" fill="none" stroke="#2E7D32" stroke-width="6"/>${Array.from({ length: 16 }, (_, i) => { const x = 80 + i * 70, y = 160 + Math.sin(i / 15 * Math.PI) * 88; return `<circle cx="${x}" cy="${y + 6}" r="7" fill="${luces ? ['#E53935', '#FFC107', '#1E88E5', '#43A047'][i % 4] : '#9E9E9E'}" class="${luces ? 'nv-luz d' + (i % 4) : ''}"/>`; }).join('')}</g>
+      ${casa(170, 400, 170, '#E53935', '#B71C1C', 'Taller del árbol', 'arbol', false, icoSvg('pincel'), noche)}
+      ${casa(380, 370, 150, '#43A047', '#1B5E20', 'Estación del trineo', 'regalos', false, icoSvg('regalo') || icoSvg('fiesta'), noche)}
+      ${casa(820, 370, 150, '#1E88E5', '#0D47A1', 'Casa de la memoria', 'memoria', false, icoSvg('psychology'), noche)}
+      ${casa(1030, 400, 170, '#8E24AA', '#4A148C', 'Correos de Candela', 'carta', !cartaLista, icoSvg('chat'), noche)}
+      ${casa(600, 250, 190, '#FFC107', '#E65100', 'Calendario de Adviento', 'adviento', false, icoSvg('calendario'), noche)}
+      ${arbol}${decor.join('')}${gente}${candela}
+      <g class="nv-nieve">${Array.from({ length: nieve }, (_, i) => `<circle cx="${(i * 151) % 1200}" cy="-10" r="${2 + (i % 3)}" class="c${i % 6}"/>`).join('')}</g></svg>` };
+  }
   function villa() {
-    const carta = cartaLista, diploma = nHechos() >= DIPLOMA_MIN;
-    const C = window.PJCandela ? `<g transform="translate(600 452) scale(1.25)" class="nv-candela"><ellipse cy="52" rx="30" ry="7" fill="rgba(0,0,0,.18)"/>${PJCandela.figura(0)}</g>` : '';
+    const carta = cartaLista, diploma = nHechos() >= DIPLOMA_MIN, E2 = escenaVilla();
+    const meses = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
     app.innerHTML = cabecera('La Villa de Navidad') + `
-      <section class="nv-escena">
-        <svg viewBox="0 0 1200 620" class="nv-villa" role="img" aria-label="La Villa de Navidad">
-          <defs><linearGradient id="nv-cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D1744"/><stop offset="1" stop-color="#4D0DB3"/></linearGradient></defs>
-          <rect width="1200" height="620" fill="url(#nv-cielo)"/>
-          <g fill="#fff" opacity=".85">${Array.from({ length: 40 }, (_, i) => `<circle cx="${(i * 233) % 1200}" cy="${(i * 97) % 260}" r="${(i % 3) + 1}"/>`).join('')}</g>
-          <circle cx="1060" cy="90" r="42" fill="#FFF3C4"/><circle cx="1078" cy="80" r="40" fill="#2A1F5A"/>
-          <path d="M0 330L160 220 300 300 460 200 640 310 820 210 980 290 1200 200V620H0z" fill="#6D5BC0" opacity=".55"/>
-          <path d="M0 400Q300 330 600 380T1200 360V620H0z" fill="#E8F1FB"/>
-          <path d="M0 470Q300 430 600 460T1200 450V620H0z" fill="#fff"/>
-          <g class="nv-guirnalda"><path d="M40 160Q600 250 1160 160" fill="none" stroke="#2E7D32" stroke-width="6"/>${Array.from({ length: 16 }, (_, i) => { const x = 80 + i * 70, y = 160 + Math.sin(i / 15 * Math.PI) * 88; return `<circle cx="${x}" cy="${y + 6}" r="7" fill="${['#E53935', '#FFC107', '#1E88E5', '#43A047'][i % 4]}" class="nv-luz d${i % 4}"/>`; }).join('')}</g>
-          ${casa(200, 410, 170, '#E53935', '#B71C1C', 'Taller del árbol', 'arbol', false, icoSvg('pincel'))}
-          ${casa(420, 380, 150, '#43A047', '#1B5E20', 'Estación del trineo', 'regalos', false, icoSvg('regalo') || icoSvg('fiesta'))}
-          ${casa(780, 380, 150, '#1E88E5', '#0D47A1', 'Casa de la memoria', 'memoria', false, icoSvg('psychology'))}
-          ${casa(1000, 410, 170, '#8E24AA', '#4A148C', 'Correos de Candela', 'carta', !carta, icoSvg('chat'))}
-          ${casa(600, 300, 210, '#FFC107', '#E65100', 'Calendario de Adviento', 'adviento', false, icoSvg('calendario'))}
-          <g transform="translate(600 300)"><text y="-80" text-anchor="middle" class="nv-dia-grande">${diaAdviento ? 'Día ' + diaAdviento : 'Pronto'}</text></g>
-          ${C}
-          ${vecino('#1E88E5', '#F6D3B3', '#E53935', 300, 500, 1.1)}${vecino('#E53935', '#8D5A3B', '#43A047', 880, 510, 1.15)}${vecino('#43A047', '#E8B48C', '#1E88E5', 720, 540, .95)}${vecino('#FFC107', '#C98E62', '#8E24AA', 110, 530, 1)}
-          <g transform="translate(1110 540) scale(2)">${dibujo('muneco')}</g><g transform="translate(470 560) scale(1.6)">${dibujo('reno')}</g>
-          <g class="nv-nieve">${Array.from({ length: 34 }, (_, i) => `<circle cx="${(i * 151) % 1200}" cy="-10" r="${2 + (i % 3)}" class="c${i % 6}"/>`).join('')}</g>
-        </svg>
-      </section>
+      <section class="nv-escena"><div class="nv-hoy-villa" role="status"><b>Hoy en la villa</b><span>${hoy.getDate()} de ${meses[hoy.getMonth()]}, ${window.PJVilla.NOMBRE_MOMENTO[E2.mom]}</span><span class="nv-ev">${esc(E2.evTxt)}</span></div>
+        <div class="nv-scroll">${E2.svg}</div><p class="nv-bocadillo" hidden></p></section>
       <nav class="nv-lugares" aria-label="Lugares de la villa">
         <button type="button" class="nv-lugar destacado" data-a="adviento">${svgAdorno('estrella', null, 40)}<b>Calendario de Adviento</b><small>${diaAdviento ? 'Hoy toca el día ' + diaAdviento : 'Se abre el 1 de diciembre'}</small></button>
         <button type="button" class="nv-lugar" data-a="arbol">${svgAdorno('arbol', null, 40)}<b>Taller del árbol</b><small>Decora tu árbol con tus adornos</small></button>
@@ -113,6 +137,14 @@
         <button type="button" class="nv-lugar${carta ? '' : ' cerrado'}" data-a="carta">${svgAdorno('calcetin', null, 40)}<b>Correos de Candela</b><small>${carta ? '¡Candela te ha escrito una carta!' : 'Se abre el 25 de diciembre'}</small></button>
         <button type="button" class="nv-lugar${diploma ? '' : ' cerrado'}" data-a="diploma">${svgAdorno('vela', null, 40)}<b>Diploma de Adviento</b><small>${diploma ? '¡Ya puedes descargarlo!' : `Completa ${DIPLOMA_MIN} días (llevas ${nHechos()})`}</small></button>
       </nav>`;
+    const sc = app.querySelector('.nv-scroll'); requestAnimationFrame(() => { sc.scrollLeft = (sc.scrollWidth - sc.clientWidth) / 2; });
+  }
+  function saludo(nombre, el) {
+    const b = app.querySelector('.nv-bocadillo'); if (!b) return;
+    const frase = nombre === 'Candela' ? (diaAdviento && !E.hechos[diaAdviento] ? '¡Hola! Hoy hay un juego nuevo en el calendario de Adviento. ¡Vamos!' : '¡Qué bien que hayas venido a la villa!') : SALUDOS[Math.floor(Math.random() * SALUDOS.length)];
+    b.textContent = nombre + ': ' + frase; b.hidden = false; son('pop');
+    el.classList.remove('hablando'); void el.getBBox; el.classList.add('hablando');
+    clearTimeout(saludo.t); saludo.t = setTimeout(() => { b.hidden = true; }, 4000);
   }
   function adviento() {
     const orden = [7, 15, 2, 20, 11, 1, 18, 9, 24, 5, 13, 22, 3, 16, 8, 21, 12, 4, 19, 10, 23, 6, 14, 17];
@@ -291,19 +323,49 @@
     if (tipo === 'carta' && !cartaLista) return aviso('La carta de Candela llega el 25 de diciembre. ¡Vuelve ese día!');
     if (tipo === 'diploma' && nHechos() < DIPLOMA_MIN) return aviso(`Para el diploma tienes que completar ${DIPLOMA_MIN} días del calendario. Llevas ${nHechos()}.`);
     if (tipo === 'carta' && E.carta == null) { E.carta = rnd(0, CARTAS.length - 1); guardar(); }
-    app.innerHTML = cabecera(tipo === 'carta' ? 'Correos de Candela' : 'Diploma de Adviento', true) + `<section class="nv-descarga">
-      <p class="nv-intro">${tipo === 'carta' ? '¡Candela te ha escrito una carta! Escribe tu nombre para verla.' : '¡Enhorabuena! Escribe tu nombre para crear tu diploma.'}</p>
-      <label class="nv-nombre">Tu nombre<input maxlength="28" autocomplete="off" placeholder="Escribe tu nombre"></label>
+    const carta = tipo === 'carta';
+    app.innerHTML = cabecera(carta ? 'Correos de Candela' : 'Diploma de Adviento', true) + `<section class="nv-descarga">
+      <p class="nv-intro">${carta ? '¡Candela quiere escribirte una carta! Dile cómo te llamas.' : '¡Enhorabuena! Escribe tu nombre para crear tu diploma.'}</p>
+      <form class="nv-nombre-form"><label class="nv-nombre">Tu nombre<input maxlength="28" autocomplete="off" placeholder="Escribe tu nombre"></label>${carta ? '<button type="submit" class="nv-btn pri">Recibir mi carta</button>' : ''}</form>
       <p class="nv-privado">${ico('candado')} Tu nombre solo se usa para crear la imagen en este dispositivo. No se guarda ni se envía a ningún sitio.</p>
-      <canvas class="nv-papel" width="${tipo === 'carta' ? 1240 : 1754}" height="${tipo === 'carta' ? 1754 : 1240}"></canvas>
-      <div class="nv-fila"><button type="button" class="nv-btn pri" data-a="bajar">${ico('download')} Descargar</button></div></section>`;
+      <div class="nv-escribiendo" hidden></div>
+      <div class="nv-resultado"${carta ? ' hidden' : ''}><canvas class="nv-papel" width="${carta ? 1240 : 1754}" height="${carta ? 1754 : 1240}"></canvas>
+      <div class="nv-fila"><button type="button" class="nv-btn pri" data-a="bajar">${ico('download')} Descargar</button></div></div></section>`;
     const cv = app.querySelector('canvas'), inp = app.querySelector('input');
-    const pinta = () => (tipo === 'carta' ? pintaCarta : pintaDiploma)(cv.getContext('2d'), inp.value.trim());
-    inp.addEventListener('input', pinta); document.fonts.ready.then(pinta); pinta(); inp.focus();
+    const pinta = () => (carta ? pintaCarta : pintaDiploma)(cv.getContext('2d'), inp.value.trim());
+    inp.addEventListener('input', () => { inp.classList.remove('falta'); if (!carta || !app.querySelector('.nv-resultado').hidden) pinta(); });
+    document.fonts.ready.then(pinta); pinta(); inp.focus();
+    app.querySelector('.nv-nombre-form').addEventListener('submit', (e) => {
+      e.preventDefault(); if (!carta) return;
+      const nombre = inp.value.trim(); if (!nombre) { inp.focus(); inp.classList.add('falta'); return; }
+      escribiendo(nombre, () => { pinta(); const r = app.querySelector('.nv-resultado'); r.hidden = false; r.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    });
     app.querySelector('[data-a=bajar]').onclick = () => {
       if (!inp.value.trim()) { inp.focus(); inp.classList.add('falta'); return; }
-      const a = document.createElement('a'); a.download = (tipo === 'carta' ? 'carta-de-candela' : 'diploma-adviento') + '.png'; a.href = cv.toDataURL('image/png'); a.click(); son('exito');
+      const a = document.createElement('a'); a.download = (carta ? 'carta-de-candela' : 'diploma-adviento') + '.png'; a.href = cv.toDataURL('image/png'); a.click(); son('exito');
     };
+  }
+  // Candela sentada en su mesa escribiendo la carta; al terminar, la entrega
+  function escribiendo(nombre, listo) {
+    const z = app.querySelector('.nv-escribiendo'), V = window.PJVilla; app.querySelector('.nv-resultado').hidden = true;
+    const reducido = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    z.hidden = false;
+    z.innerHTML = `<svg viewBox="0 0 600 380" class="nv-mesa" role="img" aria-label="Candela está escribiendo tu carta">
+      <rect width="600" height="380" rx="26" fill="#2A1F5A"/><rect x="40" y="40" width="150" height="110" rx="10" fill="#4D3B9E"/><path d="M115 40v110M40 95h150" stroke="#2A1F5A" stroke-width="6"/>
+      ${Array.from({ length: 14 }, (_, i) => `<circle cx="${55 + (i * 37) % 130}" cy="${55 + (i * 23) % 85}" r="2" fill="#fff" class="nv-copo-v c${i % 6}"/>`).join('')}
+      <g transform="translate(500 170) scale(4)">${dibujo('arbol')}</g><g transform="translate(500 92) scale(1.4)">${dibujo('estrella')}</g>
+      <g transform="translate(210 250) scale(2.1)">${V ? V.personaje(Object.assign({}, V.CANDELA, { pose: 'lleva' })) : ''}</g>
+      <rect x="60" y="300" width="480" height="20" rx="6" fill="#8D6E63"/><rect x="72" y="318" width="456" height="62" fill="#6D4C41"/><path d="M90 340h420" stroke="#8D6E63" stroke-width="4"/>
+      <g transform="translate(330 222) rotate(-6)"><rect width="190" height="80" rx="6" fill="#FFFDF7" stroke="#E0D7F5" stroke-width="2"/>
+        <text x="14" y="24" class="nv-mesa-txt">Hola, ${esc(nombre)}:</text>
+        ${[40, 52, 64].map((y, i) => `<path d="M14 ${y}h${150 - i * 30}" stroke="#5B14C8" stroke-width="3" stroke-linecap="round" class="nv-linea l${i}"/>`).join('')}
+        <g class="nv-pluma"><path d="M0 0l26-26 6 6-26 26z" fill="#FF8A00"/><path d="M0 0l-4 6 6-4z" fill="#1D1744"/></g></g>
+    </svg><p class="nv-mesa-pie">Candela te está escribiendo una carta…</p>`;
+    son('hoja');
+    const tiempo = reducido ? 600 : 4600;
+    setTimeout(() => son('hoja'), 1500); setTimeout(() => son('hoja'), 3000);
+    setTimeout(() => { const p = z.querySelector('.nv-mesa-pie'); if (p) p.textContent = '¡Ya está! Aquí tienes tu carta.'; son('victoria'); }, tiempo - 500);
+    setTimeout(() => { z.hidden = true; listo(); }, tiempo + 400);
   }
   function envolver(g, texto, x, y, ancho, alto) {
     const pal = texto.split(' '); let linea = '', yy = y;
@@ -348,6 +410,7 @@
   app.addEventListener('click', (e) => {
     const b = e.target.closest('[data-a]'); if (!b || b.closest('.nv-juego') && !['villa', 'adviento'].includes(b.dataset.a)) return;
     const a = b.dataset.a; if (b.tagName === 'A') e.preventDefault();
+    if (a === 'saludo') return saludo(b.dataset.v, b);
     if (a === 'villa') { son('clic'); return villa(); }
     if (a === 'adviento') { son('abrir'); return adviento(); }
     if (a === 'dia') { const d = Number(b.dataset.v); if (d > diaAdviento) return aviso('Esta ventanita se abre el ' + d + ' de diciembre.'); const j = juegoDelDia(d); son('abrir'); return abrirJuego(j.tipo, j.nivel, d); }
