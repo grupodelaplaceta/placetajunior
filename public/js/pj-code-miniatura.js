@@ -82,13 +82,27 @@
     return out;
   }
 
+  // Tipografías de marca cargadas expresamente (el lienzo no espera a las de la página)
+  let listas = null;
+  function fuentes() {
+    if (listas) return listas;
+    const caras = [['PJM Fredoka', '/fonts/fredoka-latin-700-normal.woff2', '700'], ['PJM Outfit', '/fonts/outfit_bold.woff2', '700'], ['PJM Outfit', '/fonts/outfit_medium.woff2', '500']];
+    listas = Promise.race([Promise.all(caras.map(([n, u, w]) => { try { const f = new FontFace(n, `url(${u})`, { weight: w }); document.fonts.add(f); return f.load().catch(() => null); } catch (e) { return null; } })), new Promise((r) => setTimeout(r, 2500))]);
+    return listas;
+  }
+  const NIVEL = { facil: 'Inicial', fácil: 'Inicial', inicial: 'Inicial', media: 'Intermedio', intermedia: 'Intermedio', intermedio: 'Intermedio', dificil: 'Avanzado', difícil: 'Avanzado', avanzada: 'Avanzado', avanzado: 'Avanzado' };
+  function nivelDe(a, ejs) {
+    const v = String(a.dificultad || (ejs[0] && ejs[0].dificultad) || '').toLowerCase();
+    return NIVEL[v] || '';
+  }
+
   async function generar(a) {
     const clave = String(a.id || a.titulo || '');
     if (cache.has(clave)) return cache.get(clave);
     const p = (async () => {
       const ejs = ejerciciosDe(a); if (!ejs.length) return '';
       await asegurarCandela();
-      try { if (document.fonts) await Promise.race([document.fonts.load('400 60px "Fredoka One"'), new Promise((r) => setTimeout(r, 800))]); } catch (e) { /* sin fuentes */ }
+      await fuentes();
       const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d');
       // fondo de marca con rejilla de «programación»
       const gr = g.createLinearGradient(0, 0, W, H); gr.addColorStop(0, '#4D0DB3'); gr.addColorStop(1, '#1D1744'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
@@ -101,20 +115,29 @@
         g.drawImage(im, -T.w * k / 2, -T.h * k / 2, T.w * k, T.h * k); g.restore();
       }
       // textos
-      g.font = '800 26px Outfit, "Plus Jakarta Sans", sans-serif'; const lw = g.measureText('PLACETA JUNIOR CODE').width + 44;
+      g.font = '700 26px "PJM Outfit", Outfit, sans-serif'; const lw = g.measureText('PLACETA JUNIOR CODE').width + 44;
       g.fillStyle = '#2EC4B6'; g.beginPath(); g.roundRect(64, 70, lw, 52, 26); g.fill();
       g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.fillText('PLACETA JUNIOR CODE', 86, 97);
-      g.font = '400 74px "Fredoka One", Fredoka, Outfit, sans-serif'; g.textBaseline = 'alphabetic';
+      g.font = '700 74px "PJM Fredoka", Fredoka, sans-serif'; g.textBaseline = 'alphabetic';
       const ls = lineas(g, a.titulo || 'Reto de programación', 500, 3);
       g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 12; g.shadowOffsetY = 5;
       ls.forEach((t, i) => g.fillText(t, 64, 230 + i * 84)); g.shadowColor = 'transparent';
       const y2 = 230 + ls.length * 84 + 10;
-      g.font = '700 30px Outfit, sans-serif'; g.fillStyle = 'rgba(255,255,255,.88)';
+      g.font = '500 30px "PJM Outfit", Outfit, sans-serif'; g.fillStyle = 'rgba(255,255,255,.88)';
       g.fillText(ejs.length + (ejs.length === 1 ? ' reto' : ' retos') + ' con bloques', 64, y2);
+      // nivel del reto
+      const nivel = nivelDe(a, ejs);
+      if (nivel) {
+        const col = { Inicial: '#2FCB3B', Intermedio: '#FF8A00', Avanzado: '#FF4B4B' }[nivel];
+        g.font = '700 26px "PJM Outfit", Outfit, sans-serif'; const txt = 'Nivel ' + nivel.toLowerCase(), nw = g.measureText(txt).width + 70;
+        g.fillStyle = 'rgba(255,255,255,.14)'; g.beginPath(); g.roundRect(64, y2 + 34, nw, 52, 26); g.fill();
+        [0, 1, 2].forEach((k) => { g.fillStyle = k <= ['Inicial', 'Intermedio', 'Avanzado'].indexOf(nivel) ? col : 'rgba(255,255,255,.3)'; g.fillRect(84 + k * 10, y2 + 70 - k * 8 - 10, 7, 10 + k * 8); });
+        g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.fillText(txt, 124, y2 + 61); g.textBaseline = 'alphabetic';
+      }
       // edad en bocadillo
       const edad = String(a.edad_recomendada || '').replace(/\s/g, '');
       if (edad) {
-        g.font = '400 44px "Fredoka One", Fredoka, sans-serif'; const ew = g.measureText(edad).width + 50;
+        g.font = '700 44px "PJM Fredoka", Fredoka, sans-serif'; const ew = g.measureText(edad).width + 50;
         g.fillStyle = '#FFD21F'; g.beginPath(); g.roundRect(64, H - 170, ew, 78, 24); g.fill();
         g.beginPath(); g.moveTo(84, H - 96); g.lineTo(76, H - 70); g.lineTo(112, H - 94); g.fill();
         g.fillStyle = '#1D1744'; g.textBaseline = 'middle'; g.fillText(edad, 89, H - 129);
