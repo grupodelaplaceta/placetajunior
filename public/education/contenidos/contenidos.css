@@ -37,22 +37,26 @@ body{margin:0;background:#F6F3FF;color:#1D1744;font:500 15px/1.45 "Plus Jakarta 
 .ct-cab .ct-btn.ol{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
 .ct-btn.verde{background:#2FCB3B;color:#0E3A12}.ct-btn.rojo{background:#FFECEC;color:#C62828}
 .ct-btn:disabled{opacity:.5;cursor:default}
-.ct-editor{width:min(980px,96vw);max-height:94vh;border:0;border-radius:24px;padding:0;color:#1D1744}
-.ct-editor::backdrop{background:rgba(29,23,68,.55)}
+.ct-capa{position:fixed;inset:0;z-index:100;background:rgba(29,23,68,.55);display:flex;align-items:center;justify-content:center;padding:12px}
+.ct-capa[hidden]{display:none}
+body.ct-bloq{overflow:hidden}
+.ct-editor{width:min(980px,100%);max-height:calc(100dvh - 24px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;background:#fff;border-radius:24px;color:#1D1744}
 .ct-ed-cab{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;border-bottom:2px solid #F0ECFA}
 .ct-ed-cab h2{margin:0;font:400 22px "Fredoka One",PJLetra,sans-serif}
 .ct-x{border:0;background:#F3EEFF;border-radius:50%;width:40px;height:40px;font-size:24px;cursor:pointer;color:#1D1744}
 .ct-ed-cuerpo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:22px;padding:20px 22px}
 .ct-fila{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .ct-nota{font-size:13px;color:#6B6290;margin:8px 0 0}
-.ct-ed-campos{display:flex;flex-direction:column;gap:12px}
+.ct-ed-campos,.ct-ed-mini{display:flex;flex-direction:column;gap:12px;min-width:0}
+.ct-ed-mini{gap:0}
 .ct-idiomas{display:flex;flex-wrap:wrap;gap:6px}
 .ct-ed-campos label{display:flex;flex-direction:column;gap:4px;font-weight:800;font-size:14px}
-.ct-ed-campos input,.ct-ed-campos textarea{font:500 15px "Plus Jakarta Sans",PJLetra,sans-serif;padding:10px 12px;border:3px solid #E7E2F4;border-radius:14px;color:#1D1744}
+.ct-ed-campos input,.ct-ed-campos textarea{width:100%;min-width:0;font:500 15px "Plus Jakarta Sans",PJLetra,sans-serif;padding:10px 12px;border:3px solid #E7E2F4;border-radius:14px;color:#1D1744}
 .ct-ed-campos input:focus,.ct-ed-campos textarea:focus,.ct-buscar input:focus{outline:none;border-color:#5B14C8}
 .ct-dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ct-ed-pie{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 22px;border-top:2px solid #F0ECFA}
 .ct-hueco{flex:1}
 .ct-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .ct-vacio{grid-column:1/-1;text-align:center;color:#6B6290;padding:40px}
-@media(max-width:760px){.ct-ed-cuerpo{grid-template-columns:1fr}.ct-cab{flex-wrap:wrap}.ct-usuario{display:none}}
+@media(max-width:760px){.ct-capa{padding:0;align-items:stretch}.ct-editor{border-radius:0;max-height:100dvh}.ct-ed-cuerpo{grid-template-columns:1fr;padding:16px}.ct-ed-cab{position:sticky;top:0;background:#fff;z-index:2}.ct-ed-pie{position:sticky;bottom:0;background:#fff;padding:12px 16px}.ct-ed-pie .ct-hueco{display:none}.ct-ed-pie .ct-btn{flex:1 1 auto}.ct-dos{grid-template-columns:1fr 1fr}.ct-cab{flex-wrap:wrap}.ct-usuario{display:none}}
+body.ct-bloq #juniorAccBtn{display:none!important}

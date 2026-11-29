@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   if (window.PJContenido) return;
-  const API = '/api/contenido/ajustes', CLAVE = 'pj-contenido-v1', VIDA = 120000;
+  const API = '/api/contenido/ajustes', CLAVE = 'pj-contenido-v1', VIDA = 30000;
   let mapa = {};
   const IDI = ['es', 'ca', 'eu', 'en'];
   function idioma() {

@@ -139,8 +139,11 @@
     $('#ct-eliminar').className = 'ct-btn ' + (aj.eliminada ? 'verde' : 'rojo');
     idioma('es');
     pintarPortada();
-    $('#ct-editor').showModal();
+    abrirCapa();
   }
+  function abrirCapa() { const c = $('#ct-editor'); c.hidden = false; document.body.classList.add('ct-bloq'); c.querySelector('.ct-editor').scrollTop = 0; setTimeout(() => $('#ct-titulo').focus({ preventScroll: true }), 50); }
+  function cerrarCapa() { $('#ct-editor').hidden = true; document.body.classList.remove('ct-bloq'); }
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#ct-editor').hidden && !document.querySelector('.pjm')) cerrarCapa(); });
   function guardarCampos() {
     if (!borrador) return;
     const t = $('#ct-titulo').value.trim(), d = $('#ct-desc').value.trim();
@@ -174,7 +177,9 @@
     if (!window.PJMiniaturas) return;
     guardarCampos();
     PJMiniaturas.abrir({
-      titulo: borrador.titulos.es || actual.titulo || '', categoria: $('#ct-cat').value || actual.categoria, edad: $('#ct-edad').value || actual.edad_recomendada,
+      titulo: borrador.titulos.es || actual.titulo || '',
+      titulos: Object.fromEntries(['ca', 'eu', 'en'].map((l) => [l, borrador.titulos[l] || borrador.originales.titulo[l] || ''])),
+      categoria: $('#ct-cat').value || actual.categoria, edad: $('#ct-edad').value || actual.edad_recomendada,
       diseno: borrador.miniaturaDiseno || undefined,
       onGuardar: (r) => { borrador.miniaturas = r.miniaturas; borrador.miniaturaDiseno = r.diseno || null; pintarPortada(); }
     });
@@ -189,8 +194,8 @@
       if (borrador.miniaturas !== undefined) { cuerpo.miniaturas = borrador.miniaturas; cuerpo.miniaturaDiseno = borrador.miniaturaDiseno; }
       const r = await api('/api/admin/contenido/guardar', cuerpo);
       ajustes[actual.id] = { ...(ajustes[actual.id] || {}), ...r.ajuste, miniaturaDiseno: borrador.miniaturas === null ? null : borrador.miniaturaDiseno };
-      $('#ct-editor').close(); pintar(); aviso('Cambios guardados. En la web se ven en un par de minutos.', 'ok');
-    } catch (e) { aviso(mensaje(e.codigo), 'mal'); $('#ct-editor').close(); }
+      cerrarCapa(); pintar(); if (window.PJContenido) PJContenido.recargar(); aviso('Cambios guardados. Ya se ven en la web (si la tenías abierta, recárgala).', 'ok');
+    } catch (e) { aviso(mensaje(e.codigo), 'mal'); cerrarCapa(); }
     finally { b.disabled = false; }
   }
   async function eliminar() {
@@ -199,7 +204,7 @@
     try {
       const r = await api('/api/admin/contenido/eliminar', { id: actual.id, eliminada: quitar });
       ajustes[actual.id] = { ...aj, ...r.ajuste };
-      $('#ct-editor').close(); pintar(); aviso(quitar ? 'Actividad eliminada de la web.' : 'Actividad recuperada: vuelve a estar en el catálogo.', 'ok');
+      cerrarCapa(); pintar(); aviso(quitar ? 'Actividad eliminada de la web.' : 'Actividad recuperada: vuelve a estar en el catálogo.', 'ok');
     } catch (e) { aviso(mensaje(e.codigo), 'mal'); }
   }
 
@@ -208,7 +213,7 @@
     const f = e.target.closest('.ct-filtros button');
     if (f) { filtro = f.dataset.f; document.querySelectorAll('.ct-filtros button').forEach((b) => b.classList.toggle('on', b === f)); return pintar(); }
     const l = e.target.closest('.ct-idiomas button'); if (l) return idioma(l.dataset.l);
-    if (e.target.closest('[data-cerrar]')) return $('#ct-editor').close();
+    if (e.target.closest('[data-cerrar]')) return cerrarCapa();
     if (e.target.closest('#ct-mini-editar')) return editarMiniatura();
     if (e.target.closest('#ct-mini-quitar')) { borrador.miniaturas = null; borrador.miniaturaDiseno = null; return pintarPortada(); }
     if (e.target.closest('#ct-guardar')) return guardar();

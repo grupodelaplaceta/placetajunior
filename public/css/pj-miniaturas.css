@@ -53,7 +53,7 @@ body.pjm-abierto{overflow:hidden}
 .pjm-libres{margin:0;font-size:.78rem;color:#6B6290;line-height:1.4}
 .pjm-libres a{color:#5B14C8;font-weight:700}
 .pjm-lienzo{overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
-.pjm-lienzo>canvas{width:100%;max-width:980px;border-radius:18px;box-shadow:0 10px 30px rgba(29,23,68,.2);touch-action:none;cursor:grab;align-self:center}
+.pjm-lienzo>canvas{width:100%;max-width:980px;border-radius:18px;box-shadow:0 10px 30px rgba(29,23,68,.2);cursor:grab;align-self:center}
 .pjm-ayuda{margin:0;text-align:center;font-size:.85rem;color:#6B6290}
 .pjm-idiomas{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .pjm-idiomas figure{margin:0;background:#fff;border:2px solid #E7E2F4;border-radius:14px;padding:6px}
@@ -73,3 +73,5 @@ body.pjm-abierto{overflow:hidden}
 .pjm-fondos .pjm-fondo-img.on{background:#1D1744;color:#fff;border-color:#1D1744}
 .pjm-derechos.pide{animation:pjm-pide .5s 3}
 @keyframes pjm-pide{50%{box-shadow:0 0 0 5px #FFD21F}}
+
+@media(max-width:640px){.pjm-pie{flex-wrap:wrap}.pjm-estado{flex:1 1 100%;order:-1}.pjm-pie .pjm-btn{flex:1 1 auto}}

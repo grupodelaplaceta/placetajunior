@@ -137,7 +137,7 @@
     const D = {
       categoria: op.categoria || prev.categoria || 'General', color: prev.color || colorDe(op.categoria), edad: String(op.edad || prev.edad || '6-12').replace(/\s/g, ''),
       fondo: prev.fondo || 'asignatura', tamTitulo: prev.tamTitulo || 110, capas: [], derechos: !!prev.derechos, fuente: prev.fuente || '',
-      textos: Object.assign({ es: { titulo: partirTitulo(op.titulo || ''), subtitulo: op.subtitulo || '' } }, prev.textos || {}), revisado: {}
+      textos: Object.assign({ es: { titulo: partirTitulo(op.titulo || ''), subtitulo: op.subtitulo || '' } }, prev.textos || {}, Object.fromEntries(Object.entries(op.titulos || {}).filter(([l, t]) => l !== 'es' && t).map(([l, t]) => [l, { titulo: partirTitulo(t), subtitulo: ((prev.textos || {})[l] || {}).subtitulo || '' }]))), revisado: {}
     };
     let idioma = 'es', sel = null, uid = 0;
     const raiz = document.createElement('div'); raiz.className = 'pjm'; raiz.setAttribute('role', 'dialog'); raiz.setAttribute('aria-modal', 'true'); raiz.setAttribute('aria-label', 'Editor de miniaturas');
@@ -289,9 +289,25 @@
     let arr = null;
     const pos = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; };
     const toca = (c, px, py) => { const a = -c.rot * Math.PI / 180, dx = px - c.x, dy = py - c.y; return Math.abs(dx * Math.cos(a) - dy * Math.sin(a)) < c.w / 2 && Math.abs(dx * Math.sin(a) + dy * Math.cos(a)) < c.h / 2; };
-    cv.addEventListener('pointerdown', (e) => { const [px, py] = pos(e); const c = [...D.capas].reverse().find((x) => x.tipo !== 'fondo' && toca(x, px, py)) || D.capas.find((x) => x.tipo === 'fondo' && toca(x, px, py)); if (!c) { sel = null; return pintar(); } sel = c.id; arr = { c, dx: c.x - px, dy: c.y - py }; cv.setPointerCapture(e.pointerId); pintar(); });
-    cv.addEventListener('pointermove', (e) => { if (!arr) return; const [px, py] = pos(e); arr.c.x = px + arr.dx; arr.c.y = py + arr.dy; dibujar(g, D, idioma, arr.c); });
-    cv.addEventListener('pointerup', () => { if (arr) { arr = null; pintar(); } });
+    // En pantallas táctiles: el primer toque solo selecciona; para mover hay que arrastrar algo ya seleccionado.
+    // Así se puede desplazar la página por encima del dibujo sin mover nada sin querer.
+    const ajustarTactil = () => { cv.style.touchAction = sel ? 'none' : 'pan-y'; };
+    cv.addEventListener('pointerdown', (e) => {
+      const [px, py] = pos(e), tactil = e.pointerType !== 'mouse';
+      const c = [...D.capas].reverse().find((x) => x.tipo !== 'fondo' && toca(x, px, py)) || D.capas.find((x) => x.tipo === 'fondo' && toca(x, px, py));
+      if (!c) { sel = null; ajustarTactil(); return pintar(); }
+      if (tactil && sel !== c.id) { sel = c.id; ajustarTactil(); return pintar(); }
+      sel = c.id; ajustarTactil();
+      arr = { c, dx: c.x - px, dy: c.y - py, x0: e.clientX, y0: e.clientY, mov: !tactil }; cv.setPointerCapture(e.pointerId); pintar();
+    });
+    cv.addEventListener('pointermove', (e) => {
+      if (!arr) return;
+      if (!arr.mov) { if (Math.hypot(e.clientX - arr.x0, e.clientY - arr.y0) < 8) return; arr.mov = true; }
+      const [px, py] = pos(e); arr.c.x = px + arr.dx; arr.c.y = py + arr.dy; dibujar(g, D, idioma, arr.c);
+    });
+    const soltar = () => { if (arr) { arr = null; pintar(); } };
+    cv.addEventListener('pointerup', soltar); cv.addEventListener('pointercancel', soltar);
+    ajustarTactil();
     function teclas(e) { if (e.key === 'Escape') cerrar(); }
     document.addEventListener('keydown', teclas);
     function cerrar() { document.removeEventListener('keydown', teclas); raiz.remove(); document.body.classList.remove('pjm-abierto'); }

@@ -9,8 +9,8 @@
   <link rel="icon" href="/favijunior.png" />
   <link rel="stylesheet" href="/css/fuentes.css?v=1">
   <link rel="stylesheet" href="/css/pj-iconos.css?v=1">
-  <link rel="stylesheet" href="/css/pj-miniaturas.css?v=2">
-  <link rel="stylesheet" href="/education/contenidos/contenidos.css?v=1">
+  <link rel="stylesheet" href="/css/pj-miniaturas.css?v=3">
+  <link rel="stylesheet" href="/education/contenidos/contenidos.css?v=2">
   <link rel="stylesheet" href="/css/accesibilidad.css?v=20261129r" />
   <script src="/js/accesibilidad.js?v=20261129" defer></script>
   <script src="/js/pj-iconos.js?v=20261129r"></script>
@@ -47,8 +47,8 @@
     </section>
   </main>
 
-  <dialog id="ct-editor" class="ct-editor" aria-labelledby="ct-ed-tit">
-    <form method="dialog" id="ct-form">
+  <div id="ct-editor" class="ct-capa" hidden><div class="ct-editor" role="dialog" aria-modal="true" aria-labelledby="ct-ed-tit">
+    <form id="ct-form" onsubmit="return false">
       <header class="ct-ed-cab"><h2 id="ct-ed-tit">Editar actividad</h2><button type="button" class="ct-x" data-cerrar aria-label="Cerrar">×</button></header>
       <div class="ct-ed-cuerpo">
         <div class="ct-ed-mini">
@@ -81,13 +81,13 @@
         <button type="button" id="ct-guardar" class="ct-btn verde">Guardar cambios</button>
       </footer>
     </form>
-  </dialog>
+  </div></div>
 
   <script src="/js/pj-code-oficiales.js?v=1"></script>
   <script src="/js/pj-code-miniatura.js?v=11"></script>
   <script src="/js/pj-portada.js?v=20261129v"></script>
-  <script src="/js/pj-miniaturas.js?v=4"></script>
-  <script src="/js/pj-contenido.js?v=3"></script>
-  <script src="/education/contenidos/contenidos.js?v=1"></script>
+  <script src="/js/pj-miniaturas.js?v=5"></script>
+  <script src="/js/pj-contenido.js?v=4"></script>
+  <script src="/education/contenidos/contenidos.js?v=2"></script>
 </body>
 </html>
