@@ -3,6 +3,7 @@ Formato Keep a Changelog; versionado semantico.
 
 ## [Sin publicar] - 6.0.0
 ### Code, traducciones y música (29 de noviembre)
+- Panel de contenidos: al abrir una actividad ya no se arrastran el título y la descripción de la anterior (parecía que abría otra y al guardar se copiaban).
 - Panel de contenidos en móvil: el editor de actividad pasa a capa propia (el editor de miniaturas ya queda encima y se puede tocar), sin desbordes laterales y con botones fijos abajo. Editor de miniaturas táctil: el primer toque solo selecciona y para mover hay que arrastrar lo ya seleccionado, así se puede desplazar sin mover nada sin querer. El editor recibe los títulos de cada idioma. Los cambios se ven antes en la web (caché de 15–30 s).
 - Panel de administración de contenidos en `/edu/contenidos` (Google, correo en `ADMIN_USER`): editar títulos, descripciones por idioma, asignatura, edad y miniatura de las actividades publicadas, y eliminarlas o recuperarlas. Las eliminadas salen del catálogo y, por enlace o historial, muestran «Actividad eliminada» con una portada fija por defecto (`img/miniaturas/eliminada.webp`: gris, logo y una X). Nueva migración `0004_pj_contenido_ajustes.sql` y rutas `/api/contenido/*` y `/api/admin/contenido/*`.
 - Se retira «Ecosistema en equilibrio» y llegan tres actividades nuevas: «El ciclo del agua» (etapas sobre una escena), «Los planetas» (preguntas y ordenar desde el Sol) y «Dictado» (una voz lee la frase en el idioma de la web y se completan las palabras). Con estudio, DEVAI, ficha PDF y traducción manual.

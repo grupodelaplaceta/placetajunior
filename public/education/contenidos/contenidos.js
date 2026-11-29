@@ -137,7 +137,7 @@
     $('#ct-edad').value = aj.edad || a.edad_recomendada || '';
     $('#ct-eliminar').textContent = aj.eliminada ? 'Recuperar en la web' : 'Eliminar de la web';
     $('#ct-eliminar').className = 'ct-btn ' + (aj.eliminada ? 'verde' : 'rojo');
-    idioma('es');
+    idioma('es', true);
     pintarPortada();
     abrirCapa();
   }
@@ -151,8 +151,8 @@
     if (t && t !== borrador.originales.titulo[idiomaEd]) borrador.titulos[idiomaEd] = t; else delete borrador.titulos[idiomaEd];
     if (d && d !== borrador.originales.descripcion[idiomaEd]) borrador.descripciones[idiomaEd] = d; else delete borrador.descripciones[idiomaEd];
   }
-  function idioma(l) {
-    guardarCampos();
+  function idioma(l, nueva) {
+    if (!nueva) guardarCampos();
     idiomaEd = l;
     document.querySelectorAll('.ct-idiomas button').forEach((b) => b.classList.toggle('on', b.dataset.l === l));
     $('#ct-titulo').value = borrador.titulos[l] || borrador.originales.titulo[l] || '';
