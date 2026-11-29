@@ -54,16 +54,27 @@
   }
   const svgAdorno = (k, c, tam) => `<svg viewBox="-22 -22 44 44" width="${tam || 44}" height="${tam || 44}" aria-hidden="true">${dibujo(k, c)}</svg>`;
   function casa(x, y, ancho, color, tejado, nombre, accion, cerrada, icono, noche) {
-    const alto = ancho * .78;
+    const alto = ancho * .78, w2 = ancho / 2, cum = -alto - ancho * .46;
+    const osc = (c, f) => { const n = parseInt(c.slice(1), 16); return '#' + [16, 8, 0].map((k) => Math.round(((n >> k) & 255) * f).toString(16).padStart(2, '0')).join(''); };
+    const luz = noche ? '#FFD54F' : '#CFEBFF';
+    const chx = w2 * .45, techo = cum + (chx / (w2 + 16)) * (-alto + 4 - cum);
+    const ventana = (vx) => `<g transform="translate(${vx} ${-alto + 18})"><rect width="30" height="28" rx="4" fill="${luz}" class="${noche ? 'nv-ventana' : ''}" stroke="#fff" stroke-width="4"/><path d="M15 0v28M0 14h30" stroke="#fff" stroke-width="3"/><rect x="-3" y="26" width="36" height="6" rx="3" fill="#fff"/></g>`;
+    const tablas = Array.from({ length: Math.floor(alto / 16) }, (_, i) => `<path d="M${-w2} ${-alto + 12 + i * 16}h${ancho}" stroke="${osc(color, .9)}" stroke-width="2"/>`).join('');
+    const carambanos = Array.from({ length: Math.floor((ancho + 28) / 22) }, (_, i) => { const cx = -w2 - 10 + i * 22; return `<path d="M${cx} ${-alto + 6}l4 ${8 + (i % 3) * 5} 4-${8 + (i % 3) * 5}z" fill="#E3F2FD"/>`; }).join('');
     return `<a href="#" class="nv-casa${cerrada ? ' cerrada' : ''}" data-a="${accion}" aria-label="${esc(nombre)}${cerrada ? ' (todavía cerrada)' : ''}" transform="translate(${x} ${y})">
-      <rect x="${-ancho / 2}" y="${-alto}" width="${ancho}" height="${alto}" rx="6" fill="${color}"/>
-      <path d="M${-ancho / 2 - 14} ${-alto + 4}L0 ${-alto - ancho * .46}L${ancho / 2 + 14} ${-alto + 4}z" fill="${tejado}"/>
-      <path d="M${-ancho / 2 - 14} ${-alto + 4}L0 ${-alto - ancho * .46}L${ancho / 2 + 14} ${-alto + 4}" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round" opacity=".95"/>
-      <rect x="-15" y="-46" width="30" height="46" rx="4" fill="#6D4C41"/><circle cx="8" cy="-22" r="2.5" fill="#FFC107"/>
-      <rect x="${-ancho / 2 + 12}" y="${-alto + 18}" width="26" height="24" rx="3" fill="${noche ? '#FFD54F' : '#BFE6FF'}" class="${noche ? 'nv-ventana' : ''}"/><rect x="${ancho / 2 - 38}" y="${-alto + 18}" width="26" height="24" rx="3" fill="${noche ? '#FFD54F' : '#BFE6FF'}" class="${noche ? 'nv-ventana' : ''}"/>
-      <g transform="translate(0 ${-alto - ancho * .16})"><circle r="20" fill="#fff"/><g transform="translate(-12 -12) scale(1)" class="nv-casa-ico">${icono}</g></g>
-      <g transform="translate(0 22)"><rect x="${-Math.max(70, nombre.length * 5.4)}" y="-15" width="${Math.max(140, nombre.length * 10.8)}" height="30" rx="15" fill="#1D1744"/><text y="6" text-anchor="middle" class="nv-casa-txt">${esc(nombre)}</text></g>
-      ${cerrada ? `<g transform="translate(${ancho / 2 - 4} ${-alto + 2})"><circle r="15" fill="#1D1744"/><g transform="translate(-9 -9) scale(.75)" class="nv-candado">${ico('candado').replace('<svg', '<svg width="24" height="24"')}</g></g>` : ''}</a>`;
+      <ellipse cy="4" rx="${w2 + 26}" ry="10" fill="rgba(29,23,68,.12)"/>
+      <rect x="${-w2}" y="${-alto}" width="${ancho}" height="${alto}" rx="6" fill="${color}"/>${tablas}
+      <path d="M${-w2 - 16} ${-alto + 4}L0 ${cum}L${w2 + 16} ${-alto + 4}z" fill="${tejado}"/>
+      <rect x="${chx - 11}" y="${techo - 34}" width="22" height="44" fill="${osc(tejado, .75)}"/><rect x="${chx - 15}" y="${techo - 42}" width="30" height="11" rx="4" fill="#fff"/>
+      <g class="nv-humo"><circle cx="${chx}" cy="${techo - 54}" r="8"/><circle cx="${chx + 8}" cy="${techo - 72}" r="11"/><circle cx="${chx}" cy="${techo - 94}" r="13"/></g>
+      <path d="M${-w2 - 16} ${-alto + 4}L0 ${cum}L${w2 + 16} ${-alto + 4}" fill="none" stroke="#fff" stroke-width="12" stroke-linejoin="round"/>${carambanos}
+      <path d="M-20 0v-50a20 20 0 0 1 40 0V0z" fill="#6D4C41"/><path d="M-20 0v-50a20 20 0 0 1 40 0V0" fill="none" stroke="#fff" stroke-width="4"/><circle cx="10" cy="-24" r="2.8" fill="#FFC107"/>
+      <g transform="translate(0 -52)"><circle r="11" fill="none" stroke="#2E7D32" stroke-width="6"/><circle cx="-7" cy="-6" r="2" fill="#E53935"/><circle cx="7" cy="-5" r="2" fill="#E53935"/><path d="M-4 9l4-4 4 4" fill="#E53935"/></g>
+      ${ventana(-w2 + 10)}${ventana(w2 - 40)}
+      <g transform="translate(0 ${-alto - ancho * .16})"><circle r="21" fill="#fff" stroke="${osc(tejado, .85)}" stroke-width="3"/><g transform="translate(-12 -12) scale(1)" class="nv-casa-ico">${icono}</g></g>
+      <ellipse cx="${-w2 + 10}" cy="-2" rx="22" ry="9" fill="#fff"/><ellipse cx="${w2 - 8}" cy="-2" rx="26" ry="10" fill="#fff"/>
+      <g transform="translate(0 24)"><rect x="${-Math.max(70, nombre.length * 5.4)}" y="-15" width="${Math.max(140, nombre.length * 10.8)}" height="30" rx="15" fill="#1D1744"/><text y="6" text-anchor="middle" class="nv-casa-txt">${esc(nombre)}</text></g>
+      ${cerrada ? `<g transform="translate(${w2 - 4} ${-alto + 2})"><circle r="15" fill="#1D1744"/><g transform="translate(-9 -9) scale(.75)" class="nv-candado">${ico('candado').replace('<svg', '<svg width="24" height="24"')}</g></g>` : ''}</a>`;
   }
   const icoSvg = (n) => ico(n).replace('<svg', '<svg width="24" height="24"');
 
@@ -113,14 +124,20 @@
       <defs><linearGradient id="nv-cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
       <rect width="1200" height="640" fill="url(#nv-cielo)"/>${estrellas}${astro}
       <path d="M0 330L160 220 300 300 460 200 640 310 820 210 980 290 1200 200V640H0z" fill="${noche ? '#5B4AA8' : '#9FB7E0'}" opacity=".6"/>
+      ${noche ? '' : `<g class="nv-nubes" fill="#fff" opacity=".85">${[[160, 70, 1], [520, 120, .8], [820, 60, 1.1]].map(([cx, cy, k]) => `<g transform="translate(${cx} ${cy}) scale(${k})"><circle r="26"/><circle cx="28" cy="-10" r="32"/><circle cx="60" r="24"/><rect x="-10" y="0" width="80" height="22" rx="11"/></g>`).join('')}</g>`}
+      <g fill="${noche ? '#24385A' : '#5E8F6A'}">${Array.from({ length: 22 }, (_, i) => { const px = i * 57 + (i % 3) * 9, k = .7 + (i % 4) * .15; return `<g transform="translate(${px} ${352 - (i % 3) * 8}) scale(${k})"><path d="M0-70L26-20H12L34 14H-34L-12-20H-26z"/><path d="M0-70L14-44H-14z" fill="#fff" opacity=".9"/></g>`; }).join('')}</g>
       <path d="M0 400Q300 330 600 380T1200 360V640H0z" fill="#E8F1FB"/><path d="M0 470Q300 430 600 460T1200 450V640H0z" fill="#fff"/>
+      <path d="M560 455Q600 520 520 640H760Q660 520 640 455z" fill="#EDE7F6" opacity=".9"/><path d="M548 520h136M536 560h170M524 600h200" stroke="#D1C4E9" stroke-width="3" stroke-dasharray="14 10"/>
+      ${[[490, 520], [745, 520], [60, 600], [1150, 560]].map(([fx, fy]) => `<g transform="translate(${fx} ${fy})"><rect x="-3" y="-90" width="6" height="90" fill="#37474F"/><rect x="-12" y="-110" width="24" height="24" rx="5" fill="#37474F"/><rect x="-8" y="-106" width="16" height="16" rx="3" fill="${luces ? '#FFE082' : '#B0BEC5'}" class="${luces ? 'nv-farol' : ''}"/>${luces ? '<circle cy="-98" r="34" fill="#FFE082" opacity=".18"/>' : ''}<path d="M-12-110q12-12 24 0" fill="#fff"/></g>`).join('')}
+      <g transform="translate(1000 610)"><path d="M-60 0h110q16 0 16-16" fill="none" stroke="#8D6E63" stroke-width="6" stroke-linecap="round"/><rect x="-50" y="-30" width="96" height="26" rx="8" fill="#E53935"/><path d="M-40-30v26M30-30v26" stroke="#B71C1C" stroke-width="4"/></g>
+      ${noche ? '' : `<g class="nv-pajaros" fill="none" stroke="#1D1744" stroke-width="3" stroke-linecap="round">${[[0, 0], [30, 14], [60, -6]].map(([bx, by]) => `<path d="M${bx} ${by}q8-8 14 0q6-8 14 0"/>`).join('')}</g>`}
       <g class="nv-guirnalda"><path d="M40 160Q600 250 1160 160" fill="none" stroke="#2E7D32" stroke-width="6"/>${Array.from({ length: 16 }, (_, i) => { const x = 80 + i * 70, y = 160 + Math.sin(i / 15 * Math.PI) * 88; return `<circle cx="${x}" cy="${y + 6}" r="7" fill="${luces ? ['#E53935', '#FFC107', '#1E88E5', '#43A047'][i % 4] : '#9E9E9E'}" class="${luces ? 'nv-luz d' + (i % 4) : ''}"/>`; }).join('')}</g>
       ${casa(170, 400, 170, '#E53935', '#B71C1C', 'Taller del árbol', 'arbol', false, icoSvg('pincel'), noche)}
       ${casa(380, 370, 150, '#43A047', '#1B5E20', 'Estación del trineo', 'regalos', false, icoSvg('regalo') || icoSvg('fiesta'), noche)}
       ${casa(820, 370, 150, '#1E88E5', '#0D47A1', 'Casa de la memoria', 'memoria', false, icoSvg('psychology'), noche)}
       ${casa(1030, 400, 170, '#8E24AA', '#4A148C', 'Correos de Candela', 'carta', !cartaLista, icoSvg('chat'), noche)}
       ${casa(600, 250, 190, '#FFC107', '#E65100', 'Calendario de Adviento', 'adviento', false, icoSvg('calendario'), noche)}
-      ${arbol}${decor.join('')}${gente}${candela}
+      ${arbol}${decor.join('')}${gente}<g class="nv-paseo"><g transform="scale(.9)">${V.personaje(Object.assign({}, V.VECINOS[(f.getDate() + h) % V.VECINOS.length], { pose: 'lleva', lleva: noche ? 'farol' : 'regalo' }))}</g></g>${candela}
       <g class="nv-nieve">${Array.from({ length: nieve }, (_, i) => `<circle cx="${(i * 151) % 1200}" cy="-10" r="${2 + (i % 3)}" class="c${i % 6}"/>`).join('')}</g></svg>` };
   }
   function villa() {

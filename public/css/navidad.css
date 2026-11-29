@@ -16,7 +16,7 @@ body.nv{margin:0;min-height:100vh;background:#F3EEFF;color:#1D1744;font-family:O
 .nv-casa{cursor:pointer;outline:none}
 .nv-casa:hover>rect:first-child,.nv-casa:focus-visible>rect:first-child{filter:brightness(1.12)}
 .nv-casa:focus-visible{outline:4px solid #FFD21F}
-.nv-casa.cerrada{opacity:.75}
+.nv-casa.cerrada{filter:saturate(.55)}
 .nv-casa-txt{font:700 17px Fredoka,Outfit,sans-serif;fill:#fff}
 .nv-casa-ico svg{color:#5B14C8}
 .nv-ventana{animation:nv-brilla 3s ease-in-out infinite}
@@ -153,3 +153,19 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #FFD2
 @keyframes nv-cae2{to{transform:translateY(30px)}}
 .nv-mesa-pie{font:700 1.2rem Fredoka,Outfit,sans-serif;color:#5B14C8;margin:12px 0}
 @media (prefers-reduced-motion:reduce){.nv-linea{animation:none;stroke-dashoffset:0}.nv-pluma,.nv-copo-v{animation:none}}
+/* Más vida en la villa */
+.nv-humo circle{fill:#fff;opacity:.6;animation:nv-humo 4s ease-out infinite}
+.nv-humo circle:nth-child(2){animation-delay:-1.3s}.nv-humo circle:nth-child(3){animation-delay:-2.6s}
+@keyframes nv-humo{0%{transform:translateY(10px);opacity:0}30%{opacity:.7}100%{transform:translateY(-26px);opacity:0}}
+.nv-nubes{animation:nv-nubes 60s linear infinite alternate}
+@keyframes nv-nubes{to{transform:translateX(120px)}}
+.nv-pajaros{animation:nv-pajaros 22s linear infinite}
+@keyframes nv-pajaros{from{transform:translate(-120px,150px)}to{transform:translate(1320px,90px)}}
+.nv-farol{animation:nv-luz 3s ease-in-out infinite}
+.nv-paseo{animation:nv-paseo 26s linear infinite}
+.nv-paseo>g{animation:nv-pasos .5s ease-in-out infinite alternate}
+@keyframes nv-paseo{from{transform:translate(-80px,500px)}to{transform:translate(1280px,520px)}}
+@keyframes nv-pasos{to{transform:scale(.9) translateY(-4px) rotate(2deg)}}
+.nv-casa{transition:transform .2s}
+.nv-casa:hover{transform-box:fill-box}
+@media (prefers-reduced-motion:reduce){.nv-humo circle,.nv-nubes,.nv-pajaros,.nv-farol,.nv-paseo,.nv-paseo>g{animation:none}.nv-paseo{display:none}}
