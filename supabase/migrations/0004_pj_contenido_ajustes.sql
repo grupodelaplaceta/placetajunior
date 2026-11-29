@@ -19,3 +19,4 @@ create table if not exists public.pj_contenido_ajustes (
 alter table public.pj_contenido_ajustes enable row level security;
 -- Sin políticas: anon y authenticated no tienen acceso; solo la clave secreta del servidor.
 revoke all on public.pj_contenido_ajustes from anon, authenticated;
+grant all on public.pj_contenido_ajustes to service_role;
