@@ -117,12 +117,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #FFD2
 .nv-hoy-villa .nv-ev{font:700 1.05rem Fredoka,Outfit,sans-serif;color:#1D1744}
 .nv-bocadillo{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:2;margin:0;background:#fff;border-radius:18px;padding:12px 18px;font-weight:700;max-width:min(560px,90%);text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.2);animation:nv-pop .25s}
 .nv-pj{cursor:pointer}
-.nv-pj>g{animation:nv-vivo 2.8s ease-in-out infinite}
-.nv-pj:nth-of-type(2n)>g{animation-delay:-.9s}.nv-pj:nth-of-type(3n)>g{animation-delay:-1.7s;animation-duration:3.4s}
 @keyframes nv-vivo{50%{transform:translateY(-3px)}}
-.nv-pj.candela>g{animation:nv-vivo2 1.8s ease-in-out infinite}
 @keyframes nv-vivo2{50%{transform:translateY(-6px)}}
-.nv-pj.hablando>g{animation:nv-habla .5s ease-in-out 3}
 @keyframes nv-habla{50%{transform:translateY(-10px) rotate(-3deg)}}
 .nv-nota{font:700 34px sans-serif;fill:#B71C1C;animation:nv-nota 3s ease-in-out infinite}
 .nv-nota.n1{fill:#5B14C8;animation-delay:-1s}.nv-nota.n2{fill:#2E7D32;animation-delay:-2s}
@@ -169,3 +165,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #FFD2
 .nv-casa{transition:transform .2s}
 .nv-casa:hover{transform-box:fill-box}
 @media (prefers-reduced-motion:reduce){.nv-humo circle,.nv-nubes,.nv-pajaros,.nv-farol,.nv-paseo,.nv-paseo>g{animation:none}.nv-paseo{display:none}}
+/* Paseo: balanceo al andar */
+.nv-pj.andando>.nv-cuerpo{animation:nv-andar .42s ease-in-out infinite alternate}
+@keyframes nv-andar{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-4px) rotate(2deg)}}
+.nv-pj>.nv-cuerpo{animation:none}
+.nv-pj:not(.andando)>.nv-cuerpo{animation:nv-vivo 2.8s ease-in-out infinite}
+.nv-pj.hablando>.nv-cuerpo{animation:nv-habla .5s ease-in-out 3}
+.nv-pj.candela:not(.andando)>.nv-cuerpo{animation:nv-vivo2 1.8s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.nv-pj>.nv-cuerpo{animation:none!important}}

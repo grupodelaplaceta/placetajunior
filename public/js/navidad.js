@@ -89,23 +89,24 @@
     const noche = mom === 'noche' || mom === 'atardecer', [c1, c2] = V.CIELOS[mom];
     const dia = f.getMonth() === 11 ? f.getDate() : 0, arbolPuesto = dia >= 8 || f.getMonth() === 0, regalos = ['navidad', 'reyes', 'regalos'].includes(ev);
     const luces = noche || ev === 'alumbrado' || ev === 'nochebuena';
-    const P = (o, x, y, s, extra) => `<g transform="translate(${x} ${y}) scale(${s || 1.15})" class="nv-pj${extra || ''}" data-a="saludo" data-v="${esc(o.nombre || 'Candela')}" role="button" aria-label="${esc(o.nombre || 'Candela')}"><ellipse cy="42" rx="24" ry="6" fill="rgba(0,0,0,.16)"/>${V.personaje(o)}</g>`;
+    const escala = (y) => 0.85 + (y - 480) / 260;
+    const P = (o, x, y, s, extra, quieto) => `<g transform="translate(${x} ${y}) scale(${s || escala(y)})" class="nv-pj nv-capa${extra || ''}" data-x="${x}" data-y="${y}" data-s="${s || escala(y)}"${quieto ? ' data-quieto="1"' : ''} data-a="saludo" data-v="${esc(o.nombre || 'Candela')}" role="button" aria-label="${esc(o.nombre || 'Candela')}"><ellipse cy="42" rx="24" ry="6" fill="rgba(0,0,0,.16)"/><g class="nv-cuerpo">${V.personaje(o)}</g></g>`;
     // poses de los vecinos según el evento
     const poses = { bolas: [['lanza', 'bola'], ['salta'], ['lanza', 'bola']], patinaje: [['patina'], ['patina'], ['saluda']], coro: [['canta', 'partitura'], ['canta', 'partitura'], ['canta']], mercado: [['lleva', 'castanas'], ['lleva', 'taza'], ['saluda']],
       galletas: [['lleva', 'galletas'], ['aplaude'], ['lleva', 'galletas']], munecos: [['saluda'], ['aplaude'], ['salta']], nochebuena: [['aplaude'], ['lleva', 'taza'], ['canta']], navidad: [['salta', 'regalo'], ['lleva', 'regalo'], ['salta']],
       reyes: [['salta', 'regalo'], ['lleva', 'regalo'], ['aplaude']], nochevieja: [['salta'], ['aplaude'], ['salta']], anionuevo: [['salta'], ['saluda'], ['aplaude']], cabalgata: [['saluda'], ['salta'], ['aplaude']],
       inocentes: [['saluda'], ['aplaude'], ['quieto']], regalos: [['lleva', 'regalo'], ['lleva', 'regalo'], ['saluda']], solsticio: [['quieto', 'farol'], ['saluda'], ['quieto', 'farol']], alumbrado: [['aplaude'], ['salta'], ['aplaude']],
       arbolplaza: [['lleva', 'regalo'], ['saluda'], ['aplaude']], nevada: [['salta'], ['saluda'], ['quieto']] }[ev] || [['saluda'], ['quieto'], ['salta']];
-    const huecos = [[150, 540], [300, 565], [740, 572], [900, 556], [1060, 545], [330, 505], [860, 505], [1150, 590]];
+    const huecos = [[180, 538], [900, 548], [330, 558], [1060, 568], [760, 578], [240, 588], [980, 596], [420, 604]];
     const cuantos = mom === 'noche' && !['nochebuena', 'nochevieja', 'solsticio', 'cabalgata'].includes(ev) ? 3 : 6;
     const vecinos = V.VECINOS.slice().sort(() => R() - .5).slice(0, cuantos);
     const sitios = huecos.slice().sort(() => R() - .5);
-    let gente = vecinos.map((v, i) => { const [pose, lleva] = poses[i % poses.length]; const [x, y] = sitios[i]; return P(Object.assign({}, v, { pose, lleva: lleva || (mom === 'noche' && R() < .5 ? 'farol' : '') }), x, y, 1.05 + (y - 500) / 300); }).join('');
+    let gente = vecinos.map((v, i) => { const [pose, lleva] = poses[i % poses.length]; const [x, y] = sitios[i]; return P(Object.assign({}, v, { pose, lleva: lleva || (mom === 'noche' && R() < .5 ? 'farol' : '') }), x, y, 0, '', ev === 'patinaje' && pose === 'patina' ? 0 : 0); }).join('');
     const posesCandela = { bolas: 'lanza', patinaje: 'patina', coro: 'canta', navidad: 'salta', reyes: 'salta', nochevieja: 'salta', anionuevo: 'salta', alumbrado: 'saluda' };
-    const candela = P(Object.assign({}, V.CANDELA, { nombre: 'Candela', pose: posesCandela[ev] || (h % 2 ? 'saluda' : 'quieto'), lleva: ev === 'galletas' ? 'galletas' : ev === 'mercado' ? 'taza' : ev === 'bolas' ? 'bola' : ev === 'coro' ? 'partitura' : '' }), 470, 560, 1.45, ' candela');
+    const candela = P(Object.assign({}, V.CANDELA, { nombre: 'Candela', pose: posesCandela[ev] || (h % 2 ? 'saluda' : 'quieto'), lleva: ev === 'galletas' ? 'galletas' : ev === 'mercado' ? 'taza' : ev === 'bolas' ? 'bola' : ev === 'coro' ? 'partitura' : '' }), 560, 592, 1.3, ' candela');
     // decorados del evento
     const decor = [];
-    if (ev === 'mercado' || ev === 'galletas') [[250, '#E53935'], [950, '#1E88E5']].forEach(([x, c]) => decor.push(`<g transform="translate(${x} 478)"><rect x="-60" y="-50" width="120" height="70" fill="#8D6E63"/><path d="M-70-50h140l-10-30h-120z" fill="${c}"/><path d="M-70-50h140" stroke="#fff" stroke-width="6" stroke-dasharray="20 20"/><rect x="-55" y="-8" width="110" height="10" fill="#6D4C41"/></g>`));
+    if (ev === 'mercado' || ev === 'galletas') [[150, '#E53935'], [1000, '#1E88E5']].forEach(([x, c]) => decor.push(`<g transform="translate(${x} 540) scale(.85)" class="nv-capa" data-y="540" data-fijo="1" data-ox="${x}" data-or="62"><rect x="-60" y="-50" width="120" height="70" fill="#8D6E63"/><path d="M-70-50h140l-10-30h-120z" fill="${c}"/><path d="M-70-50h140" stroke="#fff" stroke-width="6" stroke-dasharray="20 20"/><rect x="-55" y="-8" width="110" height="10" fill="#6D4C41"/></g>`));
     if (ev === 'patinaje') decor.push('<ellipse cx="420" cy="560" rx="230" ry="42" fill="#BFE6FF" stroke="#8EC5EA" stroke-width="4"/><path d="M260 556q60-14 120 0M480 566q60-12 110 0" stroke="#fff" stroke-width="3" fill="none"/>');
     if (ev === 'munecos' || ev === 'nevada') [[110, 520], [1110, 520], [690, 600]].forEach(([x, y]) => decor.push(`<g transform="translate(${x} ${y}) scale(2.2)">${dibujo('muneco')}</g>`));
     if (ev === 'nochebuena') decor.push('<g transform="translate(600 600)"><rect x="-260" y="-18" width="520" height="22" rx="8" fill="#B71C1C"/><rect x="-250" y="4" width="10" height="30" fill="#6D4C41"/><rect x="240" y="4" width="10" height="30" fill="#6D4C41"/>' + [-200, -100, 0, 100, 200].map((x) => `<g transform="translate(${x} -26)">${dibujo('vela')}</g>`).join('') + '</g>');
@@ -114,7 +115,7 @@
     if (ev === 'cabalgata') decor.push(`<g transform="translate(950 520)" class="nv-carroza"><rect x="-90" y="-40" width="180" height="60" rx="14" fill="#FFC107"/><circle cx="-55" cy="24" r="16" fill="#6D4C41"/><circle cx="55" cy="24" r="16" fill="#6D4C41"/><g transform="translate(0 -78) scale(1.1)">${V.personaje({ piel: '#C98E62', pelo: '#1D1744', abrigo: '#8E24AA', bufanda: '#FFC107', gorro: 'corona', barba: '#1D1744', pose: 'saluda' })}</g></g>`);
     if (ev === 'inocentes') decor.push('<g transform="translate(628 520) rotate(-10)"><path d="M0 0l14 6-14 6 4-6z" fill="#fff" stroke="#9E9E9E"/></g>');
     if (ev === 'bolas') for (let i = 0; i < 5; i++) decor.push(`<circle cx="${300 + i * 150}" cy="${430 + (i % 2) * 30}" r="7" fill="#fff" stroke="#B9DBF2" class="nv-bolanieve b${i % 3}"/>`);
-    const arbol = `<g transform="translate(640 548) scale(.62)"><path d="M0-200L70-100H38L100-20H58L130 70H-130L-58-20H-100L-38-100H-70z" fill="#2E7D32" stroke="#1B5E20" stroke-width="6" stroke-linejoin="round"/><rect x="-16" y="70" width="32" height="30" fill="#6D4C41"/>
+    const arbol = `<g transform="translate(640 630) scale(.55)" class="nv-capa" data-y="630" data-fijo="1" data-ox="640" data-or="74"><path d="M0-200L70-100H38L100-20H58L130 70H-130L-58-20H-100L-38-100H-70z" fill="#2E7D32" stroke="#1B5E20" stroke-width="6" stroke-linejoin="round"/><rect x="-16" y="70" width="32" height="30" fill="#6D4C41"/>
       ${arbolPuesto ? [[-40, -90, '#E53935'], [30, -60, '#FFC107'], [-60, 0, '#1E88E5'], [50, 20, '#E53935'], [-10, -20, '#8E24AA'], [80, 60, '#FFC107'], [-90, 55, '#43A047']].map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="11" fill="${c}" class="${luces ? 'nv-luz d' + ((x + 200) % 4) : ''}"/>`).join('') + `<g transform="translate(0 -205) scale(1.6)">${dibujo('estrella')}</g>` : '<text y="-210" text-anchor="middle" class="nv-txt-peq">El árbol se decora el día 8</text>'}
       ${regalos ? [[-110, 92, '#1E88E5'], [-60, 96, '#E53935'], [70, 94, '#8E24AA'], [120, 92, '#43A047']].map(([x, y, c]) => `<g transform="translate(${x} ${y}) scale(1.4)"><rect x="-13" y="-12" width="26" height="22" rx="3" fill="${c}"/><path d="M0-12v22M-13 0h26" stroke="#FFC107" stroke-width="4"/></g>`).join('') : ''}</g>`;
     const estrellas = noche ? `<g fill="#fff" opacity=".9">${Array.from({ length: ev === 'solsticio' ? 110 : 50 }, (_, i) => `<circle cx="${(i * 233) % 1200}" cy="${(i * 97) % 300}" r="${(i % 3) + 1}" class="${i % 4 ? '' : 'nv-tintineo'}"/>`).join('')}</g>` : '';
@@ -126,18 +127,18 @@
       <path d="M0 330L160 220 300 300 460 200 640 310 820 210 980 290 1200 200V640H0z" fill="${noche ? '#5B4AA8' : '#9FB7E0'}" opacity=".6"/>
       ${noche ? '' : `<g class="nv-nubes" fill="#fff" opacity=".85">${[[160, 70, 1], [520, 120, .8], [820, 60, 1.1]].map(([cx, cy, k]) => `<g transform="translate(${cx} ${cy}) scale(${k})"><circle r="26"/><circle cx="28" cy="-10" r="32"/><circle cx="60" r="24"/><rect x="-10" y="0" width="80" height="22" rx="11"/></g>`).join('')}</g>`}
       <g fill="${noche ? '#24385A' : '#5E8F6A'}">${Array.from({ length: 22 }, (_, i) => { const px = i * 57 + (i % 3) * 9, k = .7 + (i % 4) * .15; return `<g transform="translate(${px} ${352 - (i % 3) * 8}) scale(${k})"><path d="M0-70L26-20H12L34 14H-34L-12-20H-26z"/><path d="M0-70L14-44H-14z" fill="#fff" opacity=".9"/></g>`; }).join('')}</g>
-      <path d="M0 400Q300 330 600 380T1200 360V640H0z" fill="#E8F1FB"/><path d="M0 470Q300 430 600 460T1200 450V640H0z" fill="#fff"/>
+      <path d="M0 400Q300 330 600 380T1200 360V640H0z" fill="#E8F1FB"/><path d="M0 470Q300 430 600 460T1200 450V640H0z" fill="#fff"/><path d="M0 410Q600 395 1200 410V470H0z" fill="#F4F8FD"/><path d="M0 418Q600 406 1200 418" stroke="#fff" stroke-width="6" fill="none"/>
       <path d="M560 455Q600 520 520 640H760Q660 520 640 455z" fill="#EDE7F6" opacity=".9"/><path d="M548 520h136M536 560h170M524 600h200" stroke="#D1C4E9" stroke-width="3" stroke-dasharray="14 10"/>
-      ${[[490, 520], [745, 520], [60, 600], [1150, 560]].map(([fx, fy]) => `<g transform="translate(${fx} ${fy})"><rect x="-3" y="-90" width="6" height="90" fill="#37474F"/><rect x="-12" y="-110" width="24" height="24" rx="5" fill="#37474F"/><rect x="-8" y="-106" width="16" height="16" rx="3" fill="${luces ? '#FFE082' : '#B0BEC5'}" class="${luces ? 'nv-farol' : ''}"/>${luces ? '<circle cy="-98" r="34" fill="#FFE082" opacity=".18"/>' : ''}<path d="M-12-110q12-12 24 0" fill="#fff"/></g>`).join('')}
-      <g transform="translate(1000 610)"><path d="M-60 0h110q16 0 16-16" fill="none" stroke="#8D6E63" stroke-width="6" stroke-linecap="round"/><rect x="-50" y="-30" width="96" height="26" rx="8" fill="#E53935"/><path d="M-40-30v26M30-30v26" stroke="#B71C1C" stroke-width="4"/></g>
+      ${[[50, 560], [1160, 560]].map(([fx, fy]) => `<g transform="translate(${fx} ${fy})" class="nv-capa" data-y="${fy}" data-fijo="1" data-ox="${fx}" data-or="16"><rect x="-3" y="-90" width="6" height="90" fill="#37474F"/><rect x="-12" y="-110" width="24" height="24" rx="5" fill="#37474F"/><rect x="-8" y="-106" width="16" height="16" rx="3" fill="${luces ? '#FFE082' : '#B0BEC5'}" class="${luces ? 'nv-farol' : ''}"/>${luces ? '<circle cy="-98" r="34" fill="#FFE082" opacity=".18"/>' : ''}<path d="M-12-110q12-12 24 0" fill="#fff"/></g>`).join('')}
+      <g transform="translate(1110 632)" class="nv-capa" data-y="632" data-fijo="1" data-ox="1110" data-or="70"><path d="M-60 0h110q16 0 16-16" fill="none" stroke="#8D6E63" stroke-width="6" stroke-linecap="round"/><rect x="-50" y="-30" width="96" height="26" rx="8" fill="#E53935"/><path d="M-40-30v26M30-30v26" stroke="#B71C1C" stroke-width="4"/></g>
       ${noche ? '' : `<g class="nv-pajaros" fill="none" stroke="#1D1744" stroke-width="3" stroke-linecap="round">${[[0, 0], [30, 14], [60, -6]].map(([bx, by]) => `<path d="M${bx} ${by}q8-8 14 0q6-8 14 0"/>`).join('')}</g>`}
-      <g class="nv-guirnalda"><path d="M40 160Q600 250 1160 160" fill="none" stroke="#2E7D32" stroke-width="6"/>${Array.from({ length: 16 }, (_, i) => { const x = 80 + i * 70, y = 160 + Math.sin(i / 15 * Math.PI) * 88; return `<circle cx="${x}" cy="${y + 6}" r="7" fill="${luces ? ['#E53935', '#FFC107', '#1E88E5', '#43A047'][i % 4] : '#9E9E9E'}" class="${luces ? 'nv-luz d' + (i % 4) : ''}"/>`; }).join('')}</g>
-      ${casa(170, 400, 170, '#E53935', '#B71C1C', 'Taller del árbol', 'arbol', false, icoSvg('pincel'), noche)}
-      ${casa(380, 370, 150, '#43A047', '#1B5E20', 'Estación del trineo', 'regalos', false, icoSvg('regalo') || icoSvg('fiesta'), noche)}
-      ${casa(820, 370, 150, '#1E88E5', '#0D47A1', 'Casa de la memoria', 'memoria', false, icoSvg('psychology'), noche)}
-      ${casa(1030, 400, 170, '#8E24AA', '#4A148C', 'Correos de Candela', 'carta', !cartaLista, icoSvg('chat'), noche)}
-      ${casa(600, 250, 190, '#FFC107', '#E65100', 'Calendario de Adviento', 'adviento', false, icoSvg('calendario'), noche)}
-      ${arbol}${decor.join('')}${gente}<g class="nv-paseo"><g transform="scale(.9)">${V.personaje(Object.assign({}, V.VECINOS[(f.getDate() + h) % V.VECINOS.length], { pose: 'lleva', lleva: noche ? 'farol' : 'regalo' }))}</g></g>${candela}
+      <g class="nv-guirnalda"><path d="M40 120Q600 190 1160 120" fill="none" stroke="#2E7D32" stroke-width="6"/>${Array.from({ length: 16 }, (_, i) => { const x = 80 + i * 70, y = 120 + Math.sin(i / 15 * Math.PI) * 66; return `<circle cx="${x}" cy="${y + 6}" r="7" fill="${luces ? ['#E53935', '#FFC107', '#1E88E5', '#43A047'][i % 4] : '#9E9E9E'}" class="${luces ? 'nv-luz d' + (i % 4) : ''}"/>`; }).join('')}</g>
+      ${casa(150, 418, 160, '#E53935', '#B71C1C', 'Taller del árbol', 'arbol', false, icoSvg('pincel'), noche)}
+      ${casa(375, 418, 150, '#43A047', '#1B5E20', 'Estación del trineo', 'regalos', false, icoSvg('regalo') || icoSvg('fiesta'), noche)}
+      ${casa(825, 418, 150, '#1E88E5', '#0D47A1', 'Casa de la memoria', 'memoria', false, icoSvg('psychology'), noche)}
+      ${casa(1050, 418, 160, '#8E24AA', '#4A148C', 'Correos de Candela', 'carta', !cartaLista, icoSvg('chat'), noche)}
+      ${casa(600, 418, 200, '#FFC107', '#E65100', 'Calendario de Adviento', 'adviento', false, icoSvg('calendario'), noche)}
+      ${decor.join('')}<g class="nv-plaza">${arbol}${gente}${candela}</g>
       <g class="nv-nieve">${Array.from({ length: nieve }, (_, i) => `<circle cx="${(i * 151) % 1200}" cy="-10" r="${2 + (i % 3)}" class="c${i % 6}"/>`).join('')}</g></svg>` };
   }
   function villa() {
@@ -155,6 +156,54 @@
         <button type="button" class="nv-lugar${diploma ? '' : ' cerrado'}" data-a="diploma">${svgAdorno('vela', null, 40)}<b>Diploma de Adviento</b><small>${diploma ? '¡Ya puedes descargarlo!' : `Completa ${DIPLOMA_MIN} días (llevas ${nHechos()})`}</small></button>
       </nav>`;
     const sc = app.querySelector('.nv-scroll'); requestAnimationFrame(() => { sc.scrollLeft = (sc.scrollWidth - sc.clientWidth) / 2; });
+    animarGente();
+  }
+  // Gente que pasea por la plaza sin chocar: cada uno en su carril de profundidad, se dan la vuelta
+  // antes de cruzarse con alguien cercano y siempre se pinta delante quien está más abajo (más cerca).
+  let paseo = 0;
+  function animarGente() {
+    cancelAnimationFrame(paseo);
+    const plaza = app.querySelector('.nv-plaza'); if (!plaza) return;
+    // todo lo que tiene profundidad (farolas, trineo, árbol, personas) al mismo grupo
+    app.querySelectorAll('.nv-villa .nv-capa').forEach((n) => { if (n.parentNode !== plaza) plaza.appendChild(n); });
+    const capas = [...plaza.querySelectorAll(':scope > .nv-capa')];
+    const ordenar = () => capas.slice().sort((a, b) => Number(a.dataset.y) - Number(b.dataset.y)).forEach((n) => plaza.appendChild(n));
+    ordenar();
+    const reducido = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Obstáculos: nadie se pone delante ni detrás de ellos (medio ancho en la escena)
+    const obst = capas.filter((n) => n.dataset.fijo).map((n) => ({ x: Number(n.dataset.ox || 0), r: Number(n.dataset.or || 0) })).filter((o) => o.r);
+    const gente = capas.filter((n) => n.classList.contains('nv-pj')).map((n, i) => ({
+      n, x: Number(n.dataset.x), y: Number(n.dataset.y), s: Number(n.dataset.s), dir: i % 2 ? 1 : -1,
+      v: .025 + (i % 3) * .008, espera: 600 + i * 500, anda: !n.dataset.quieto && !n.classList.contains('candela')
+    }));
+    const R2 = (p) => 40 * p.s + 6;
+    const libre = (p, nx) => nx - R2(p) > 30 && nx + R2(p) < 1170 && !obst.some((o) => Math.abs(nx - o.x) < R2(p) + o.r) && !gente.some((o) => o !== p && o.ok && Math.abs(nx - o.x) < R2(p) + R2(o));
+    // Colocación inicial sin solapes: Candela primero; el resto busca hueco libre o no sale
+    gente.sort((a, b) => (b.n.classList.contains('candela') ? 1 : 0) - (a.n.classList.contains('candela') ? 1 : 0));
+    gente.forEach((p) => {
+      const pruebas = [p.x].concat(Array.from({ length: 60 }, (_, k) => 60 + k * 19));
+      const x = pruebas.find((nx) => libre(p, nx));
+      if (x == null) { p.n.remove(); return; }
+      p.x = x; p.ok = true; p.n.setAttribute('transform', `translate(${x} ${p.y}) scale(${p.s})`);
+    });
+    const vivos = gente.filter((p) => p.ok);
+    if (reducido) return;
+    let t0 = performance.now();
+    const paso = (t) => {
+      if (!plaza.isConnected) return;
+      const dt = Math.min(50, t - t0); t0 = t;
+      vivos.forEach((p) => {
+        if (!p.anda) return;
+        if (p.espera > 0) { p.espera -= dt; p.n.classList.remove('andando'); return; }
+        const nx = p.x + p.dir * p.v * dt;
+        if (!libre(p, nx)) { p.dir *= -1; p.espera = 900 + Math.random() * 2200; return; }
+        p.x = nx; p.n.classList.add('andando');
+        p.n.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y}) scale(${p.s})`);
+        if (Math.random() < .002) p.espera = 1500 + Math.random() * 2500;   // a veces se paran a mirar
+      });
+      paseo = requestAnimationFrame(paso);
+    };
+    paseo = requestAnimationFrame(paso);
   }
   function saludo(nombre, el) {
     const b = app.querySelector('.nv-bocadillo'); if (!b) return;
