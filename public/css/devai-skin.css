@@ -113,3 +113,4 @@ body.tool.devai .dv-datos label,body.tool.devai .dv-datos legend{text-transform:
 body.tool.devai .dv-mini .btn{align-self:stretch}
 body.tool.devai .dv-buscar input:focus-visible{outline:none!important}
 @media (max-width:420px){.dv-grupo{grid-template-columns:1fr 1fr;gap:8px}.dv-plantilla{padding:10px;font-size:14px;gap:8px}.dv-pl-ico{width:32px;height:32px}}
+body.tool.devai .dv-editor code{background:#EDE6FF!important;color:#3E0C8C!important}
