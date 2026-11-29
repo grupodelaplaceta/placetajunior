@@ -3,7 +3,7 @@ Formato Keep a Changelog; versionado semantico.
 
 ## [Sin publicar] - 6.0.0
 ### Code, traducciones y música (29 de noviembre)
-- Tres tipos de actividad nuevos (`js/actividades/inventivas.js`): La máquina de reglas (descubrir una regla oculta y predecir), Ecosistema en equilibrio (simular hierba, conejos y zorros) y Mensaje secreto (rueda de cifrado, palabras en el idioma de la web). Disponibles en Studio y DEVAI.
+- Tres tipos de actividad nuevos (`js/actividades/inventivas.js`): La máquina de reglas (descubrir una regla oculta y predecir), Ecosistema en equilibrio (simular hierba, conejos y zorros) y Mensaje secreto (rueda de cifrado, palabras en el idioma de la web). Disponibles en Studio, DEVAI y fichas PDF (con soluciones para el profesorado y rueda de cifrado recortable).
 - Ningún emoticono en la web: cada uno se muestra con un icono propio (también ✓ ✕ ★ y los símbolos de CSS); se quitan de atributos y títulos.
 - Traducciones manuales (`js/pj-traducciones.js`, ca/eu/en) de los textos fijos del reproductor, misiones de Candela, retos web y miniaturas; se consultan antes que `/api/traducir`, que queda solo para contenidos de centros y docentes.
 - Miniaturas de Code traducidas, con título corto, posiciones fijas y edad abajo a la derecha; portada automática con edad y logo.

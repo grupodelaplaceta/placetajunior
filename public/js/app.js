@@ -572,7 +572,7 @@ function fichaGenericaPdf(b, textoPdf) {
   return html;
 }
 
-const PRIM_PDF_TIPOS = new Set(['calendario', 'cartas_mates', 'silabas_conectar', 'musica', 'colorimetria', 'pintura', 'reloj', 'recta_numerica', 'grafico', 'balanza', 'ahorcado', 'anagrama', 'patrones', 'simetria', 'silabas', 'vf_rapido', 'ruleta_preguntas', 'geometria', 'dinero', 'vertical', 'abaco', 'calculo_mental', 'horas', 'dados', 'tesoro', 'simetria_dibujo', 'patron_visual', 'batalla', 'tangram']);
+const PRIM_PDF_TIPOS = new Set(['maquina_reglas', 'ecosistema', 'mensaje_secreto', 'calendario', 'cartas_mates', 'silabas_conectar', 'musica', 'colorimetria', 'pintura', 'reloj', 'recta_numerica', 'grafico', 'balanza', 'ahorcado', 'anagrama', 'patrones', 'simetria', 'silabas', 'vf_rapido', 'ruleta_preguntas', 'geometria', 'dinero', 'vertical', 'abaco', 'calculo_mental', 'horas', 'dados', 'tesoro', 'simetria_dibujo', 'patron_visual', 'batalla', 'tangram']);
 function fichaPrimariaPdf(b, h) {
   const wsImg = h.wsImg, textoPdf = h.textoPdf, d = Object.assign({}, b, b.datos || {}), A = (v) => Array.isArray(v) ? v : [], T = (t) => esc(textoPdf(t));
   const sec = (tit, cuerpo) => '<div class="ws-sec"><h4>' + T(tit) + '</h4>' + wsImg(b.imagen_url, b.fuente) + cuerpo + '</div>';
@@ -744,6 +744,53 @@ function fichaPrimariaPdf(b, h) {
   if (b.tipo === 'patron_visual') {
     const sequence = d.modo === 'num' ? ['3', '6', '9', '____', '15'] : ['●', '◆', '●', '◆', '____'];
     return sec('Patrones visuales', line(1, sequence.join(' &nbsp; ') + '<br>' + T('Dibuja o escribe qué elemento continúa el patrón.')));
+  }
+  // Generador estable por ficha: la misma actividad imprime siempre la misma ficha
+  let semilla = String(b.titulo || b.tipo || '').split('').reduce((x, ch) => (x * 31 + ch.charCodeAt(0)) >>> 0, 7) || 7;
+  const azar = (min, max) => { semilla = (semilla * 1103515245 + 12345) >>> 0; return min + ((semilla >>> 16) % (max - min + 1)); };
+  const nivelPdf = Math.min(3, Math.max(1, Number(d.nivel) || 1)), cantPdf = Math.min(6, Math.max(1, Number(d.cantidad) || 3));
+  const solucionesPdf = (lista) => '<p class="ws-hint" style="margin-top:14px;font-size:11px;border-top:1px dashed #999;padding-top:6px">' + T('Soluciones (para el profesorado):') + ' ' + lista.map(esc).join(' · ') + '</p>';
+  if (b.tipo === 'maquina_reglas') {
+    const sol = [], maquinas = Array.from({ length: Math.min(4, cantPdf) }, (_, k) => {
+      const r = nivelPdf === 1 ? { m: 1, b: azar(2, 9) } : nivelPdf === 2 ? (azar(0, 1) ? { m: azar(2, 5), b: 0 } : { m: 1, b: azar(5, 15) }) : { m: azar(2, 4), b: azar(1, 3) };
+      const f = (x) => r.m * x + r.b, dadas = [1, 2, 4], pedidas = [5, 10];
+      sol.push((k + 1) + ') ' + (r.m !== 1 ? '×' + r.m + ' ' : '') + (r.b ? '+' + r.b : '') + ' → ' + pedidas.map(f).join(', '));
+      const fila = (x, y) => '<tr><td style="border:1px solid #333;padding:6px 18px;text-align:center;font-weight:700">' + x + '</td><td style="border:1px solid #333;padding:6px 18px;text-align:center;font-weight:700;min-width:60px">' + y + '</td></tr>';
+      return '<div style="display:flex;gap:18px;align-items:center;margin:10px 0;break-inside:avoid"><svg viewBox="0 0 120 80" width="120" height="80"><rect x="22" y="12" width="76" height="58" rx="10" fill="#fff" stroke="#000" stroke-width="2.5"/><text x="60" y="48" text-anchor="middle" font-size="26" font-weight="700">?</text><path d="M2 40h20M98 40h20" stroke="#000" stroke-width="3"/><circle cx="44" cy="62" r="4" fill="none" stroke="#000" stroke-width="2"/><circle cx="76" cy="62" r="4" fill="none" stroke="#000" stroke-width="2"/></svg>' +
+        '<table style="border-collapse:collapse"><tr><th style="border:1px solid #333;padding:4px 10px">' + T('Entra') + '</th><th style="border:1px solid #333;padding:4px 10px">' + T('Sale') + '</th></tr>' + dadas.map((x) => fila(x, f(x))).join('') + pedidas.map((x) => fila(x, '')).join('') + '</table>' +
+        '<div style="flex:1">' + line(k + 1, T('La regla de esta máquina es:') + ' ____________________') + '</div></div>';
+    });
+    return sec('La máquina de reglas', '<p>' + T('Cada máquina hace siempre lo mismo con los números que entran. Mira lo que sale, descubre la regla y completa la tabla.') + '</p>' + maquinas.join('') + solucionesPdf(sol));
+  }
+  if (b.tipo === 'ecosistema') {
+    const dias = nivelPdf === 1 ? 3 : nivelPdf === 2 ? 4 : 5;
+    const simular = (P, C, Z) => { const h = [[P, C, Z]]; for (let i = 0; i < dias; i++) { P = Math.min(40, P + 8); const comen = Math.min(C, P); P -= comen; C = comen + Math.floor(comen / 3); const cazan = Math.min(Z, Math.floor(C / 2)); C -= cazan; Z = cazan + Math.floor(cazan / 3); h.push([P, C, Z]); } return h; };
+    const h = simular(20, 9, 2), celda = (v) => '<td style="border:1px solid #333;width:58px;height:30px;text-align:center;font-weight:700">' + v + '</td>';
+    const cadena = '<svg viewBox="0 0 420 90" width="420" height="90" style="display:block;margin:6px auto"><g fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round"><path d="M30 70q4-26 8-34M44 70V30M58 70q-4-26-8-34"/><path d="M95 45h45M132 37l8 8-8 8M255 45h45M292 37l8 8-8 8"/></g>' +
+      '<ellipse cx="200" cy="54" rx="26" ry="20" fill="none" stroke="#000" stroke-width="2.5"/><ellipse cx="190" cy="24" rx="5" ry="14" fill="none" stroke="#000" stroke-width="2"/><ellipse cx="206" cy="24" rx="5" ry="14" fill="none" stroke="#000" stroke-width="2"/>' +
+      '<path d="M330 30 360 70 390 30 378 22 360 36 342 22z" fill="none" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>' +
+      '<g font-size="13" font-weight="700" text-anchor="middle"><text x="44" y="88">' + T('Hierba') + '</text><text x="200" y="88">' + T('Conejos') + '</text><text x="360" y="88">' + T('Zorros') + '</text></g></svg>';
+    const tabla = '<table style="margin:8px auto;border-collapse:collapse"><tr><th style="padding:4px 8px"></th>' + h.map((_, i) => '<th style="padding:4px 8px">' + T('Día') + ' ' + i + '</th>').join('') + '</tr>' +
+      [['Hierba', 0], ['Conejos', 1], ['Zorros', 2]].map(([n, k]) => '<tr><th style="text-align:left;padding:4px 8px">' + T(n) + '</th>' + h.map((f, i) => celda(i === 0 ? f[k] : '')).join('') + '</tr>').join('') + '</table>';
+    return sec('Ecosistema en equilibrio', cadena + '<p>' + T('Reglas de cada día: la hierba crece 8 (como mucho 40). Cada conejo come 1 de hierba; si no come, se va. Por cada 3 conejos que comen nace 1. Cada zorro caza 1 conejo (como mucho la mitad de los conejos); si no caza, se va. Por cada 3 zorros que cazan nace 1.') + '</p>' + tabla +
+      line(1, T('Completa la tabla día a día con las reglas.')) + line(2, T('¿Qué crees que pasaría si soltamos 8 zorros? ¿Por qué?') + ' ______________________________') + line(3, T('Escribe una regla para que las tres especies sobrevivan:') + ' ______________________________') +
+      solucionesPdf(h.slice(1).map((f, i) => T('Día') + ' ' + (i + 1) + ': ' + f.join(' / '))));
+  }
+  if (b.tipo === 'mensaje_secreto') {
+    const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', correr = (t, k) => t.split('').map((ch) => { const i = ABC.indexOf(ch); return i < 0 ? ch : ABC[(i + k + 26) % 26]; }).join('');
+    const PAL = { es: ['CASA', 'GATO', 'LUNA', 'PLAYA', 'ARBOL', 'ROBOT', 'CIELO', 'TESORO', 'AMIGOS', 'ESCUELA'], ca: ['CASA', 'GAT', 'LLUNA', 'PLATJA', 'ARBRE', 'ROBOT', 'CEL', 'TRESOR', 'AMICS', 'ESCOLA'], eu: ['ETXEA', 'KATUA', 'ILARGIA', 'ZUHAITZA', 'ROBOTA', 'ZERUA', 'ALTXORRA', 'LAGUNAK', 'ESKOLA', 'PLANETA'], en: ['HOUSE', 'CAT', 'MOON', 'BEACH', 'TREE', 'ROBOT', 'SKY', 'TREASURE', 'FRIENDS', 'SCHOOL'] };
+    const lg = (() => { try { const l = (window.PJIdioma && PJIdioma.actual) || JSON.parse(localStorage.getItem('junior_acc_web') || '{}').idioma || 'es'; return PAL[l === 'val' ? 'ca' : l] ? (l === 'val' ? 'ca' : l) : 'es'; } catch (e) { return 'es'; } })();
+    const anillo = (r, fs) => ABC.split('').map((ch, i) => { const a = i / 26 * Math.PI * 2 - Math.PI / 2; return '<text x="' + (110 + r * Math.cos(a)).toFixed(1) + '" y="' + (114 + r * Math.sin(a)).toFixed(1) + '" text-anchor="middle" font-size="' + fs + '" font-weight="700">' + ch + '</text>'; }).join('');
+    const rueda = '<svg viewBox="0 0 220 220" width="210" height="210"><circle cx="110" cy="110" r="106" fill="none" stroke="#000" stroke-width="2"/><circle cx="110" cy="110" r="84" fill="none" stroke="#000" stroke-width="2" stroke-dasharray="5 4"/><circle cx="110" cy="110" r="58" fill="none" stroke="#000" stroke-width="1.5"/><circle cx="110" cy="110" r="3"/>' + anillo(95, 13) + anillo(71, 12) + '</svg>';
+    let items0 = null;
+    const sol = [], items = Array.from({ length: Math.min(6, cantPdf + 2) }, (_, k) => {
+      const ini = items0 = (typeof items0 === 'number' ? items0 : azar(0, PAL[lg].length - 1)), p = PAL[lg][(ini + k * 3) % PAL[lg].length], desp = nivelPdf === 1 ? 3 : nivelPdf === 2 ? azar(2, 6) : azar(3, 12);
+      sol.push(p + (nivelPdf > 1 ? ' (' + desp + ')' : ''));
+      return line(k + 1, '<b style="font-size:20px;letter-spacing:4px">' + esc(correr(p, desp)) + '</b> → ' + '<span style="display:inline-block;border-bottom:2px solid #000;min-width:' + (p.length * 22) + 'px">&nbsp;</span>');
+    });
+    return sec('Mensaje secreto', '<div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><div>' + rueda + '<p class="ws-hint">' + T('Recorta el círculo de dentro por la línea de puntos, ponlo encima con un encuadernador y gíralo.') + '</p></div><div style="flex:1;min-width:220px"><p>' +
+      T(nivelPdf === 1 ? 'Cada letra se ha corrido 3 posiciones hacia delante. Descifra las palabras.' : 'Cada palabra tiene su propio giro. Prueba con la rueda hasta que se lea bien.') + '</p>' + items.join('') +
+      line(items.length + 1, T('Ahora cifra tú tu nombre para un compañero:') + ' ____________________') + '</div></div>' + solucionesPdf(sol));
   }
   if (b.tipo === 'calendario') {
     const hoy = new Date(), a = hoy.getFullYear(), m = hoy.getMonth(), prim = (new Date(a, m, 1).getDay() + 6) % 7, dm = new Date(a, m + 1, 0).getDate();
