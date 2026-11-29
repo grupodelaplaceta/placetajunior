@@ -263,5 +263,14 @@ window.PJ_GIMG={
 ],
 "puz":[
 "img/juegos/puzle-la-casa.webp"
+],
+"Suma de fruites":[
+"img/juegos/suma-de-fruites.webp"
+],
+"Caça la lletra":[
+"img/juegos/caca-la-lletra.webp"
+],
+"Què falta?":[
+"img/juegos/que-falta.webp"
 ]
 };

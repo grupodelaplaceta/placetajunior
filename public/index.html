@@ -325,11 +325,12 @@ main button:active{transform:scale(.97)}
 <div id="live" class="sr" aria-live="polite" style="position:absolute;left:-9999px"></div>
 <div id="play" role="dialog" aria-modal="true"><div id="bar"><button class="b" id="pjb" type="button"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M15 4l-8 8 8 8" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div id="gi" style="width:44px;height:44px;flex:none" aria-hidden="true"></div><div id="t"></div><button class="b" id="rp" type="button"></button><button class="b" id="mu" type="button"></button><div class="b sc"><span id="st" style="width:22px;height:22px" aria-hidden="true"></span><span id="n">0</span></div></div><div id="g"></div></div>
 <script src="js/music.js?v=6"></script>
-<script src="js/juegos-miniaturas.js?v=20261024"></script>
+<script src="js/juegos-miniaturas.js?v=20261129"></script>
 <script src="js/infantil/sprites.js"></script>
 <script src="js/infantil/trazos.js"></script>
 <script src="js/infantil/agarrar.js"></script>
 <script src="js/infantil/pensar.js"></script>
+<script src="js/infantil/nuevos.js?v=2"></script>
 <script>
 (function(){
 const PJ={onBack:null,nm:n=>n,ins:(n,d)=>d,vl:()=>'ca',tx:t=>t};
@@ -668,7 +669,7 @@ function prev(i){const n=G[i][1];let m=n.match(/^Pinta (.+)$/);if(m){return m[1]
 /* ===== API para los módulos js/infantil/*.js (juegos nuevos de trazos, agarrar y pensar) ===== */
 const PRW={es:['¡Bien!','¡Genial!','¡Súper!','¡Toma ya!','¡Así se hace!','¡Increíble!','¡Qué crack!'],ca:['Molt bé!','Genial!','Súper!','Toma ja!','Així!','Increïble!','Quin crack!'],en:['Nice!','Great!','Super!','Awesome!','Well done!','Amazing!','You rock!']};
 let CMB=0,CMT=0;
-function praise(x,y){const n=Date.now();CMB=n-CMT<6000?CMB+1:1;CMT=n;const big=CMB>=3&&CMB%3===0,pre={es:'🔥 ¡Racha x',ca:'🔥 Ratxa x',en:'🔥 Streak x'}[LG]||'🔥 x',t=big?pre+CMB:rnd(PRW[LG]||PRW.es),px=Math.max(70,Math.min(W-70,x)),py=Math.max(60,Math.min(H-40,y));
+function praise(x,y){const n=Date.now();CMB=n-CMT<6000?CMB+1:1;CMT=n;const big=CMB>=3&&CMB%3===0,pre={es:'¡Racha x',ca:'Ratxa x',en:'Streak x'}[LG]||'x',t=big?pre+CMB:rnd(PRW[LG]||PRW.es),px=Math.max(70,Math.min(W-70,x)),py=Math.max(60,Math.min(H-40,y));
 const d=D(`position:absolute;left:${px}px;top:${py}px;transform:translate(-50%,-50%);font:900 ${big?34:24}px system-ui;color:#fff;text-shadow:0 3px 0 #0007,0 0 14px ${big?'#ff7a00':'#7c3aed'};pointer-events:none;z-index:80;white-space:nowrap`,t);
 d.animate([{transform:'translate(-50%,-50%) scale(.4)',opacity:0},{transform:'translate(-50%,-85px) scale(1.18)',opacity:1,offset:.3},{transform:'translate(-50%,-150px) scale(1)',opacity:0}],{duration:1150,easing:'ease-out'}).onfinish=()=>d.remove()}
 const PJAPI={X,ey,PAL,N,SC,SCN,GM,GI,R,I,rnd,D,S,sp,pt,tick,every,to,win:(x,y)=>{win(x,y);try{praise(x,y)}catch(e){}},ok,conf,sfx,tone,note,pn,cv,dg,cen,say,st,sv:typeof sv!=='undefined'?sv:null,
