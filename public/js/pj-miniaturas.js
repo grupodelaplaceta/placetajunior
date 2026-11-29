@@ -1,0 +1,296 @@
+/* Placeta Junior · Editor de miniaturas (Studio y DEVAI)
+   Plantilla fija de marca: mancha del color de la asignatura con el logo, asignatura y subtítulo,
+   título grande a la derecha y la edad en un bocadillo. Candela, fondo y pegatinas se colocan libremente.
+   Los textos van en su sitio fijo y se generan las miniaturas de todos los idiomas a la vez.
+   Uso: PJMiniaturas.abrir({ titulo, subtitulo, categoria, edad, diseno, onGuardar(res) })
+        res = { miniaturas: { es, ca, en, eu } (data URL WebP 960×540), diseno } */
+(function () {
+  'use strict';
+  if (window.PJMiniaturas) return;
+  const W = 1280, H = 720, S = 2.56;
+  const IDIOMAS = [['es', 'Castellano'], ['ca', 'Valencià'], ['en', 'English'], ['eu', 'Euskara']];
+  const BASE = '/img/miniaturas/';
+  const CANDELAS = [1, 2, 3, 4, 5].map((n) => BASE + 'candela-' + n + '.webp');
+  // Colores de asignatura (los mismos que la portada de la web)
+  const COLORES = [
+    ['#2563EB', 'Matemáticas', /mate|calc|aritm/i], ['#15803D', 'Ciencias', /cien|natur|medio|bio/i], ['#C2560A', 'Lengua', /leng|lect|idiom|ingl|catal|valenc/i],
+    ['#C42A6E', 'Geografía e historia', /geo|hist|social|mundo|cultur/i], ['#7C3AED', 'Lógica', /l[oó]gic/i], ['#6D28D9', 'Tecnología', /tecn|code|program|inform|computacional/i],
+    ['#DB2777', 'Arte y música', /arte|pl[aá]st|m[uú]sic|dibuj/i], ['#0E7490', 'General', /general/i]
+  ];
+  const FONDOS = {
+    asignatura: (g, c) => { const gr = g.createLinearGradient(0, 0, W, H); gr.addColorStop(0, mezclar(c, '#000000', .25)); gr.addColorStop(1, mezclar(c, '#000000', .6)); g.fillStyle = gr; g.fillRect(0, 0, W, H); circulos(g, 'rgba(255,255,255,.07)'); },
+    cielo: (g) => { const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#3B8EEA'); gr.addColorStop(1, '#9ED8FF'); g.fillStyle = gr; g.fillRect(0, 0, W, H); nubes(g); },
+    pizarra: (g) => { g.fillStyle = '#23463A'; g.fillRect(0, 0, W, H); g.strokeStyle = 'rgba(255,255,255,.08)'; g.lineWidth = 2; for (let y = 60; y < H; y += 60) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); } },
+    noche: (g) => { const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#1D1744'); gr.addColorStop(1, '#4D0DB3'); g.fillStyle = gr; g.fillRect(0, 0, W, H); estrellas(g); },
+    papel: (g) => { g.fillStyle = '#F6EBD9'; g.fillRect(0, 0, W, H); g.fillStyle = 'rgba(160,120,60,.08)'; for (let i = 0; i < 400; i++) g.fillRect((i * 97) % W, (i * 57) % H, 3, 3); }
+  };
+  const NOMBRE_FONDO = { asignatura: 'Color de la asignatura', cielo: 'Cielo', pizarra: 'Pizarra', noche: 'Noche', papel: 'Papel' };
+  // Pegatinas propias (biblioteca cerrada): iconos de marca sobre círculo de color
+  const PEGATINAS = ['estrella', 'cohete', 'globe', 'mates', 'libro', 'ciencia', 'musica', 'pincel', 'corazon', 'diana', 'bulb', 'calendario', 'clock', 'dado', 'planet', 'paw', 'fruta', 'pizza', 'mapa', 'code', 'trofeo', 'fiesta', 'chispa', 'bandera'];
+  const COLOR_PEG = ['#FF4B4B', '#FF8A00', '#FFD21F', '#2FCB3B', '#2EC4B6', '#2E8BFF', '#7C4DD8', '#D6336C'];
+  const BIBLIOTECAS = [['Openverse', 'https://openverse.org/es'], ['Wikimedia Commons', 'https://commons.wikimedia.org'], ['Pixabay', 'https://pixabay.com/es/'], ['Unsplash', 'https://unsplash.com/es'], ['Pexels', 'https://www.pexels.com/es-es/']];
+
+  function mezclar(a, b, t) { const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); const x = p(a), y = p(b); return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join(''); }
+  function circulos(g, c) { g.fillStyle = c; [[1100, 120, 180], [980, 640, 120], [300, 650, 90], [1240, 420, 70]].forEach(([x, y, r]) => { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }); }
+  function nubes(g) { g.fillStyle = 'rgba(255,255,255,.85)'; [[900, 110], [1150, 220], [700, 600]].forEach(([x, y]) => { [[0, 0, 50], [45, -15, 60], [95, 0, 48]].forEach(([dx, dy, r]) => { g.beginPath(); g.arc(x + dx, y + dy, r, 0, 7); g.fill(); }); }); }
+  function estrellas(g) { g.fillStyle = 'rgba(255,255,255,.8)'; for (let i = 0; i < 70; i++) { g.beginPath(); g.arc((i * 233) % W, (i * 131) % H, (i % 3) + 1, 0, 7); g.fill(); } }
+  const cargar = (src) => new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const ico = (n) => (window.PJIco ? PJIco.svg(n) : '');
+  function colorDe(cat) { const c = COLORES.find((x) => x[2].test(String(cat || ''))); return c ? c[0] : COLORES[COLORES.length - 1][0]; }
+  function asignatura(cat, l) {
+    try { if (window.PJTranslateSubject) { const k = { es: 'es', ca: 'ca', en: 'en' }[l]; if (k) return PJTranslateSubject(cat, k); } } catch (e) { /* sin traducción */ }
+    return cat;
+  }
+  async function traducir(textos, l) {
+    const lista = textos.filter((t) => t && t.trim());
+    if (!lista.length) return textos;
+    try {
+      const r = await fetch('/api/traducir', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ a: l, textos: lista }) });
+      const j = await r.json(); let k = 0;
+      return textos.map((t) => (t && t.trim() ? (j.traducciones && j.traducciones[k++]) || t : t));
+    } catch (e) { return textos; }
+  }
+  async function pegatinaImg(nombre, color) {
+    const svg = ico(nombre).replace(/<svg/, '<svg xmlns="http://www.w3.org/2000/svg"').replace(/currentColor/g, '#fff');
+    const cuerpo = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="${color}" stroke="#fff" stroke-width="10"/><g transform="translate(50 50) scale(4.1667)" fill="#fff" color="#fff">${svg.replace(/^<svg[^>]*>|<\/svg>$/g, '')}</g></svg>`;
+    return cargar('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(cuerpo));
+  }
+  function leerArchivo(f, max) {
+    return new Promise((r) => {
+      const fr = new FileReader();
+      fr.onload = async () => {
+        const im = await cargar(fr.result); if (!im) return r(null);
+        const k = Math.min(1, max / Math.max(im.width, im.height)); if (k === 1) return r({ im, src: fr.result });
+        const c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        const src = c.toDataURL(f.type === 'image/png' ? 'image/png' : 'image/jpeg', .88); r({ im: await cargar(src), src });
+      };
+      fr.readAsDataURL(f);
+    });
+  }
+
+  /* ---------- dibujo de una miniatura ---------- */
+  let LOGO = null;
+  function txt(g, t, x, y, font, fill, sombra) {
+    g.font = font; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = fill;
+    if (sombra) { g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 14; g.shadowOffsetY = 5; }
+    g.fillText(t, x, y); g.shadowColor = 'transparent'; g.shadowBlur = 0; g.shadowOffsetY = 0;
+  }
+  function capa(g, l) {
+    g.save(); g.translate(l.x, l.y); g.rotate(l.rot * Math.PI / 180);
+    if (l.sh) { g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = l.sh * 1.6; g.shadowOffsetY = l.sh * .4; }
+    if (l.im) g.drawImage(l.im, -l.w / 2, -l.h / 2, l.w, l.h); g.restore();
+  }
+  // Devuelve el tamaño final del título (para avisar si un idioma queda demasiado pequeño)
+  function dibujar(g, D, l, marco) {
+    const col = D.color, T = D.textos[l] || {};
+    g.clearRect(0, 0, W, H);
+    (FONDOS[D.fondo] || FONDOS.asignatura)(g, col);
+    D.capas.filter((c) => c.tipo === 'fondo').forEach((c) => capa(g, c));
+    D.capas.filter((c) => c.tipo === 'candela' && c.arbol).forEach((c) => capa(g, c));
+    // mancha
+    g.fillStyle = col; g.beginPath(); g.moveTo(0, 0); g.lineTo(335 * S, 0);
+    g.bezierCurveTo(335 * S, 36 * S, 296 * S, 66 * S, 250 * S, 86 * S); g.bezierCurveTo(204 * S, 106 * S, 160 * S, 128 * S, 110 * S, 129 * S);
+    g.bezierCurveTo(70 * S, 130 * S, 30 * S, 128 * S, 0, 128 * S); g.closePath(); g.fill();
+    if (LOGO) { const w = 246, h = w * LOGO.height / LOGO.width; g.drawImage(LOGO, 105 * S - w / 2, 42.5 * S - h / 2, w, h); }
+    const FD = 'Fredoka, "Fredoka One", sans-serif', PJ = '"Plus Jakarta Sans", sans-serif';
+    const asig = String(asignatura(D.categoria, l) || '').toUpperCase();
+    g.font = '700 ' + (20 * S) + 'px ' + FD; const ka = Math.min(1, (190 * S) / Math.max(1, g.measureText(asig).width));
+    txt(g, asig, 105 * S, 76 * S, '700 ' + (20 * S * ka) + 'px ' + FD, '#fff');
+    if (T.subtitulo) {
+      const sub = T.subtitulo.toUpperCase(); g.font = '800 ' + (8.8 * S) + 'px ' + PJ;
+      const ks = Math.min(1, (106 * S) / Math.max(1, g.measureText(sub).width));
+      g.fillStyle = 'rgba(255,255,255,.32)'; g.beginPath(); g.roundRect(47 * S, 89 * S, 116 * S, 19 * S, 9.5 * S); g.fill();
+      txt(g, sub, 105 * S, 98.7 * S, '800 ' + (8.8 * S * ks) + 'px ' + PJ, '#fff');
+    }
+    // título (siempre en su sitio)
+    const ln = String(T.titulo || '').split('\n').map((t) => t.trim().toUpperCase()).filter(Boolean);
+    let ts = 0;
+    if (ln.length) {
+      g.font = '700 100px ' + FD;
+      const mw = Math.max(1, ...ln.map((t) => g.measureText(t).width)), k = .94 * (ln.length - 1) + .75;
+      ts = Math.min(D.tamTitulo, 100 * 550 / mw, 330 / k);
+      const lh = ts * .94, hh = ts * k, cy = Math.min(Math.max(165 * S, 200 + hh / 2), 570 - hh / 2), y0 = cy - (ln.length - 1) * lh / 2;
+      ln.forEach((t, i) => txt(g, t, 960, y0 + i * lh, '700 ' + ts + 'px ' + FD, '#fff', true));
+    }
+    D.capas.filter((c) => c.tipo !== 'fondo' && !(c.tipo === 'candela' && c.arbol)).forEach((c) => capa(g, c));
+    // edad
+    if (D.edad) {
+      g.fillStyle = col; const bx = 443 * S, by = 234 * S, bw = 45 * S, bh = 31 * S;
+      g.beginPath(); g.roundRect(bx, by, bw, bh, 12 * S); g.fill();
+      g.beginPath(); g.moveTo(bx + 5 * S, by + bh - 6 * S); g.lineTo(bx + 1 * S, by + bh + 7 * S); g.lineTo(bx + 17 * S, by + bh - 4 * S); g.closePath(); g.fill();
+      g.font = '700 ' + (14 * S) + 'px ' + FD; const ke = Math.min(1, (40 * S) / Math.max(1, g.measureText(D.edad).width));
+      txt(g, D.edad, bx + bw / 2, by + bh / 2 + 2, '700 ' + (14 * S * ke) + 'px ' + FD, '#fff');
+    }
+    if (marco) { g.save(); g.translate(marco.x, marco.y); g.rotate(marco.rot * Math.PI / 180); g.strokeStyle = '#2E8BFF'; g.lineWidth = 4; g.setLineDash([12, 8]); g.strokeRect(-marco.w / 2, -marco.h / 2, marco.w, marco.h); g.restore(); }
+    return ts;
+  }
+
+  /* ---------- editor ---------- */
+  async function abrir(op) {
+    op = op || {};
+    if (!window.PJTranslateSubject) await new Promise((r) => { const s = document.createElement('script'); s.src = '/js/subjects-i18n.js'; s.onload = s.onerror = r; document.head.appendChild(s); });
+    await Promise.all([document.fonts.load('700 40px Fredoka'), document.fonts.load('800 20px "Plus Jakarta Sans"')]).catch(() => {});
+    if (!LOGO) LOGO = await cargar(BASE + 'logo.png');
+    const prev = op.diseno || {};
+    const D = {
+      categoria: op.categoria || prev.categoria || 'General', color: prev.color || colorDe(op.categoria), edad: String(op.edad || prev.edad || '6-12').replace(/\s/g, ''),
+      fondo: prev.fondo || 'asignatura', tamTitulo: prev.tamTitulo || 110, capas: [], derechos: !!prev.derechos, fuente: prev.fuente || '',
+      textos: Object.assign({ es: { titulo: partirTitulo(op.titulo || ''), subtitulo: op.subtitulo || '' } }, prev.textos || {}), revisado: {}
+    };
+    let idioma = 'es', sel = null, uid = 0;
+    const raiz = document.createElement('div'); raiz.className = 'pjm'; raiz.setAttribute('role', 'dialog'); raiz.setAttribute('aria-modal', 'true'); raiz.setAttribute('aria-label', 'Editor de miniaturas');
+    raiz.innerHTML = `<div class="pjm-caja">
+      <header class="pjm-cab"><b>${ico('pincel')} Editor de miniaturas</b><span class="pjm-cab-txt">Diseña una vez y se crean todos los idiomas</span><button type="button" class="pjm-x" data-a="cerrar" aria-label="Cerrar">${ico('close')}</button></header>
+      <div class="pjm-cuerpo">
+        <aside class="pjm-panel">
+          <section><h3>1 · Textos</h3>
+            <div class="pjm-tabs" role="tablist">${IDIOMAS.map(([k, n]) => `<button type="button" role="tab" data-a="idioma" data-v="${k}">${n}</button>`).join('')}</div>
+            <label>Título <small>(una línea por renglón)</small><textarea data-c="titulo" rows="3" maxlength="80"></textarea></label>
+            <label>Subtítulo<input data-c="subtitulo" maxlength="30"></label>
+            <button type="button" class="pjm-btn" data-a="traducir">${ico('idioma')} Traducir a los demás idiomas</button>
+            <div class="pjm-fila"><label>Edad<input data-c="edad" maxlength="7" placeholder="6-8"></label><label>Tamaño del título<input type="range" data-c="tam" min="60" max="140"></label></div>
+            <label>Color (normalmente el de la asignatura)</label><div class="pjm-colores">${COLORES.map(([c, n]) => `<button type="button" data-a="color" data-v="${c}" title="${esc(n)}" aria-label="${esc(n)}"></button>`).join('')}</div>
+          </section>
+          <section><h3>2 · Candela</h3><div class="pjm-cands">${CANDELAS.map((u, i) => `<button type="button" data-a="candela" data-v="${i}" aria-label="Candela ${i + 1}"><img src="${u}" alt=""></button>`).join('')}<button type="button" class="pjm-ninguna" data-a="candela" data-v="-1">Ninguna</button></div></section>
+          <section><h3>3 · Fondo y pegatinas</h3>
+            <div class="pjm-fondos">${Object.keys(FONDOS).map((k) => `<button type="button" data-a="fondo" data-v="${k}">${esc(NOMBRE_FONDO[k])}</button>`).join('')}</div>
+            <details class="pjm-peg"><summary>Pegatinas de Placeta Junior</summary><div class="pjm-pegs">${PEGATINAS.filter((p) => !window.PJIco || PJIco.tiene(p)).map((p, i) => `<button type="button" data-a="pegatina" data-v="${p}" data-c2="${COLOR_PEG[i % COLOR_PEG.length]}" aria-label="${p}"><span class="pjm-peg-c" data-color="${COLOR_PEG[i % COLOR_PEG.length]}">${ico(p)}</span></button>`).join('')}</div></details>
+            <div class="pjm-derechos"><label class="pjm-check"><input type="checkbox" data-c="derechos"> Confirmo que tengo derecho a usar las imágenes que subo: son mías, tienen una licencia libre que lo permite o tengo autorización. No aparecen menores reconocibles.</label>
+              <label>Fuente o autoría de las imágenes<input data-c="fuente" maxlength="120" placeholder="Ej.: Foto de Ana López · Pixabay"></label>
+              <div class="pjm-fila"><label class="pjm-btn pjm-subir" aria-disabled="true">${ico('download')} Subir fondo<input type="file" accept="image/png,image/jpeg,image/webp" data-f="fondo" disabled hidden></label><label class="pjm-btn pjm-subir" aria-disabled="true">${ico('mas')} Subir pegatina<input type="file" accept="image/png,image/jpeg,image/webp" data-f="pegatina" disabled hidden></label></div>
+              <p class="pjm-libres">Recomendado: bancos de imágenes de uso libre: ${BIBLIOTECAS.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${n}</a>`).join(' · ')}. Comprueba siempre la licencia.</p></div>
+          </section>
+          <section class="pjm-sel" hidden><h3>Elemento seleccionado</h3>
+            <label>Tamaño<input type="range" data-c="esc" min="10" max="300"></label><label>Giro<input type="range" data-c="rot" min="-180" max="180"></label><label>Sombra<input type="range" data-c="sh" min="0" max="40"></label>
+            <div class="pjm-fila"><button type="button" class="pjm-btn" data-a="subir">Delante</button><button type="button" class="pjm-btn" data-a="bajar">Detrás</button><button type="button" class="pjm-btn pjm-peligro" data-a="borrar">Quitar</button></div></section>
+        </aside>
+        <main class="pjm-lienzo">
+          <canvas width="${W}" height="${H}" aria-label="Miniatura"></canvas>
+          <p class="pjm-ayuda">Arrastra a Candela y las pegatinas para colocarlas. Los textos siempre van en su sitio.</p>
+          <h3>Revisión de todos los idiomas</h3>
+          <div class="pjm-idiomas">${IDIOMAS.map(([k, n]) => `<figure data-l="${k}"><canvas width="${W}" height="${H}"></canvas><figcaption><span>${n}</span><label class="pjm-check"><input type="checkbox" data-rev="${k}"> Revisada</label></figcaption><p class="pjm-alerta" hidden></p></figure>`).join('')}</div>
+        </main>
+      </div>
+      <footer class="pjm-pie"><p class="pjm-estado" role="status"></p><button type="button" class="pjm-btn" data-a="cerrar">Cancelar</button><button type="button" class="pjm-btn pjm-pri" data-a="guardar">Usar estas miniaturas</button></footer>
+    </div>`;
+    document.body.appendChild(raiz); document.body.classList.add('pjm-abierto');
+    raiz.querySelectorAll('[data-color]').forEach((n) => { n.style.background = n.dataset.color; });
+    raiz.querySelectorAll('.pjm-colores button').forEach((b) => { b.style.background = b.dataset.v; });
+    const $ = (q) => raiz.querySelector(q), cv = $('.pjm-lienzo > canvas'), g = cv.getContext('2d');
+    const estado = (t, mal) => { const p = $('.pjm-estado'); p.textContent = t || ''; p.classList.toggle('mal', !!mal); };
+
+    // reconstruye capas guardadas (Candela, pegatinas propias y subidas)
+    for (const c of prev.capas || []) {
+      const im = c.tipo === 'candela' ? await cargar(CANDELAS[c.ci] || CANDELAS[0]) : c.peg ? await pegatinaImg(c.peg, c.color) : c.src ? await cargar(c.src) : null;
+      if (im) D.capas.push(Object.assign({}, c, { id: ++uid, im }));
+    }
+    if (!prev.capas) await ponerCandela(0);
+
+    function partirTitulo(t) { const p = String(t).trim().split(/\s+/); if (p.length < 3) return p.join('\n'); const out = []; let linea = ''; p.forEach((w) => { if ((linea + ' ' + w).trim().length > 11 && linea) { out.push(linea); linea = w; } else linea = (linea + ' ' + w).trim(); }); out.push(linea); return out.slice(0, 4).join('\n'); }
+    async function ponerCandela(i) {
+      D.capas = D.capas.filter((c) => c.tipo !== 'candela'); if (i < 0) { sel = null; return pintar(); }
+      const im = await cargar(CANDELAS[i]); if (!im) return;
+      const t = document.createElement('canvas'); t.width = im.width; t.height = im.height; const tg = t.getContext('2d'); tg.drawImage(im, 0, 0);
+      const p = tg.getImageData(0, 0, t.width, t.height).data; let x0 = t.width, y0 = t.height, y1 = 0;
+      for (let j = 0; j < t.height; j += 2) for (let k = 0; k < t.width; k += 2) if (p[(j * t.width + k) * 4 + 3] > 25) { if (k < x0) x0 = k; if (j < y0) y0 = j; if (j > y1) y1 = j; }
+      const s = 440 / (y1 - y0 + 1), w = im.width * s, h = im.height * s, arbol = x0 < 5;
+      const c = { id: ++uid, tipo: 'candela', ci: i, im, w, h, base: s, x: (arbol ? 0 : 84.5) - x0 * s + w / 2, y: 290 - y0 * s + h / 2, rot: 0, sh: 0, arbol };
+      const k = D.capas[0] && D.capas[0].tipo === 'fondo' ? 1 : 0; D.capas.splice(k, 0, c); sel = c.id; pintar();
+    }
+    function actual() { return D.capas.find((c) => c.id === sel); }
+    function pintarPanel() {
+      const T = D.textos[idioma] || (D.textos[idioma] = { titulo: '', subtitulo: '' });
+      raiz.querySelectorAll('.pjm-tabs button').forEach((b) => { b.classList.toggle('on', b.dataset.v === idioma); b.setAttribute('aria-selected', b.dataset.v === idioma); });
+      if (document.activeElement !== $('[data-c=titulo]')) $('[data-c=titulo]').value = T.titulo || '';
+      if (document.activeElement !== $('[data-c=subtitulo]')) $('[data-c=subtitulo]').value = T.subtitulo || '';
+      $('[data-c=edad]').value = D.edad; $('[data-c=tam]').value = D.tamTitulo; $('[data-c=derechos]').checked = D.derechos; $('[data-c=fuente]').value = D.fuente;
+      raiz.querySelectorAll('.pjm-colores button').forEach((b) => b.classList.toggle('on', b.dataset.v === D.color));
+      raiz.querySelectorAll('.pjm-fondos button').forEach((b) => b.classList.toggle('on', b.dataset.v === D.fondo));
+      const cand = D.capas.find((c) => c.tipo === 'candela');
+      raiz.querySelectorAll('.pjm-cands button').forEach((b) => b.classList.toggle('on', Number(b.dataset.v) === (cand ? cand.ci : -1)));
+      raiz.querySelectorAll('[data-f]').forEach((i) => { i.disabled = !D.derechos; i.parentElement.setAttribute('aria-disabled', String(!D.derechos)); });
+      const c = actual(); $('.pjm-sel').hidden = !c;
+      if (c) { $('[data-c=esc]').value = Math.round(c.w / c.im.width * 100 / (c.base || 1)); $('[data-c=rot]').value = c.rot; $('[data-c=sh]').value = c.sh; }
+    }
+    function pintar() {
+      dibujar(g, D, idioma, actual());
+      raiz.querySelectorAll('.pjm-idiomas figure').forEach((f) => {
+        const l = f.dataset.l, ts = dibujar(f.querySelector('canvas').getContext('2d'), D, l), T = D.textos[l] || {}, al = f.querySelector('.pjm-alerta');
+        const msg = !T.titulo ? 'Falta el título' : ts && ts < 62 ? 'Título muy largo: se ve pequeño' : '';
+        al.hidden = !msg; al.textContent = msg; f.classList.toggle('mal', !!msg);
+        f.querySelector('[data-rev]').checked = !!D.revisado[l];
+      });
+      pintarPanel();
+    }
+    function cambioTexto() { D.revisado = {}; }
+
+    raiz.addEventListener('input', (e) => {
+      const c = e.target.dataset.c; if (!c) return; const v = e.target.value, T = D.textos[idioma];
+      if (c === 'titulo') { T.titulo = v; D.revisado[idioma] = false; }
+      else if (c === 'subtitulo') { T.subtitulo = v; D.revisado[idioma] = false; }
+      else if (c === 'edad') { D.edad = v.replace(/[^\d-]/g, ''); cambioTexto(); }
+      else if (c === 'tam') D.tamTitulo = Number(v);
+      else if (c === 'fuente') D.fuente = v;
+      else { const s = actual(); if (!s) return; if (c === 'esc') { const k = Number(v) / 100 * (s.base || 1), r = s.h / s.w; s.w = s.im.width * k; s.h = s.w * r; } else s[c] = Number(v); }
+      pintar();
+    });
+    raiz.addEventListener('change', async (e) => {
+      const t = e.target;
+      if (t.dataset.c === 'derechos') { D.derechos = t.checked; pintarPanel(); return; }
+      if (t.dataset.rev) { D.revisado[t.dataset.rev] = t.checked; return; }
+      if (t.dataset.f && t.files[0]) {
+        if (!D.derechos) { estado('Marca primero la casilla de derechos de las imágenes.', true); return; }
+        if (t.files[0].size > 8 * 1024 * 1024) { estado('La imagen es demasiado grande (máximo 8 MB).', true); return; }
+        const r = await leerArchivo(t.files[0], t.dataset.f === 'fondo' ? 1280 : 700); t.value = ''; if (!r) { estado('No se pudo leer la imagen.', true); return; }
+        if (t.dataset.f === 'fondo') { D.capas = D.capas.filter((c) => c.tipo !== 'fondo'); const k = Math.max(W / r.im.width, H / r.im.height); D.capas.unshift({ id: ++uid, tipo: 'fondo', im: r.im, src: r.src, x: W / 2, y: H / 2, w: r.im.width * k, h: r.im.height * k, rot: 0, sh: 0, base: k }); sel = uid; }
+        else { const k = Math.min(1, 420 / r.im.width); D.capas.push({ id: ++uid, tipo: 'imagen', im: r.im, src: r.src, x: 360, y: 460, w: r.im.width * k, h: r.im.height * k, rot: 0, sh: 14, base: k }); sel = uid; }
+        estado(''); pintar();
+      }
+    });
+    raiz.addEventListener('click', async (e) => {
+      const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a, v = b.dataset.v;
+      if (a === 'cerrar') return cerrar();
+      if (a === 'idioma') { idioma = v; return pintar(); }
+      if (a === 'color') { D.color = v; return pintar(); }
+      if (a === 'fondo') { D.fondo = v; D.capas = D.capas.filter((c) => c.tipo !== 'fondo'); return pintar(); }
+      if (a === 'candela') return ponerCandela(Number(v));
+      if (a === 'pegatina') { const im = await pegatinaImg(v, b.dataset.c2); if (!im) return; D.capas.push({ id: ++uid, tipo: 'pegatina', peg: v, color: b.dataset.c2, im, x: 330 + (uid % 4) * 40, y: 470, w: 150, h: 150, rot: -8, sh: 10, base: 150 / im.width }); sel = uid; return pintar(); }
+      const s = actual();
+      if (a === 'borrar' && s) { D.capas = D.capas.filter((c) => c !== s); sel = null; return pintar(); }
+      if ((a === 'subir' || a === 'bajar') && s) { const i = D.capas.indexOf(s), j = i + (a === 'subir' ? 1 : -1); if (j >= 0 && j < D.capas.length) { [D.capas[i], D.capas[j]] = [D.capas[j], D.capas[i]]; pintar(); } return; }
+      if (a === 'traducir') {
+        const es = D.textos.es || {}; if (!es.titulo) { estado('Escribe primero el título en castellano.', true); return; }
+        estado('Traduciendo…'); b.disabled = true;
+        for (const [l] of IDIOMAS.slice(1)) { const [t, s2] = await traducir([es.titulo.replace(/\n/g, ' '), es.subtitulo || ''], l); D.textos[l] = { titulo: partirTitulo(t || ''), subtitulo: s2 || '' }; D.revisado[l] = false; }
+        b.disabled = false; estado('Traducciones listas. Revisa cada idioma y márcalo como revisado.'); return pintar();
+      }
+      if (a === 'guardar') {
+        const faltan = IDIOMAS.filter(([l]) => !(D.textos[l] && D.textos[l].titulo));
+        if (faltan.length) { estado('Falta el título en: ' + faltan.map((x) => x[1]).join(', ') + '. Usa «Traducir a los demás idiomas».', true); return; }
+        const sinRev = IDIOMAS.filter(([l]) => l !== 'es' && !D.revisado[l]);
+        if (sinRev.length) { estado('Revisa y marca como «Revisada» la miniatura de: ' + sinRev.map((x) => x[1]).join(', ') + '.', true); return; }
+        if (D.capas.some((c) => c.src) && !D.derechos) { estado('Confirma los derechos de las imágenes subidas.', true); return; }
+        const out = {}, peq = document.createElement('canvas'); peq.width = 960; peq.height = 540; const pg = peq.getContext('2d');
+        for (const [l] of IDIOMAS) { dibujar(g, D, l); pg.clearRect(0, 0, 960, 540); pg.drawImage(cv, 0, 0, 960, 540); out[l] = peq.toDataURL('image/webp', .8); }
+        const diseno = { categoria: D.categoria, color: D.color, edad: D.edad, fondo: D.fondo, tamTitulo: D.tamTitulo, textos: D.textos, derechos: D.derechos, fuente: D.fuente,
+          capas: D.capas.map((c) => ({ tipo: c.tipo, ci: c.ci, peg: c.peg, color: c.color, x: Math.round(c.x), y: Math.round(c.y), w: Math.round(c.w), h: Math.round(c.h), rot: c.rot, sh: c.sh, arbol: c.arbol, base: c.base, subida: !!c.src })) };
+        cerrar(); if (op.onGuardar) op.onGuardar({ miniaturas: out, diseno }); return;
+      }
+    });
+    // arrastrar en el lienzo
+    let arr = null;
+    const pos = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; };
+    const toca = (c, px, py) => { const a = -c.rot * Math.PI / 180, dx = px - c.x, dy = py - c.y; return Math.abs(dx * Math.cos(a) - dy * Math.sin(a)) < c.w / 2 && Math.abs(dx * Math.sin(a) + dy * Math.cos(a)) < c.h / 2; };
+    cv.addEventListener('pointerdown', (e) => { const [px, py] = pos(e); const c = [...D.capas].reverse().find((x) => x.tipo !== 'fondo' && toca(x, px, py)) || D.capas.find((x) => x.tipo === 'fondo' && toca(x, px, py)); if (!c) { sel = null; return pintar(); } sel = c.id; arr = { c, dx: c.x - px, dy: c.y - py }; cv.setPointerCapture(e.pointerId); pintar(); });
+    cv.addEventListener('pointermove', (e) => { if (!arr) return; const [px, py] = pos(e); arr.c.x = px + arr.dx; arr.c.y = py + arr.dy; dibujar(g, D, idioma, arr.c); });
+    cv.addEventListener('pointerup', () => { if (arr) { arr = null; pintar(); } });
+    function teclas(e) { if (e.key === 'Escape') cerrar(); }
+    document.addEventListener('keydown', teclas);
+    function cerrar() { document.removeEventListener('keydown', teclas); raiz.remove(); document.body.classList.remove('pjm-abierto'); }
+    pintar(); $('[data-c=titulo]').focus();
+  }
+
+  window.PJMiniaturas = { abrir, dibujar, colorDe };
+})();

@@ -1,0 +1,70 @@
+@font-face{font-family:'Plus Jakarta Sans';src:url('/fonts/plus_jakarta_bold.woff2') format('woff2');font-weight:600 800;font-display:swap}
+@font-face{font-family:'Plus Jakarta Sans';src:url('/fonts/plus_jakarta_regular.woff2') format('woff2');font-weight:400 500;font-display:swap}
+@font-face{font-family:'Fredoka';src:url('/fonts/fredoka-latin-700-normal.woff2') format('woff2');font-weight:700;font-display:swap}
+/* Placeta Junior · Editor de miniaturas */
+body.pjm-abierto{overflow:hidden}
+.pjm{position:fixed;inset:0;z-index:10050;background:rgba(29,23,68,.6);display:flex;align-items:center;justify-content:center;padding:12px;font-family:"Plus Jakarta Sans",Outfit,sans-serif;color:#1D1744}
+.pjm-caja{width:min(1380px,100%);height:min(920px,100%);background:#F7F5FC;border-radius:26px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.pjm-cab{display:flex;align-items:center;gap:14px;padding:14px 18px;background:#5B14C8;color:#fff;position:relative}
+.pjm-cab::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,#FF4B4B 0 20%,#FF8A00 20% 40%,#FFD21F 40% 60%,#2FCB3B 60% 80%,#2E8BFF 80%)}
+.pjm-cab b{font:700 1.25rem Fredoka,Outfit,sans-serif;display:flex;align-items:center;gap:8px}
+.pjm-cab svg{width:22px;height:22px}
+.pjm-cab-txt{opacity:.85;font-size:.9rem;flex:1}
+.pjm-x{border:0;background:rgba(255,255,255,.18);color:#fff;border-radius:12px;width:40px;height:40px;display:grid;place-items:center;cursor:pointer}
+.pjm-x svg{width:20px;height:20px}
+.pjm-cuerpo{flex:1;display:grid;grid-template-columns:360px 1fr;min-height:0}
+.pjm-panel{overflow:auto;padding:14px;display:flex;flex-direction:column;gap:12px;border-right:1px solid #E7E2F4;background:#fff}
+.pjm-panel section{display:flex;flex-direction:column;gap:8px}
+.pjm h3{margin:4px 0 0;font:700 1rem Fredoka,Outfit,sans-serif;color:#5B14C8}
+.pjm label{display:flex;flex-direction:column;gap:4px;font-size:.82rem;font-weight:700;color:#4A4270}
+.pjm label small{font-weight:500}
+.pjm input:not([type=checkbox]):not([type=range]),.pjm textarea{font:600 .95rem "Plus Jakarta Sans",sans-serif;color:#1D1744;border:2px solid #E7E2F4;border-radius:12px;padding:9px 10px;background:#fff}
+.pjm input:focus-visible,.pjm textarea:focus-visible,.pjm button:focus-visible{outline:3px solid #FFD21F;outline-offset:1px}
+.pjm textarea{resize:vertical}
+.pjm-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#F1EEF8;border-radius:12px;padding:4px}
+.pjm-tabs button{border:0;background:none;border-radius:9px;padding:8px 2px;font:700 .78rem "Plus Jakarta Sans",sans-serif;color:#4A4270;cursor:pointer}
+.pjm-tabs button.on{background:#5B14C8;color:#fff}
+.pjm-fila{display:flex;gap:8px}.pjm-fila>*{flex:1}
+.pjm-btn{border:2px solid #E7E2F4;background:#fff;border-radius:12px;padding:9px 12px;font:700 .88rem "Plus Jakarta Sans",sans-serif;color:#1D1744;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;flex-direction:row!important}
+.pjm-btn svg{width:18px;height:18px}
+.pjm-btn:hover{border-color:#5B14C8}
+.pjm-pri{background:#5B14C8;border-color:#5B14C8;color:#fff;box-shadow:0 4px 0 #3E0C8C}
+.pjm-peligro{color:#C62828}
+.pjm-subir[aria-disabled=true]{opacity:.45;cursor:not-allowed}
+.pjm-colores{display:flex;flex-wrap:wrap;gap:6px}
+.pjm-colores button{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #E7E2F4;cursor:pointer}
+.pjm-colores button.on{box-shadow:0 0 0 3px #1D1744}
+.pjm-cands{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.pjm-cands button{border:3px solid transparent;background:#EEE9F7;border-radius:14px;padding:2px;cursor:pointer;aspect-ratio:1;overflow:hidden}
+.pjm-cands img{width:100%;height:100%;object-fit:contain}
+.pjm-cands button.on{border-color:#5B14C8}
+.pjm-ninguna{font:700 .85rem "Plus Jakarta Sans",sans-serif;color:#4A4270}
+.pjm-fondos{display:flex;flex-wrap:wrap;gap:6px}
+.pjm-fondos button{border:2px solid #E7E2F4;background:#fff;border-radius:999px;padding:7px 12px;font:700 .8rem "Plus Jakarta Sans",sans-serif;cursor:pointer;color:#1D1744}
+.pjm-fondos button.on{background:#1D1744;color:#fff;border-color:#1D1744}
+.pjm-peg summary{cursor:pointer;font-weight:700;font-size:.88rem;padding:6px 0}
+.pjm-pegs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.pjm-pegs button{border:0;background:none;padding:0;cursor:pointer}
+.pjm-peg-c{display:grid;place-items:center;aspect-ratio:1;border-radius:50%;color:#fff;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.pjm-peg-c svg{width:55%;height:55%}
+.pjm-derechos{display:flex;flex-direction:column;gap:8px;background:#FFF8E1;border:2px solid #FFE08A;border-radius:14px;padding:10px}
+.pjm-check{flex-direction:row!important;align-items:flex-start;gap:8px!important;font-weight:600!important;line-height:1.35}
+.pjm-check input{margin-top:3px;width:18px;height:18px;flex:none}
+.pjm-libres{margin:0;font-size:.78rem;color:#6B6290;line-height:1.4}
+.pjm-libres a{color:#5B14C8;font-weight:700}
+.pjm-lienzo{overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.pjm-lienzo>canvas{width:100%;max-width:980px;border-radius:18px;box-shadow:0 10px 30px rgba(29,23,68,.2);touch-action:none;cursor:grab;align-self:center}
+.pjm-ayuda{margin:0;text-align:center;font-size:.85rem;color:#6B6290}
+.pjm-idiomas{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.pjm-idiomas figure{margin:0;background:#fff;border:2px solid #E7E2F4;border-radius:14px;padding:6px}
+.pjm-idiomas figure.mal{border-color:#FF4B4B}
+.pjm-idiomas canvas{width:100%;border-radius:9px;display:block}
+.pjm-idiomas figcaption{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 2px 0;font-weight:700;font-size:.82rem}
+.pjm-alerta{margin:4px 0 0;color:#C62828;font-size:.78rem;font-weight:700}
+.pjm-pie{display:flex;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid #E7E2F4;background:#fff}
+.pjm-estado{flex:1;margin:0;font-weight:700;font-size:.9rem;color:#2F8F3A}
+.pjm-estado.mal{color:#C62828}
+@media (max-width:900px){.pjm{padding:0}.pjm-caja{border-radius:0;height:100%}.pjm-cuerpo{grid-template-columns:1fr;overflow:auto}.pjm-panel{overflow:visible;border-right:0}.pjm-lienzo{overflow:visible}.pjm-idiomas{grid-template-columns:1fr 1fr}.pjm-cab-txt{display:none}}
+/* Botón y vista previa en Studio y DEVAI */
+.pjm-abrir{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pjm-abrir img{width:192px;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:2px solid #E7E2F4}

@@ -501,5 +501,75 @@
   };
   C.reg('pintura', { crear: crearPintura, render: rPintura, texto: () => 'Laboratorio de pintura', act: PT_ACT });
 
+  /* =========================================================
+     6 · CALENDARIO
+     Modos: dentro (¿qué día será dentro de N días? / ¿qué día fue hace N días?) · senala (señala una fecha)
+            semana (¿qué día de la semana es?) · formato (fecha corta ↔ fecha larga)
+     ========================================================= */
+  const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  const DIAS = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'], INI = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
+  const diaSemana = (a, m, d) => (new Date(a, m, d).getDay() + 6) % 7;
+  const diasMes = (a, m) => new Date(a, m + 1, 0).getDate();
+  const larga = (a, m, d, conDia) => `${conDia ? DIAS[diaSemana(a, m, d)] + ', ' : ''}${d} de ${MESES[m]}${conDia ? ' de ' + a : ''}`;
+  const corta = (a, m, d) => `${String(d).padStart(2, '0')}/${String(m + 1).padStart(2, '0')}/${a}`;
+  function crearCal(d) {
+    const modo = ['dentro', 'senala', 'semana', 'formato'].includes(d.modo) ? d.modo : 'dentro', lv = Math.min(3, Math.max(1, num(d.nivel, 1)));
+    const n = Math.min(10, Math.max(1, num(d.cantidad, 5))), anio = new Date().getFullYear(), out = [];
+    for (let i = 0; i < n; i++) {
+      const m = ri(0, 11), dm = diasMes(anio, m);
+      if (modo === 'dentro') {
+        const salto = lv === 1 ? ri(1, 3) : lv === 2 ? ri(2, 7) : pick([7, 10, 14, ri(3, 12)]), atras = lv > 1 && Math.random() < .35;
+        const hoy = atras ? ri(salto + 1, dm) : ri(1, dm - salto), obj = atras ? hoy - salto : hoy + salto;
+        out.push({ s: { modo, anio, m, hoy, salto, atras, obj, sol: larga(anio, m, obj, true) }, e: {} });
+      } else if (modo === 'senala') {
+        const obj = ri(1, dm), forma = lv === 1 ? 'num' : lv === 2 ? 'larga' : 'corta';
+        out.push({ s: { modo, anio, m, obj, forma, sol: larga(anio, m, obj, true) }, e: {} });
+      } else if (modo === 'semana') {
+        const obj = ri(1, dm); out.push({ s: { modo, anio, m, obj, sol: DIAS[diaSemana(anio, m, obj)] }, e: {} });
+      } else {
+        const obj = ri(1, dm), inversa = lv > 1 && i % 2 === 1, buena = inversa ? corta(anio, m, obj) : larga(anio, m, obj, lv === 3);
+        const malas = new Set();
+        const variar = () => { const mm = Math.random() < .5 ? (m + pick([1, 11, 2])) % 12 : m, dd = mm === m ? Math.min(diasMes(anio, mm), Math.max(1, obj + pick([-1, 1, 10, -10, 2]))) : Math.min(obj, diasMes(anio, mm)); return inversa ? corta(anio, mm, dd) : larga(anio, mm, dd, lv === 3); };
+        // Error típico: confundir día y mes en la fecha corta
+        if (obj <= 12 && obj !== m + 1) { const mm = obj - 1, dd = m + 1; if (dd <= diasMes(anio, mm)) malas.add(inversa ? corta(anio, mm, dd) : larga(anio, mm, dd, lv === 3)); }
+        let g = 0; while (malas.size < 3 && g++ < 50) { const x = variar(); if (x !== buena) malas.add(x); }
+        out.push({ s: { modo, anio, m, obj, inversa, pregunta: inversa ? larga(anio, m, obj, false) : corta(anio, m, obj), ops: shuf([buena, ...[...malas].slice(0, 3)]), sol: buena }, e: {} });
+      }
+    }
+    return out;
+  }
+  function hojaCal(s, e, idx, clicable) {
+    const prim = diaSemana(s.anio, s.m, 1), dm = diasMes(s.anio, s.m), celdas = [];
+    for (let k = 0; k < prim; k++) celdas.push('<span class="cal-vacio"></span>');
+    for (let d = 1; d <= dm; d++) {
+      const cls = ['cal-dia'], fin = diaSemana(s.anio, s.m, d) >= 5;
+      if (fin) cls.push('finde'); if (s.modo === 'dentro' && d === s.hoy) cls.push('hoy'); if (s.modo === 'semana' && d === s.obj) cls.push('marca');
+      if (e.toque === d) cls.push(e.respondida ? (d === s.obj ? 'bien' : 'mal') : 'sel'); if (e.respondida && d === s.obj && e.toque !== d) cls.push('bien');
+      celdas.push(clicable ? `<button type="button" class="${cls.join(' ')}" data-pn="cal_dia" data-i="${idx}" data-v="${d}" aria-label="${d} de ${MESES[s.m]}">${d}</button>` : `<span class="${cls.join(' ')}">${d}</span>`);
+    }
+    return `<div class="cal-hoja"><div class="cal-mes"><span class="cal-anillas" aria-hidden="true"><i></i><i></i></span><b>${esc(MESES[s.m])}</b> ${s.anio}</div>
+      <div class="cal-sem">${INI.map((x, k) => `<span class="${k >= 5 ? 'finde' : ''}">${x}</span>`).join('')}</div><div class="cal-rejilla">${celdas.join('')}</div></div>`;
+  }
+  function rCal(s, e, idx) {
+    if (s.modo === 'dentro') {
+      const hoyTxt = larga(s.anio, s.m, s.hoy, true);
+      return cabX('calendario', 'El calendario', s.atras ? `¿Qué día fue hace ${s.salto} día${s.salto > 1 ? 's' : ''}?` : `¿Qué día será dentro de ${s.salto} día${s.salto > 1 ? 's' : ''}?`) +
+        `<p class="cal-hoy-txt"><span class="cal-chip">Hoy</span> ${esc(hoyTxt)}</p>` + hojaCal(s, e, idx, true) + msg(e);
+    }
+    if (s.modo === 'senala') {
+      const f = s.forma === 'num' ? `el día ${s.obj}` : s.forma === 'larga' ? larga(s.anio, s.m, s.obj, true) : corta(s.anio, s.m, s.obj);
+      return cabX('calendario', 'El calendario', `Señala en el calendario: ${f}`) + hojaCal(s, e, idx, true) + msg(e);
+    }
+    if (s.modo === 'semana') return cabX('calendario', 'El calendario', `¿Qué día de la semana es el ${s.obj} de ${MESES[s.m]}?`) + hojaCal(s, e, idx, false) +
+      `<div class="cal-dias">${DIAS.map(d => `<button type="button" class="cal-op" data-pn="cal_resp" data-i="${idx}" data-v="${esc(d)}">${esc(d)}</button>`).join('')}</div>` + msg(e);
+    return cabX('calendario', 'Fechas', s.inversa ? '¿Cómo se escribe esta fecha en corto?' : '¿Qué fecha es esta?') + `<div class="cal-tarjeta"><span>${esc(s.pregunta)}</span></div>
+      <div class="cal-dias col">${s.ops.map(o => `<button type="button" class="cal-op" data-pn="cal_resp" data-i="${idx}" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>` + msg(e);
+  }
+  const CAL_ACT = {
+    cal_dia(idx, v) { const s = cur(idx), e = st(idx); if (!s || !e || e.respondida) return; e.toque = Number(v); if (window.pjSonido) pjSonido.clic(); resolver(idx, e.toque === s.obj, s.sol); },
+    cal_resp(idx, v) { const s = cur(idx), e = st(idx); if (!s || !e || e.respondida) return; resolver(idx, String(v) === s.sol, s.sol); }
+  };
+  C.reg('calendario', { crear: crearCal, render: rCal, texto: () => 'El calendario', act: CAL_ACT });
+
   window.PJCreativas = { mezcla, RUEDA, NOMBRE_COLOR, tono, golpe };
 })();

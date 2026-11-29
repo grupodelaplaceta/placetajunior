@@ -26,7 +26,7 @@ const TYPES = [
     ['tesoro', 'Búsqueda del tesoro', 'explore', 'Lógica y atención'], ['simetria_dibujo', 'Dibuja la simetría', 'flip', 'Lógica y atención'],
     ['patron_visual', 'Patrones visuales', 'pattern', 'Lógica y atención'], ['batalla', 'Batalla matemática', 'sailing', 'Matemáticas'],
     ['tangram', 'Tangram', 'extension', 'Matemáticas'],
-    ['cartas_mates', 'Cartas de mates', 'style', 'Matemáticas'], ['silabas_conectar', 'Conecta las sílabas', 'link', 'Lengua'],
+    ['cartas_mates', 'Cartas de mates', 'style', 'Matemáticas'], ['calendario', 'El calendario', 'calendar_month', 'Matemáticas'], ['silabas_conectar', 'Conecta las sílabas', 'link', 'Lengua'],
     ['musica', 'Laboratorio musical', 'music_note', 'Arte y música'], ['colorimetria', 'Viste con colores', 'checkroom', 'Arte y música'],
     ['pintura', 'Laboratorio de pintura', 'palette', 'Arte y música'],
     ['secuencia_visual', 'Ordena la secuencia', '≡', 'Lógica y atención'],
@@ -80,6 +80,7 @@ const PRIMARY_DEFAULTS = {
     patron_visual: { modo: 'formas', cantidad: 4, nivel: 1 },
     batalla: { nivel: 1 },
     tangram: { modo: 'completar', estilo: 'clasico', cantidad: 4 },
+    calendario: { modo: 'dentro', nivel: 1, cantidad: 5 },
     cartas_mates: { modo: 'iguales', operaciones: ['suma', 'resta'], cifras: 1, cantidad: 4 },
     silabas_conectar: { palabras: ['ca-sa', 'me-sa', 'pe-lo-ta', 'lu-na', 'ma-ri-po-sa', 'za-pa-to', 'to-ma-te', 'ra-na'] },
     musica: { modo: 'repetir', instrumento: 'piano', nivel: 1, cantidad: 4 },
@@ -110,6 +111,7 @@ const PRIMARY_HELP = {
     patron_visual: 'Elige practicar patrones con figuras o con números.',
     batalla: 'Ajusta la dificultad de las operaciones y del tablero.',
     tangram: 'Elige el reto y la paleta de color de las piezas.',
+    calendario: 'Elige el juego: qué día será dentro de unos días, señalar una fecha, qué día de la semana es o pasar de fecha corta a larga. El nivel cambia cuántos días se cuentan.',
     cartas_mates: 'Elige el juego de cartas, las operaciones (suma, resta, multiplicación, división) y las cifras (1, 2 o 3).',
     silabas_conectar: 'Escribe palabras separando las sílabas con guiones, por ejemplo ca-sa o ma-ri-po-sa. Se unen de 4 en 4.',
     musica: 'Elige el modo: repetir melodía, adivinar la nota, agudo o grave, instrumentos, taller de ritmos o componer una canción.',
@@ -410,7 +412,8 @@ const TEMPLATES = [
   function restoreDraft(draft) {
     if (!draft) {
       state.currentDraftId = null;
-      Object.assign(state, { title: '', description: '', category: 'General', age: '6-12', difficulty: 'media', reward: 0, blocks: [], selected: -1 });
+      Object.assign(state, { title: '', description: '', category: 'General', age: '6-12', difficulty: 'media', reward: 0, blocks: [], selected: -1, miniatura: null });
+      setTimeout(pintarMiniatura, 0);
     } else {
       state.currentDraftId = draft.id;
       Object.assign(state, {
@@ -1092,6 +1095,20 @@ const TEMPLATES = [
     return '';
   }
 
+  // Miniatura de la actividad (editor de marca en todos los idiomas)
+  function pintarMiniatura() {
+    const img = $('meta-mini'), btn = $('meta-mini-btn'); if (!img || !btn) return;
+    const m = state.miniatura && state.miniatura.miniaturas;
+    img.hidden = !m; if (m) img.src = m.es; btn.textContent = m ? 'Editar miniatura' : 'Crear miniatura';
+  }
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('#meta-mini-btn') || !window.PJMiniaturas) return;
+    PJMiniaturas.abrir({
+      titulo: state.title, categoria: state.category, edad: state.age, diseno: state.miniatura && state.miniatura.diseno,
+      onGuardar: (r) => { state.miniatura = r; pintarMiniatura(); notice('Miniatura lista en todos los idiomas. Se enviará con la actividad.', 'ok'); }
+    });
+  });
+
   async function enviarActividad() {
     const token = sessionStorage.getItem(SESSION_KEY);
     if (!token || !state.identity) { notice('Inicia sesión con Google antes de enviar a revisión.', 'error'); return; }
@@ -1117,7 +1134,8 @@ const TEMPLATES = [
       tiempo_estimado: 10,
       num_preguntas: contarTodo(),
       recompensa: state.reward,
-      contenido: contenidoActividad()
+      contenido: contenidoActividad(),
+      ...(state.miniatura ? { miniaturas: state.miniatura.miniaturas, miniatura_diseno: state.miniatura.diseno } : {})
     };
     try {
       const response = await fetch('/api/creadores/actividades', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify(body) });

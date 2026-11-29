@@ -24,6 +24,7 @@ const BLOQUES = [
   { tipo: 'silabas_conectar', datos: { palabras: ['ca-sa', 'me-sa', 'lu-na', 'pe-lo-ta'] } },
   ...['iguales', 'operacion', 'resultado', 'parejas'].flatMap((modo) => [1, 2, 3].map((cifras) => ({ tipo: 'cartas_mates', datos: { modo, cifras, operaciones: ['suma', 'resta', 'multiplicacion', 'division'], cantidad: 3 } }))),
   ...['complementario', 'analogo', 'calidos', 'frios', 'tiempo'].map((modo) => ({ tipo: 'colorimetria', datos: { modo, escenario: 'pasarela', cantidad: 2 } })),
+  ...['dentro', 'senala', 'semana', 'formato'].flatMap((modo) => [1, 2, 3].map((nivel) => ({ tipo: 'calendario', datos: { modo, nivel, cantidad: 6 } }))),
   ...['mezclar', 'primarios', 'clasificar'].map((modo) => ({ tipo: 'pintura', datos: { modo, nivel: 3, cantidad: 3 } }))
 ];
 
@@ -51,4 +52,14 @@ test('Laboratorio de pintura: cada receta reproduce su color objetivo', () => {
   const ctx = cargar();
   const p = ctx.PJPNueva.crear({ tipo: 'pintura', datos: { modo: 'mezclar', nivel: 3, cantidad: 8 } });
   for (const x of p) assert.deepEqual(ctx.PJCreativas.mezcla(x.s.receta), x.s.objetivo);
+});
+
+test('Calendario: la fecha objetivo cae dentro del mes y la respuesta está entre las opciones', () => {
+  const ctx = cargar();
+  for (let r = 0; r < 20; r++) for (const modo of ['dentro', 'formato']) for (const p of ctx.PJPNueva.crear({ tipo: 'calendario', datos: { modo, nivel: 3, cantidad: 8 } })) {
+    const dm = new Date(p.s.anio, p.s.m + 1, 0).getDate();
+    assert.ok(p.s.obj >= 1 && p.s.obj <= dm);
+    if (modo === 'dentro') assert.equal(Math.abs(p.s.obj - p.s.hoy), p.s.salto);
+    else { assert.ok(p.s.ops.includes(p.s.sol)); assert.equal(new Set(p.s.ops).size, p.s.ops.length); }
+  }
 });

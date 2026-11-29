@@ -57,6 +57,7 @@ Subrutas:
 Variables de entorno (Vercel → Settings → Environment Variables, Production y Preview):
 - `GOOGLE_CLIENT_ID`: ID de cliente de Google (Google Auth Platform → Clientes). No es secreto. No hace falta secreto de cliente.
 - `SUPABASE_URL` y `SUPABASE_SECRET_KEY`: base de datos. Solo servidor.
+- Miniaturas: Studio y DEVAI envían `miniaturas` (`{ es, ca, en, eu }`, data URL WebP de 960×540, máx. 400 KB) junto a la actividad; RSP debe guardarlas y usarlas como portada por idioma tras la revisión.
 - `TRADUCTOR_URL` y `TRADUCTOR_CLAVE` (opcionales): servidor de traducción compatible con LibreTranslate. Sin ellas se usa MyMemory; `TRADUCTOR_EMAIL` (opcional) amplía su cupo diario.
 - `PJ27_CLAVE_CIFRADO`: 32 bytes en base64 (`node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`). Cifra los secretos de los dispositivos y firma la sesión de administración. Si cambia, los dispositivos vinculados dejan de funcionar: guárdala en un gestor seguro.
 - `PJ_ADMIN_USUARIO` (opcional, por defecto `admin`) y `PJ_ADMIN_CLAVE`: la clave inicial del administrador. Se usa solo la primera vez, cuando la base de datos todavía no tiene administrador; después se guarda cifrada con scrypt. Cambiar la clave después requiere actualizar la fila `PJ27_estado` (campo `admin`).

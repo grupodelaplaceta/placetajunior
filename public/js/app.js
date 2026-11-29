@@ -633,7 +633,7 @@ function fichaGenericaPdf(b, textoPdf) {
   return html;
 }
 
-const PRIM_PDF_TIPOS = new Set(['cartas_mates', 'silabas_conectar', 'musica', 'colorimetria', 'pintura', 'reloj', 'recta_numerica', 'grafico', 'balanza', 'ahorcado', 'anagrama', 'patrones', 'simetria', 'silabas', 'vf_rapido', 'ruleta_preguntas', 'geometria', 'dinero', 'vertical', 'abaco', 'calculo_mental', 'horas', 'dados', 'tesoro', 'simetria_dibujo', 'patron_visual', 'batalla', 'tangram']);
+const PRIM_PDF_TIPOS = new Set(['calendario', 'cartas_mates', 'silabas_conectar', 'musica', 'colorimetria', 'pintura', 'reloj', 'recta_numerica', 'grafico', 'balanza', 'ahorcado', 'anagrama', 'patrones', 'simetria', 'silabas', 'vf_rapido', 'ruleta_preguntas', 'geometria', 'dinero', 'vertical', 'abaco', 'calculo_mental', 'horas', 'dados', 'tesoro', 'simetria_dibujo', 'patron_visual', 'batalla', 'tangram']);
 function fichaPrimariaPdf(b, h) {
   const wsImg = h.wsImg, textoPdf = h.textoPdf, d = Object.assign({}, b, b.datos || {}), A = (v) => Array.isArray(v) ? v : [], T = (t) => esc(textoPdf(t));
   const sec = (tit, cuerpo) => '<div class="ws-sec"><h4>' + T(tit) + '</h4>' + wsImg(b.imagen_url, b.fuente) + cuerpo + '</div>';
@@ -805,6 +805,14 @@ function fichaPrimariaPdf(b, h) {
   if (b.tipo === 'patron_visual') {
     const sequence = d.modo === 'num' ? ['3', '6', '9', '____', '15'] : ['●', '◆', '●', '◆', '____'];
     return sec('Patrones visuales', line(1, sequence.join(' &nbsp; ') + '<br>' + T('Dibuja o escribe qué elemento continúa el patrón.')));
+  }
+  if (b.tipo === 'calendario') {
+    const hoy = new Date(), a = hoy.getFullYear(), m = hoy.getMonth(), prim = (new Date(a, m, 1).getDay() + 6) % 7, dm = new Date(a, m + 1, 0).getDate();
+    const meses = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+    let filas = '<tr>' + ['L', 'M', 'X', 'J', 'V', 'S', 'D'].map(x => '<th style="padding:6px">' + x + '</th>').join('') + '</tr><tr>' + '<td></td>'.repeat(prim);
+    for (let d = 1, c = prim; d <= dm; d++, c++) { if (c && c % 7 === 0) filas += '</tr><tr>'; filas += '<td style="border:1px solid #999;width:44px;height:36px;text-align:center;font-weight:700">' + d + '</td>'; }
+    return sec('El calendario', '<p style="text-align:center;font-size:18px;font-weight:700;text-transform:capitalize">' + meses[m] + ' ' + a + '</p><table style="margin:auto;border-collapse:collapse">' + filas + '</tr></table>' +
+      line(1, T('Rodea el día de hoy. ¿Qué día será dentro de 3 días? __________')) + line(2, T('¿Qué día de la semana es el día 15? __________')) + line(3, T('Escribe la fecha de hoy en corto (dd/mm/aaaa): __________')));
   }
   if (b.tipo === 'cartas_mates') {
     const ops = ['3 + 5', '10 - 2', '4 + 4', '2 × 4', '9 - 3', '6 + 2', '16 ÷ 2', '1 + 6'];
