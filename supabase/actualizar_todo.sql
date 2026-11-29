@@ -123,6 +123,8 @@ grant all on table
   public."PJ27_estado"
 to service_role;
 
+-- Las funciones y vistas no guardan datos: se quitan y se vuelven a crear por si cambió su forma.
+drop function if exists public."PJ27_aprobar_solicitud"(uuid, text);
 create or replace function public."PJ27_aprobar_solicitud"(
   p_solicitud uuid,
   p_revisor text
@@ -379,6 +381,9 @@ create table if not exists public.pj_activity_results (
 );
 
 -- Vistas de compatibilidad con los nombres del diseño (solo lectura, solo servidor)
+-- Las funciones y vistas no guardan datos: se quitan y se vuelven a crear por si cambió su forma.
+drop view if exists public.pj_center_users;
+drop view if exists public.pj_centers;
 create or replace view public.pj_centers with (security_invoker = true) as
   select id, nombre, codigo_centro, estado, creada_en from public."PJ27_organizaciones";
 create or replace view public.pj_center_users with (security_invoker = true) as
@@ -386,6 +391,8 @@ create or replace view public.pj_center_users with (security_invoker = true) as
 
 -- Privacidad: borrado de entregas antiguas. Programar con pg_cron, p. ej. cada noche:
 --   select public.pj_purgar_entregas(365);
+-- Las funciones y vistas no guardan datos: se quitan y se vuelven a crear por si cambió su forma.
+drop function if exists public.pj_purgar_entregas(integer);
 create or replace function public.pj_purgar_entregas(dias integer default 365)
 returns integer language plpgsql security definer set search_path = public as $$
 declare borradas integer;
