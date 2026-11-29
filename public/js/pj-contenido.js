@@ -63,10 +63,11 @@
     en: ['Activity removed', 'This activity is no longer available on Placeta Junior.', 'See other activities']
   };
   // Portada gris con el logo y una X
+  // Portada fija por defecto de las actividades eliminadas (gris, logo y una X)
+  const PORTADA = '/img/miniaturas/eliminada.webp';
   function portada() {
     estilos();
-    return '<div class="pjc-portada" aria-hidden="true"><img src="/img/PJ-BLANCO-LOGO.png" alt="" width="180" height="78">' +
-      '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#fff"/><path d="M16 16l16 16M32 16 16 32" stroke="#8A8799" stroke-width="5" stroke-linecap="round"/></svg></div>';
+    return '<div class="pjc-portada" aria-hidden="true"><img src="' + PORTADA + '" alt=""></div>';
   }
   function pantalla(volver) {
     const t = TXT[idioma()] || TXT.es;
@@ -77,8 +78,7 @@
     if (document.getElementById('pjc-css')) return;
     const s = document.createElement('style'); s.id = 'pjc-css';
     s.textContent = '.pjc-elim{max-width:560px;margin:40px auto;padding:0 16px;text-align:center;font-family:"Plus Jakarta Sans",PJLetra,sans-serif;color:#1D1744}' +
-      '.pjc-portada{position:relative;aspect-ratio:16/9;border-radius:24px;background:#B9B6C4;display:flex;align-items:center;justify-content:center;overflow:hidden}' +
-      '.pjc-portada img{width:42%;height:auto;opacity:.95}.pjc-portada svg{position:absolute;right:16px;bottom:16px;width:56px;height:56px}' +
+      '.pjc-portada{position:relative;aspect-ratio:16/9;border-radius:24px;background:#B9B6C4;overflow:hidden}.pjc-portada img{display:block;width:100%;height:100%;object-fit:cover}' +
       '.pjc-elim h1{font:400 clamp(26px,5vw,34px) "Fredoka One",PJLetra,sans-serif;margin:20px 0 6px}.pjc-elim p{font-size:17px;margin:0 0 18px;color:#4A4270}' +
       '.pjc-btn,.pjc-btn:visited{display:inline-block;background:#5B14C8;color:#fff!important;text-decoration:none;font-weight:800;border-radius:999px;padding:12px 22px}';
     document.head.appendChild(s);
@@ -92,5 +92,5 @@
     o.innerHTML = pantalla();
     try { window.parent !== window && window.parent.postMessage({ pjListo: true }, location.origin); } catch (e) { /* sin marco */ }
   }
-  window.PJContenido = { listo, ajuste, eliminada, aplicar, mostrar, portada, recargar: () => { try { sessionStorage.removeItem(CLAVE); } catch (e) { /* nada */ } return cargar(); } };
+  window.PJContenido = { PORTADA, listo, ajuste, eliminada, aplicar, mostrar, portada, recargar: () => { try { sessionStorage.removeItem(CLAVE); } catch (e) { /* nada */ } return cargar(); } };
 })();

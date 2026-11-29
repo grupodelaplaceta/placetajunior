@@ -92,6 +92,7 @@ async function generarCaratula(a) {
     return (m && (m[l] || m.es)) || tr.miniaturaUrl || tr.miniatura_url || a.miniatura_url || a.miniaturaUrl || a.portada_url || a.portadaUrl || (a.contenido && (a.contenido.__rspPortadaUrl || a.contenido.__rsp_portada_url)) || '';
   }
   function de(a, lang) {
+    if (a && window.PJContenido && PJContenido.eliminada(a.id)) return Promise.resolve(PJContenido.PORTADA);
     const g = guardada(a, lang); if (g) return Promise.resolve(g);
     if (window.PJCodeMini && PJCodeMini.esCode(a)) return PJCodeMini.generar(a);
     const k = (a.id || '') + '|' + (a.titulo || '') + '|' + (a.categoria || '') + '|' + (a.edad_recomendada || '') + '|' + idioma();
