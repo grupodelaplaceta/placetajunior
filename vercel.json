@@ -166,6 +166,22 @@
       "dest": "https://rsp.laplaceta.org/api/junior/$1"
     },
     {
+      "src": "/api/contenido/ajustes",
+      "dest": "/api/centros.js?ruta=contenido-ajustes"
+    },
+    {
+      "src": "/api/contenido/miniatura",
+      "dest": "/api/centros.js?ruta=contenido-miniatura"
+    },
+    {
+      "src": "/api/admin/contenido/(yo|guardar|eliminar)",
+      "dest": "/api/centros.js?ruta=admin-contenido-$1"
+    },
+    {
+      "src": "/edu/contenidos/?$",
+      "dest": "/public/education/contenidos/index.html"
+    },
+    {
       "src": "/api/traducir",
       "dest": "/api/centros.js?ruta=traducir"
     },

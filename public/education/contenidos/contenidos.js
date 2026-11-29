@@ -1,0 +1,219 @@
+/* Placeta Junior · Panel de administración de contenidos (/edu/contenidos)
+   Acceso con Google: solo la cuenta cuyo correo está en ADMIN_USER (variable de entorno del servidor).
+   Edita las actividades ya publicadas: títulos y descripciones por idioma, asignatura, edad y miniatura
+   (con el mismo editor de miniaturas del estudio), y las retira o recupera del catálogo. */
+(function () {
+  'use strict';
+  const SESION = 'pj27-sesion';
+  const API = (window.PJ_API_BASE || (location.hostname === 'junior.laplaceta.org' ? '/api/junior' : 'https://rsp.laplaceta.org/api/junior')).replace(/\/$/, '');
+  const $ = (s) => document.querySelector(s);
+  const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const ID_OK = /^[A-Za-z0-9_.:-]{1,100}$/;
+  let actividades = [], ajustes = {}, filtro = 'todas', actual = null, idiomaEd = 'es', borrador = null;
+
+  const MENSAJES = {
+    no_autorizado: 'Esta cuenta de Google no tiene acceso a la administración de contenidos.',
+    no_autenticado: 'La sesión ha caducado. Vuelve a entrar con Google.',
+    token_invalido: 'La sesión ha caducado. Vuelve a entrar con Google.',
+    configuracion_incompleta: 'Falta configuración del servidor (GOOGLE_CLIENT_ID o la base de datos).',
+    bd_tabla_no_encontrada: 'Falta crear la tabla de ajustes: aplica la migración 0004_pj_contenido_ajustes.sql en Supabase.',
+    miniaturas_no_validas: 'La miniatura no es válida o pesa demasiado.'
+  };
+  const mensaje = (c) => MENSAJES[c] || 'Ha ocurrido un error. Inténtalo de nuevo.';
+  function aviso(t, tipo) { const a = $('#ct-aviso'); a.textContent = t || ''; a.className = 'ct-aviso' + (tipo ? ' ' + tipo : ''); }
+
+  async function api(ruta, cuerpo) {
+    const token = sessionStorage.getItem(SESION);
+    const r = await fetch(ruta, {
+      method: cuerpo ? 'POST' : 'GET',
+      headers: { Accept: 'application/json', ...(cuerpo ? { 'Content-Type': 'application/json' } : {}), ...(token ? { Authorization: 'Bearer ' + token } : {}) },
+      body: cuerpo ? JSON.stringify(cuerpo) : undefined
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) { const e = new Error(d.error || 'error'); e.codigo = d.error; e.status = r.status; throw e; }
+    return d;
+  }
+
+  // ── Acceso con Google ─────────────────────────────────────────────
+  function salir() { try { sessionStorage.removeItem(SESION); } catch (e) { /* nada */ } location.reload(); }
+  async function mostrarLogin(error) {
+    $('#ct-login').hidden = false; $('#ct-panel').hidden = true;
+    $('#ct-login-error').textContent = error || '';
+    try {
+      const cfg = await fetch('/api/config').then((r) => r.json());
+      const inicio = Date.now();
+      (function intentar() {
+        const gid = window.google && google.accounts && google.accounts.id;
+        if (gid) {
+          gid.initialize({ client_id: cfg.googleClientId, auto_select: false, callback: (r) => { if (r && r.credential) { sessionStorage.setItem(SESION, r.credential); location.reload(); } } });
+          gid.renderButton($('#ct-google'), { type: 'standard', theme: 'outline', size: 'large', text: 'continue_with', shape: 'pill', width: 300 });
+        } else if (Date.now() - inicio < 10000) setTimeout(intentar, 150);
+        else $('#ct-login-error').textContent = 'No se ha podido cargar el acceso de Google.';
+      })();
+    } catch (e) { $('#ct-login-error').textContent = mensaje('configuracion_incompleta'); }
+  }
+
+  async function iniciar() {
+    $('#ct-salir').addEventListener('click', salir);
+    if (!sessionStorage.getItem(SESION)) return mostrarLogin();
+    let yo;
+    try { yo = await api('/api/admin/contenido/yo'); }
+    catch (e) {
+      if (e.codigo === 'no_autorizado') { $('#ct-salir').hidden = false; return mostrarLogin(mensaje('no_autorizado')); }
+      if (e.status === 401) { sessionStorage.removeItem(SESION); return mostrarLogin(mensaje('no_autenticado')); }
+      $('#ct-salir').hidden = false; return mostrarLogin(mensaje(e.codigo));
+    }
+    $('#ct-usuario').textContent = yo.email || '';
+    $('#ct-salir').hidden = false;
+    $('#ct-panel').hidden = false;
+    (yo.ajustes || []).forEach((a) => { ajustes[a.id] = a; });
+    aviso('Cargando actividades…');
+    try {
+      const d = await fetch(API + '/actividades?solo_publicas=1', { cache: 'no-store', headers: { Accept: 'application/json' } }).then((r) => r.json());
+      const ofi = window.PJCodeOficiales ? PJCodeOficiales.todas() : [], ids = {};
+      (d.actividades || []).forEach((x) => { ids[x.id] = 1; });
+      actividades = (d.actividades || []).concat(ofi.filter((x) => !ids[x.id])).filter((a) => a && ID_OK.test(String(a.id)));
+      aviso('');
+    } catch (e) { aviso('No se pudo cargar el catálogo de actividades.', 'mal'); }
+    // Actividades eliminadas que ya no vienen en el catálogo: se listan igualmente para poder recuperarlas
+    Object.keys(ajustes).forEach((id) => { if (!actividades.some((a) => String(a.id) === id)) actividades.push({ id, titulo: (ajustes[id].titulos || {}).es || id, categoria: ajustes[id].categoria || '' }); });
+    $('#ct-cats').innerHTML = [...new Set(actividades.map((a) => a.categoria).filter(Boolean))].map((c) => `<option value="${esc(c)}">`).join('');
+    pintar();
+  }
+
+  // ── Lista ─────────────────────────────────────────────────────────
+  // Vista de la actividad con los ajustes guardados (sin quitar las eliminadas)
+  function vista(a) {
+    const aj = ajustes[a.id];
+    if (!aj) return a;
+    const r = { ...a };
+    if (aj.titulos && aj.titulos.es) r.titulo = aj.titulos.es;
+    if (aj.categoria) r.categoria = aj.categoria;
+    if (aj.edad) r.edad_recomendada = aj.edad;
+    if (aj.miniaturas && aj.miniaturas.es) r.miniaturas = { es: '/api/contenido/miniatura?id=' + encodeURIComponent(a.id) + '&l=es&v=' + aj.miniaturas.es };
+    return r;
+  }
+  function editada(aj) { return !!(aj && ((aj.titulos && Object.keys(aj.titulos).length) || (aj.descripciones && Object.keys(aj.descripciones).length) || aj.categoria || aj.edad || (aj.miniaturas && Object.keys(aj.miniaturas).length))); }
+  function pintar() {
+    const q = $('#ct-q').value.trim().toLowerCase();
+    const lista = actividades.map(vista).filter((a) => {
+      const aj = ajustes[a.id];
+      if (filtro === 'eliminadas' && !(aj && aj.eliminada)) return false;
+      if (filtro === 'editadas' && !editada(aj)) return false;
+      return !q || [a.titulo, a.categoria, a.id].some((v) => String(v || '').toLowerCase().includes(q));
+    });
+    $('#ct-cuenta').textContent = lista.length + ' de ' + actividades.length;
+    const cont = $('#ct-lista');
+    cont.innerHTML = lista.length ? lista.map((a) => {
+      const aj = ajustes[a.id], el = aj && aj.eliminada;
+      return `<button type="button" class="ct-item${el ? ' elim' : ''}" data-id="${esc(a.id)}"><div class="ct-portada" data-portada="${esc(a.id)}">${el && window.PJContenido ? PJContenido.portada() : ''}</div>
+        <div class="ct-item-txt"><h3>${esc(a.titulo || a.id)}</h3><small>${esc(a.categoria || 'Sin asignatura')}${a.edad_recomendada ? ' · ' + esc(a.edad_recomendada) + ' años' : ''}</small><div>
+        ${el ? '<span class="ct-et rojo">Eliminada</span>' : ''}${editada(aj) ? '<span class="ct-et">Editada</span>' : ''}</div></div></button>`;
+    }).join('') : '<p class="ct-vacio">No hay actividades con ese filtro.</p>';
+    // Portadas: se generan poco a poco para no bloquear la página
+    lista.filter((a) => !(ajustes[a.id] && ajustes[a.id].eliminada)).slice(0, 80).forEach((a) => portadaEn(cont.querySelector(`[data-portada="${CSS.escape(String(a.id))}"]`), a));
+  }
+  function portadaEn(el, a) {
+    if (!el || !window.PJPortada) return;
+    PJPortada.de(a, 'es').then((u) => { if (u && el.isConnected) el.style.backgroundImage = `url('${String(u).replace(/'/g, '%27')}')`; }).catch(() => {});
+  }
+
+  // ── Editor ────────────────────────────────────────────────────────
+  function abrir(id) {
+    const a = actividades.find((x) => String(x.id) === String(id)); if (!a) return;
+    const aj = ajustes[a.id] || {};
+    const tr = Object.assign({}, (a.contenido && a.contenido.traducciones) || {}, a.traducciones || {});
+    const original = (l, campo) => l === 'es' ? (a[campo] || '') : ((tr[l] || tr[l === 'ca' ? 'val' : l] || {})[campo] || '');
+    actual = a;
+    borrador = {
+      titulos: Object.assign({}, aj.titulos || {}), descripciones: Object.assign({}, aj.descripciones || {}),
+      originales: { titulo: {}, descripcion: {} }, miniaturas: undefined, miniaturaDiseno: aj.miniaturaDiseno || null,
+      tieneMini: !!(aj.miniaturas && Object.keys(aj.miniaturas).length)
+    };
+    ['es', 'ca', 'eu', 'en'].forEach((l) => { borrador.originales.titulo[l] = original(l, 'titulo'); borrador.originales.descripcion[l] = original(l, 'descripcion'); });
+    $('#ct-ed-id').textContent = a.id;
+    $('#ct-ed-ver').href = '/#/a/' + encodeURIComponent(a.id);
+    $('#ct-cat').value = aj.categoria || a.categoria || '';
+    $('#ct-edad').value = aj.edad || a.edad_recomendada || '';
+    $('#ct-eliminar').textContent = aj.eliminada ? 'Recuperar en la web' : 'Eliminar de la web';
+    $('#ct-eliminar').className = 'ct-btn ' + (aj.eliminada ? 'verde' : 'rojo');
+    idioma('es');
+    pintarPortada();
+    $('#ct-editor').showModal();
+  }
+  function guardarCampos() {
+    if (!borrador) return;
+    const t = $('#ct-titulo').value.trim(), d = $('#ct-desc').value.trim();
+    // Solo se guarda como ajuste si cambia respecto al texto original
+    if (t && t !== borrador.originales.titulo[idiomaEd]) borrador.titulos[idiomaEd] = t; else delete borrador.titulos[idiomaEd];
+    if (d && d !== borrador.originales.descripcion[idiomaEd]) borrador.descripciones[idiomaEd] = d; else delete borrador.descripciones[idiomaEd];
+  }
+  function idioma(l) {
+    guardarCampos();
+    idiomaEd = l;
+    document.querySelectorAll('.ct-idiomas button').forEach((b) => b.classList.toggle('on', b.dataset.l === l));
+    $('#ct-titulo').value = borrador.titulos[l] || borrador.originales.titulo[l] || '';
+    $('#ct-desc').value = borrador.descripciones[l] || borrador.originales.descripcion[l] || '';
+    $('#ct-titulo').placeholder = l === 'es' ? '' : 'Vacío: se usa la traducción de siempre';
+    $('#ct-idioma-nota').hidden = l === 'es';
+  }
+  function pintarPortada() {
+    const el = $('#ct-ed-portada'), a = actual, aj = ajustes[a.id] || {};
+    el.style.backgroundImage = ''; el.innerHTML = '';
+    if (aj.eliminada && window.PJContenido) el.innerHTML = PJContenido.portada();
+    let url = null;
+    if (borrador.miniaturas) url = borrador.miniaturas.es || Object.values(borrador.miniaturas)[0];
+    else if (borrador.miniaturas === undefined && borrador.tieneMini) url = '/api/contenido/miniatura?id=' + encodeURIComponent(a.id) + '&l=es&v=' + aj.miniaturas.es;
+    if (url) el.style.backgroundImage = `url('${url}')`;
+    else if (!aj.eliminada) portadaEn(el, { ...a, titulo: borrador.titulos.es || a.titulo, categoria: $('#ct-cat').value || a.categoria, edad_recomendada: $('#ct-edad').value || a.edad_recomendada, miniaturas: null });
+    const propia = borrador.miniaturas ? true : borrador.miniaturas === null ? false : borrador.tieneMini;
+    $('#ct-mini-quitar').hidden = !propia;
+    $('#ct-mini-nota').textContent = borrador.miniaturas ? 'Miniatura nueva lista: se publica al guardar.' : borrador.miniaturas === null ? 'Se volverá a la miniatura original al guardar.' : propia ? 'Esta actividad usa una miniatura editada por administración.' : 'Usa la miniatura original de la actividad.';
+  }
+  function editarMiniatura() {
+    if (!window.PJMiniaturas) return;
+    guardarCampos();
+    PJMiniaturas.abrir({
+      titulo: borrador.titulos.es || actual.titulo || '', categoria: $('#ct-cat').value || actual.categoria, edad: $('#ct-edad').value || actual.edad_recomendada,
+      diseno: borrador.miniaturaDiseno || undefined,
+      onGuardar: (r) => { borrador.miniaturas = r.miniaturas; borrador.miniaturaDiseno = r.diseno || null; pintarPortada(); }
+    });
+  }
+  async function guardar() {
+    guardarCampos();
+    const b = $('#ct-guardar'); b.disabled = true;
+    try {
+      const cuerpo = { id: actual.id, titulos: borrador.titulos, descripciones: borrador.descripciones,
+        categoria: $('#ct-cat').value.trim() !== (actual.categoria || '') ? $('#ct-cat').value.trim() : '',
+        edad: $('#ct-edad').value.trim() !== (actual.edad_recomendada || '') ? $('#ct-edad').value.trim() : '' };
+      if (borrador.miniaturas !== undefined) { cuerpo.miniaturas = borrador.miniaturas; cuerpo.miniaturaDiseno = borrador.miniaturaDiseno; }
+      const r = await api('/api/admin/contenido/guardar', cuerpo);
+      ajustes[actual.id] = { ...(ajustes[actual.id] || {}), ...r.ajuste, miniaturaDiseno: borrador.miniaturas === null ? null : borrador.miniaturaDiseno };
+      $('#ct-editor').close(); pintar(); aviso('Cambios guardados. En la web se ven en un par de minutos.', 'ok');
+    } catch (e) { aviso(mensaje(e.codigo), 'mal'); $('#ct-editor').close(); }
+    finally { b.disabled = false; }
+  }
+  async function eliminar() {
+    const aj = ajustes[actual.id] || {}, quitar = !aj.eliminada;
+    if (quitar && !confirm('¿Eliminar «' + (actual.titulo || actual.id) + '» de la web?\n\nDesaparecerá del catálogo. Quien la abra con un enlace o desde el historial verá «Actividad eliminada». Puedes recuperarla cuando quieras.')) return;
+    try {
+      const r = await api('/api/admin/contenido/eliminar', { id: actual.id, eliminada: quitar });
+      ajustes[actual.id] = { ...aj, ...r.ajuste };
+      $('#ct-editor').close(); pintar(); aviso(quitar ? 'Actividad eliminada de la web.' : 'Actividad recuperada: vuelve a estar en el catálogo.', 'ok');
+    } catch (e) { aviso(mensaje(e.codigo), 'mal'); }
+  }
+
+  document.addEventListener('click', (e) => {
+    const it = e.target.closest('.ct-item'); if (it) return abrir(it.dataset.id);
+    const f = e.target.closest('.ct-filtros button');
+    if (f) { filtro = f.dataset.f; document.querySelectorAll('.ct-filtros button').forEach((b) => b.classList.toggle('on', b === f)); return pintar(); }
+    const l = e.target.closest('.ct-idiomas button'); if (l) return idioma(l.dataset.l);
+    if (e.target.closest('[data-cerrar]')) return $('#ct-editor').close();
+    if (e.target.closest('#ct-mini-editar')) return editarMiniatura();
+    if (e.target.closest('#ct-mini-quitar')) { borrador.miniaturas = null; borrador.miniaturaDiseno = null; return pintarPortada(); }
+    if (e.target.closest('#ct-guardar')) return guardar();
+    if (e.target.closest('#ct-eliminar')) return eliminar();
+  });
+  let tq; $('#ct-q').addEventListener('input', () => { clearTimeout(tq); tq = setTimeout(pintar, 150); });
+  iniciar();
+})();

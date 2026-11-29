@@ -57,6 +57,7 @@ Subrutas:
 Variables de entorno (Vercel → Settings → Environment Variables, Production y Preview):
 - `GOOGLE_CLIENT_ID`: ID de cliente de Google (Google Auth Platform → Clientes). No es secreto. No hace falta secreto de cliente.
 - `SUPABASE_URL` y `SUPABASE_SECRET_KEY`: base de datos. Solo servidor.
+- `ADMIN_USER`: correo (o correos separados por comas) de la cuenta de Google que administra los contenidos en `/edu/contenidos`. Sin ella, nadie puede entrar al panel.
 - Miniaturas: Studio y DEVAI envían `miniaturas` (`{ es, ca, en, eu }`, data URL WebP de 960×540, máx. 400 KB) junto a la actividad; RSP debe guardarlas y usarlas como portada por idioma tras la revisión.
 - `TRADUCTOR_URL` y `TRADUCTOR_CLAVE` (opcionales): servidor de traducción compatible con LibreTranslate. Sin ellas se usa MyMemory; `TRADUCTOR_EMAIL` (opcional) amplía su cupo diario.
 - `PJ27_CLAVE_CIFRADO`: 32 bytes en base64 (`node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`). Cifra los secretos de los dispositivos y firma la sesión de administración. Si cambia, los dispositivos vinculados dejan de funcionar: guárdala en un gestor seguro.
@@ -114,3 +115,7 @@ Contacto: junior@laplaceta.org (urgencias: junta@laplaceta.org).
 
 ## Traducción automática
 `public/js/pj-autotraduccion.js` traduce en pantalla las actividades sin traducción revisada usando la API `Translator` del navegador (Chrome reciente; se ejecuta en el dispositivo). Guarda la caché en `localStorage` (`pj-trad-<idioma>`). No traduce pantallas con respuestas escritas ni juegos de letras. Si el navegador no tiene traductor, muestra la actividad en castellano con un aviso.
+
+## Administración de contenidos
+
+`/edu/contenidos` permite a la cuenta de `ADMIN_USER` (inicio de sesión con Google) editar las actividades ya publicadas: títulos y descripciones por idioma, asignatura, edad y miniatura (con el editor de miniaturas del estudio), y eliminarlas o recuperarlas. Los ajustes se guardan en `pj_contenido_ajustes` (migración `supabase/migrations/0004_pj_contenido_ajustes.sql`) y la web los aplica al cargar el catálogo (`public/js/pj-contenido.js`). Una actividad eliminada desaparece del catálogo; si se abre por enlace o desde el historial muestra «Actividad eliminada» con una portada gris.

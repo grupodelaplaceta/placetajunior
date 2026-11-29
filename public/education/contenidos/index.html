@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#5B14C8" />
+  <title>Placeta Junior · Contenidos</title>
+  <link rel="icon" href="/favijunior.png" />
+  <link rel="stylesheet" href="/css/fuentes.css?v=1">
+  <link rel="stylesheet" href="/css/pj-iconos.css?v=1">
+  <link rel="stylesheet" href="/css/pj-miniaturas.css?v=2">
+  <link rel="stylesheet" href="/education/contenidos/contenidos.css?v=1">
+  <link rel="stylesheet" href="/css/accesibilidad.css?v=20261129r" />
+  <script src="/js/accesibilidad.js?v=20261129" defer></script>
+  <script src="/js/pj-iconos.js?v=20261129r"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+  <header class="ct-cab">
+    <a href="/" class="ct-logo"><img src="/img/PJ-BLANCO-LOGO.png" alt="Placeta Junior" width="140" height="61"></a>
+    <span class="ct-tit">Contenidos</span>
+    <span id="ct-usuario" class="ct-usuario"></span>
+    <button id="ct-salir" type="button" class="ct-btn ol" hidden>Cerrar sesión</button>
+  </header>
+
+  <main class="ct-main">
+    <section id="ct-login" class="ct-tarjeta ct-login" hidden>
+      <h1>Administración de contenidos</h1>
+      <p>Entra con la cuenta de Google de administración para editar títulos, textos y miniaturas de las actividades publicadas, o retirarlas del catálogo.</p>
+      <div id="ct-google"></div>
+      <p id="ct-login-error" class="ct-error" role="alert"></p>
+    </section>
+
+    <section id="ct-panel" hidden>
+      <div class="ct-barra">
+        <label class="ct-buscar"><span class="ct-sr">Buscar</span><input id="ct-q" type="search" placeholder="Buscar por título, asignatura o código"></label>
+        <div class="ct-filtros" role="group" aria-label="Filtrar">
+          <button type="button" class="on" data-f="todas">Todas</button>
+          <button type="button" data-f="editadas">Editadas</button>
+          <button type="button" data-f="eliminadas">Eliminadas</button>
+        </div>
+        <span id="ct-cuenta" class="ct-cuenta"></span>
+      </div>
+      <p id="ct-aviso" class="ct-aviso" role="status"></p>
+      <div id="ct-lista" class="ct-lista"></div>
+    </section>
+  </main>
+
+  <dialog id="ct-editor" class="ct-editor" aria-labelledby="ct-ed-tit">
+    <form method="dialog" id="ct-form">
+      <header class="ct-ed-cab"><h2 id="ct-ed-tit">Editar actividad</h2><button type="button" class="ct-x" data-cerrar aria-label="Cerrar">×</button></header>
+      <div class="ct-ed-cuerpo">
+        <div class="ct-ed-mini">
+          <div id="ct-ed-portada" class="ct-portada"></div>
+          <div class="ct-fila">
+            <button type="button" id="ct-mini-editar" class="ct-btn">Editar miniatura</button>
+            <button type="button" id="ct-mini-quitar" class="ct-btn ol">Volver a la original</button>
+          </div>
+          <p class="ct-nota" id="ct-mini-nota"></p>
+          <p class="ct-nota">Código: <b id="ct-ed-id"></b> · <a id="ct-ed-ver" target="_blank" rel="noopener">Ver en la web</a></p>
+        </div>
+        <div class="ct-ed-campos">
+          <div class="ct-idiomas" role="tablist" aria-label="Idioma">
+            <button type="button" class="on" data-l="es">Castellano</button><button type="button" data-l="ca">Valencià</button><button type="button" data-l="eu">Euskara</button><button type="button" data-l="en">English</button>
+          </div>
+          <label>Título <input id="ct-titulo" maxlength="160"></label>
+          <label>Descripción <textarea id="ct-desc" rows="4" maxlength="2000"></textarea></label>
+          <p class="ct-nota" id="ct-idioma-nota">En los demás idiomas, si lo dejas vacío se usa la traducción de siempre.</p>
+          <div class="ct-dos">
+            <label>Asignatura <input id="ct-cat" maxlength="80" list="ct-cats"></label>
+            <label>Edad <input id="ct-edad" maxlength="20" placeholder="6-12"></label>
+          </div>
+          <datalist id="ct-cats"></datalist>
+        </div>
+      </div>
+      <footer class="ct-ed-pie">
+        <button type="button" id="ct-eliminar" class="ct-btn rojo">Eliminar de la web</button>
+        <span class="ct-hueco"></span>
+        <button type="button" class="ct-btn ol" data-cerrar>Cancelar</button>
+        <button type="button" id="ct-guardar" class="ct-btn verde">Guardar cambios</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script src="/js/pj-code-oficiales.js?v=1"></script>
+  <script src="/js/pj-code-miniatura.js?v=11"></script>
+  <script src="/js/pj-portada.js?v=20261129u"></script>
+  <script src="/js/pj-miniaturas.js?v=4"></script>
+  <script src="/js/pj-contenido.js?v=1"></script>
+  <script src="/education/contenidos/contenidos.js?v=1"></script>
+</body>
+</html>

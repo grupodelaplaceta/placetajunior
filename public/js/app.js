@@ -397,6 +397,7 @@ function pjTextoUnidades(key, values = {}) {
 
 // Página de DETALLE de la actividad (a pantalla completa, no popup)
 function verInfo(id) {
+  if (window.PJContenido && PJContenido.eliminada(id)) { const pg = document.getElementById('detail-page'); if (pg) { PJContenido.mostrar(pg); document.body.classList.add('mostrando-detalle'); } else PJContenido.mostrar(); return; }
   const a = pjAplicarTraduccionActividad(TODAS.find(x => x.id === id));
   if (!a) return;
   if (window.pjSonido) pjSonido.abrir();
@@ -1344,6 +1345,8 @@ async function cargarTodo() {
     const data = await apiGet(url);
     // Los identificadores acaban en atributos de la página: solo se admiten caracteres inofensivos
     TODAS = (data.actividades || []).filter((a) => a && /^[A-Za-z0-9_.:-]{1,100}$/.test(String(a.id)));
+    // Ajustes de administración: textos y miniaturas editados; las eliminadas salen del catálogo
+    if (window.PJContenido) { await PJContenido.listo; TODAS = TODAS.map(PJContenido.aplicar).filter(Boolean); }
   } catch (e) {
     banner.textContent = 'No se pudieron cargar las actividades. Inténtalo de nuevo en unos instantes.';
     banner.classList.remove('hidden');
@@ -1424,11 +1427,13 @@ function pjAplicarTraduccionActividad(actividad) {
   return resultado;
 }
 
+function ocultarCargaSiHay() { try { if (typeof ocultarCarga === 'function') ocultarCarga(); } catch (e) { /* nada */ } }
 async function abrirActividad(id, bloqueada) {
   if (bloqueada) {
     mostrarBloqueoPlacetas();
     return;
   }
+  if (window.PJContenido) { await PJContenido.listo; if (PJContenido.eliminada(id)) { ocultarCargaSiHay(); PJContenido.mostrar(); return; } }
   try {
     // Enviar el DIP de sesión para que el DIP demo pueda ver las actividades en revisión.
     let url = `/actividades/${id}`;
@@ -1438,6 +1443,7 @@ async function abrirActividad(id, bloqueada) {
     } catch (e) { /* sin almacenamiento */ }
     const data = await apiGet(url);
     if (data.actividad) {
+      data.actividad = window.PJContenido ? (PJContenido.aplicar(data.actividad) || data.actividad) : data.actividad;
       data.actividad = pjAplicarTraduccionActividad(data.actividad);
       // Sin traducción revisada: se traduce entera ahora, mientras se ve la pantalla de carga
       if (data.actividad._autoTrad && window.PJAutoTraduccion) { PJAutoTraduccion.pantalla(true, data.actividad._autoTrad); data.actividad = await PJAutoTraduccion.actividad(data.actividad); }

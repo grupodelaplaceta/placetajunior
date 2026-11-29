@@ -11,6 +11,7 @@
 <script src="/code/retos-base.js?v=20261129n"></script>
 <script src="/js/pj-code-oficiales.js?v=1"></script>
 <script src="/js/pj-code-miniatura.js?v=11"></script>
+<script src="/js/pj-contenido.js?v=1"></script>
 <script src="/js/pj-portada.js?v=20261129u"></script>
 <script src="/js/accesibilidad.js?v=20261129" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Placeta Junior","url":"https://junior.laplaceta.org/","parentOrganization":{"@type":"Organization","name":"Grupo de La Placeta","url":"https://laplaceta.org"}}</script>
@@ -796,8 +797,8 @@ var st=x.estadisticas||{},v=Number(x.visitas!=null?x.visitas:x.visitas_count!=nu
 var portadaTraducida=[tx.miniaturaUrl,tx.miniatura_url,tx.portadaUrl,tx.portada_url,tx.imagenUrl,tx.imagen_url].find(function(url){return typeof url==='string'&&url.trim()});
 var pr=portadaTraducida||(window.PJPortada&&PJPortada.guardada(x,loc))||x.miniatura_url||x.miniaturaUrl||x.portada_url||x.portadaUrl||(x.contenido&&(x.contenido.__rspPortadaUrl||x.contenido.__rsp_portada_url))||'';
 var ti=String(tx.titulo||x.titulo||'');return {code:!pr&&window.PJPortada?Object.assign({},x,{titulo:ti}):null,a:[String(x.id),id,icn,[ti,ti,ti],mn,mx,v,pr||'',''],cat:cat,id:id,icn:icn,col:col,traducida:!!clave&&loc!=='es',idioma:clave&&loc!=='es'?loc:''}}
-function loadActs(){return fetch(API+'/actividades?solo_publicas=1',{cache:'no-store',headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(e){if(window.PJCodeOficiales)return {actividades:[]};throw e}).then(function(d){
-var ofi=window.PJCodeOficiales?PJCodeOficiales.todas():[],ids={};(d.actividades||[]).forEach(function(x){ids[x.id]=1});var l=(d.actividades||[]).concat(ofi.filter(function(x){return !ids[x.id]})).map(mapAct),seen={},xs=0;ACT_META={};l.forEach(function(o){ACT_META[String(o.a[0])]=o});A=l.map(function(o){return o.a});
+function loadActs(){return fetch(API+'/actividades?solo_publicas=1',{cache:'no-store',headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(e){if(window.PJCodeOficiales)return {actividades:[]};throw e}).then(function(d){return (window.PJContenido?PJContenido.listo:Promise.resolve()).then(function(){return d})}).then(function(d){
+var ofi=window.PJCodeOficiales?PJCodeOficiales.todas():[],ids={};(d.actividades||[]).forEach(function(x){ids[x.id]=1});var l=(d.actividades||[]).concat(ofi.filter(function(x){return !ids[x.id]})).map(function(x){return window.PJContenido?PJContenido.aplicar(x):x}).filter(Boolean).map(mapAct),seen={},xs=0;ACT_META={};l.forEach(function(o){ACT_META[String(o.a[0])]=o});A=l.map(function(o){return o.a});
 // Actividades de Code sin portada: miniatura de marca con la vista previa del reto
 l.forEach(function(o){if(!o.code)return;PJPortada.de(o.code).then(function(u){if(!u)return;o.a[7]=u;document.querySelectorAll('a.card[href="#/a/'+o.a[0]+'"] .cover').forEach(function(c){var f=c.querySelector('.cfb');if(f)f.remove();if(!c.querySelector('img.th')){var i=document.createElement('img');i.className='th';i.alt='';i.src=u;c.insertBefore(i,c.firstChild)}})})});
 SJ=[];SB.forEach(function(b){if(l.some(function(o){return o.id===b[0]})){SJ.push([b[0],b[1],b[2],SUBJECTS[b[0]]]);seen[b[0]]=1}});

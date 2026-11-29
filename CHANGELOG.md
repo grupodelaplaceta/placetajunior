@@ -3,6 +3,7 @@ Formato Keep a Changelog; versionado semantico.
 
 ## [Sin publicar] - 6.0.0
 ### Code, traducciones y música (29 de noviembre)
+- Panel de administración de contenidos en `/edu/contenidos` (Google, correo en `ADMIN_USER`): editar títulos, descripciones por idioma, asignatura, edad y miniatura de las actividades publicadas, y eliminarlas o recuperarlas. Las eliminadas salen del catálogo y, por enlace o historial, muestran «Actividad eliminada» con portada gris, logo y una X. Nueva migración `0004_pj_contenido_ajustes.sql` y rutas `/api/contenido/*` y `/api/admin/contenido/*`.
 - Se retira «Ecosistema en equilibrio» y llegan tres actividades nuevas: «El ciclo del agua» (etapas sobre una escena), «Los planetas» (preguntas y ordenar desde el Sol) y «Dictado» (una voz lee la frase en el idioma de la web y se completan las palabras). Con estudio, DEVAI, ficha PDF y traducción manual.
 - Fichas PDF con diseño de marca (cabecera del color de la asignatura, Fredoka One y Plus Jakarta Sans, campos del alumno), código QR propio (`js/pj-qr.js`, sin dependencias) para jugar la actividad en la web, en el idioma de la web y con opción de ahorro de tinta.
 - Nueva ventana para sacar el PDF con vista previa y nueva página de detalle de la actividad con botón de ficha para imprimir siempre visible.
