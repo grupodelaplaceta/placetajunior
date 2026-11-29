@@ -270,6 +270,29 @@ cada 2 s|cada 2 s|2 s-ro|every 2 s
 contra|contra|aurka|vs
 Comprobar|Comprova|Egiaztatu|Check
 Reiniciar|Reinicia|Berrabiarazi|Restart
+La máquina de reglas|La màquina de regles|Arauen makina|The rule machine
+Descubre qué hace la máquina con los números|Descobrix què fa la màquina amb els números|Aurkitu makinak zer egiten duen zenbakiekin|Find out what the machine does to numbers
+Mete un número para ver qué hace la máquina.|Posa un número per a veure què fa la màquina.|Sartu zenbaki bat makinak zer egiten duen ikusteko.|Put in a number to see what the machine does.
+Prueba al menos dos números antes de adivinar.|Prova almenys dos números abans d'endevinar.|Probatu gutxienez bi zenbaki asmatu aurretik.|Try at least two numbers before guessing.
+Entra|Entra|Sartzen da|In
+Sale|Ix|Ateratzen da|Out
+La regla era|La regla era|Araua hau zen|The rule was
+Esa no es. Mira la tabla: ¿cuánto cambia la salida cuando la entrada sube 1?|No és eixa. Mira la taula: quant canvia l'eixida quan l'entrada puja 1?|Ez da hori. Begiratu taulari: zenbat aldatzen da irteera sarrera 1 igotzean?|Not that one. Look at the table: how much does the output change when the input goes up by 1?
+Ecosistema en equilibrio|Ecosistema en equilibri|Ekosistema orekan|Balanced ecosystem
+Conejos|Conills|Untxiak|Rabbits
+Zorros|Rabosots|Azeriak|Foxes
+Hierba|Herba|Belarra|Grass
+Uno menos|Un menys|Bat gutxiago|One fewer
+Uno más|Un més|Bat gehiago|One more
+La hierba crece cada día. Cada conejo come hierba; cada zorro necesita conejos para comer.|L'herba creix cada dia. Cada conill menja herba; cada rabosot necessita conills per a menjar.|Belarra egunero hazten da. Untxi bakoitzak belarra jaten du; azeri bakoitzak untxiak behar ditu jateko.|Grass grows every day. Each rabbit eats grass; each fox needs rabbits to eat.
+Más o menos un zorro por cada tres conejos|Més o menys un rabosot per cada tres conills|Gutxi gorabehera azeri bat hiru untxiko|About one fox for every three rabbits
+Mensaje secreto|Missatge secret|Mezu sekretua|Secret message
+Gira la rueda hasta que el mensaje se pueda leer|Gira la roda fins que el missatge es puga llegir|Biratu gurpila mezua irakur daitekeen arte|Turn the wheel until you can read the message
+Mensaje cifrado|Missatge xifrat|Mezu zifratua|Coded message
+¡Ya lo leo!|Ja ho llig!|Irakurtzen dut!|I can read it!
+Girar hacia atrás|Gira cap arrere|Biratu atzera|Turn back
+Girar hacia delante|Gira cap avant|Biratu aurrera|Turn forward
+Todavía no se lee bien. Sigue girando la rueda.|Encara no es llig bé. Continua girant la roda.|Oraindik ez da ondo irakurtzen. Jarraitu gurpila biratzen.|It still does not read well. Keep turning the wheel.
 retos|reptes|erronka|challenges
 reto|repte|erronka|challenge
 retos con bloques|reptes amb blocs|erronka blokeekin|block challenges

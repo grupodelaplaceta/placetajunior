@@ -15,7 +15,7 @@
     eu: 'Jarduera hau ez dago itzulita eta orain ezin da automatikoki itzuli. Gaztelaniaz erakusten da.',
     en: 'This activity is not translated yet and cannot be translated automatically right now. It is shown in Spanish.'
   };
-  var NO_TOCAR = '.kp-pie-nav,.kp-top,.kp-nav-row,.pj-sopa,.kp-sopa,[class*="sopa"],[class*="ahorcado"],[class*="anagrama"],[class*="silaba"],[class*="meca"],.kp-letra,.material-symbols-rounded,.material-icons,.sc-sil,.mu-tecla,.cm-carta,svg,code,script,style,.kp-aviso-trad';
+  var NO_TOCAR = '.kp-pie-nav,.kp-top,.kp-nav-row,.pj-sopa,.kp-sopa,[class*="sopa"],[class*="ahorcado"],[class*="anagrama"],[class*="silaba"],[class*="meca"],.kp-letra,.material-symbols-rounded,.material-icons,.sc-sil,.mu-tecla,.cm-carta,svg,code,script,style,.kp-aviso-trad,.ms-cifra,.ms-rueda,.mr-maquina';
   var traductores = {}, cache = {};
 
   function cargarCache(l) {

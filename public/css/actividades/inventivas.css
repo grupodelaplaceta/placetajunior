@@ -1,0 +1,66 @@
+/* Placeta Junior · Actividades inventivas: máquina de reglas, ecosistema y mensaje secreto.
+   Colores planos de la marca; todo se adapta a pantallas estrechas. */
+
+/* Máquina de reglas */
+.mr-zona{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;align-items:center;margin:8px 0}
+.mr-maquina{width:100%;height:auto}
+.mr-maquina .mr-num{font:400 26px "Fredoka One",PJLetra,sans-serif;fill:#1D1744}
+.mr-maquina .mr-ojo{font:400 30px "Fredoka One",PJLetra,sans-serif;fill:#FFD21F}
+.mr-maquina.anima .mr-engr{transform-box:fill-box;transform-origin:center;animation:mr-gira .8s ease-out}
+.mr-maquina.anima .mr-engr.inv{animation-direction:reverse}
+@keyframes mr-gira{to{transform:rotate(360deg)}}
+.mr-tabla{width:100%;border-collapse:separate;border-spacing:0;border:3px solid #E7E2F4;border-radius:14px;overflow:hidden;font:700 18px "Plus Jakarta Sans",PJLetra,sans-serif;text-align:center}
+.mr-tabla th{background:#5B14C8;color:#fff;padding:6px;font-size:14px}
+.mr-tabla td{padding:5px;border-top:2px solid #F1EDFA;color:#1D1744}
+.mr-tabla td+td{background:#FFF7D1}
+.mr-vacia,.mr-pista{margin:0;color:#4A4270;font:600 15px "Plus Jakarta Sans",PJLetra,sans-serif;text-align:center}
+.mr-teclas{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin:10px 0}
+.mr-tecla{min-height:46px;border:3px solid #E7E2F4;border-radius:12px;background:#fff;color:#1D1744;font:400 22px "Fredoka One",PJLetra,sans-serif;cursor:pointer}
+.mr-tecla.usado{background:#F3EEFF;border-color:#C9B6F2}
+.mr-tecla:focus-visible,.mr-op:focus-visible,.eco-cont button:focus-visible{outline:3px solid #FFD21F;outline-offset:2px}
+.mr-pregunta{background:#F3EEFF;border-radius:16px;padding:10px 12px;text-align:center}
+.mr-pregunta p{margin:0 0 8px;font:700 19px "Plus Jakarta Sans",PJLetra,sans-serif;color:#1D1744}
+.mr-ops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mr-op{min-height:52px;border:3px solid #5B14C8;border-radius:14px;background:#fff;color:#5B14C8;font:400 24px "Fredoka One",PJLetra,sans-serif;cursor:pointer}
+.mr-op.ok{background:#2FCB3B;border-color:#2FCB3B;color:#fff}
+.mr-op.bad{background:#FFE3E3;border-color:#FF4B4B;color:#B3261E}
+.mr-regla{margin:10px 0 0;text-align:center;font:600 17px "Plus Jakarta Sans",PJLetra,sans-serif}
+@media(max-width:640px){.mr-zona{grid-template-columns:1fr}.mr-teclas{grid-template-columns:repeat(5,minmax(0,1fr))}.mr-ops{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Ecosistema */
+.eco-zona{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;align-items:start;margin:8px 0}
+.eco-prado,.eco-graf{width:100%;height:auto;display:block}
+.eco-graf{margin-top:8px;background:#fff;border:3px solid #E7E2F4;border-radius:14px}
+.eco-eje{font:600 11px "Plus Jakarta Sans",PJLetra,sans-serif;fill:#6B6290}
+.eco-ley{display:flex;flex-wrap:wrap;gap:4px 12px;margin:8px 0 0;font:700 14px "Plus Jakarta Sans",PJLetra,sans-serif;color:#1D1744}
+.eco-ley i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.eco-ley .v{background:#2FCB3B}.eco-ley .c{background:#B5651D}.eco-ley .z{background:#FF8A00}
+.eco-mandos{display:flex;flex-direction:column;gap:10px}
+.eco-cont{display:grid;grid-template-columns:1fr 46px 46px 46px;align-items:center;gap:6px;background:#F3EEFF;border-radius:14px;padding:8px 10px;font:700 16px "Plus Jakarta Sans",PJLetra,sans-serif;color:#1D1744}
+.eco-cont b{text-align:center;font:400 26px "Fredoka One",PJLetra,sans-serif}
+.eco-cont button{min-height:46px;border:0;border-radius:12px;background:#5B14C8;color:#fff;font:400 26px "Fredoka One",PJLetra,sans-serif;cursor:pointer}
+.eco-cont b{grid-column:3;grid-row:1}.eco-cont button:last-of-type{grid-column:4}
+.eco-cont small{grid-column:1/-1;font-weight:600;color:#6B6290}
+.eco-regla{margin:0;font:600 14px/1.4 "Plus Jakarta Sans",PJLetra,sans-serif;color:#4A4270}
+.eco-sim{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.eco-sim svg{width:22px;height:22px}
+@media(max-width:640px){.eco-zona{grid-template-columns:1fr}}
+
+/* Mensaje secreto */
+.ms-zona{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center;margin:8px 0}
+.ms-papel{display:flex;flex-direction:column;gap:4px;background:#FFF7D1;border:3px dashed #E0B400;border-radius:18px;padding:14px;text-align:center}
+.ms-papel small{font:700 13px "Plus Jakarta Sans",PJLetra,sans-serif;color:#6B5A00;text-transform:uppercase;letter-spacing:.04em}
+.ms-cifra{font:400 clamp(26px,6vw,40px) "Fredoka One",PJLetra,sans-serif;color:#1D1744;letter-spacing:.12em;word-break:break-word;text-transform:none}
+.ms-leido{color:#5B14C8}
+.ms-pista{margin:6px 0 0;font:600 14px "Plus Jakarta Sans",PJLetra,sans-serif;color:#4A4270}
+.ms-pista svg{width:18px;height:18px;vertical-align:-3px;color:#FF8A00}
+.ms-mandos{display:flex;flex-direction:column;align-items:center;gap:10px}
+.ms-rueda{width:min(100%,260px);height:auto}
+.ms-rueda .ms-fuera{font:400 15px "Fredoka One",PJLetra,sans-serif;fill:#fff}
+.ms-rueda .ms-dentro{font:400 14px "Fredoka One",PJLetra,sans-serif;fill:#1D1744}
+.ms-rueda .ms-giro{font:400 32px "Fredoka One",PJLetra,sans-serif;fill:#5B14C8}
+.ms-botones{display:flex;gap:10px}
+.ms-gira{min-width:64px;display:grid;place-items:center}
+.ms-gira svg,.ms-listo svg{width:24px;height:24px}
+.ms-listo{display:inline-flex;align-items:center;gap:8px}
+@media(max-width:640px){.ms-zona{grid-template-columns:1fr}}
