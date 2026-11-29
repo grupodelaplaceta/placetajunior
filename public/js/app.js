@@ -513,6 +513,8 @@ function verInfo(id) {
   const portadaDetalle = a.portada_url || a.portadaUrl || a.contenido?.__rspPortadaUrl || a.contenido?.__rsp_portada_url || '';
   if (portadaDetalle) {
     coverEl.style.backgroundImage = `url('${String(portadaDetalle).replace(/'/g, '%27')}')`;
+  } else if (window.PJCodeMini && PJCodeMini.esCode(a)) {
+    PJCodeMini.generar(a).then(url => { if (url) coverEl.style.backgroundImage = `url('${url}')`; });
   } else {
     generarCaratula({ cat: a.categoria, tit: a.titulo, tipo: a.tipo }).then(url => {
       if (url) coverEl.style.backgroundImage = `url('${url}')`;

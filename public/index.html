@@ -8,6 +8,7 @@
 <link rel="canonical" href="https://junior.laplaceta.org/">
 <link rel="icon" type="image/png" href="favijunior.png">
 <link rel="stylesheet" href="/css/accesibilidad.css">
+<script src="/js/pj-code-miniatura.js?v=3"></script>
 <script src="/js/accesibilidad.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Placeta Junior","url":"https://junior.laplaceta.org/","parentOrganization":{"@type":"Organization","name":"Grupo de La Placeta","url":"https://laplaceta.org"}}</script>
 <style>
@@ -788,9 +789,11 @@ var m=String(x.edad_recomendada||'').match(/\d+/g),mn=m?+m[0]:null,mx=m&&m[1]?+m
 var st=x.estadisticas||{},v=Number(x.visitas!=null?x.visitas:x.visitas_count!=null?x.visitas_count:x.views!=null?x.views:st.visitas!=null?st.visitas:st.visitas_totales!=null?st.visitas_totales:st.veces_realizada||0)||0;
 var portadaTraducida=[tx.miniaturaUrl,tx.miniatura_url,tx.portadaUrl,tx.portada_url,tx.imagenUrl,tx.imagen_url].find(function(url){return typeof url==='string'&&url.trim()});
 var pr=portadaTraducida||x.miniatura_url||x.miniaturaUrl||x.portada_url||x.portadaUrl||(x.contenido&&(x.contenido.__rspPortadaUrl||x.contenido.__rsp_portada_url))||'';
-var ti=String(tx.titulo||x.titulo||'');return {a:[String(x.id),id,icn,[ti,ti,ti],mn,mx,v,pr||'',''],cat:cat,id:id,icn:icn,col:col,traducida:!!clave&&loc!=='es',idioma:clave&&loc!=='es'?loc:''}}
+var ti=String(tx.titulo||x.titulo||'');return {code:!pr&&window.PJCodeMini&&PJCodeMini.esCode(x)?Object.assign({},x,{titulo:ti}):null,a:[String(x.id),id,icn,[ti,ti,ti],mn,mx,v,pr||'',''],cat:cat,id:id,icn:icn,col:col,traducida:!!clave&&loc!=='es',idioma:clave&&loc!=='es'?loc:''}}
 function loadActs(){return fetch(API+'/actividades?solo_publicas=1',{cache:'no-store',headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
 var l=(d.actividades||[]).map(mapAct),seen={},xs=0;ACT_META={};l.forEach(function(o){ACT_META[String(o.a[0])]=o});A=l.map(function(o){return o.a});
+// Actividades de Code sin portada: miniatura de marca con la vista previa del reto
+l.forEach(function(o){if(!o.code)return;PJCodeMini.generar(o.code).then(function(u){if(!u)return;o.a[7]=u;document.querySelectorAll('a.card[href="#/a/'+o.a[0]+'"] .cover').forEach(function(c){var f=c.querySelector('.cfb');if(f)f.remove();if(!c.querySelector('img.th')){var i=document.createElement('img');i.className='th';i.alt='';i.src=u;c.insertBefore(i,c.firstChild)}})})});
 SJ=[];SB.forEach(function(b){if(l.some(function(o){return o.id===b[0]})){SJ.push([b[0],b[1],b[2],SUBJECTS[b[0]]]);seen[b[0]]=1}});
 l.forEach(function(o){if(!seen[o.id]){seen[o.id]=1;SJ.push([o.id,o.icn,XC[xs++%XC.length],[o.cat,o.cat,o.cat]])}});
 ST='ok'}).catch(function(){A=[];ST='err'})}
