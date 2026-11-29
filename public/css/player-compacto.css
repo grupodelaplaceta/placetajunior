@@ -435,3 +435,14 @@ body.pj-home .kp-screen>.cal-hoy-txt{margin:16px auto 4px!important;padding:0 12
 body.pj-home .kp-screen>.cal-hoja{margin:26px auto 14px!important;width:calc(100% - 16px)}
 body.pj-home .kp-screen>.cal-dias{margin:16px auto 6px!important;padding:0 10px}
 body.pj-home .kp-screen>.cal-tarjeta{margin:24px 0 18px!important}
+/* Página de detalle de actividad */
+body.pj-home .detail-head .chip{display:inline-flex;width:fit-content;align-self:flex-start;font-size:14px;padding:6px 14px}
+body.pj-home .detail-byline{display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0 14px;font-size:15px;color:#4A4270}
+body.pj-home .detail-byline>span{display:inline-flex;align-items:center;gap:6px}
+body.pj-home .detail-byline svg,body.pj-home .dstat svg,body.pj-home .detail-back svg{width:20px;height:20px;flex:none}
+body.pj-home .dstat svg{width:26px;height:26px;color:#5B14C8;margin-bottom:2px}
+body.pj-home .detail-back{display:inline-flex;align-items:center;gap:6px}
+body.pj-home #detalle-info h2{font-size:clamp(20px,3vw,26px);margin:0 0 8px}
+body.pj-home #detalle-info p{font-size:clamp(16px,2.2vw,18px);line-height:1.6;color:#2A2350}
+body:not(.acces-mayusculas) .detail-page h1,body:not(.acces-mayusculas) .detail-page h2,body:not(.acces-mayusculas) .detail-page h3,body:not(.acces-mayusculas) .detail-page .dstat-lbl,body:not(.acces-mayusculas) .detail-page .chip{text-transform:none!important}
+body.pj-home .dstat-lbl{font-size:13px;letter-spacing:.02em}

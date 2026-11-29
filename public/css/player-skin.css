@@ -184,7 +184,8 @@ body.pj-home .kp-answer,body.pj-home .kp-opt,body.pj-home .kp-pair{position:rela
 @keyframes pjring{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.12)}}
 body.pj-home .kp-msg.ok{animation:pjpop .5s ease both}body.pj-home .kp-msg.bad{animation:pjshake .4s ease both}
 body.pj-home .kp-dots>*:last-child:not(:first-child){margin-left:2px}
-html,body.pj-home.mostrando-juego,body.pj-home.mostrando-detalle{overflow:hidden}
+html:has(body.pj-home.mostrando-juego),body.pj-home.mostrando-juego{overflow:hidden}
+body.pj-home.mostrando-detalle{overflow-x:hidden;overflow-y:auto}
 body.pj-home.mostrando-juego{padding:0!important;margin:0;height:100dvh;min-height:0}
 body.pj-home .kp-screen .kp-cover[class*="cover-"]{width:68px;height:68px;margin:0 auto 6px;display:grid;place-items:center;font-size:38px;border-radius:22px;animation:pjfloat 3s ease-in-out infinite}
 body.pj-home .kp-save-sub{font-size:13px;line-height:1.35}

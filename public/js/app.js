@@ -251,7 +251,7 @@ async function generarCaratula(a) {
     ctx.stroke(new Path2D(icono)); ctx.restore();
     // Título (hasta 3 líneas) en Fredoka One
     const titulo = String(a.tit || 'Actividad').trim();
-    const maxW = W - fx - fs - 40 - 30, x = fx + fs + 30;
+    const maxW = W - fx - fs - 40 - 110, x = fx + fs + 30; // deja libre el círculo de la esquina
     let tam = 44, lineas = [];
     for (; tam >= 26; tam -= 2) {
       ctx.font = `400 ${tam}px "Fredoka One","Fredoka","Outfit",sans-serif`;
@@ -446,9 +446,11 @@ function verInfo(id) {
     ? unidades.length
     : ((a.contenido && a.contenido.bloques) ? a.contenido.bloques.length : (a.num_fases || 0));
   const nPreg = a.num_preguntas || 0;
-  const colaborador = a.colaborador_nombre || a.colaborador || a.autor_nombre || a.autor || a.creador_nombre || a.creador || a.entidad_nombre || a.entidad || 'Equipo Placeta Junior';
+  const colaborador = a.nombre_entidad || a.nombre_autor || a.colaborador_nombre || a.colaborador || a.autor_nombre || a.autor || a.creador_nombre || a.creador || a.entidad_nombre || a.entidad || 'Equipo Placeta Junior';
   const fechaRaw = a.created_at || a.createdAt || a.fecha_publicacion || a.fechaPublicacion || a.publicado_at || '';
-  const fecha = fechaRaw ? new Date(fechaRaw).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }) : 'Actividad publicada';
+  const fecha = fechaRaw ? new Date(fechaRaw).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+  const dIco = (n) => (window.PJIco && PJIco.tiene(n) ? PJIco.svg(n) : '');
+  const DIF = { facil: 'Fácil', fácil: 'Fácil', media: 'Media', dificil: 'Difícil', difícil: 'Difícil' };
   const unidadesHtml = unidades.length ? `<div class="detail-panel detail-panel-slides is-active" data-detail-panel="slides" id="detalle-unidades"><div class="detail-card detail-unidades"><div class="detail-units-heading"><span class="detail-units-count">${pjTextoUnidades(unidades.length === 1 ? 'countOne' : 'countMany', { n: unidades.length })}</span><h2>${pjTextoUnidades('title')}</h2><p class="detail-units-lead">${pjTextoUnidades('lead')}</p></div><div class="detail-units-list">${unidades.map((n, i) => {
     const recompensa = Number(n.recompensa || 0);
     const desc = typeof n.descripcion === 'string' ? n.descripcion : '';
@@ -459,7 +461,7 @@ function verInfo(id) {
     return `<button class="detail-unit${disponible ? '' : ' is-locked'}${completada ? ' is-complete' : ''}" type="button" ${disponible ? `onclick="abrirUnidad('${a.id}',${i})"` : 'disabled'} aria-label="${disponible ? escapeHtml(pjTextoUnidades('playUnit', { n: i + 1, title: tituloUnidad })) : escapeHtml(pjTextoUnidades('lockedUnit', { n: i + 1 }))}"><span class="detail-unit-number">${i + 1}</span><span class="detail-unit-copy"><strong>${pjTextoUnidades('unit', { n: i + 1 })}${completada ? pjTextoUnidades('completed') : ''}</strong><span>${escapeHtml(tituloUnidad)}</span>${desc ? `<small>${escapeHtml(desc)}</small>` : ''}</span><b>${disponible ? accionUnidad : pjTextoUnidades('locked')}</b></button>`;
   }).join('')}</div></div></div>` : '';
   document.getElementById('detail-page').innerHTML = `
-    <a class="detail-back" href="javascript:cerrarDetalle()"><span class="material-symbols-rounded">arrow_back</span> Volver a Actividades</a>
+    <a class="detail-back" href="javascript:cerrarDetalle()">${dIco('arrow_back')} Volver a Actividades</a>
     <div class="detail-top">
     <div class="detail-hero">
       <div class="detail-cover" id="detail-cover"></div>
@@ -468,8 +470,8 @@ function verInfo(id) {
       <span class="chip" data-color="${color}">${escapeHtml(a.categoria)}</span>
       <h1>${escapeHtml(a.titulo)}</h1>
       <div class="detail-byline">
-        <span><span class="material-symbols-rounded">person</span><b>Creado por</b> ${escapeHtml(colaborador)}</span>
-        <span><span class="material-symbols-rounded">calendar_today</span>${escapeHtml(fecha)}</span>
+        <span>${dIco('persona')}<b>Creado por</b> ${escapeHtml(colaborador)}</span>
+        ${fecha ? `<span>${dIco('calendar_today')}${escapeHtml(fecha)}</span>` : ''}
       </div>
       ${unidades.length && !bloqueada ? `<button class="detail-play detail-units-cta" type="button" onclick="document.getElementById('detalle-unidades-tab')?.click()"><span class="material-symbols-rounded">view_timeline</span> ${pjTextoUnidades('chooser')}</button>` : (!bloqueada ? `<button class="detail-play" type="button" onclick="abrirActividad('${a.id}', false)"><span class="material-symbols-rounded">play_arrow</span> Jugar ahora</button>` : '<span class="chip red detail-locked"><span class="material-symbols-rounded">lock</span> Actividad premium</span>')}
     </div>
@@ -482,10 +484,10 @@ function verInfo(id) {
       </nav>
       <div class="detail-panel detail-panel-info${unidades.length ? '' : ' is-active'}" data-detail-panel="info">
       <div class="detail-stats">
-        <div class="dstat"><span class="material-symbols-rounded">child_care</span><span class="dstat-lbl">Edad</span><span class="dstat-val">${escapeHtml(a.edad_recomendada || '6-12')}</span></div>
-        <div class="dstat"><span class="material-symbols-rounded">trending_up</span><span class="dstat-lbl">Dificultad</span><span class="dstat-val">${escapeHtml(a.dificultad || 'media')}</span></div>
-        ${nPreg ? `<div class="dstat"><span class="material-symbols-rounded">quiz</span><span class="dstat-lbl">Preguntas</span><span class="dstat-val">${nPreg}</span></div>` : ''}
-        <div class="dstat"><span class="material-symbols-rounded">flag</span><span class="dstat-lbl">${unidades.length ? 'Unidades' : 'Retos'}</span><span class="dstat-val">${unidades.length || nBloques}</span></div>
+        <div class="dstat">${dIco('child_care')}<span class="dstat-lbl">Edad</span><span class="dstat-val">${escapeHtml(a.edad_recomendada || '6-12')}</span></div>
+        <div class="dstat">${dIco('estadisticas')}<span class="dstat-lbl">Dificultad</span><span class="dstat-val">${escapeHtml(DIF[String(a.dificultad || 'media').toLowerCase()] || a.dificultad)}</span></div>
+        ${nPreg ? `<div class="dstat">${dIco('pregunta')}<span class="dstat-lbl">Preguntas</span><span class="dstat-val">${nPreg}</span></div>` : ''}
+        <div class="dstat">${dIco('flag')}<span class="dstat-lbl">${unidades.length ? 'Unidades' : 'Retos'}</span><span class="dstat-val">${unidades.length || nBloques}</span></div>
       </div>
       <div class="detail-card${a.descripcion || a.recompensa ? '' : ' is-empty'}" id="detalle-info">
         ${a.descripcion ? `<h2>¿De qué trata esta actividad?</h2><p>${escapeHtml(a.descripcion)}</p>` : ''}
