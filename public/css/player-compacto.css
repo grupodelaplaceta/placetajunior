@@ -97,7 +97,7 @@ body:has(.kp-pie-nav) :is(.acc-fab,.acces-fab,#acces-btn,[class*="acces"][class*
 body:has(.kp-pie-nav) #juniorAccBtn{bottom:86px!important}
 .kp-unidad-inicio{text-align:center;align-items:center}
 .kp-unidad-num{display:grid;place-items:center;width:96px;height:96px;margin:0 auto 12px;border-radius:28px;background:#FFD21F;border:5px solid #5B14C8;color:#1D1744;font-size:52px;font-weight:800;box-shadow:0 8px 0 #3A0A8C}
-body .kp-top button.kp-salir::before{content:"✕";font-size:18px;font-weight:800}
+body .kp-top button.kp-salir::before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.15em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 6.5l11 11M17.5 6.5l-11 11'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 6.5l11 11M17.5 6.5l-11 11'/%3E%3C/svg%3E") center/contain no-repeat;font-size:18px}
 body .kp-top button.kp-salir .material-symbols-rounded{display:none}
 .kp-aviso-trad{margin:0 0 10px;padding:8px 14px;border-radius:14px;background:#FFF6D6;border:2px solid #FFD21F;color:#4a3b00;font-size:13px;line-height:1.35}
 /* La barra de avance va siempre pegada abajo de la pantalla, nunca a media página */

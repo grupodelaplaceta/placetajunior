@@ -4,6 +4,15 @@
 (function () {
   'use strict';
   var D = {
+    piedra: 'M5 15c-1.5-4 1-8 5-9 3-.8 6 0 8 3 1.8 2.6 1.5 6-1 8-2 1.6-5 2.5-8 2-2-.3-3.4-1.6-4-4zM9 11l2 1M13 9.5l1 2',
+    tijeras: 'M8.5 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM8.5 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM8 8.5 20 17M8 15.5 20 7',
+    borrar: 'M9 5h11v14H9l-6-7zM12.5 9.5l5 5M17.5 9.5l-5 5',
+    copo: 'M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9.5 3.5 12 6l2.5-2.5M9.5 20.5 12 18l2.5 2.5',
+    abajo: 'M12 4v15M6 13l6 6 6-6',
+    sobre: 'M3 6h18v12H3zM3 6l9 7 9-7',
+    casilla: 'M4.5 4.5h15v15h-15z',
+    planta: 'M12 21v-9M12 12c0-4 3-7 7-7 0 4-3 7-7 7zM12 15c0-3-2.5-5.5-6-5.5 0 3 2.5 5.5 6 5.5M7 21h10',
+    huella: 'M12 13c-3 0-5 3-5 5 0 1.5 1 2.5 2.5 2.5 1 0 1.7-.5 2.5-.5s1.5.5 2.5.5c1.5 0 2.5-1 2.5-2.5 0-2-2-5-5-5zM6 9.5a1.8 2.2 0 1 0 0 .01zM10 6a1.8 2.2 0 1 0 0 .01zM14 6a1.8 2.2 0 1 0 0 .01zM18 9.5a1.8 2.2 0 1 0 0 .01z',
     gato: 'M5 20v-9L4 4.5 8.5 8h7L20 4.5 19 11v9zM9.5 13h.01M14.5 13h.01M11 16.5h2',
     perro: 'M6 9 3 7v6l3 1.5M18 9l3-2v6l-3 1.5M6 8h12v8a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4zM10 12h.01M14 12h.01M11 16h2',
     pez: 'M3 12c3-5.5 10-6.5 14 0-4 6.5-11 5.5-14 0zM17 12l4-4v8zM8 11h.01',
@@ -147,6 +156,7 @@
   }
   /* Sin emoticonos en la web: cada uno se cambia por su icono propio, o se quita si es solo decorativo */
   var EMO = {
+    '✊': 'piedra', '🪨': 'piedra', '✋': 'mano', '✌': 'tijeras', '✂': 'tijeras', '⌖': 'diana', '⌨': 'teclado', '⌫': 'borrar', '☀': 'sol', '★': 'estrella', '☆': 'estrella', '☐': 'casilla', '☰': 'lista', '♥': 'corazon', '🫀': 'corazon', '⚖': 'balanza', '⚙': 'ajustes', '✎': 'lapiz', '✓': 'tic', '✕': 'cerrar', '✦': 'chispa', '❄': 'copo', '⬅': 'atras', '⬇': 'abajo', '🌙': 'luna', '🌱': 'planta', '🏛': 'escuela', '🏦': 'dinero', '🐾': 'huella', '👧': 'persona', '👨': 'persona', '👩': 'persona', '🧒': 'nino', '💪': 'trofeo', '📄': 'libro', '📌': 'mapa', '📨': 'sobre', '📱': 'pantalla', '🔋': 'chispa', '🔌': 'chispa', '🔗': 'enlace', '🔷': 'puzle', '🙂': 'persona', '🚫': 'fallo', '🤝': 'mano', '🪑': 'paquete', '♪': 'musica', '♫': 'musica', '🇬': 'idioma', '🇧': 'idioma', '🖼': 'ojo', '🌟': 'estrella',
     '❤': 'corazon', '💖': 'corazon', '🪙': 'moneda', '💶': 'billete', '💰': 'dinero', '🍕': 'pizza', '🚀': 'cohete', '🛒': 'carrito', '🛍': 'tienda',
     '🏎': 'coche', '🚗': 'coche', '👽': 'alien', '🧙': 'mago', '👹': 'monstruo', '🔥': 'fuego', '👏': 'aplauso', '👆': 'mano', '🚧': 'obstaculo',
     '🎉': 'fiesta', '⭐': 'estrella', '🌟': 'estrella', '🏆': 'trofeo', '🏅': 'trofeo', '🎖': 'trofeo', '🎯': 'diana', '🎲': 'dado', '🔊': 'sonido',
@@ -157,8 +167,8 @@
     '🏫': 'escuela', '🏠': 'inicio', '🔄': 'actualizar', '🔁': 'actualizar', '➡': 'adelante', '❓': 'ayuda', 'ℹ': 'info', '🌐': 'idioma', '♿': 'accesibilidad',
     '🛡': 'escudo', '👀': 'ojo', '👁': 'ojo', '🎁': 'regalo', '🧾': 'lista', '🗂': 'capas', '🎬': 'jugar', '📸': 'ojo', '🖼': 'ojo', '⚠': 'info', '🎵': 'musica', '🍎': 'fruta', '🍏': 'fruta', '🍌': 'fruta', '🍓': 'fruta', '🍊': 'fruta', '🍐': 'fruta', '🍉': 'fruta', '🍇': 'fruta', '🥕': 'fruta', '🥛': 'botella', '🧃': 'botella', '💧': 'botella', '🍞': 'pan', '🥐': 'pan', '🥖': 'pan', '🍪': 'pan', '🍬': 'caramelo', '🍭': 'caramelo', '🍫': 'caramelo', '🍦': 'caramelo', '✏': 'lapicero', '📒': 'libro', '📓': 'libro', '🧸': 'juguete', '⚽': 'juguete', '🎈': 'juguete', '📦': 'paquete', '🛍': 'paquete', '♫': 'musica', '♪': 'musica'
   };
-  var RE_EMO = /(?:[\u2600-\u27BF\u2B50\u2139\u23E9-\u23FA]|\uD83C[\uDC00-\uDFFF]|\uD83D[\uDC00-\uDFFF]|\uD83E[\uDC00-\uDFFF])[\uFE0F\u200D]?/g;
-  var NO_EMO = /^[\u2713\u2715\u2605\u2606\u2190-\u21FF]$/; // ✓ ✕ ★ y flechas tipográficas se quedan
+  var RE_EMO = /(?:[\u2600-\u27BF\u2B00-\u2BFF\u2139\u2300-\u23FF]|\uD83C[\uDC00-\uDFFF]|\uD83D[\uDC00-\uDFFF]|\uD83E[\uDC00-\uDFFF])[\uFE0F\u200D]?/g;
+  var NO_EMO = /^[\u2190-\u21FF]$/; // solo se quedan las flechas tipográficas (↑ ↓ ← →)
   function sinEmojis(raiz) {
     if (!raiz || raiz.nodeType !== 1 && raiz.nodeType !== 3) return;
     var nodos = [];
@@ -189,12 +199,20 @@
       n.replaceWith(frag);
     });
   }
+  // En atributos (title, aria-label, placeholder, alt) no caben iconos: el emoticono se quita
+  var ATR_EMO = ['title', 'aria-label', 'placeholder', 'alt'];
+  function limpiarAtributos(raiz) {
+    if (!raiz || raiz.nodeType !== 1) return;
+    var lista = [raiz].concat([].slice.call(raiz.querySelectorAll('[title],[aria-label],[placeholder],[alt]')));
+    lista.forEach(function (e) { ATR_EMO.forEach(function (a) { var v = e.getAttribute && e.getAttribute(a); if (v && RE_EMO.test(v)) { RE_EMO.lastIndex = 0; e.setAttribute(a, v.replace(RE_EMO, function (x) { return NO_EMO.test(x[0]) ? x : ''; }).replace(/\s{2,}/g, ' ').trim()); } RE_EMO.lastIndex = 0; }); });
+  }
   function vigilar() {
-    sinEmojis(document.body);
-    new MutationObserver(function (ms) { ms.forEach(function (m) { m.addedNodes.forEach(sinEmojis); if (m.type === 'characterData') sinEmojis(m.target); }); })
-      .observe(document.body, { childList: true, subtree: true, characterData: true });
+    sinEmojis(document.body); limpiarAtributos(document.body);
+    if (RE_EMO.test(document.title)) document.title = document.title.replace(RE_EMO, '').trim(); RE_EMO.lastIndex = 0;
+    new MutationObserver(function (ms) { ms.forEach(function (m) { m.addedNodes.forEach(function (n) { sinEmojis(n); limpiarAtributos(n); }); if (m.type === 'characterData') sinEmojis(m.target); if (m.type === 'attributes') limpiarAtributos(m.target); }); })
+      .observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATR_EMO });
   }
   if (typeof document !== 'undefined') { if (document.body) vigilar(); else document.addEventListener('DOMContentLoaded', vigilar); }
 
-  window.PJIco = { svg: svg, el: el, path: path, tiene: function (n) { return !!nombre(n); }, nombres: Object.keys(D) };
+  window.PJIco = { svg: svg, el: el, path: path, sinEmojis: sinEmojis, tiene: function (n) { return !!nombre(n); }, nombres: Object.keys(D) };
 })();

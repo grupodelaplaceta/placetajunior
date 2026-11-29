@@ -120,8 +120,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #FFD2
 @keyframes nv-vivo{50%{transform:translateY(-3px)}}
 @keyframes nv-vivo2{50%{transform:translateY(-6px)}}
 @keyframes nv-habla{50%{transform:translateY(-10px) rotate(-3deg)}}
-.nv-nota{font:700 34px sans-serif;fill:#B71C1C;animation:nv-nota 3s ease-in-out infinite}
-.nv-nota.n1{fill:#5B14C8;animation-delay:-1s}.nv-nota.n2{fill:#2E7D32;animation-delay:-2s}
+.nv-nota{color:#B71C1C;animation:nv-nota 3s ease-in-out infinite}
+.nv-nota.n1{color:#5B14C8;animation-delay:-1s}.nv-nota.n2{color:#2E7D32;animation-delay:-2s}
 @keyframes nv-nota{0%{opacity:0;transform:translateY(20px)}50%{opacity:1}100%{opacity:0;transform:translateY(-30px)}}
 .nv-fuego{animation:nv-fuego 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
 .nv-fuego.f1{animation-delay:-.6s}.nv-fuego.f2{animation-delay:-1.2s}.nv-fuego.f3{animation-delay:-1.8s}

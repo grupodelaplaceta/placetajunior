@@ -166,7 +166,7 @@ const TEMPLATES = [
     { id: 'europa', cat: 'Geografía', age: '8-12', icon: '🌍', title: 'Países de Europa', description: 'Localiza países en el mapamundi.', blocks: [
       { tipo: 'mapa_mundi', titulo: 'Países de Europa', paises: ['España', 'Francia', 'Italia', 'Portugal'] }
     ] },
-    { id: 'english', cat: 'Inglés', age: '6-10', icon: '🇬🇧', title: 'Colours in English', description: 'Une cada color con su nombre en inglés.', blocks: [
+    { id: 'english', cat: 'Inglés', age: '6-10', icon: '🌐', title: 'Colours in English', description: 'Une cada color con su nombre en inglés.', blocks: [
       { tipo: 'relacionar', titulo: 'Colours', modo: 'emparejar', pares: [{ izq: 'Rojo', der: 'Red' }, { izq: 'Azul', der: 'Blue' }, { izq: 'Verde', der: 'Green' }, { izq: 'Amarillo', der: 'Yellow' }] },
       { tipo: 'sopa_letras', titulo: 'Find the colours', palabras: ['RED', 'BLUE', 'GREEN', 'PINK'], pistas: [] }
     ] },

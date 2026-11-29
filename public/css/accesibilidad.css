@@ -79,7 +79,7 @@ body.acc-en-menu #juniorAccPanel{position:fixed!important;top:76px!important;rig
 #juniorAccPanel .acc-toggle .acc-ico{font-size:24px;width:40px;height:40px;border-radius:12px;background:#fff;color:#5B14C8;display:grid;place-items:center}
 #juniorAccPanel .acc-toggle.on{background:#5B14C8!important;border-color:#5B14C8!important;color:#fff!important}
 #juniorAccPanel .acc-toggle.on .acc-ico{background:#FFD21F;color:#1D1744}
-#juniorAccPanel .acc-toggle.on::after{content:"✓";font-size:13px;font-weight:800}
+#juniorAccPanel .acc-toggle.on::after{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.15em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.6 4.6L19.5 7'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.6 4.6L19.5 7'/%3E%3C/svg%3E") center/contain no-repeat;font-size:13px}
 /* Si no hay menú: flotante, por encima de la barra inferior del móvil */
 body:not(.acc-en-menu) #juniorAccBtn{bottom:calc(16px + env(safe-area-inset-bottom))!important}
 @media(max-width:820px){body.pjs-con-menu:not(.acc-en-menu) #juniorAccBtn{bottom:calc(86px + env(safe-area-inset-bottom))!important}
@@ -119,3 +119,5 @@ body.acces-contraste .kp-top .kp-chip-level{background:#FFD21F!important}
 body.acces-letra-grande .kp-screen{zoom:1!important}
 body.acces-letra-grande .kp-screen :is(p,h3,h4,label,.kp-hint,.kp-qt,.kp-opt>span:not([class*="letra"]),.kp-explicacion):not(svg *){zoom:1.15}
 body.acces-letra-grande .kp-screen :is(.kp-opt){min-height:54px}
+/* Con la barra de navegación inferior, el botón flotante va por encima de ella y no tapa ninguna pestaña */
+body:has(> .pj-appnav) #juniorAccBtn:not([style*="static"]){bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}

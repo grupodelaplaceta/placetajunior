@@ -461,9 +461,13 @@ Un botón para reiniciar|Un botó per a reiniciar|Berrabiarazteko botoi bat|A re
 Aviso al llegar a 10|Avís en arribar a 10|Abisua 10era iristean|Warning at 10
 `;
   var T = { ca: {}, eu: {}, en: {} };
+  // Los emoticonos se cambian por iconos al pintar la página: se guarda también la versión sin ellos
+  var EMO = /(?:[\u2600-\u27BF\u2B00-\u2BFF\u2300-\u23FF]|\uD83C[\uDC00-\uDFFF]|\uD83D[\uDC00-\uDFFF]|\uD83E[\uDC00-\uDFFF])[\uFE0F\u200D]?/g;
+  var limpio = function (t) { return String(t).replace(EMO, '').replace(/\s{2,}/g, ' ').trim(); };
   D.trim().split('\n').forEach(function (l) {
     var p = l.split('|'); if (p.length < 4) return;
     T.ca[p[0]] = p[1]; T.eu[p[0]] = p[2]; T.en[p[0]] = p[3];
+    var k = limpio(p[0]); if (k && k !== p[0] && !T.ca[k]) { T.ca[k] = limpio(p[1]); T.eu[k] = limpio(p[2]); T.en[k] = limpio(p[3]); }
   });
   // Otros archivos pueden añadir más líneas con PJTraducciones.anadir(texto)
   function anadir(texto) {

@@ -32,7 +32,7 @@ body.pjs .cp-kpi:nth-child(4){border-top-color:#2E8BFF}
 .cp-pasos{list-style:none;margin:0;padding:0;counter-reset:p;display:grid;gap:6px}
 .cp-pasos li{counter-increment:p;display:flex;align-items:center;gap:10px}
 .cp-pasos li::before{content:counter(p);width:26px;height:26px;border-radius:50%;background:var(--yellow);color:#1D1744;display:grid;place-items:center;font:400 14px var(--f1);flex:none}
-.cp-pasos li.hecho::before{content:"✓";background:#2FCB3B}
+.cp-pasos li.hecho::before{content:"";background:#2FCB3B url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.6 4.6L19.5 7'/%3E%3C/svg%3E") center/62% no-repeat}
 .pjs .cp-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:6px 14px;border:2px solid var(--line);border-radius:99px;background:var(--card);color:var(--purple);font:400 14px var(--f1);cursor:pointer;text-decoration:none;transition:transform .15s}
 .pjs .cp-btn:hover{transform:translateY(-2px)}.pjs .cp-btn:disabled{opacity:.5;cursor:wait;transform:none}
 .pjs .cp-btn.principal{background:var(--purple);border-color:var(--purple);color:#fff;box-shadow:0 3px 0 #3A0C8A}
