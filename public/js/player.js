@@ -615,10 +615,10 @@ function abrirJuego(act) {
   } catch (e) { /* sin preferencias guardadas */ }
   if (preferenciasGuardadas && act && act._autoTrad && window.PJAutoTraduccion) {
     // Pantalla de carga mientras se traduce todo lo que el motor va a enseñar
-    const espera = { ca: 'Traduint l\u2019activitat…', eu: 'Jarduera itzultzen…', en: 'Translating the activity…' }[act._autoTrad] || '…';
-    document.getElementById('player-content').innerHTML = `<div class="kp-traduciendo" role="status"><span class="kp-trad-rueda" aria-hidden="true"></span><p>${esc(espera)}</p></div>`;
+    // La pantalla de carga de marca sigue puesta (con «Traduciendo la actividad…») hasta tenerlo todo
+    PJAutoTraduccion.pantalla(true, act._autoTrad);
     const tope = new Promise((r) => setTimeout(r, 8000));
-    Promise.race([pjPrecalentarTraduccion(), tope]).catch(() => {}).then(() => { if (actividadActual === act) renderPantalla(); });
+    Promise.race([pjPrecalentarTraduccion(), tope]).catch(() => {}).then(() => { if (actividadActual === act) renderPantalla(); PJAutoTraduccion.pantalla(false); });
   } else if (preferenciasGuardadas) renderPantalla();
   else mostrarSelectorEscritura();
   try { if (act && act.id && !act._preview && !location.search.includes('jugar=')) history.pushState(null, '', '/?jugar=' + encodeURIComponent(act.id)); } catch (e) { /* sin historial */ }
@@ -3918,7 +3918,17 @@ function salirPlayer(sinConfirmar) {
   // El progreso ya se guardó en cada pantalla: se puede retomar más tarde
   guardarPartidaLocal();
   if (sinConfirmar) { cerrar(); }
-  else juniorConfirmar('¿Quieres salir? Tu progreso se guarda en este dispositivo y puedes continuar cuando quieras.', cerrar);
+  else {
+    const L = (() => { try { return JSON.parse(localStorage.getItem('junior_acc_web') || '{}').idioma || 'es'; } catch (e) { return 'es'; } })();
+    const X = {
+      es: ['¿Quieres salir?', 'Tu progreso se guarda en este dispositivo. Podrás seguir por donde ibas cuando quieras.', 'Salir', 'Seguir jugando'],
+      ca: ['Vols sortir?', 'El teu progrés es desa en aquest dispositiu. Podràs continuar on ho havies deixat quan vulguis.', 'Surt', 'Continua jugant'],
+      en: ['Do you want to leave?', 'Your progress is saved on this device. You can pick up where you left off whenever you like.', 'Leave', 'Keep playing'],
+      eu: ['Irten nahi duzu?', 'Zure aurrerapena gailu honetan gordetzen da. Utzi zenuen tokitik jarraitu ahal izango duzu nahi duzunean.', 'Irten', 'Jolasten jarraitu']
+    }[L] || null;
+    const T = X || ['¿Quieres salir?', 'Tu progreso se guarda en este dispositivo. Podrás seguir por donde ibas cuando quieras.', 'Salir', 'Seguir jugando'];
+    juniorConfirmar(T[1], cerrar, { titulo: T[0], si: T[2], no: T[3], icono: 'atras' });
+  }
 }
 function cerrarPlayer() { salirPlayer(false); }
 // Botón de la pantalla final: salir directamente (la actividad ya está completada).

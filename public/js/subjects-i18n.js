@@ -10,7 +10,7 @@
     technology: ['Tecnología', 'Tecnologia', 'Technology'],
     computing: ['Pensamiento computacional', 'BOTXIFRA', 'STEM'],
     logic: ['Lógica', 'Lògica', 'Logic'],
-    art: ['Arte', 'Art', 'Art'],
+    art: ['Arte y música', 'Art i música', 'Art & music'],
     music: ['Música', 'Música', 'Music'],
     culture: ['Cultura', 'Cultura', 'Culture'],
     general: ['General', 'General', 'General']
@@ -26,8 +26,7 @@
     ['history', /historia|history/],
     ['technology', /tecnologia|technology|informatica|programacion|robotica/],
     ['logic', /logica|logic|reasoning/],
-    ['music', /musica|music/],
-    ['art', /\barte\b|\bart\b|plastica|visual arts/],
+    ['art', /\barte\b|\bart\b|plastica|visual arts|musica|music/],
     ['culture', /cultura|culture/],
     ['general', /^general$/]
   ];

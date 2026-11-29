@@ -20,17 +20,25 @@
     '.pj-toast-x .material-symbols-rounded{font-size:18px}' +
     '@keyframes pjToastIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}' +
     '@keyframes pjToastOut{to{opacity:0;transform:translateY(12px)}}' +
-    '.pj-confirm{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(63,0,216,.42);backdrop-filter:blur(4px)}' +
-    '.pj-confirm-card{position:relative;width:min(92vw,360px);background:#fff;border:4px solid #3F00D8;border-radius:24px;padding:30px 22px 22px;text-align:center;box-shadow:0 24px 60px rgba(63,0,216,.28);animation:pjToastIn .2s ease}' +
-    '.pj-confirm-card:before{content:"";position:absolute;top:-4px;left:24px;right:24px;height:6px;border-radius:0 0 8px 8px;background:linear-gradient(90deg,#FF3333 0 25%,#FF6600 25% 50%,#3A00E1 50% 75%,#336E45 75%)}' +
-    '.pj-confirm-ico{width:64px;height:64px;border-radius:20px;background:#FFF1E8;color:#FF6600;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;transform:rotate(-3deg)}' +
-    '.pj-confirm-ico .material-symbols-rounded{font-size:32px}' +
-    '.pj-confirm-msg{font-family:"Fredoka","Plus Jakarta Sans",sans-serif;font-weight:600;font-size:17px;color:#30265C;margin:0 0 20px;line-height:1.45}' +
-    '.pj-confirm-actions{display:flex;gap:10px}' +
-    '.pj-confirm-actions button{flex:1;padding:12px;border-radius:999px;font-family:"Plus Jakarta Sans",sans-serif;font-weight:700;font-size:14px;cursor:pointer;border:none}' +
-    '.pj-confirm-no{background:#EEF2FF;color:#3A00E1;border:2px solid #C7D2FE!important}' +
-    '.pj-confirm-yes{background:#FF6600;color:#fff;border:2px solid #FF6600!important;box-shadow:0 4px 0 #D94F00}' +
-    '.pj-confirm-yes:focus-visible,.pj-confirm-no:focus-visible,.pj-toast-x:focus-visible{outline:3px solid #3A00E1;outline-offset:2px}';
+    '.pj-confirm{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(29,23,68,.55);animation:pjFade .2s ease}' +
+    '.pj-confirm-card{position:relative;width:min(92vw,400px);background:#fff;border-radius:28px;padding:34px 24px 22px;text-align:center;box-shadow:0 26px 60px rgba(29,23,68,.35);animation:pjPop .28s cubic-bezier(.2,.9,.3,1.25);overflow:hidden}' +
+    '.pj-confirm-card:before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:linear-gradient(90deg,#FF4B4B 0 20%,#FF8A00 20% 40%,#FFD21F 40% 60%,#2FCB3B 60% 80%,#2E8BFF 80%)}' +
+    '.pj-confirm-ico{width:72px;height:72px;border-radius:24px;background:#5B14C8;color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;transform:rotate(-4deg);box-shadow:0 6px 0 #3E0C8C}' +
+    '.pj-confirm-ico .material-symbols-rounded{font-size:38px}.pj-confirm-ico svg{width:38px;height:38px}' +
+    '.pj-confirm-tit{font-family:"Outfit","Fredoka",sans-serif;font-weight:800;font-size:22px;color:#1D1744;margin:0 0 6px;text-transform:none;letter-spacing:0}' +
+    '.pj-confirm-msg{font-family:"Outfit","Fredoka",sans-serif;font-weight:500;font-size:16px;color:#4A4270;margin:0 0 22px;line-height:1.45}' +
+    '.pj-confirm-actions{display:flex;gap:10px;flex-direction:column}' +
+    '.pj-confirm-actions button{width:100%;padding:14px;border-radius:16px;font-family:"Outfit",sans-serif;font-weight:800;font-size:16px;cursor:pointer;border:none;transition:transform .1s}' +
+    '.pj-confirm-actions button:active{transform:translateY(3px)}' +
+    '.pj-confirm-no{background:#5B14C8;color:#fff;box-shadow:0 5px 0 #3E0C8C}' +
+    '.pj-confirm-yes{background:#F1EEF8;color:#1D1744;box-shadow:0 5px 0 #D8D1EC}' +
+    '.pj-confirm.peligro .pj-confirm-yes{background:#FF4B4B;color:#fff;box-shadow:0 5px 0 #C62828}' +
+    '@keyframes pjFade{from{opacity:0}}@keyframes pjPop{from{opacity:0;transform:scale(.85) translateY(10px)}}' +
+    '.pj-confirm-yes:focus-visible,.pj-confirm-no:focus-visible,.pj-toast-x:focus-visible{outline:3px solid #FFD21F;outline-offset:2px}';
+
+  // Idioma de la web (es, ca, en, eu)
+  function idioma() { try { return JSON.parse(localStorage.getItem('junior_acc_web') || '{}').idioma || 'es'; } catch (e) { return 'es'; } }
+  var BOTONES = { es: ['Cancelar', 'Aceptar', 'Confirmación'], ca: ['Cancel·la', 'Accepta', 'Confirmació'], en: ['Cancel', 'OK', 'Confirmation'], eu: ['Utzi', 'Ados', 'Berrespena'] };
 
   var style = document.createElement('style');
   style.textContent = css;
@@ -81,30 +89,41 @@
     if (si && cb) cb();
   }
 
-  window.juniorConfirmar = function (msg, onSi) {
+  // op (opcional): { titulo, si, no, icono, peligro }
+  window.juniorConfirmar = function (msg, onSi, op) {
+    op = op || {};
+    var B = BOTONES[idioma()] || BOTONES.es;
     if (confirmEl) cerrarConfirmar();
     confirmEl = document.createElement('div');
     confirmEl.className = 'pj-confirm';
     confirmEl.setAttribute('role', 'dialog');
     confirmEl.setAttribute('aria-modal', 'true');
-    confirmEl.setAttribute('aria-label', 'Confirmación');
+    confirmEl.setAttribute('aria-label', op.titulo || B[2]);
+    if (op.peligro) confirmEl.classList.add('peligro');
     confirmEl.__onSi = onSi;
     confirmEl.innerHTML =
       '<div class="pj-confirm-card">' +
-      '<div class="pj-confirm-ico"><span class="material-symbols-rounded">help</span></div>' +
-      '<p class="pj-confirm-msg"></p>' +
+      '<div class="pj-confirm-ico"><span class="material-symbols-rounded"></span></div>' +
+      '<h2 class="pj-confirm-tit"></h2><p class="pj-confirm-msg"></p>' +
       '<div class="pj-confirm-actions">' +
-      '<button type="button" class="pj-confirm-no">Cancelar</button>' +
-      '<button type="button" class="pj-confirm-yes">Aceptar</button>' +
+      '<button type="button" class="pj-confirm-no"></button>' +
+      '<button type="button" class="pj-confirm-yes"></button>' +
       '</div></div>';
+    var ico = confirmEl.querySelector('.pj-confirm-ico');
+    if (window.PJIco && PJIco.tiene(op.icono || 'help')) ico.innerHTML = PJIco.svg(op.icono || 'help');
+    else ico.querySelector('span').textContent = op.icono || 'help';
+    var tit = confirmEl.querySelector('.pj-confirm-tit'); if (op.titulo) tit.textContent = op.titulo; else tit.remove();
     confirmEl.querySelector('.pj-confirm-msg').textContent = String(msg || '');
+    confirmEl.querySelector('.pj-confirm-no').textContent = op.no || B[0];
+    confirmEl.querySelector('.pj-confirm-yes').textContent = op.si || B[1];
     confirmEl.querySelector('.pj-confirm-yes').addEventListener('click', function () { cerrarConfirmar(true); });
     confirmEl.querySelector('.pj-confirm-no').addEventListener('click', function () { cerrarConfirmar(); });
     confirmEl.addEventListener('click', function (e) { if (e.target === confirmEl) cerrarConfirmar(); });
     document.addEventListener('keydown', onKey);
     document.body.appendChild(confirmEl);
     if (window.pjSonido) pjSonido.clic();
-    var si = confirmEl.querySelector('.pj-confirm-yes');
-    if (si) si.focus();
+    // El foco va a la opción segura (seguir jugando / cancelar)
+    var no = confirmEl.querySelector('.pj-confirm-no');
+    if (no) no.focus();
   };
 })();

@@ -27,8 +27,8 @@ const TYPES = [
     ['patron_visual', 'Patrones visuales', 'pattern', 'Lógica y atención'], ['batalla', 'Batalla matemática', 'sailing', 'Matemáticas'],
     ['tangram', 'Tangram', 'extension', 'Matemáticas'],
     ['cartas_mates', 'Cartas de mates', 'style', 'Matemáticas'], ['silabas_conectar', 'Conecta las sílabas', 'link', 'Lengua'],
-    ['musica', 'Laboratorio musical', 'music_note', 'Música'], ['colorimetria', 'Viste con colores', 'checkroom', 'Plástica'],
-    ['pintura', 'Laboratorio de pintura', 'palette', 'Plástica'],
+    ['musica', 'Laboratorio musical', 'music_note', 'Arte y música'], ['colorimetria', 'Viste con colores', 'checkroom', 'Arte y música'],
+    ['pintura', 'Laboratorio de pintura', 'palette', 'Arte y música'],
     ['secuencia_visual', 'Ordena la secuencia', '≡', 'Lógica y atención'],
     ['trazo', 'Repasa el trazo', '✎', 'Lengua'],
     ['mecanografia', 'Escribe con el teclado', '⌨', 'Lengua'],
@@ -181,13 +181,14 @@ const TEMPLATES = [
   ];
 
   // ── Estado ────────────────────────────────────────────────────────
-  const CATEGORIAS = ['General', 'Matemáticas', 'Lengua', 'Ciencias', 'Geografía', 'Tecnología', 'Lógica', 'Pensamiento computacional', 'Cultura'];
+  const CATEGORIAS = ['General', 'Matemáticas', 'Lengua', 'Ciencias', 'Geografía', 'Tecnología', 'Lógica', 'Pensamiento computacional', 'Arte y música', 'Cultura'];
   const COLOR_CATEGORIA = {
     'Básicos': '#5b14c8',
     'Matemáticas': '#1d6fe0',
     'Lengua': '#c2410c',
     'Lógica y atención': '#be185d',
-    'Pensamiento computacional': '#15803d'
+    'Pensamiento computacional': '#15803d',
+    'Arte y música': '#db2777'
   };
   const ETIQUETAS = {
     pregunta: 'Pregunta', opciones: 'Opciones', correcta: 'Respuesta correcta', explicacion: 'Explicación',

@@ -36,7 +36,34 @@
   /* ---------- estado y pantalla ---------- */
   const st = idx => (typeof kpEstado !== 'undefined' ? kpEstado[idx] : undefined);
   const cur = idx => (typeof pantallas !== 'undefined' ? pantallas[idx] : undefined);
-  const ref = () => { if (typeof renderPantalla === 'function') renderPantalla(); };
+  // Actualiza solo lo que cambia dentro de la pantalla (sin rehacerla entera): evita microcortes,
+  // parpadeos y que las animaciones vuelvan a empezar cada vez que se toca un botón.
+  function morph(a, b) {
+    if (a.nodeType !== b.nodeType || a.nodeName !== b.nodeName) { a.replaceWith(b); return; }
+    if (a.nodeType === 3) { if (a.nodeValue !== b.nodeValue) a.nodeValue = b.nodeValue; return; }
+    if (a.nodeType !== 1) return;
+    for (const at of [...a.attributes]) if (!b.hasAttribute(at.name)) a.removeAttribute(at.name);
+    for (const at of [...b.attributes]) if (a.getAttribute(at.name) !== at.value) a.setAttribute(at.name, at.value);
+    const ca = [...a.childNodes], cb = [...b.childNodes];
+    for (let i = 0; i < cb.length; i++) { if (i < ca.length) morph(ca[i], cb[i]); else a.appendChild(cb[i]); }
+    for (let i = cb.length; i < ca.length; i++) ca[i].remove();
+  }
+  const ref = () => {
+    try {
+      const idx = typeof pantallaIdx !== 'undefined' ? pantallaIdx : 0, s = cur(idx);
+      const vivo = document.querySelector('.kp-stage .pn-screen');
+      if (s && s.tipo === 'pn-nueva' && vivo && vivo.getAttribute('data-pn-type') === String(s.k) && !document.querySelector('.pn-bat-intro')) {
+        const tmp = document.createElement('div'); tmp.innerHTML = window.PJPNueva.render(s, st(idx));
+        if (tmp.firstElementChild) {
+          morph(vivo, tmp.firstElementChild);
+          if (typeof guardarPartidaLocal === 'function') guardarPartidaLocal();
+          if (typeof actividadActual !== 'undefined' && actividadActual && actividadActual._autoTrad && window.PJAutoTraduccion) PJAutoTraduccion.traducir(vivo.closest('.kp-stage'), actividadActual._autoTrad, true);
+          return;
+        }
+      }
+    } catch (e) { /* si algo falla, se repinta entero */ }
+    if (typeof renderPantalla === 'function') renderPantalla();
+  };
 
   // Resuelve una pantalla: suma verdes/rojos y muestra el feedback del motor.
   function resolver(idx, ok, correcta) {

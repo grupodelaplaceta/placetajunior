@@ -14,7 +14,7 @@
   <meta name="robots" content="noindex" />
   <style>#pj-back{position:fixed;top:max(10px,env(safe-area-inset-top));left:10px;z-index:9;display:none;align-items:center;gap:6px;border:0;border-radius:999px;background:#5B14C8;color:#fff;font:600 15px system-ui,sans-serif;padding:10px 16px;box-shadow:0 3px 0 rgba(0,0,0,.2);cursor:pointer}body:not(.mostrando-juego):not(.mostrando-detalle) #pj-back{display:flex}.hidden-stub{display:none!important}</style>
   <link rel="stylesheet" href="css/player-skin.css?v=1" />
-  <link rel="stylesheet" href="css/actividades/primaria-nueva.css?v=20261028-hints" /><link rel="stylesheet" href="css/actividades/creativas.css?v=1">
+  <link rel="stylesheet" href="css/actividades/primaria-nueva.css?v=20261028-hints" /><link rel="stylesheet" href="css/actividades/creativas.css?v=2">
   <link rel="stylesheet" href="css/ui-polish.css?v=20261028-brand" />
   <link rel="stylesheet" href="/code/responsive.css?v=education-code-folders-1" />
   <link rel="stylesheet" href="/code/visual.css?v=pj-code-visual-2" />
@@ -74,21 +74,21 @@
   <div id="print-worksheet" class="print-worksheet" aria-hidden="true"></div>
 
 
-  <script src="js/avisos.js?v=20260820"></script>
+  <script src="js/avisos.js?v=20261129"></script>
   <script src="js/sonidos.js?v=20260829-ui"></script>
   <script src="js/mapa-mundi.js?v=20260902-espana"></script>
   <script src="js/partidas.js?v=20260822"></script>
-  <script src="js/music.js?v=4"></script>
+  <script src="js/music.js?v=5"></script>
   <script src="/code/iconos.js?v=8"></script><script src="/code/efectos.js?v=8"></script><script src="/code/candela.js?v=1"></script><script src="/code/engine.js?v=education-code-folders-1"></script>
   <script src="js/modalidades.js?v=20261028-pn"></script>
-  <script src="js/app.js?v=touch-code-worksheets-1"></script>
-  <script src="js/player.js?v=touch-code-worksheets-1"></script>
+  <script src="js/app.js?v=20261129"></script>
+  <script src="js/player.js?v=20261129"></script>
   <script src="js/actividades/primaria-clasica.js?v=20261028"></script>
   <script src="js/actividades/i18n.js?v=20261028-hints"></script>
-  <script src="js/actividades/core.js?v=20261028-hints"></script>
+  <script src="js/actividades/core.js?v=20261129"></script>
   <script src="js/actividades/matematicas.js?v=20261028-hints"></script>
   <script src="js/actividades/retos.js?v=20261028-review"></script>
-  <script src="js/actividades/creativas.js?v=1"></script>
+  <script src="js/actividades/creativas.js?v=2"></script>
   <script src="js/accesibilidad.js?v=20260902-ico"></script>
   <script src="js/player-icons.js"></script>
   <script>
@@ -96,8 +96,12 @@
     (function () {
       var enviado = false, t, fin = false;
       var splash = function () { return document.getElementById('pj-loading'); };
+      var reintento, inicioCarga = Date.now();
       function quitarSplash() {
-        if (fin) return; fin = true;
+        if (fin) return;
+        // Si se está traduciendo la actividad, la pantalla de carga espera
+        if (window.__pjTraduciendo && Date.now() - inicioCarga < 12000) { clearTimeout(reintento); reintento = setTimeout(quitarSplash, 150); return; }
+        fin = true;
         try { if (parent !== window) parent.postMessage({ pjListo: 1 }, location.origin); } catch (e) { /* sin página principal */ }
         var s = splash(); if (!s) return;
         s.classList.add('is-hidden'); setTimeout(function () { if (s.parentNode) s.remove(); }, 450);
@@ -160,6 +164,6 @@
     })();
   </script>
   <script src="/js/pj-traductor.js?v=2"></script>
-<script src="/js/pj-autotraduccion.js?v=3"></script>
+<script src="/js/pj-autotraduccion.js?v=4"></script>
 </body>
 </html>

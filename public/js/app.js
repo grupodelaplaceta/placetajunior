@@ -130,6 +130,7 @@ const categoriaIcono = (cat = '') => {
   if (c.includes('geo')) return 'public';
   if (c.includes('tecn') || c.includes('inform')) return 'computer';
   if (c.includes('logic')) return 'psychology';
+  if (c.includes('arte') || c.includes('mús') || c.includes('music') || c.includes('plást')) return 'palette';
   if (c.includes('code') || c.includes('program') || c.includes('inform') || c.includes('computacional') || c.includes('botxifra') || c.includes('stem')) return 'code';
   return 'extension';
 };
@@ -1333,7 +1334,7 @@ async function abrirActividad(id, bloqueada) {
     if (data.actividad) {
       data.actividad = pjAplicarTraduccionActividad(data.actividad);
       // Sin traducción revisada: se traduce entera ahora, mientras se ve la pantalla de carga
-      if (data.actividad._autoTrad && window.PJAutoTraduccion) data.actividad = await PJAutoTraduccion.actividad(data.actividad);
+      if (data.actividad._autoTrad && window.PJAutoTraduccion) { PJAutoTraduccion.pantalla(true, data.actividad._autoTrad); data.actividad = await PJAutoTraduccion.actividad(data.actividad); }
       registrarVisitaActividad(data.actividad.id);
       if (esBloqueada(data.actividad)) { mostrarBloqueoPlacetas(); return; }
       // Las actividades organizadas en diapositivas/unidades NUNCA se
@@ -1371,7 +1372,7 @@ async function abrirUnidad(id, indice, registrarVisita = true) {
     const data = await apiGet(`/actividades/${id}`);
     let a = pjAplicarTraduccionActividad(data.actividad);
     if (!a) throw new Error('Actividad no encontrada');
-    if (a._autoTrad && window.PJAutoTraduccion) a = await PJAutoTraduccion.actividad(a);
+    if (a._autoTrad && window.PJAutoTraduccion) { PJAutoTraduccion.pantalla(true, a._autoTrad); a = await PJAutoTraduccion.actividad(a); }
     if (esBloqueada(a)) { mostrarBloqueoPlacetas(); return; }
     if (registrarVisita) registrarVisitaActividad(a.id);
     const unidades = obtenerUnidadesActividad(a), u = unidades[Number(indice)];

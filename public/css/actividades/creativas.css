@@ -100,3 +100,9 @@
 .cm-memoria{grid-template-columns:repeat(4,1fr)}
 .cm-cara{max-height:120px}
 @media (min-width:700px){.cm-mesa{gap:12px;padding:14px}.cm-cara{max-height:150px}}
+.mu-ritmo.largo .mu-fila{gap:3px}.mu-ritmo.largo .mu-paso{border-radius:7px}
+.mu-controles{align-items:center}
+.mu-tempos{display:inline-flex;background:#F1EEF8;border-radius:999px;padding:3px}
+.mu-tempo{border:0;background:none;border-radius:999px;padding:8px 12px;font:700 .85rem Outfit,sans-serif;color:#4A4270;cursor:pointer}
+.mu-tempo.sel{background:#5B14C8;color:#fff}
+.pn-btn.ok{background:#2FCB3B;color:#fff}

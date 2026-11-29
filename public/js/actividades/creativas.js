@@ -80,12 +80,8 @@
         const lista = shuf(Object.keys(NOMBRE_INST)).slice(0, lv === 1 ? 3 : 4), correcto = pick(lista);
         out.push({ s: { modo, lista, correcto, sol: NOMBRE_INST[correcto] }, e: {} });
       } else if (modo === 'ritmo') {
-        const pasos = 8, pistas = lv === 1 ? 2 : lv === 2 ? 3 : 4, pat = PISTAS.slice(0, pistas).map(() => Array(pasos).fill(0));
-        pat[0][0] = pat[0][4] = 1; if (lv > 1 || i % 2) pat[0][ri(5, 7)] = 1;
-        if (pistas > 1) { pat[1][2] = pat[1][6] = 1; }
-        if (pistas > 2) { for (let k = 0; k < pasos; k += lv === 3 ? 1 : 2) if (Math.random() < .6) pat[2][k] = 1; }
-        if (pistas > 3) pat[3][0] = 1;
-        out.push({ s: { modo, pasos, pistas, pat, sol: 'ritmo' }, e: { grid: pat.map(r => r.map(() => 0)) } });
+        const pasos = lv === 3 ? 16 : 8, pistas = lv === 1 ? 2 : lv === 2 ? 3 : 4;
+        out.push({ s: { modo, pasos, pistas, sol: 'tu ritmo' }, e: { grid: Array.from({ length: pistas }, () => Array(pasos).fill(0)), tempo: 1 } });
       } else {
         out.push({ s: { modo: 'crear', inst, sol: 'canción' }, e: { cancion: [] } });
       }
@@ -107,9 +103,12 @@
     if (s.modo === 'instrumento') return cabX('musica', 'Laboratorio musical', '¿Qué instrumento suena?') + `<div class="pn-row">${escuchar}</div>
       <div class="mu-instrumentos">${s.lista.map(k => `<button type="button" class="mu-inst" data-pn="mu_resp" data-i="${idx}" data-v="${esc(NOMBRE_INST[k])}">${instrumentoSVG(k)}<b>${esc(NOMBRE_INST[k])}</b></button>`).join('')}</div>` + msg(e);
     if (s.modo === 'ritmo') {
-      const filas = s.pat.map((_, r) => `<div class="mu-fila"><span class="mu-pista">${esc(PISTAS[r][1])}</span>${Array.from({ length: s.pasos }, (_, k) => `<button type="button" class="mu-paso${e.grid[r][k] ? ' on' : ''}${k % 4 === 0 ? ' tiempo' : ''}" data-pn="mu_paso" data-i="${idx}" data-v="${r}:${k}" aria-pressed="${!!e.grid[r][k]}" aria-label="${esc(PISTAS[r][1])} ${k + 1}"></button>`).join('')}</div>`).join('');
-      return cabX('musica', 'Taller de ritmos', 'Escucha el ritmo y cópialo en la cuadrícula') + `<div class="pn-row">${escuchar}${btn('mu_mio', idx, 'Oír el mío', 'ghost')}</div><div class="mu-ritmo">${filas}</div>` +
-        `<div class="pn-row">${btn('mu_chk', idx, 'Comprobar', 'primary')}</div>` + msg(e);
+      const filas = e.grid.map((_, r) => `<div class="mu-fila"><span class="mu-pista">${esc(PISTAS[r][1])}</span>${Array.from({ length: s.pasos }, (_, k) => `<button type="button" class="mu-paso${e.grid[r][k] ? ' on' : ''}${k % 4 === 0 ? ' tiempo' : ''}" data-pn="mu_paso" data-i="${idx}" data-v="${r}:${k}" aria-pressed="${!!e.grid[r][k]}" aria-label="${esc(PISTAS[r][1])} ${k + 1}"></button>`).join('')}</div>`).join('');
+      const golpes = e.grid.flat().filter(Boolean).length;
+      const tempos = ['Lento', 'Normal', 'Rápido'].map((n, k) => `<button type="button" class="mu-tempo${e.tempo === k ? ' sel' : ''}" data-pn="mu_tempo" data-i="${idx}" data-v="${k}">${n}</button>`).join('');
+      return cabX('musica', 'Taller de ritmos', 'Crea tu propio ritmo: toca las casillas y escúchalo') + `<div class="mu-ritmo${s.pasos > 8 ? ' largo' : ''}">${filas}</div>
+        <div class="pn-row mu-controles">${btn('mu_mio', idx, e.sonando ? 'Parar' : 'Escuchar mi ritmo', 'primary mu-oir')}<span class="mu-tempos">${tempos}</span>${btn('mu_borra', idx, 'Borrar', 'ghost')}</div>
+        <div class="pn-row">${btn('mu_chk', idx, golpes >= 4 ? '¡Mi ritmo está listo!' : `Pon al menos 4 golpes (${golpes})`, golpes >= 4 ? 'ok' : 'ghost')}</div>` + msg(e);
     }
     return cabX('musica', 'Compón tu canción', 'Toca al menos 8 notas y escucha tu canción') + `<p class="mu-cuenta">${e.cancion.map(k => `<i style="--c:${COLOR_NOTA[k]}"></i>`).join('')}</p>` + teclado(idx, s.inst) +
       `<div class="pn-row">${btn('mu_mio', idx, 'Escuchar mi canción', 'ghost')}${btn('mu_borra', idx, 'Borrar', 'ghost')}${btn('mu_chk', idx, '¡Terminada!', 'primary')}</div>` + msg(e);
@@ -127,7 +126,14 @@
     return `<svg viewBox="0 0 64 56" aria-hidden="true">${s}</svg>`;
   }
   function sonarInst(k) { if (k === 'tambor') { golpe('bombo', 0); golpe('caja', .35); golpe('bombo', .7); } else [0, 2, 4].forEach((n, j) => tono(NOTAS[n][1], .5, k, j * .35)); }
-  function tocarRitmo(pat, pasos) { const paso = .22; pat.forEach((fila, r) => fila.forEach((on, k) => { if (on) golpe(PISTAS[r][0], k * paso); })); for (let k = 0; k < pasos; k++) setTimeout(() => { document.querySelectorAll(`.mu-paso[data-v$=":${k}"]`).forEach(b => { b.classList.add('suena'); setTimeout(() => b.classList.remove('suena'), 180); }); }, k * paso * 1000); }
+  let bucle = null;
+  function pararBucle() { clearTimeout(bucle); bucle = null; }
+  function bucleRitmo(idx) {
+    const s = cur(idx), e = st(idx); if (!s || !e || !e.sonando || e.respondida || (typeof pantallaIdx !== 'undefined' && pantallaIdx !== idx)) { if (e) e.sonando = false; return pararBucle(); }
+    const dur = tocarRitmo(e.grid, s.pasos, e.tempo);
+    bucle = setTimeout(() => bucleRitmo(idx), dur * 1000);
+  }
+  function tocarRitmo(pat, pasos, tempo) { const paso = [.3, .22, .15][tempo == null ? 1 : tempo]; pat.forEach((fila, r) => fila.forEach((on, k) => { if (on) golpe(PISTAS[r][0], k * paso); })); for (let k = 0; k < pasos; k++) setTimeout(() => { document.querySelectorAll(`.mu-paso[data-v$=":${k}"]`).forEach(b => { b.classList.add('suena'); setTimeout(() => b.classList.remove('suena'), 150); }); }, k * paso * 1000); return pasos * paso; }
   const MUS_ACT = {
     mu_oir(idx) {
       const s = cur(idx); if (!s) return;
@@ -135,10 +141,15 @@
       else if (s.modo === 'nota') tono(NOTAS[s.nk][1], .8, s.inst);
       else if (s.modo === 'agudo') { tono(NOTAS[s.a][1], .6, s.inst); tono(NOTAS[s.b][1], .6, s.inst, .75); }
       else if (s.modo === 'instrumento') sonarInst(s.correcto);
-      else if (s.modo === 'ritmo') tocarRitmo(s.pat, s.pasos);
     },
-    mu_mio(idx) { const s = cur(idx), e = st(idx); if (!s || !e) return; if (s.modo === 'ritmo') tocarRitmo(e.grid, s.pasos); else tocarMel(e.cancion, s.inst); },
-    mu_borra(idx) { const e = st(idx); if (!e || e.respondida) return; e.cancion = []; e.msg = null; ref(); },
+    mu_mio(idx) {
+      const s = cur(idx), e = st(idx); if (!s || !e) return;
+      if (s.modo !== 'ritmo') return tocarMel(e.cancion, s.inst);
+      if (e.sonando) { pararBucle(); e.sonando = false; return ref(); }
+      e.sonando = true; bucleRitmo(idx); ref();
+    },
+    mu_tempo(idx, v) { const e = st(idx); if (!e) return; e.tempo = Number(v); ref(); },
+    mu_borra(idx) { const s = cur(idx), e = st(idx); if (!e || e.respondida) return; if (s && s.modo === 'ritmo') e.grid = e.grid.map(f => f.map(() => 0)); else e.cancion = []; e.msg = null; ref(); },
     mu_tecla(idx, v) {
       const s = cur(idx), e = st(idx), k = Number(v); if (!s || !e || e.respondida) return;
       tono(NOTAS[k][1], .5, s.inst);
@@ -158,9 +169,10 @@
     mu_chk(idx) {
       const s = cur(idx), e = st(idx); if (!s || !e || e.respondida) return;
       if (s.modo === 'crear') { if (e.cancion.length < 8) { e.msg = { txt: `Llevas ${e.cancion.length} notas. ¡Toca al menos 8!`, ok: false }; return ref(); } tocarMel(e.cancion, s.inst); return setTimeout(() => resolver(idx, true, 'tu canción'), Math.min(4000, e.cancion.length * 500)); }
-      const ok = s.pat.every((fila, r) => fila.every((x, k) => !!x === !!e.grid[r][k]));
-      if (ok) return resolver(idx, true, 'el ritmo');
-      e.malas.push(1); e.msg = { txt: 'Casi. Escucha otra vez y compara con «Oír el mío».', ok: false }; if (e.malas.length >= 4) return resolver(idx, false, 'el ritmo'); ref();
+      // Ritmo libre: no hay respuesta correcta; basta con crear algo (mínimo 4 golpes)
+      if (e.grid.flat().filter(Boolean).length < 4) { e.msg = { txt: 'Toca al menos 4 casillas para crear tu ritmo.', ok: false }; return ref(); }
+      pararBucle(); e.sonando = false; tocarRitmo(e.grid, s.pasos, e.tempo);
+      return setTimeout(() => resolver(idx, true, 'tu ritmo'), 1200);
     }
   };
   C.reg('musica', { crear: crearMusica, render: rMusica, texto: s => 'Laboratorio musical', act: MUS_ACT });
@@ -368,13 +380,13 @@
     return `<svg class="cl-rueda" viewBox="0 0 150 150" aria-label="Rueda de colores">${segs}<circle cx="75" cy="75" r="24" fill="${centro}" stroke="#E7E2F4" stroke-width="4"/></svg>`;
   }
   function rColor(s, e, idx) {
-    const pregunta = s.modo === 'complementario' ? 'Pinta la camiseta del color complementario del pantalón (el que está enfrente en la rueda)'
-      : s.modo === 'analogo' ? 'Pinta la camiseta de un color análogo al del pantalón (el que está justo al lado en la rueda)'
+    const pregunta = s.modo === 'complementario' ? 'Pinta la camiseta del color complementario del pantalón'
+      : s.modo === 'analogo' ? 'Pinta la camiseta de un color análogo al del pantalón'
       : s.modo === 'calidos' ? 'Viste al personaje solo con colores cálidos: camiseta, pantalón y zapatos'
       : s.modo === 'frios' ? 'Viste al personaje solo con colores fríos: camiseta, pantalón y zapatos'
       : s.calor ? 'Hace mucho calor. Vístelo con colores cálidos' : 'Hace mucho frío. Vístelo con colores fríos';
     const partes = s.modo === 'complementario' || s.modo === 'analogo' ? '' : `<div class="cl-partes">${['gorro', 'camiseta', 'pantalon', 'zapatos'].map(p => `<button type="button" class="cl-parte${e.parte === p ? ' sel' : ''}" data-pn="cl_parte" data-i="${idx}" data-v="${p}">${{ gorro: 'Gorro', camiseta: 'Camiseta', pantalon: 'Pantalón', zapatos: 'Zapatos' }[p]}</button>`).join('')}</div>`;
-    const fijo = s.modo === 'complementario' || s.modo === 'analogo', marca = fijo ? [s.base] : [];
+    const fijo = s.modo === 'complementario' || s.modo === 'analogo', marca = [];
     const parteAct = fijo ? 'camiseta' : e.parte, elegido = e.ropa[parteAct];
     const ayuda = fijo ? `<p class="cl-ayuda"><span style="background:${RUEDA[s.base]}"></span>Pantalón: ${esc(NOMBRE_COLOR[s.base])}</p>` : `<p class="cl-ayuda">Elige la prenda y toca un color</p>`;
     return cabX('pincel', ESCENAS[s.escena], pregunta) + `<div class="cl-escena cl-${esc(s.escena)}" data-i="${idx}"><div class="cl-decor" aria-hidden="true"></div>${personaje(s, e, idx)}<div class="cl-panel">${ayuda}${partes}${rueda(idx, marca, elegido)}<p class="cl-nombre">${elegido != null ? esc(NOMBRE_COLOR[elegido]) : '&nbsp;'}</p></div></div>
@@ -395,7 +407,7 @@
       if (s.modo === 'complementario' || s.modo === 'analogo') {
         const c = e.ropa.camiseta; if (c == null) { e.msg = { txt: 'Primero toca un color de la rueda.', ok: false }; return ref(); }
         ok = s.modo === 'complementario' ? dist(c, s.base) === 6 : dist(c, s.base) === 1;
-        txt = s.modo === 'complementario' ? 'Busca el color que está justo enfrente del pantalón en la rueda.' : 'Busca un color pegado al del pantalón en la rueda.';
+        txt = s.modo === 'complementario' ? 'Ese no es su complementario. Piensa qué color contrasta más con el del pantalón.' : 'Ese no es análogo. Piensa en un color de la misma familia que el del pantalón.';
       } else {
         const lista = ['camiseta', 'pantalon', 'zapatos'].map(p => e.ropa[p]);
         if (lista.some(x => x == null)) { e.msg = { txt: 'Pinta camiseta, pantalón y zapatos.', ok: false }; return ref(); }

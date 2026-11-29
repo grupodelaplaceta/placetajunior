@@ -89,6 +89,18 @@
     try { const p = JSON.parse(sessionStorage.getItem('pj-musica-punto') || 'null'); if (p && p.k === clave && Date.now() - p.t < 20000) return p.s || 0; } catch (e) { /* ok */ }
     return 0;
   }
+  // Todas las fuentes que suenan en esta ventana: así nunca quedan dos a la vez
+  const vivas = new Set();
+  function callarTodas(seg) {
+    const c = ctx;
+    vivas.forEach((v) => {
+      try {
+        if (c && seg) { v.g.gain.cancelScheduledValues(c.currentTime); v.g.gain.setValueAtTime(v.g.gain.value, c.currentTime); v.g.gain.linearRampToValueAtTime(0, c.currentTime + seg); v.f.stop(c.currentTime + seg + 0.02); }
+        else v.f.stop();
+      } catch (e) { /* ya parada */ }
+      vivas.delete(v);
+    });
+  }
   async function cambiar(url, clave) {
     deseada = clave;
     if (clave === claveActual) return;
@@ -116,21 +128,12 @@
       desdeSeg = claveActual === null ? puntoGuardado(clave) : 0;
       nuevo.start(0, desdeSeg % buf.duration); inicioReloj = c.currentTime;
 
-      // Crossfade: baja la actual y sube la nueva (2s)
-      const actualGain = ganancia;
-      const actual = fuente;
-      if (actualGain && actual) {
-        actualGain.gain.cancelScheduledValues(c.currentTime);
-        actualGain.gain.setValueAtTime(actualGain.gain.value, c.currentTime);
-        actualGain.gain.linearRampToValueAtTime(0, c.currentTime + 2);
-      }
+      // Cambio sin solapes: TODO lo que sonaba se apaga en 0,3 s y la nueva entra después
+      callarTodas(0.3);
       nuevoGain.gain.cancelScheduledValues(c.currentTime);
-      nuevoGain.gain.setValueAtTime(0, c.currentTime);
-      nuevoGain.gain.linearRampToValueAtTime(atenuada ? 0.1 : 0.45, c.currentTime + 2);
-
-      setTimeout(() => {
-        try { if (actual) actual.stop(); } catch (e) { /* ya parado */ }
-      }, 2100);
+      nuevoGain.gain.setValueAtTime(0, c.currentTime + 0.3);
+      nuevoGain.gain.linearRampToValueAtTime(atenuada ? 0.1 : 0.45, c.currentTime + 1.1);
+      vivas.add({ f: nuevo, g: nuevoGain });
 
       ganancia = nuevoGain;
       fuente = nuevo;
@@ -167,6 +170,7 @@
 
   function detener() {
     try { if (fuente) fuente.stop(); } catch (e) { /* ok */ }
+    callarTodas(0);
     try { if (window.top.__pjMusica === window) window.top.__pjMusica = null; } catch (e) { /* ok */ }
     fuente = null; ganancia = null; claveActual = null; deseada = null;
   }

@@ -190,5 +190,26 @@
     guardarCache(l);
   }
 
-  window.PJAutoTraduccion = { traducir: traducir, actividad: actividad, precalentar: precalentar, aviso: AVISO };
+  // Pantalla de carga de marca (logo de Placeta Junior) con el aviso «Traduciendo la actividad…»
+  var MSG_CARGA = { ca: 'Estem traduint l\u2019activitat…', eu: 'Jarduera itzultzen ari gara…', en: 'We are translating the activity…' };
+  var cargaPropia = null;
+  function pantalla(on, l) {
+    window.__pjTraduciendo = !!on;
+    var sp = document.getElementById('pj-loading') || cargaPropia;
+    if (on) {
+      if (!sp) {
+        sp = cargaPropia = document.createElement('div');
+        sp.className = 'pj-splash pj-splash-trad'; sp.setAttribute('role', 'status');
+        sp.innerHTML = '<div class="pj-splash-in"><img src="/img/PJ-BLANCO-LOGO.png" alt="Placeta Junior" width="200" height="87"><div class="pj-splash-dots" aria-hidden="true"><i></i><i></i><i></i></div></div>';
+        document.body.appendChild(sp);
+      }
+      var p = sp.querySelector('.pj-splash-msg');
+      if (!p) { p = document.createElement('p'); p.className = 'pj-splash-msg'; (sp.querySelector('.pj-splash-in') || sp).appendChild(p); }
+      p.textContent = MSG_CARGA[l] || '…';
+      return;
+    }
+    if (cargaPropia) { var c = cargaPropia; cargaPropia = null; c.classList.add('is-hidden'); setTimeout(function () { c.remove(); }, 450); }
+  }
+
+  window.PJAutoTraduccion = { traducir: traducir, actividad: actividad, precalentar: precalentar, pantalla: pantalla, aviso: AVISO };
 })();

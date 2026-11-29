@@ -91,7 +91,7 @@
 {
   "titulo": "Título de la actividad",
   "descripcion": "Descripción breve",
-  "categoria": "Matemáticas|Lengua|Ciencias|Geografía|Tecnología|Lógica|Pensamiento computacional|Cultura|General",
+  "categoria": "Matemáticas|Lengua|Ciencias|Geografía|Tecnología|Lógica|Pensamiento computacional|Arte y música|Cultura|General",
   "edad_recomendada": "6-12",
   "dificultad": "facil|media|dificil",
   "tiempo_estimado": 10,
@@ -264,7 +264,7 @@ Reglas:
           <div class="field"><label>Categoría</label>
             <select id="categoria">
               <option>Matemáticas</option><option>Lengua</option><option>Ciencias</option><option>Geografía</option>
-              <option>Tecnología</option><option>Lógica</option><option>Pensamiento computacional</option><option>Cultura</option><option selected>General</option>
+              <option>Tecnología</option><option>Lógica</option><option>Pensamiento computacional</option><option>Arte y música</option><option>Cultura</option><option selected>General</option>
             </select>
           </div>
           <div class="field"><label>Edad</label><input id="edad" value="6-12" /></div>
@@ -488,7 +488,7 @@ Reglas:
       }[tipo];
       if (!D) return;
       const bloque = { tipo, titulo: D[0], instrucciones: D[1], datos: D[2] };
-      $('codigo').value = JSON.stringify({ titulo: D[0], descripcion: 'Actividad educativa Placeta Junior', categoria: 'Matemáticas', edad_recomendada: '6-12', dificultad: 'media', tiempo_estimado: 10, contenido: { version: 2, bloques: [bloque] } }, null, 2);
+      $('codigo').value = JSON.stringify({ titulo: D[0], descripcion: 'Actividad educativa Placeta Junior', categoria: (['musica', 'colorimetria', 'pintura'].includes(tipo) ? 'Arte y música' : tipo === 'silabas_conectar' ? 'Lengua' : 'Matemáticas'), edad_recomendada: '6-12', dificultad: 'media', tiempo_estimado: 10, contenido: { version: 2, bloques: [bloque] } }, null, 2);
       $('titulo').value = D[0]; $('descripcion').value = 'Actividad educativa Placeta Junior'; $('codigo').focus(); detectarCampos();
     }
     function copiar(id) {

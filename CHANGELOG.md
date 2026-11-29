@@ -7,6 +7,12 @@ Formato Keep a Changelog; versionado semantico.
 - Música de fondo más variada según la asignatura (Lengua, Plástica y Música tienen la suya; el resto alterna entre varias canciones).
 - Traducción automática sin depender del navegador: si el navegador no trae traductor, las actividades se traducen con `/api/traducir` (servidor compatible con LibreTranslate mediante `TRADUCTOR_URL`/`TRADUCTOR_CLAVE`, o el servicio público MyMemory por defecto; `TRADUCTOR_EMAIL` opcional). Solo se envían textos de actividades, nunca datos del alumnado.
 - La traducción automática se hace entera al abrir la actividad (todo su contenido y todas sus pantallas, en una pantalla de carga «Traduciendo…»), así ninguna pantalla aparece en castellano al avanzar.
+- Taller de ritmos libre: los niños crean su propio ritmo (tempo lento, normal o rápido, bucle y borrar) en lugar de copiar uno.
+- Viste con colores: ya no se dice que el complementario es «el de enfrente»; el alumnado tiene que razonarlo.
+- Nueva asignatura «Arte y música» (portada, Studio y DEVAI) que agrupa Plástica y Música.
+- Las actividades nuevas actualizan solo lo que cambia al tocar un botón: sin microcortes ni animaciones que se reinician.
+- La traducción automática usa la pantalla de carga de marca con el aviso «Estamos traduciendo la actividad…».
+- Ventana de «¿Quieres salir?» rediseñada y traducida al idioma de la web (botón principal: seguir jugando).
 - Música: una sola canción a la vez en toda la pestaña (la portada y el juego ya no suenan a la vez) y se baja el volumen en el laboratorio musical.
 - Studio con galería de 18 plantillas completas tipo Canva (filtros por asignatura, búsqueda, «Ver cómo queda»). Abre directamente en la galería.
 - Idioma con banderas en todos los menús; euskera añadido en la portada.
