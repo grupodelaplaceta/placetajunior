@@ -64,7 +64,7 @@
   };
   // Portada gris con el logo y una X
   // Portada fija por defecto de las actividades eliminadas (gris, logo y una X)
-  const PORTADA = '/img/miniaturas/eliminada.webp';
+  const PORTADA = '/img/miniaturas/eliminada.webp?v=2';
   function portada() {
     estilos();
     return '<div class="pjc-portada" aria-hidden="true"><img src="' + PORTADA + '" alt=""></div>';
