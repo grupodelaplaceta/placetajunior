@@ -8,7 +8,7 @@
    así que el antiguo @import a Google Fonts quedaba bloqueado y la página
    caía a tipos del sistema. Mismos nombres de familia, sin dependencias externas. */
 @font-face {
-  font-family: 'Plus Jakarta Sans';
+  font-family:'Plus Jakarta Sans';
   src: url('/fonts/plus_jakarta_sans.ttf') format('truetype');
   font-weight: 200 800;
   font-style: normal;
@@ -16,8 +16,8 @@
 }
 
 :root {
-  --f1: 'Fredoka', 'Arial Rounded MT Bold', system-ui, sans-serif;
-  --f2: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f1: 'Fredoka', 'Arial Rounded MT Bold', PJLetra,system-ui, sans-serif;
+  --f2: 'Plus Jakarta Sans', PJLetra,system-ui, -apple-system, 'Segoe UI', sans-serif;
   --edu-control-min: 44px;
   --edu-ring: 0 0 0 4px color-mix(in srgb, var(--purple, #5B14C8) 18%, transparent);
   --edu-card-shadow: 0 1px 0 var(--line, #E6E2F6), 0 12px 26px -20px rgba(60, 20, 140, .45);

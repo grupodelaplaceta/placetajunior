@@ -1246,7 +1246,7 @@ function pjDibujarGuia(ctx, guia, modo) {
   const W = ctx.canvas.width, H = ctx.canvas.height;
   ctx.clearRect(0, 0, W, H);
   const tam = guia.length > 1 ? 280 / guia.length + 90 : 340;
-  ctx.font = `${tam}px HandlyCasual, 'Patrick Hand', 'Comic Sans MS', sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = `${tam}px HandlyCasual, 'Patrick Hand', PJLetra,'Comic Sans MS', sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   if (modo === 'tolerancia') { ctx.lineWidth = 46; ctx.lineJoin = 'round'; ctx.strokeStyle = '#000'; ctx.fillStyle = '#000'; ctx.fillText(guia, W / 2, H / 2 + 10); ctx.strokeText(guia, W / 2, H / 2 + 10); return; }
   if (modo === 'nucleo') { ctx.fillStyle = '#000'; ctx.fillText(guia, W / 2, H / 2 + 10); return; }
   ctx.fillStyle = '#EFE9FF'; ctx.fillText(guia, W / 2, H / 2 + 10);
@@ -1707,12 +1707,12 @@ function screenPortada(s) {
       <div class="kp-chips">
         <span class="kp-chip chip-${chipColor(s.cat)}">${esc(s.cat)}</span>
         <span class="kp-chip">${pjI('nino')} ${esc(s.edad)}</span>
-        <span class="kp-chip">${pjI('estrella')} ${esc(s.dif)}</span>
+        <span class="kp-chip">${pjI('estrella')} ${esc(({ facil: 'Fácil', media: 'Media', dificil: 'Difícil' })[String(s.dif).toLowerCase()] || s.dif)}</span>
         <span class="kp-chip">${pjI('reloj')} ${esc(s.tiempo)} min</span>
       </div>
-      ${enCurso ? `<div class="kp-msg ok" style="margin-top:10px;">💾 Tienes una partida en curso. ¡Puedes continuar!</div>` : ''}
-      <button type="button" class="kp-btn kp-start" onclick="${enCurso ? 'continuarPartida()' : 'pantallaNext()'}">${enCurso ? '▶ Continuar' : '🚀 ¡Empezar!'}</button>
-      <div class="kp-hint">${enCurso ? 'Pulsa «Continuar» para seguir donde lo dejaste.' : '👆 Pulsa «¡Empezar!» cuando estés listo.'}</div>
+      ${enCurso ? `<div class="kp-msg ok" style="margin-top:10px;">${pjI('guardar')} Tienes una partida en curso. ¡Puedes continuar!</div>` : ''}
+      <button type="button" class="kp-btn kp-start" onclick="${enCurso ? 'continuarPartida()' : 'pantallaNext()'}">${enCurso ? pjI('play') + ' Continuar' : pjI('cohete') + ' ¡Empezar!'}</button>
+      <div class="kp-hint">${enCurso ? 'Pulsa «Continuar» para seguir donde lo dejaste.' : 'Pulsa «¡Empezar!» cuando estés listo.'}</div>
     </div>`;
 }
 
@@ -1750,6 +1750,7 @@ function cargarPortadaImg(idx) {
   };
   const portada = a && (a.portada_url || a.portadaUrl || a.contenido?.__rspPortadaUrl || a.contenido?.__rsp_portada_url);
   if (portada) fill(portada);
+  else if (window.PJCodeMini && a && PJCodeMini.esCode(a)) PJCodeMini.generar(a).then(fill);
   else if (typeof generarCaratula === 'function') {
     generarCaratula({ cat: s.cat, tit: s.tit, tipo: a ? a.tipo : '' }).then(fill);
   }

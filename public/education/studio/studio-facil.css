@@ -22,7 +22,7 @@ body.studio-page .st{max-width:1360px;margin:0 auto;padding:8px 14px}
 .sf-cogido{transform:scale(1.06);outline:3px solid #FFD21F}
 .studio-page .sf-aqui{outline:4px solid #FF8A00!important;outline-offset:2px}
 .sf-herr{display:flex;flex-wrap:wrap;gap:6px}
-.sf-pieza{display:flex;flex-direction:column;align-items:center;min-width:58px;padding:5px;border:2px solid #E6E2F6;border-radius:12px;background:#fff;color:#1D1744;font:700 11px system-ui;cursor:grab;touch-action:none}
+.sf-pieza{display:flex;flex-direction:column;align-items:center;min-width:58px;padding:5px;border:2px solid #E6E2F6;border-radius:12px;background:#fff;color:#1D1744;font:700 11px PJLetra,system-ui;cursor:grab;touch-action:none}
 .sf-pieza b{font-size:20px}.sf-pieza[aria-pressed="true"]{border-color:#5B14C8;background:#F1ECFD}
 .sf-tablero{display:grid;gap:3px;padding:6px;border-radius:14px;background:#D9F2D0;max-width:360px}
 .sf-celda{aspect-ratio:1;min-width:0;padding:0;border:0;border-radius:7px;background:#fff;font-size:clamp(14px,2.4vw,22px);cursor:pointer}

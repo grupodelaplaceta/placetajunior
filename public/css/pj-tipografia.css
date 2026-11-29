@@ -1,0 +1,4 @@
+/* Placeta Junior · Letra de reserva: si una letra de la web no está disponible se usa Plus Jakarta Sans,
+   nunca Arial ni la letra del sistema. (No cambia las letras elegidas por cada página.) */
+@font-face{font-family:PJLetra;src:url('/fonts/plus_jakarta_regular.woff2') format('woff2');font-weight:100 550;font-display:swap}
+@font-face{font-family:PJLetra;src:url('/fonts/plus_jakarta_bold.woff2') format('woff2');font-weight:551 1000;font-display:swap}

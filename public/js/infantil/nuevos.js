@@ -8,7 +8,7 @@
   const shuf = (a) => a.slice().sort(() => Math.random() - 0.5);
   const shake = (el) => el.animate([{ transform: 'translateX(-9px)' }, { transform: 'translateX(9px)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(0)' }], { duration: 320 });
   const siguiente = (A, cb) => to(() => { A.innerHTML = ''; cb(); }, 1300);
-  const boton = (txt, z, c, x, y) => D(`position:absolute;left:${x - z / 2}px;top:${y - z / 2}px;width:${z}px;height:${z}px;border-radius:26px;background:${c};box-shadow:0 7px 0 #0003;display:grid;place-items:center;font:900 ${z * 0.5}px system-ui;color:#fff;cursor:pointer;user-select:none;touch-action:manipulation`, txt);
+  const boton = (txt, z, c, x, y) => D(`position:absolute;left:${x - z / 2}px;top:${y - z / 2}px;width:${z}px;height:${z}px;border-radius:26px;background:${c};box-shadow:0 7px 0 #0003;display:grid;place-items:center;font:900 ${z * 0.5}px PJLetra,system-ui;color:#fff;cursor:pointer;user-select:none;touch-action:manipulation`, txt);
 
   /* ---------- 1 · Suma de frutas ---------- */
   add(5, 'Suma de fruites', 'apple', (e) => {
@@ -19,9 +19,9 @@
       const tope = nivel < 3 ? 3 : nivel < 6 ? 5 : 7, a = 1 + I(tope), b = 1 + I(tope), sol = a + b, [k, c] = rnd(FR);
       const z = Math.min(70, (W - 120) / (a + b + 2)), y = H * 0.3; let x = W / 2 - ((a + b) * z * 1.05 + z) / 2 + z / 2;
       for (let i = 0; i < a; i++) { spc(k, c, z, x, y); x += z * 1.05; }
-      D(`position:absolute;left:${x - z / 2}px;top:${y - z / 2}px;width:${z}px;height:${z}px;display:grid;place-items:center;font:900 ${z * 0.8}px system-ui;color:#5b14c8`, '+'); x += z;
+      D(`position:absolute;left:${x - z / 2}px;top:${y - z / 2}px;width:${z}px;height:${z}px;display:grid;place-items:center;font:900 ${z * 0.8}px PJLetra,system-ui;color:#5b14c8`, '+'); x += z;
       for (let i = 0; i < b; i++) { spc(k, c, z, x, y); x += z * 1.05; }
-      D(`position:absolute;left:0;right:0;top:${y + z * 0.75}px;text-align:center;font:900 ${Math.min(46, W / 12)}px system-ui;color:#33334d`, `${a} + ${b} = ?`);
+      D(`position:absolute;left:0;right:0;top:${y + z * 0.75}px;text-align:center;font:900 ${Math.min(46, W / 12)}px PJLetra,system-ui;color:#33334d`, `${a} + ${b} = ?`);
       const ops = new Set([sol]); while (ops.size < 3) { const v = sol + (I(2) ? 1 : -1) * (1 + I(2)); if (v > 0) ops.add(v); }
       const bz = Math.min(120, W / 4.2); let hecho = 0;
       shuf([...ops]).forEach((v, i) => {
@@ -45,12 +45,12 @@
     (function empezar() {
       A.innerHTML = '';
       const obj = LETRAS[Math.min(LETRAS.length - 1, ronda)], otras = LETRAS.filter((l) => l !== obj); let cazadas = 0, vivo = true;
-      const cab = D(`position:absolute;left:50%;top:12px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:#fff;border-radius:999px;padding:8px 20px;box-shadow:0 5px 0 #0002;font:900 ${Math.min(30, W / 16)}px system-ui;color:#5b14c8;z-index:5`, `<span style="font-size:1.6em">${obj}</span><span style="color:#33334d">0 / 5</span>`);
+      const cab = D(`position:absolute;left:50%;top:12px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:#fff;border-radius:999px;padding:8px 20px;box-shadow:0 5px 0 #0002;font:900 ${Math.min(30, W / 16)}px PJLetra,system-ui;color:#5b14c8;z-index:5`, `<span style="font-size:1.6em">${obj}</span><span style="color:#33334d">0 / 5</span>`);
       say(obj);
       const burbuja = () => {
         if (!vivo || !A.isConnected) return;
         const buena = Math.random() < 0.45, l = buena ? obj : rnd(otras), z = R(70, 96), x = R(z, W - z);
-        const b = D(`position:absolute;left:${x - z / 2}px;top:${H + 10}px;width:${z}px;height:${z}px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,${rnd(['#bde0fe', '#ffc8dd', '#caffbf', '#fdffb6', '#e0c3fc'])});box-shadow:inset 0 0 0 3px #fff8;display:grid;place-items:center;font:900 ${z * 0.5}px system-ui;color:#33334d;cursor:pointer;touch-action:manipulation`, l);
+        const b = D(`position:absolute;left:${x - z / 2}px;top:${H + 10}px;width:${z}px;height:${z}px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,${rnd(['#bde0fe', '#ffc8dd', '#caffbf', '#fdffb6', '#e0c3fc'])});box-shadow:inset 0 0 0 3px #fff8;display:grid;place-items:center;font:900 ${z * 0.5}px PJLetra,system-ui;color:#33334d;cursor:pointer;touch-action:manipulation`, l);
         const an = b.animate([{ transform: 'translateY(0)' }, { transform: `translate(${R(-40, 40)}px,${-H - z - 30}px)` }], { duration: R(5200, 7600), easing: 'linear' });
         an.onfinish = () => b.remove();
         b.onpointerdown = () => {
@@ -75,7 +75,7 @@
       const n = Math.min(6, 3 + (nivel >> 1)), set = shuf(KS).slice(0, n), falta = I(n), z = Math.min(110, (W - 60) / n - 14);
       const pos = (i) => W / 2 + (i - (n - 1) / 2) * (z + 14);
       const els = set.map(([k, c], i) => spc(k, c, z, pos(i), H * 0.32));
-      const aviso = D(`position:absolute;left:0;right:0;top:${H * 0.32 + z * 0.7}px;text-align:center;font:900 ${Math.min(30, W / 18)}px system-ui;color:#33334d`, '');
+      const aviso = D(`position:absolute;left:0;right:0;top:${H * 0.32 + z * 0.7}px;text-align:center;font:900 ${Math.min(30, W / 18)}px PJLetra,system-ui;color:#33334d`, '');
       let cuenta = 3; aviso.textContent = cuenta;
       const paso = () => {
         cuenta--; if (cuenta > 0) { aviso.textContent = cuenta; sfx('tap', { v: 0.3 }); return to(paso, 900); }
@@ -83,7 +83,7 @@
         els.forEach((el) => el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' }));
         to(() => {
           els[falta].remove(); els.forEach((el, i) => { if (i !== falta) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, fill: 'forwards' }); });
-          D(`position:absolute;left:${pos(falta) - z / 2}px;top:${H * 0.32 - z / 2}px;width:${z}px;height:${z}px;border:4px dashed #9b5de5;border-radius:22px;display:grid;place-items:center;font:900 ${z * 0.5}px system-ui;color:#9b5de5`, '?');
+          D(`position:absolute;left:${pos(falta) - z / 2}px;top:${H * 0.32 - z / 2}px;width:${z}px;height:${z}px;border:4px dashed #9b5de5;border-radius:22px;display:grid;place-items:center;font:900 ${z * 0.5}px PJLetra,system-ui;color:#9b5de5`, '?');
           aviso.textContent = '';
           const ops = shuf([set[falta]].concat(shuf(KS.filter((x) => !set.includes(x))).slice(0, 2)));
           const bz = Math.min(120, W / 4.2); let hecho = 0;

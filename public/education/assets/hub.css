@@ -7,7 +7,7 @@
   --edu-line: #e8e1f4;
   --edu-surface: #fff;
   --edu-bg: #f8f6fc;
-  font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  font-family: "Plus Jakarta Sans", PJLetra,"Segoe UI", PJLetra,system-ui, sans-serif;
 }
 
 * { box-sizing: border-box; }

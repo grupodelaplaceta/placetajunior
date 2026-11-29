@@ -16,8 +16,8 @@
   --red:#FF4B4B;--green:#2FCB3B;--green-d:#1E9E2A;--blue:#2E8BFF;
   --ok:#1E9E2A;--warn:#C46500;--bad:#D4263D;
   --kids:#FF8A00;--pro:#5B14C8;
-  --f1:'Fredoka One','Fredoka','Outfit',system-ui,sans-serif;
-  --f2:'Fredoka','Outfit',system-ui,sans-serif;
+  --f1:'Fredoka One','Fredoka','Outfit',PJLetra,system-ui,sans-serif;
+  --f2:'Fredoka','Outfit',PJLetra,system-ui,sans-serif;
   --r:22px;--r-sm:14px;--r-pill:999px;
   --sombra:0 10px 30px rgba(60,20,140,.10);
   --arco:linear-gradient(90deg,#FF4B4B 0 20%,#FF8A00 20% 40%,#FFD21F 40% 60%,#2FCB3B 60% 80%,#2E8BFF 80%);

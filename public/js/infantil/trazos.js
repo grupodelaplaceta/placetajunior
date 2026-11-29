@@ -90,7 +90,7 @@
     const P = cfg.strokes.map(s => resample(s, 5));
     let si = 0, pr = 0, down = 0, done = 0, ticks = 0;
     const col = cfg.color || (k => `hsl(${(k * 57 + 330) % 360},85%,52%)`);
-    const mk = D(`position:absolute;left:0;top:0;width:${Math.max(40, tol * 1.7)}px;height:${Math.max(40, tol * 1.7)}px;margin:-${Math.max(40, tol * 1.7) / 2}px 0 0 -${Math.max(40, tol * 1.7) / 2}px;border-radius:50%;background:#06d6a0;border:4px solid #fff;box-shadow:0 4px 0 #0003;display:grid;place-items:center;font:900 ${Math.max(16, tol * .8)}px system-ui;color:#fff;pointer-events:none;z-index:5`);
+    const mk = D(`position:absolute;left:0;top:0;width:${Math.max(40, tol * 1.7)}px;height:${Math.max(40, tol * 1.7)}px;margin:-${Math.max(40, tol * 1.7) / 2}px 0 0 -${Math.max(40, tol * 1.7) / 2}px;border-radius:50%;background:#06d6a0;border:4px solid #fff;box-shadow:0 4px 0 #0003;display:grid;place-items:center;font:900 ${Math.max(16, tol * .8)}px PJLetra,system-ui;color:#fff;pointer-events:none;z-index:5`);
     mk.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.18)' }], { duration: 650, iterations: Infinity, direction: 'alternate' });
     const fol = cfg.follow ? D(`position:absolute;left:0;top:0;width:${cfg.follow.z}px;height:${cfg.follow.z}px;pointer-events:none;z-index:6;filter:drop-shadow(0 4px 0 #0003)`, cfg.follow.html) : null;
 
@@ -220,7 +220,7 @@
         const ch = chars[idx], tol = [26, 21, 17][Math.min(2, pass)] * Math.min(1, Math.max(.75, Math.min(W, H) / 430)), alpha = [1, .55, .2][Math.min(2, pass)];
         // barra de progreso inferior
         const bar = D('position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:5px;flex-wrap:wrap;pointer-events:none;padding:0 8px');
-        chars.forEach((c, i) => D(`min-width:${Math.min(30, (W - 30) / chars.length)}px;height:${Math.min(30, (W - 30) / chars.length)}px;border-radius:9px;display:grid;place-items:center;font:800 ${Math.min(16, (W - 30) / chars.length * .6)}px system-ui;background:${i < idx ? '#06d6a0' : i === idx ? '#ffb703' : '#ffffffaa'};color:${i <= idx ? '#fff' : '#33334d99'};box-shadow:0 2px 0 #0002`, c, bar));
+        chars.forEach((c, i) => D(`min-width:${Math.min(30, (W - 30) / chars.length)}px;height:${Math.min(30, (W - 30) / chars.length)}px;border-radius:9px;display:grid;place-items:center;font:800 ${Math.min(16, (W - 30) / chars.length * .6)}px PJLetra,system-ui;background:${i < idx ? '#06d6a0' : i === idx ? '#ffb703' : '#ffffffaa'};color:${i <= idx ? '#fff' : '#33334d99'};box-shadow:0 2px 0 #0002`, c, bar));
         say(ch);
         tracer({ strokes: glyphStrokes(ch, W, H), tol, nums: true, alpha, onDone() { idx++; if (idx >= chars.length) { idx = 0; pass++; conf(W / 2, H / 2, 90); } round(); }, delay: 1300 });
       })();
@@ -250,7 +250,7 @@
       const sh = SHAPES[si % SHAPES.length], s = Math.min(W * .86, (H - 20) * .94), ox = (W - s) / 2, oy = (H - s) / 2;
       const pts = sh.p.map(q => [ox + q[0] * s, oy + q[1] * s]), z = Math.max(30, Math.min(46, s / 10));
       const x = cv(); let nx = 1, down = 0;
-      const dots = pts.map((p, i) => D(`position:absolute;left:${p[0] - z / 2}px;top:${p[1] - z / 2}px;width:${z}px;height:${z}px;border-radius:50%;background:#fff;border:4px solid #33334d;display:grid;place-items:center;font:900 ${z * .5}px system-ui;color:#33334d;box-shadow:0 3px 0 #0003;pointer-events:none;z-index:3`, String(i + 1)));
+      const dots = pts.map((p, i) => D(`position:absolute;left:${p[0] - z / 2}px;top:${p[1] - z / 2}px;width:${z}px;height:${z}px;border-radius:50%;background:#fff;border:4px solid #33334d;display:grid;place-items:center;font:900 ${z * .5}px PJLetra,system-ui;color:#33334d;box-shadow:0 3px 0 #0003;pointer-events:none;z-index:3`, String(i + 1)));
       const pulse = i => { dots.forEach(d => d.getAnimations().forEach(a => a.cancel())); if (dots[i]) { dots[i].style.borderColor = '#06d6a0'; dots[i].animate([{ transform: 'scale(1)' }, { transform: 'scale(1.25)' }], { duration: 600, iterations: Infinity, direction: 'alternate' }); } };
       pulse(1); dots[0].style.background = '#ffd23f';
       api.hintPath([pts[0], pts[1]]);

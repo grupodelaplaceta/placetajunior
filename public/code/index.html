@@ -9,7 +9,7 @@
   <link rel="icon" href="/favijunior.png" />
   <link rel="stylesheet" href="/css/accesibilidad.css" />
   <link rel="stylesheet" href="/css/pj-system.css?v=10" />
-  <link rel="stylesheet" href="/code/landing.css?v=7" />
+  <link rel="stylesheet" href="/code/landing.css?v=9" />
 <link rel="stylesheet" href="/css/pj-pulido.css?v=1">
 <link rel="preload" href="/fonts/fredoka_one.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/outfit_bold.woff2" as="font" type="font/woff2" crossorigin>
@@ -18,120 +18,55 @@
 <link rel="stylesheet" href="/css/fuentes.css?v=1">
 <link rel="stylesheet" href="/css/pj-iconos.css?v=1">
 <script src="/js/pj-iconos.js?v=1"></script>
+<link rel="stylesheet" href="/css/pj-tipografia.css?v=1">
 </head>
 <body class="pjs" data-activo="code">
   <script src="/js/pj-shell.js?v=11"></script>
-  <main id="principal" class="pjs-main" tabindex="-1">
-    <section class="pjs-hero">
-      <span class="pjs-blob pjc-b1"></span><span class="pjs-blob pjc-b2"></span>
-      <div class="pjs-wrap">
+  <main id="principal" class="pjs-main pjc2" tabindex="-1">
+    <section class="pjc2-hero">
+      <div class="pjs-wrap pjc2-hero-in">
         <div>
-          <span class="pjs-kicker">Placeta Junior Code</span>
-          <h1>Crea tu web con <em>bloques</em></h1>
-          <p class="pjs-lead">Arrastra bloques, mira cómo aparece tu página y cumple los retos. Sin cuentas: no pedimos nombre, ni correo, ni contraseña.</p>
-          <div class="pjs-acciones">
-            <a class="pjs-btn or" href="/code/retos/WEB-001">Empezar el primer reto</a>
-            <a class="pjs-btn ol" href="/code/taller">Taller libre</a>
-            <a class="pjs-btn ol" href="#retos">Ver todos los retos</a>
+          <h1>Placeta Junior <em>Code</em></h1>
+          <p>Programa con bloques: guía a Candela y crea tus propias páginas web.</p>
+          <div class="pjc2-acciones">
+            <a class="pjs-btn or" href="/code/taller">Taller libre</a>
+            <form id="form-codigo" class="pjc2-codigo" novalidate>
+              <input type="text" id="codigo" maxlength="24" autocomplete="off" placeholder="¿Tienes un código? WEB-001" aria-label="Código del reto" />
+              <button class="pjs-btn mo" type="submit">Abrir</button>
+            </form>
           </div>
-        </div>
-        <div class="pjc-piezas" aria-hidden="true">
-          <span class="pjc-p c-evento">Al abrir la página</span>
-          <span class="pjc-p c-texto pjc-in">Título</span>
-          <span class="pjc-p c-texto pjc-in">Párrafo</span>
-          <span class="pjc-p c-media pjc-in">Imagen</span>
-          <span class="pjc-p c-accion pjc-in">Botón</span>
-          <span class="pjc-p c-estilo pjc-in">Color de fondo</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="pjs-sec" aria-labelledby="etapas">
-      <div class="pjs-wrap">
-        <h2 class="pjs-titulo" id="etapas">Elige tu nivel</h2>
-        <div class="pjs-grid pjs-g2">
-          <a class="pjs-tile pjc-kids" href="#retos-kids"><h3>KIDS · Primaria</h3><p>Pocos bloques, colores grandes y pasos guiados. Tu primera página web en minutos.</p></a>
-          <a class="pjs-tile pjc-pro" href="#retos-pro"><h3>PRO · ESO</h3><p>Cajas, listas, repeticiones y botones que responden. Proyectos de verdad.</p></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="pjs-sec" aria-labelledby="como">
-      <div class="pjs-wrap">
-        <h2 class="pjs-titulo" id="como">Cómo funciona</h2>
-        <ol class="pjs-grid pjs-g4 pjc-pasos">
-          <li class="pjs-card"><span class="pjs-num">1</span><h3>Abre tu reto</h3><p>Con el enlace o el código que te dé tu profe, por ejemplo <b>WEB-001</b>.</p></li>
-          <li class="pjs-card"><span class="pjs-num">2</span><h3>Construye</h3><p>Cuelga los bloques de «Al abrir la página». Los bloques sueltos no cuentan.</p></li>
-          <li class="pjs-card"><span class="pjs-num">3</span><h3>Mira los requisitos</h3><p>Se marcan solos cuando tu programa de verdad lo cumple.</p></li>
-          <li class="pjs-card"><span class="pjs-num">4</span><h3>¡Enhorabuena!</h3><p>Al superarlo te lo celebramos y tu progreso se guarda en tu navegador.</p></li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="pjs-sec" id="tengo-codigo" aria-labelledby="cod-t">
-      <div class="pjs-wrap estrecho">
-        <div class="pjs-card pjc-codigo">
-          <h2 id="cod-t">¿Tienes un código?</h2>
-          <p>Escribe el código del reto que te ha dado tu profe.</p>
-          <form id="form-codigo" class="pjs-fila" novalidate>
-            <input type="text" id="codigo" maxlength="24" autocomplete="off" placeholder="WEB-001" aria-label="Código del reto" />
-            <button class="pjs-btn or" type="submit">Abrir reto</button>
-          </form>
           <p id="codigo-error" class="pjs-aviso mal" role="alert" hidden>Escribe un código válido, por ejemplo WEB-001.</p>
         </div>
       </div>
     </section>
-
-    <section class="pjs-sec" id="taller" aria-labelledby="tal-t">
+    <section class="pjs-sec pjc2-sec">
       <div class="pjs-wrap">
-        <div class="pjs-card pjc-taller">
-          <div>
-            <h2 id="tal-t">Taller libre</h2>
-            <p>Crea tus propios proyectos sin reglas ni requisitos: personaliza colores, letras, animaciones, columnas, sonidos y hasta contadores. Guárdalos en tu navegador y descarga tu página para enseñarla.</p>
-            <ul class="pjc-proy" id="mis-proyectos" aria-label="Mis proyectos"></ul>
+        <div class="pjc2-filtros">
+          <div class="pjc2-grupo-f" role="group" aria-label="Tipo de actividad">
+            <button type="button" class="pjc2-f on" data-f="todo" aria-pressed="true">Todo</button>
+            <button type="button" class="pjc2-f" data-f="candela" aria-pressed="false">Misiones de Candela</button>
+            <button type="button" class="pjc2-f" data-f="web" aria-pressed="false">Crea webs</button>
           </div>
-          <div class="pjs-acciones"><a class="pjs-btn or" href="/code/taller">Abrir el taller</a></div>
+          <label class="pjc2-origen">Creadas por
+            <select id="pjc2-origen"><option value="todas">Placeta Junior y la comunidad</option><option value="pj">Solo Placeta Junior</option><option value="comunidad">Solo la comunidad</option></select>
+          </label>
         </div>
+        <p class="pjc2-progreso" id="retos-sub" hidden></p>
+        <section class="pjc2-etapa" data-etapa="Primaria"><h2>Primaria</h2><ul class="pjc2-grid"></ul></section>
+        <section class="pjc2-etapa" data-etapa="Secundaria"><h2>Secundaria (ESO)</h2><ul class="pjc2-grid"></ul></section>
+        <p class="pjc2-vacio" id="pjc2-vacio" hidden>No hay actividades con estos filtros.</p>
+        <div class="pjc2-proy" id="pjc2-proy" hidden><h2>Mis proyectos</h2><ul id="mis-proyectos"></ul></div>
       </div>
     </section>
-
-    <section class="pjs-sec" id="retos" aria-labelledby="retos-t">
-      <div class="pjs-wrap">
-        <h2 class="pjs-titulo" id="retos-t">Retos abiertos</h2>
-        <p class="pjs-sub" id="retos-sub">Retos oficiales de Placeta Junior, siempre disponibles.</p>
-        <div id="retos-kids" class="pjc-grupo"><h3>KIDS · Primaria</h3><ul class="pjs-grid pjs-g3 pjc-lista" id="lista-kids"></ul></div>
-        <div id="retos-pro" class="pjc-grupo"><h3>PRO · ESO</h3><ul class="pjs-grid pjs-g3 pjc-lista" id="lista-pro"></ul></div>
-      </div>
-    </section>
-
-    <section class="pjs-sec" id="candela" aria-labelledby="cand-t">
-      <div class="pjs-wrap">
-        <h2 class="pjs-titulo" id="cand-t">Misiones de Candela</h2>
-        <p class="pjs-sub">Guía a Candela hasta la estrella: avanzar, girar, repetir y decidir.</p>
-        <p id="misiones-estado" class="pjs-estado" role="status" aria-live="polite">Cargando misiones…</p>
-        <ul id="misiones-lista" class="pjs-grid pjs-g3 pjc-lista" hidden></ul>
-      </div>
-    </section>
-
-    <section class="pjs-sec" aria-labelledby="doc-t">
-      <div class="pjs-wrap">
-        <div class="pjs-card pjc-docentes">
-          <div>
-            <h2 id="doc-t">¿Eres docente?</h2>
-            <p>Crea retos con requisitos, publícalos con un enlace o un código y mira los resultados de tu clase. Tú tienes cuenta en Placeta Junior Centros; tu alumnado no la necesita.</p>
-          </div>
-          <div class="pjs-acciones">
-            <a class="pjs-btn mo" href="/edu/centros/retos">Crear retos</a>
-            <a class="pjs-btn ol" href="/edu">Placeta Junior Centros</a>
-          </div>
-        </div>
-      </div>
-    </section>
+    <p class="pjc2-info"><a href="/code/info.html">Información para familias y docentes</a></p>
   </main>
 
-  <script src="/js/accesibilidad.js" defer></script>
+  <script src="/js/accesibilidad.js?v=20261129" defer></script>
   <script src="/code/retos-base.js?v=7"></script>
-  <script src="/code/landing.js?v=7"></script>
+  <script src="/js/pj-code-oficiales.js?v=1"></script>
+  <script src="/code/candela.js?v=1"></script>
+  <script src="/js/pj-code-miniatura.js?v=8"></script>
+  <script src="/code/landing.js?v=9"></script>
   <script src="/js/pj-traductor.js?v=2"></script>
 </body>
 </html>

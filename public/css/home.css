@@ -6,21 +6,21 @@
 
 /* ── Fuentes locales ── */
 @font-face {
-  font-family: 'HandlyCasual';
+  font-family:'HandlyCasual';
   src: url('/fonts/handly_casual.woff2') format('woff2'),url('/fonts/handly_casual.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: 'Plus Jakarta Sans';
+  font-family:'Plus Jakarta Sans';
   src: url('../fonts/plus_jakarta_regular.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: 'Plus Jakarta Sans';
+  font-family:'Plus Jakarta Sans';
   src: url('../fonts/plus_jakarta_bold.woff2') format('woff2');
   font-weight: 700;
   font-style: normal;

@@ -9,7 +9,7 @@
   const T3 = (a, b, c) => [a, b, c][li()];
   const WORDS = { cat: ['GAT', 'GATO', 'CAT'], dog: ['GOS', 'PERRO', 'DOG'], bunny: ['CONILL', 'CONEJO', 'RABBIT'], fish: ['PEIX', 'PEZ', 'FISH'], butterfly: ['PAPALLONA', 'MARIPOSA', 'BUTTERFLY'], owl: ['MUSSOL', 'BÚHO', 'OWL'], rocket: ['COET', 'COHETE', 'ROCKET'], monster: ['MONSTRE', 'MONSTRUO', 'MONSTER'], car: ['COTXE', 'COCHE', 'CAR'], sun: ['SOL', 'SOL', 'SUN'], moon: ['LLUNA', 'LUNA', 'MOON'], house: ['CASA', 'CASA', 'HOUSE'], star: ['ESTEL', 'ESTRELLA', 'STAR'], flower: ['FLOR', 'FLOR', 'FLOWER'], balloon: ['GLOBUS', 'GLOBO', 'BALLOON'], apple: ['POMA', 'MANZANA', 'APPLE'], carrot: ['PASTANAGA', 'ZANAHORIA', 'CARROT'], cheese: ['FORMATGE', 'QUESO', 'CHEESE'], sheep: ['OVELLA', 'OVEJA', 'SHEEP'], duck: ['ÀNEC', 'PATO', 'DUCK'], mouse: ['RATOLÍ', 'RATÓN', 'MOUSE'], tree: ['ARBRE', 'ÁRBOL', 'TREE'], heart: ['COR', 'CORAZÓN', 'HEART'], crown: ['CORONA', 'CORONA', 'CROWN'], strawberry: ['FRAGA', 'FRESA', 'STRAWBERRY'], orange: ['TARONJA', 'NARANJA', 'ORANGE'], cloud: ['NÚVOL', 'NUBE', 'CLOUD'] };
   const word = k => WORDS[k][li()], first = w => w.normalize('NFD')[0];
-  const btn = (txt, z, c, x, y, extra = '') => D(`position:absolute;left:${x - z / 2}px;top:${y - z / 2}px;width:${z}px;height:${z}px;border-radius:24px;background:${c};box-shadow:0 7px 0 #0003;display:grid;place-items:center;font:900 ${z * .55}px system-ui;color:#fff;cursor:pointer;user-select:none;${extra}`, txt);
+  const btn = (txt, z, c, x, y, extra = '') => D(`position:absolute;left:${x - z / 2}px;top:${y - z / 2}px;width:${z}px;height:${z}px;border-radius:24px;background:${c};box-shadow:0 7px 0 #0003;display:grid;place-items:center;font:900 ${z * .55}px PJLetra,system-ui;color:#fff;cursor:pointer;user-select:none;${extra}`, txt);
   const next = (A, f, ms = 1500) => to(f, ms);
 
   /* ---------- ¿Con qué letra empieza? ---------- */
@@ -20,7 +20,7 @@
       let k; do { k = rnd(Object.keys(WORDS)); } while (k === last); last = k;
       const w = word(k), L = first(w), pool = 'ABCDEFGHIJLMNOPRSTUV'.split('').filter(c => c !== L), opts = shuf([L, ...shuf(pool).slice(0, 2)]);
       const z = Math.min(H * .42, W * .36, 230); sp(k, undefined, z, W / 2 - z / 2, H * .05);
-      const lab = D(`position:absolute;left:0;right:0;top:${H * .05 + z + 6}px;text-align:center;font:900 ${Math.min(46, W / 12)}px system-ui;color:#33334d;letter-spacing:4px;height:56px`, '');
+      const lab = D(`position:absolute;left:0;right:0;top:${H * .05 + z + 6}px;text-align:center;font:900 ${Math.min(46, W / 12)}px PJLetra,system-ui;color:#33334d;letter-spacing:4px;height:56px`, '');
       const bz = Math.min(120, W / 5); let done = 0;
       opts.forEach((c, i) => { const b = btn(c, bz, PAL[(i * 2 + 1) % PAL.length], W / 2 + (i - 1) * bz * 1.4, H - bz * .75 - 20);
         b.onpointerdown = () => { if (done) return; if (c === L) { done = 1; b.style.outline = '6px solid #06d6a0'; lab.textContent = w; say(w); sfx('good', { v: .5 }); win(W / 2, H * .3); next(A, round); } else { shake(b); sfx('close', { v: .4 }); } }; });
@@ -35,7 +35,7 @@
       A.innerHTML = '';
       const step = lvl < 4 ? 1 : lvl < 7 ? 2 : lvl < 10 ? 5 : 10, max = lvl < 2 ? 6 : lvl < 4 ? 12 : 20, start = (I(Math.max(1, max - 4)) + 1) * (step === 1 ? 1 : 1), seq = [...Array(5)].map((_, i) => (step === 1 ? start : step * (1 + I(4))) + i * step), m = 1 + I(3);
       const z = Math.min(110, (W - 40) / 5 - 12), y = H * .3, tiles = [];
-      seq.forEach((n, i) => { const x = (i + .5) * W / 5, t = D(`position:absolute;left:${x - z / 2}px;top:${y - z / 2}px;width:${z}px;height:${z}px;border-radius:22px;background:${i === m ? '#ffffffcc' : PAL[i % PAL.length]};${i === m ? 'border:5px dashed #33334d66;' : 'box-shadow:0 6px 0 #0003;'}display:grid;place-items:center;font:900 ${z * .55}px system-ui;color:${i === m ? '#33334d55' : '#fff'};box-sizing:border-box`, i === m ? '?' : String(n)); tiles.push(t); });
+      seq.forEach((n, i) => { const x = (i + .5) * W / 5, t = D(`position:absolute;left:${x - z / 2}px;top:${y - z / 2}px;width:${z}px;height:${z}px;border-radius:22px;background:${i === m ? '#ffffffcc' : PAL[i % PAL.length]};${i === m ? 'border:5px dashed #33334d66;' : 'box-shadow:0 6px 0 #0003;'}display:grid;place-items:center;font:900 ${z * .55}px PJLetra,system-ui;color:${i === m ? '#33334d55' : '#fff'};box-sizing:border-box`, i === m ? '?' : String(n)); tiles.push(t); });
       const ans = seq[m], set = new Set([ans]); while (set.size < 3) { const c = ans + (I(2) ? 1 : -1) * step * (1 + I(2)); if (c > 0) set.add(c); }
       let done = 0;
       shuf([...set]).forEach((v, i) => { const b = btn(String(v), z, PAL[(i * 2 + 2) % PAL.length], W / 2 + (i - 1) * z * 1.4, H - z * .7 - 20);
@@ -51,7 +51,7 @@
       A.innerHTML = '';
       const more = lvl % 2 === 0, k = rnd(['apple', 'star', 'duck', 'balloon', 'heart', 'fish', 'flower']), col = rnd(PAL), mx = Math.min(9, 4 + lvl);
       let a = 1 + I(mx), b; do { b = 1 + I(mx); } while (b === a);
-      const label = D(`position:absolute;left:0;right:0;top:8px;text-align:center;font:900 ${Math.min(44, W / 12)}px system-ui;color:${more ? '#06a077' : '#e0457b'}`, more ? T3('MÉS', 'MÁS', 'MORE') : T3('MENYS', 'MENOS', 'FEWER'));
+      const label = D(`position:absolute;left:0;right:0;top:8px;text-align:center;font:900 ${Math.min(44, W / 12)}px PJLetra,system-ui;color:${more ? '#06a077' : '#e0457b'}`, more ? T3('MÉS', 'MÁS', 'MORE') : T3('MENYS', 'MENOS', 'FEWER'));
       say(more ? T3('Toca el grup amb més', 'Toca el grupo con más', 'Tap the group with more') : T3('Toca el grup amb menys', 'Toca el grupo con menos', 'Tap the group with fewer'));
       const P = H > W * 1.1, pw = P ? W - 20 : W * .44, ph = P ? (H - 96) / 2 : H - 90, panels = []; let done = 0;
       [a, b].forEach((n, i) => {
@@ -73,7 +73,7 @@
       const set = shuf([k, ...shuf(keys.filter(x => x !== k)).slice(0, 2)]), w = word(k), z = Math.min(160, (W - 40) / 3 - 14, H * .4); let done = 0;
       const sp0 = D(`position:absolute;left:${W / 2 - 52}px;top:${H * .08}px;width:104px;height:104px;border-radius:50%;background:#9b5de5;box-shadow:0 7px 0 #0003;display:grid;place-items:center;cursor:pointer`, '<svg viewBox="0 0 24 24" width="58" height="58"><path d="M3 9v6h4l5 4V5L7 9z" fill="#fff"/><path d="M15 8q3 4 0 8M18 5q6 7 0 14" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>');
       sp0.onpointerdown = () => { say(w); sp0.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.18)' }, { transform: 'scale(1)' }], { duration: 350 }); };
-      const lab = D(`position:absolute;left:0;right:0;top:${H * .08 + 116}px;text-align:center;font:900 ${Math.min(40, W / 14)}px system-ui;color:#33334d99;letter-spacing:3px`, w);
+      const lab = D(`position:absolute;left:0;right:0;top:${H * .08 + 116}px;text-align:center;font:900 ${Math.min(40, W / 14)}px PJLetra,system-ui;color:#33334d99;letter-spacing:3px`, w);
       to(() => say(w), 350);
       set.forEach((c, i) => { const card = D(`position:absolute;left:${W / 2 + (i - 1) * (z + 22) - z / 2}px;top:${H - z - 34}px;width:${z}px;height:${z}px;border-radius:30px;background:#fff;box-shadow:0 7px 0 #0003;padding:${z * .08}px;box-sizing:border-box;cursor:pointer`, S(c));
         card.onpointerdown = () => { if (done) return; if (c === k) { done = 1; card.style.outline = '7px solid #06d6a0'; lab.style.color = '#06a077'; sfx('good', { v: .5 }); win(W / 2, H * .6); next(A, round); } else { shake(card); sfx('close', { v: .4 }); } }; });
@@ -137,7 +137,7 @@
       D(`position:absolute;left:${px + pz * .06}px;top:${py + pz * .06}px;width:${pz * .88}px;height:${pz * .88}px;border-radius:50%;background:#ffe27a`);
       const sauce = D(`position:absolute;left:${px + pz * .1}px;top:${py + pz * .1}px;width:${pz * .8}px;height:${pz * .8}px;border-radius:50%;border:5px dotted #f4a261aa;box-sizing:border-box`);
       const srcHTML = i => TOP[i][0] === 'olive' ? OLIVE : S(TOP[i][0], TOP[i][1]);
-      const card = D(`position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:30px;background:#fff;box-shadow:0 5px 0 #0003;font:900 ${Math.min(50, W / 12)}px system-ui;color:#33334d`, `<div style="width:${tz * .9}px;height:${tz * .9}px">${srcHTML(ti)}</div>× ${need}`);
+      const card = D(`position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:30px;background:#fff;box-shadow:0 5px 0 #0003;font:900 ${Math.min(50, W / 12)}px PJLetra,system-ui;color:#33334d`, `<div style="width:${tz * .9}px;height:${tz * .9}px">${srcHTML(ti)}</div>× ${need}`);
       say(String(need));
       const count = () => placed.filter(q => q.i === ti).length; let done = 0;
       const check = () => { if (done) return; const n = count(); if (n === need && placed.length === need) { done = 1; sfx('win', { v: .5 }); conf(W / 2, py + pz / 2, 70); win(W / 2, py + pz / 2); card.style.background = '#c9f7df'; to(() => { lvl++; round(); }, 1800); } else if (n > need) { const q = placed.filter(q2 => q2.i === ti).pop(); drop(q); shake(card); sfx('close', { v: .4 }); } };

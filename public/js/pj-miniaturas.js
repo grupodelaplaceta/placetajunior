@@ -94,7 +94,7 @@
     g.bezierCurveTo(335 * S, 36 * S, 296 * S, 66 * S, 250 * S, 86 * S); g.bezierCurveTo(204 * S, 106 * S, 160 * S, 128 * S, 110 * S, 129 * S);
     g.bezierCurveTo(70 * S, 130 * S, 30 * S, 128 * S, 0, 128 * S); g.closePath(); g.fill();
     if (LOGO) { const w = 246, h = w * LOGO.height / LOGO.width; g.drawImage(LOGO, 105 * S - w / 2, 42.5 * S - h / 2, w, h); }
-    const FD = 'Fredoka, "Fredoka One", sans-serif', PJ = '"Plus Jakarta Sans", sans-serif';
+    const FD = '"Fredoka One", sans-serif', PJ = '"Plus Jakarta Sans", sans-serif';
     const asig = String(asignatura(D.categoria, l) || '').toUpperCase();
     g.font = '700 ' + (20 * S) + 'px ' + FD; const ka = Math.min(1, (190 * S) / Math.max(1, g.measureText(asig).width));
     txt(g, asig, 105 * S, 76 * S, '700 ' + (20 * S * ka) + 'px ' + FD, '#fff');
@@ -131,7 +131,7 @@
   async function abrir(op) {
     op = op || {};
     if (!window.PJTranslateSubject) await new Promise((r) => { const s = document.createElement('script'); s.src = '/js/subjects-i18n.js'; s.onload = s.onerror = r; document.head.appendChild(s); });
-    await Promise.all([document.fonts.load('700 40px Fredoka'), document.fonts.load('800 20px "Plus Jakarta Sans"')]).catch(() => {});
+    await Promise.all([document.fonts.load('400 40px "Fredoka One"'), document.fonts.load('800 20px "Plus Jakarta Sans"')]).catch(() => {});
     if (!LOGO) LOGO = await cargar(BASE + 'logo.png');
     const prev = op.diseno || {};
     const D = {

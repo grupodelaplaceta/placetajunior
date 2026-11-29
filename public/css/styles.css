@@ -7,19 +7,19 @@
    ═══════════════════════════════════════════════════════════════════ */
 
 @font-face {
-  font-family: 'HandlyCasual';
+  font-family:'HandlyCasual';
   src: url('/fonts/handly_casual.woff2') format('woff2'),url('/fonts/handly_casual.ttf') format('truetype');
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
-  font-family: 'Plus Jakarta Sans';
+  font-family:'Plus Jakarta Sans';
   src: url('../fonts/plus_jakarta_regular.woff2') format('woff2');
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
-  font-family: 'Plus Jakarta Sans';
+  font-family:'Plus Jakarta Sans';
   src: url('../fonts/plus_jakarta_bold.woff2') format('woff2');
   font-weight: 700;
   font-display: swap;
@@ -28,32 +28,32 @@
 /* Rediseño 2026: Fredoka One (títulos, mayúsculas bold) + Outfit (texto).
    Aristotelica se aplica automáticamente al añadir el .otf a fonts/. */
 @font-face {
-  font-family: 'Outfit';
+  font-family:'Outfit';
   src: url('/fonts/outfit_regular.woff2') format('woff2'),url('/fonts/outfit_regular.ttf') format('truetype');
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
-  font-family: 'Outfit';
+  font-family:'Outfit';
   src: url('/fonts/outfit_medium.woff2') format('woff2'),url('/fonts/outfit_medium.ttf') format('truetype');
   font-weight: 500;
   font-display: swap;
 }
 @font-face {
-  font-family: 'Outfit';
+  font-family:'Outfit';
   src: url('/fonts/outfit_bold.woff2') format('woff2'),url('/fonts/outfit_bold.ttf') format('truetype');
   font-weight: 700;
   font-display: swap;
 }
 /* Fredoka One (Google Fonts, gratis) — títulos en mayúsculas bold. */
 @font-face {
-  font-family: 'Fredoka One';
+  font-family:'Fredoka One';
   src: url('../fonts/fredoka_one.woff2') format('woff2');
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
-  font-family: 'Fredoka One';
+  font-family:'Fredoka One';
   src: url('../fonts/fredoka_one.woff2') format('woff2');
   font-weight: 700;
   font-display: swap;
@@ -114,7 +114,7 @@
 }
 
 body {
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-family: 'Plus Jakarta Sans', PJLetra,system-ui, sans-serif;
   background: var(--pj-white);
   color: var(--pj-gray-800);
   line-height: 1.55;
@@ -1319,21 +1319,21 @@ body { background: var(--pj-white); }
    REPRODUCTOR 2026 — Interior de los juegos (estilo de juego de marca)
    ═══════════════════════════════════════════════════════════════════ */
 @font-face {
-  font-family: 'HandlyCasual';
+  font-family:'HandlyCasual';
   src: url('/fonts/handly_casual.woff2') format('woff2'),url('/fonts/handly_casual.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: 'Plus Jakarta Sans';
+  font-family:'Plus Jakarta Sans';
   src: url('../fonts/plus_jakarta_regular.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: 'Plus Jakarta Sans';
+  font-family:'Plus Jakarta Sans';
   src: url('../fonts/plus_jakarta_bold.woff2') format('woff2');
   font-weight: 700;
   font-style: normal;
@@ -1543,7 +1543,7 @@ footer p { color: rgba(255, 255, 255, .75); }
 .kp-map .leaflet-container { background: #a9d0f5; width: 100%; height: 100%; }
 .kp-map-q {
   text-align: center;
-  font-family: 'HandlyCasual', 'Comic Sans MS', cursive;
+  font-family: 'HandlyCasual', PJLetra,'Comic Sans MS', cursive;
   font-weight: 800;
   font-size: clamp(17px, 2.6vw, 22px);
   color: var(--pj-purple, #3F00D8);
@@ -1667,7 +1667,7 @@ footer p { color: rgba(255, 255, 255, .75); }
 .kp-code .code-scenario-wrap { margin: 12px auto; padding: 10px; border: 2px solid #ded7ec; border-radius: 24px; background:#f8f6ff; box-shadow: 0 8px 0 #e7e2ef; }
 .kp-code .code-scenario { display: block; width: min(100%, 760px); max-width: 760px; margin: auto; border: 0; background: transparent; }
 .code-workbench { margin: 18px 0 12px; padding: clamp(14px, 2.5vw, 22px); border: 2px solid #e1d9f1; border-radius: 24px; background:#fff; box-shadow: 0 7px 0 #eee9f6; text-align: left; }
-.code-section-title { margin: 0; color: #2f1e58; font: 800 clamp(18px, 2.7vw, 23px)/1.2 var(--font-head, system-ui, sans-serif); }
+.code-section-title { margin: 0; color: #2f1e58; font: 800 clamp(18px, 2.7vw, 23px)/1.2 var(--font-head, PJLetra,system-ui, sans-serif); }
 .code-section-help { margin: 4px 0 0; color: #514968; font-size: 14px; line-height: 1.45; }
 .kp-code .code-palette { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; justify-content: stretch; margin: 14px 0; }
 .code-palette-group { min-width: 0; padding: 12px; border: 1px solid #e4deee; border-radius: 18px; background: #fff; }
@@ -1693,7 +1693,7 @@ footer p { color: rgba(255, 255, 255, .75); }
 .kp-code .cute-order:disabled { opacity: .4; cursor: not-allowed; }
 .kp-code :is(button, input, select):focus-visible { outline: 3px solid #241a3e; outline-offset: 3px; }
 .kp-code .code-acciones { gap: 10px; margin: 16px 0 12px; }
-.kp-code .code-run-btn, .kp-code .code-undo-btn, .kp-code .code-clear-btn { display: inline-flex; min-height: 50px; align-items: center; justify-content: center; gap: 8px; border: 2px solid transparent; border-radius: 15px; padding: 11px 18px; font: 800 15px/1.2 var(--font-head, system-ui, sans-serif); }
+.kp-code .code-run-btn, .kp-code .code-undo-btn, .kp-code .code-clear-btn { display: inline-flex; min-height: 50px; align-items: center; justify-content: center; gap: 8px; border: 2px solid transparent; border-radius: 15px; padding: 11px 18px; font: 800 15px/1.2 var(--font-head, PJLetra,system-ui, sans-serif); }
 .kp-code .code-run-btn { background: #16763b; color: #fff; box-shadow: 0 4px 0 #0c5127; }
 .kp-code .code-run-btn:hover:not(:disabled) { filter: brightness(1.08); }
 .kp-code .code-run-btn:disabled { opacity: .58; cursor: not-allowed; box-shadow: none; }
@@ -1730,15 +1730,15 @@ footer p { color: rgba(255, 255, 255, .75); }
   display: inline-flex; align-items: center; justify-content: center;
   min-width: 86px; height: 86px; padding: 0 18px; border-radius: 24px;
   background:var(--pj-blue, #2979FF); color: #fff;
-  font-family: 'HandlyCasual', 'Comic Sans MS', cursive; font-weight: 800; font-size: 46px;
+  font-family: 'HandlyCasual', PJLetra,'Comic Sans MS', cursive; font-weight: 800; font-size: 46px;
   box-shadow: 0 10px 22px rgba(58, 0, 225, .28);
 }
-.kp-calc-op { font-family: 'HandlyCasual', 'Comic Sans MS', cursive; font-size: 38px; font-weight: 800; color: var(--pj-purple, #3F00D8); }
+.kp-calc-op { font-family: 'HandlyCasual', PJLetra,'Comic Sans MS', cursive; font-size: 38px; font-weight: 800; color: var(--pj-purple, #3F00D8); }
 .kp-calc-q {
   display: inline-flex; align-items: center; justify-content: center;
   min-width: 76px; height: 86px; border-radius: 24px;
   border: 3px dashed var(--pj-purple, #3F00D8); color: var(--pj-purple, #3F00D8);
-  font-family: 'HandlyCasual', 'Comic Sans MS', cursive; font-weight: 800; font-size: 46px;
+  font-family: 'HandlyCasual', PJLetra,'Comic Sans MS', cursive; font-weight: 800; font-size: 46px;
 }
 .kp-calc-timer { display: flex; align-items: center; gap: 10px; max-width: 360px; margin: 0 auto 4px; }
 .kp-calc-screen .kp-timer {

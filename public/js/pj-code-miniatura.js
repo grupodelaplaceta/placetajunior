@@ -16,7 +16,68 @@
     const n = (c.niveles || []).flatMap((x) => x.bloques || []).find((x) => x && x.tipo === 'code_blocks');
     return n ? (n.ejercicios || (n.datos && n.datos.ejercicios) || []) : [];
   }
-  const esCode = (a) => !!(a && (a.tipo === 'code_blocks' || ejerciciosDe(a).length));
+  // Etapa a partir de la edad recomendada (la misma en la miniatura y en la web)
+  function etapaDe(a) {
+    if (a && a._web) return a._web.etapa === 'pro' ? 'Secundaria' : 'Primaria';
+    const e = String((a && a.edad_recomendada) || ''), n = (e.match(/\d+/g) || []).map(Number);
+    if (!n.length) return 'Primaria';
+    return n[0] >= 12 ? 'Secundaria' : n[n.length - 1] > 12 || /\+/.test(e) && n[0] >= 10 ? 'Primaria y ESO' : 'Primaria';
+  }
+  const esCode = (a) => !!(a && (a.tipo === 'code_blocks' || a._web || ejerciciosDe(a).length));
+  // Vista previa de un reto web: la página que se tiene que construir, dentro de un navegador.
+  // Cada reto se dibuja según sus bloques (botones, contador, formulario, columnas, listas, animación…).
+  function webSVG(r) {
+    const bl = new Set((r.bloques_permitidos || []).concat((r.requisitos || []).map((q) => q.bloque), (r.pasos || []).flatMap((p) => (p.requisitos || []).map((q) => q.bloque))));
+    const semilla = [...String(r.codigo || '')].reduce((n, c) => n + c.charCodeAt(0), 0);
+    const fondo = ['#FFE8F0', '#E3F4FF', '#E9FBEA', '#FFF4D6', '#F1EAFF'][semilla % 5];
+    const titulo = String(r.nombre || 'Mi página').split(':').pop().trim();
+    const T = [], P = [];   // textos (se escriben luego con las letras de marca) y piezas SVG
+    const txt = (x, y, t, tam, c, peso, centro) => T.push({ x, y, t, f: `${peso || 700} ${tam}px ${tam >= 30 ? '"PJM Fredoka"' : '"PJM Outfit"'}, sans-serif`, c, centro });
+    const lineas = (x, y, n, w) => { for (let i = 0; i < n; i++) P.push(`<rect x="${x}" y="${y + i * 30}" width="${w - i * 50}" height="14" rx="7" fill="#9C94BF" opacity=".5"/>`); };
+    const boton = (x, y, w, t, c) => { P.push(`<rect x="${x}" y="${y}" width="${w}" height="54" rx="27" fill="${c || '#5B14C8'}"/>`); txt(x + w / 2, y + 36, t, 22, '#fff', 700, 1); };
+    const gato = (x, y, k) => P.push(`<g transform="translate(${x} ${y}) scale(${k || 1})"><path d="M-40 -30l8-30 22 18zM40 -30l-8-30-22 18z" fill="#FFB74D"/><circle r="48" fill="#FFB74D"/><circle cx="-17" cy="-6" r="7" fill="#1D1744"/><circle cx="17" cy="-6" r="7" fill="#1D1744"/><path d="M-16 16q16 14 32 0" stroke="#1D1744" stroke-width="5" fill="none" stroke-linecap="round"/></g>`);
+    const cod = r.codigo || '';
+    if (bl.has('entrada')) {                       // formulario que saluda
+      txt(70, 130, titulo, 40, '#1D1744');
+      P.push('<rect x="70" y="170" width="360" height="56" rx="16" fill="#fff" stroke="#C9C2E0" stroke-width="3"/>'); txt(92, 206, 'Lucía', 24, '#1D1744', 600);
+      boton(450, 171, 160, 'Saludar');
+      P.push('<path d="M90 270h420a20 20 0 0 1 20 20v60a20 20 0 0 1-20 20H130l-30 26 6-26h-16a20 20 0 0 1-20-20v-60a20 20 0 0 1 20-20z" fill="#2EC4B6"/>'); txt(110, 335, '¡Hola, Lucía! Encantada.', 28, '#fff');
+    } else if (bl.has('variable') || bl.has('sumar')) {   // contador
+      txt(70, 130, titulo, 40, '#1D1744');
+      P.push('<rect x="70" y="160" width="280" height="200" rx="28" fill="#fff"/>'); txt(210, 300, '12', 110, '#5B14C8', 700, 1); txt(210, 345, 'clics', 22, '#6B6290', 600, 1);
+      boton(390, 190, 200, '+1', '#2FCB3B'); boton(390, 270, 200, 'Reiniciar', '#FF4B4B');
+    } else if (bl.has('columnas') || bl.has('tema')) {   // portada con estilo en columnas
+      P.push('<rect x="0" y="70" width="660" height="80" fill="#5B14C8"/>'); txt(40, 124, titulo, 36, '#fff');
+      [0, 1, 2].forEach((i) => { const x = 30 + i * 210; P.push(`<rect x="${x}" y="180" width="190" height="230" rx="22" fill="#fff"/><circle cx="${x + 95}" cy="240" r="34" fill="${['#FF8A00', '#2EC4B6', '#FF4B4B'][i]}"/>`); lineas(x + 25, 300, 3, 140); });
+    } else if (bl.has('caja') || bl.has('lista')) {      // ficha de personaje
+      txt(70, 128, titulo, 38, '#1D1744');
+      P.push('<rect x="60" y="155" width="560" height="250" rx="26" fill="#fff"/>'); gato(170, 270, 1.1);
+      ['Nombre: Miau', 'Poder: saltar', 'Comida: pescado'].forEach((t, i) => { P.push(`<circle cx="300" cy="${220 + i * 50}" r="8" fill="#FF8A00"/>`); txt(320, 228 + i * 50, t, 24, '#1D1744', 600); });
+    } else if (bl.has('animar') || bl.has('mostrar_ocultar')) {   // animal en movimiento
+      txt(70, 128, titulo, 38, '#1D1744');
+      gato(330, 270, 1.2); P.push('<path d="M190 240h60M170 270h70M190 300h60" stroke="#5B14C8" stroke-width="8" stroke-linecap="round" opacity=".6"/><path d="M460 200q20 -30 40 0M480 180q14 -20 28 0" stroke="#FF8A00" stroke-width="6" fill="none" stroke-linecap="round"/>');
+      boton(220, 360, 220, '¡Muévete!');
+    } else if (bl.has('mostrar_mensaje') || bl.has('sonido') || bl.has('cambiar_fondo')) {   // botón sorpresa
+      txt(70, 128, titulo, 38, '#1D1744'); gato(170, 260, 1); boton(300, 230, 220, '¡Púlsame!');
+      P.push('<path d="M300 320h300a18 18 0 0 1 18 18v40a18 18 0 0 1-18 18H340l-24 20 4-20h-20a18 18 0 0 1-18-18v-40a18 18 0 0 1 18-18z" fill="#FFD21F"/>'); txt(320, 368, '¡Sorpresa!', 26, '#1D1744');
+    } else if (/WEB-003/.test(cod)) {                     // tarjeta
+      P.push('<rect x="140" y="110" width="380" height="300" rx="26" fill="#fff" transform="rotate(-3 330 260)"/><path d="M330 300c-60-40-90-70-90-100a45 45 0 0 1 90-10 45 45 0 0 1 90 10c0 30-30 60-90 100z" fill="#FF4B4B"/>');
+      txt(330, 380, '¡Para ti!', 34, '#1D1744', 700, 1);
+    } else if (/WEB-103/.test(cod)) {                     // portada ordenada
+      P.push('<rect x="40" y="90" width="580" height="60" rx="14" fill="#fff"/>'); txt(60, 132, titulo, 30, '#1D1744');
+      P.push('<rect x="40" y="170" width="350" height="230" rx="18" fill="#fff"/><rect x="410" y="170" width="210" height="110" rx="18" fill="#fff"/><rect x="410" y="290" width="210" height="110" rx="18" fill="#fff"/>');
+      lineas(70, 210, 4, 280); gato(515, 225, 0.6); lineas(430, 330, 2, 160);
+    } else {                                               // página básica
+      txt(70, 128, titulo, 40, '#1D1744');
+      P.push('<rect x="70" y="160" width="220" height="160" rx="20" fill="#fff"/>'); gato(180, 245, 0.9);
+      lineas(320, 180, 3, 300);
+      if (bl.has('boton')) boton(320, 290, 190, '¡Púlsame!');
+    }
+    return { w: 680, h: 520, textos: T.map((q) => Object.assign({}, q, { x: q.x + 10 })), svg: `<svg xmlns="http://www.w3.org/2000/svg" width="680" height="520" viewBox="0 0 680 520">
+      <rect width="680" height="520" rx="30" fill="#1D1744"/><rect x="10" y="10" width="660" height="54" rx="22" fill="#2A1F5A"/>
+      <circle cx="44" cy="37" r="9" fill="#FF4B4B"/><circle cx="72" cy="37" r="9" fill="#FFD21F"/><circle cx="100" cy="37" r="9" fill="#2FCB3B"/><rect x="130" y="24" width="380" height="26" rx="13" fill="#3B2F72"/>
+      <rect x="10" y="70" width="660" height="440" rx="22" fill="${fondo}"/><g transform="translate(10 0)"><clipPath id="pag"><rect x="0" y="70" width="660" height="440" rx="22"/></clipPath><g clip-path="url(#pag)">${P.join('')}</g></g></svg>` };
+  }
 
   // Camino más corto (por casillas libres) pasando por las monedas y acabando en la estrella
   function camino(ej) {
@@ -86,11 +147,11 @@
   let listas = null;
   function fuentes() {
     if (listas) return listas;
-    const caras = [['PJM Fredoka', '/fonts/fredoka-latin-700-normal.woff2', '700'], ['PJM Outfit', '/fonts/outfit_bold.woff2', '700'], ['PJM Outfit', '/fonts/outfit_medium.woff2', '500']];
+    const caras = [['PJM Fredoka', '/fonts/fredoka_one.woff2', '400 700'], ['PJM Outfit', '/fonts/plus_jakarta_bold.woff2', '600 800'], ['PJM Outfit', '/fonts/plus_jakarta_regular.woff2', '400 500']];
     listas = Promise.race([Promise.all(caras.map(([n, u, w]) => { try { const f = new FontFace(n, `url(${u})`, { weight: w }); document.fonts.add(f); return f.load().catch(() => null); } catch (e) { return null; } })), new Promise((r) => setTimeout(r, 2500))]);
     return listas;
   }
-  const NIVEL = { facil: 'Inicial', fácil: 'Inicial', inicial: 'Inicial', media: 'Intermedio', intermedia: 'Intermedio', intermedio: 'Intermedio', dificil: 'Avanzado', difícil: 'Avanzado', avanzada: 'Avanzado', avanzado: 'Avanzado' };
+  const NIVEL = { basica: 'Inicial', facil: 'Inicial', fácil: 'Inicial', inicial: 'Inicial', media: 'Intermedio', intermedia: 'Intermedio', intermedio: 'Intermedio', dificil: 'Avanzado', difícil: 'Avanzado', avanzada: 'Avanzado', avanzado: 'Avanzado' };
   function nivelDe(a, ejs) {
     const v = String(a.dificultad || (ejs[0] && ejs[0].dificultad) || '').toLowerCase();
     return NIVEL[v] || '';
@@ -100,7 +161,7 @@
     const clave = String(a.id || a.titulo || '');
     if (cache.has(clave)) return cache.get(clave);
     const p = (async () => {
-      const ejs = ejerciciosDe(a); if (!ejs.length) return '';
+      const ejs = a._web ? [a._web] : ejerciciosDe(a); if (!ejs.length) return '';
       await asegurarCandela();
       await fuentes();
       const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d');
@@ -108,23 +169,30 @@
       const gr = g.createLinearGradient(0, 0, W, H); gr.addColorStop(0, '#4D0DB3'); gr.addColorStop(1, '#1D1744'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
       g.strokeStyle = 'rgba(255,255,255,.06)'; g.lineWidth = 2; for (let x = 0; x < W; x += 48) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); } for (let y = 0; y < H; y += 48) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
       // tablero del primer reto: grande, girado y algo recortado por la derecha
-      const T = tableroSVG(ejs[0]), im = await cargar('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(T.svg));
+      const T = a._web ? webSVG(a._web) : tableroSVG(ejs[0]), im = await cargar('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(T.svg));
       if (im) {
         const k = Math.min(760 / T.w, 600 / T.h);
         g.save(); g.translate(1000, 400); g.rotate(-0.08); g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 40; g.shadowOffsetY = 18;
-        g.drawImage(im, -T.w * k / 2, -T.h * k / 2, T.w * k, T.h * k); g.restore();
+        g.drawImage(im, -T.w * k / 2, -T.h * k / 2, T.w * k, T.h * k);
+        g.shadowColor = 'transparent';
+        (T.textos || []).forEach((q) => { g.save(); g.translate(-T.w * k / 2 + q.x * k, -T.h * k / 2 + q.y * k); g.scale(k, k); g.font = q.f; g.fillStyle = q.c; g.textAlign = q.centro ? 'center' : 'left'; g.textBaseline = 'alphabetic'; g.fillText(q.t, 0, 0); g.restore(); });
+        g.restore();
       }
       // textos
-      g.font = '700 26px "PJM Outfit", Outfit, sans-serif'; const lw = g.measureText('PLACETA JUNIOR CODE').width + 44;
-      g.fillStyle = '#2EC4B6'; g.beginPath(); g.roundRect(64, 70, lw, 52, 26); g.fill();
-      g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.fillText('PLACETA JUNIOR CODE', 86, 97);
-      g.font = '700 74px "PJM Fredoka", Fredoka, sans-serif'; g.textBaseline = 'alphabetic';
+      // logo blanco de Placeta Junior y etiqueta «Code»
+      const logo = await cargar('/img/miniaturas/logo.png');
+      let lx = 64;
+      if (logo) { const lh = 74, lw0 = lh * logo.width / logo.height; g.drawImage(logo, 64, 44, lw0, lh); lx = 64 + lw0 + 18; }
+      g.font = '700 26px "PJM Outfit", sans-serif'; const lw = g.measureText('CODE').width + 44;
+      g.fillStyle = '#2EC4B6'; g.beginPath(); g.roundRect(lx, 56, lw, 50, 25); g.fill();
+      g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.fillText('CODE', lx + 22, 82);
+      g.font = '700 74px "PJM Fredoka", "Fredoka One", sans-serif'; g.textBaseline = 'alphabetic';
       const ls = lineas(g, a.titulo || 'Reto de programación', 500, 3);
       g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 12; g.shadowOffsetY = 5;
       ls.forEach((t, i) => g.fillText(t, 64, 230 + i * 84)); g.shadowColor = 'transparent';
       const y2 = 230 + ls.length * 84 + 10;
       g.font = '500 30px "PJM Outfit", Outfit, sans-serif'; g.fillStyle = 'rgba(255,255,255,.88)';
-      g.fillText(ejs.length + (ejs.length === 1 ? ' reto' : ' retos') + ' con bloques', 64, y2);
+      g.fillText(a._web ? 'Crea una página web con bloques' : ejs.length + (ejs.length === 1 ? ' reto' : ' retos') + ' con bloques', 64, y2);
       // nivel del reto
       const nivel = nivelDe(a, ejs);
       if (nivel) {
@@ -137,10 +205,13 @@
       // edad en bocadillo
       const edad = String(a.edad_recomendada || '').replace(/\s/g, '');
       if (edad) {
-        g.font = '700 44px "PJM Fredoka", Fredoka, sans-serif'; const ew = g.measureText(edad).width + 50;
+        g.font = '700 44px "PJM Fredoka", "Fredoka One", sans-serif'; const ew = g.measureText(edad).width + 50;
         g.fillStyle = '#FFD21F'; g.beginPath(); g.roundRect(64, H - 170, ew, 78, 24); g.fill();
         g.beginPath(); g.moveTo(84, H - 96); g.lineTo(76, H - 70); g.lineTo(112, H - 94); g.fill();
         g.fillStyle = '#1D1744'; g.textBaseline = 'middle'; g.fillText(edad, 89, H - 129);
+        // etapa (la misma que se muestra en la web)
+        const etapa = etapaDe(a);
+        g.font = '700 30px "PJM Outfit", sans-serif'; g.fillStyle = '#fff'; g.fillText(etapa, 64 + ew + 18, H - 131);
       }
       // franja de colores de la marca
       ['#FF4B4B', '#FF8A00', '#FFD21F', '#2FCB3B', '#2E8BFF'].forEach((c, i) => { g.fillStyle = c; g.fillRect(i * W / 5, H - 14, W / 5, 14); });
@@ -150,5 +221,5 @@
     return p;
   }
 
-  window.PJCodeMini = { esCode, generar, camino };
+  window.PJCodeMini = { esCode, generar, camino, etapaDe };
 })();

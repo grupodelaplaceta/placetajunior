@@ -7,7 +7,7 @@ body.pjm-abierto{overflow:hidden}
 .pjm-caja{width:min(1380px,100%);height:min(920px,100%);background:#F7F5FC;border-radius:26px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35)}
 .pjm-cab{display:flex;align-items:center;gap:14px;padding:14px 18px;background:#5B14C8;color:#fff;position:relative}
 .pjm-cab::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,#FF4B4B 0 20%,#FF8A00 20% 40%,#FFD21F 40% 60%,#2FCB3B 60% 80%,#2E8BFF 80%)}
-.pjm-cab b{font:700 1.25rem Fredoka,Outfit,sans-serif;display:flex;align-items:center;gap:8px}
+.pjm-cab b{font:700 1.25rem 'Fredoka One',Outfit,sans-serif;display:flex;align-items:center;gap:8px}
 .pjm-cab svg{width:22px;height:22px}
 .pjm-cab-txt{opacity:.85;font-size:.9rem;flex:1}
 .pjm-x{border:0;background:rgba(255,255,255,.18);color:#fff;border-radius:12px;width:40px;height:40px;display:grid;place-items:center;cursor:pointer}
@@ -15,7 +15,7 @@ body.pjm-abierto{overflow:hidden}
 .pjm-cuerpo{flex:1;display:grid;grid-template-columns:360px 1fr;min-height:0}
 .pjm-panel{overflow:auto;padding:14px;display:flex;flex-direction:column;gap:12px;border-right:1px solid #E7E2F4;background:#fff}
 .pjm-panel section{display:flex;flex-direction:column;gap:8px}
-.pjm h3{margin:4px 0 0;font:700 1rem Fredoka,Outfit,sans-serif;color:#5B14C8}
+.pjm h3{margin:4px 0 0;font:700 1rem 'Fredoka One',Outfit,sans-serif;color:#5B14C8}
 .pjm label{display:flex;flex-direction:column;gap:4px;font-size:.82rem;font-weight:700;color:#4A4270}
 .pjm label small{font-weight:500}
 .pjm input:not([type=checkbox]):not([type=range]),.pjm textarea{font:600 .95rem "Plus Jakarta Sans",sans-serif;color:#1D1744;border:2px solid #E7E2F4;border-radius:12px;padding:9px 10px;background:#fff}

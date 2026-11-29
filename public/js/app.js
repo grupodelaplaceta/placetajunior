@@ -9,6 +9,9 @@ const API_BASE = (window.PJ_API_BASE || (location.hostname === 'junior.laplaceta
 
 // ── Helpers ──────────────────────────────────────────────────────────
 async function apiGet(path) {
+  // Actividades oficiales de Placeta Junior Code (incluidas en la web, no dependen del servidor)
+  const oficial = /^\/actividades\/(pjc-[\w-]+)/.exec(path);
+  if (oficial && window.PJCodeOficiales) { const a = PJCodeOficiales.get(oficial[1]); if (a) return { success: true, actividad: JSON.parse(JSON.stringify(a)) }; }
   const res = await fetch(`${API_BASE}${path}`, {
     cache: 'no-store',
     headers: { 'Accept': 'application/json' }
