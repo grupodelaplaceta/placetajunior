@@ -349,7 +349,7 @@
 
 /* ── Escritorio y tableta (≥ 760 px): dos columnas ───────────────── */
 body.pj-home .kp-stage > .kp-screen.kp-code { max-width: 1200px; margin-inline: auto; margin-block: 0 auto; }
-body.pj-home .kp-stage:has(> .kp-screen.kp-code) { justify-content: flex-start; overflow: visible; }
+body.pj-home .kp-stage:has(> .kp-screen.kp-code) { justify-content: flex-start; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
 
 @media (min-width: 760px) {
   .kp-code {

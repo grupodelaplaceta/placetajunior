@@ -279,7 +279,7 @@ window.PJCode = (function () {
     const contenido = (actividad && actividad.contenido) || {};
     const ejercicios = obtenerEjercicios(contenido);
     const ej = ejercicios[Number(ejercicioIdx) || 0] || {};
-    const permitidos = ej.bloques_permitidos || contenido.bloques_permitidos;
+    const permitidos = ej.bloques_permitidos || contenido.bloques_permitidos;  // obtenerEjercicios ya mira dentro de los bloques
     if (Array.isArray(permitidos) && permitidos.length) return permitidos;
     // Los bloques opcionales solo aparecen si el docente los elige.
     return Object.keys(BLOQUES_CODE).filter(op => !BLOQUES_CODE[op].opcional);
@@ -292,7 +292,12 @@ window.PJCode = (function () {
    * Formato B (antiguo): escenario/inicio/objetivo directos → un solo ejercicio.
    */
   function obtenerEjercicios(contenido) {
-    const c = contenido || {};
+    let c = contenido || {};
+    // Formato por bloques (versión 2): los ejercicios van dentro del bloque code_blocks
+    if (!Array.isArray(c.ejercicios) && Array.isArray(c.bloques)) {
+      const b = c.bloques.find((x) => x && x.tipo === 'code_blocks' && (Array.isArray(x.ejercicios) || x.escenario || (x.datos && (x.datos.ejercicios || x.datos.escenario))));
+      if (b) c = b.datos && !b.ejercicios && !b.escenario ? b.datos : b;
+    }
     if (Array.isArray(c.ejercicios) && c.ejercicios.length) {
       return c.ejercicios.map((ej, i) => ({
         identificador: ej.identificador || `PJC-${String(i + 1).padStart(3, '0')}`,

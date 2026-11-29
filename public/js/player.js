@@ -3076,12 +3076,12 @@ function screenCode(s, est) {
       </section>
       <div class="code-acciones">
         <button type="button" class="code-run-btn" id="kp-code-run" onclick="kpCodeEjecutar()" disabled><span aria-hidden="true">▶</span> ${pjCodeTexto('run')}</button>
-        <button type="button" class="code-step-btn" id="kp-code-step" onclick="kpCodePaso()" disabled>${codeIconoSVG('paso')} <span>${pjCodeTexto('stepMode')}</span></button>
+        <button type="button" class="code-step-btn" aria-label="${pjCodeTexto('stepMode')}" title="${pjCodeTexto('stepMode')}" id="kp-code-step" onclick="kpCodePaso()" disabled>${codeIconoSVG('paso')} <span>${pjCodeTexto('stepMode')}</span></button>
         <button type="button" class="code-stop-btn" id="kp-code-stop" onclick="kpCodeParar()" hidden>${codeIconoSVG('parar')} ${pjCodeTexto('stop')}</button>
         <button type="button" class="code-speed-btn" id="kp-code-speed" onclick="kpCodeVelocidad()" aria-pressed="${kpCodeRapido}">${kpCodeRapido ? pjCodeTexto('fast') : pjCodeTexto('slow')}</button>
         <button type="button" class="code-path-btn" id="kp-code-path" onclick="kpCodeRuta()" aria-pressed="${kpCodeVerRuta}">${pjCodeTexto('showPath')}</button>
-        <button type="button" class="code-undo-btn" id="kp-code-undo" onclick="kpCodeDeshacer()" disabled><span aria-hidden="true">↶</span> ${pjCodeTexto('undo')}</button>
-        <button type="button" class="code-clear-btn" id="kp-code-clear" onclick="kpCodeVaciar()" disabled><span aria-hidden="true">⌫</span> ${pjCodeTexto('reset')}</button>
+        <button type="button" class="code-undo-btn" aria-label="${pjCodeTexto('undo')}" title="${pjCodeTexto('undo')}" id="kp-code-undo" onclick="kpCodeDeshacer()" disabled><span aria-hidden="true">↶</span> ${pjCodeTexto('undo')}</button>
+        <button type="button" class="code-clear-btn" aria-label="${pjCodeTexto('reset')}" title="${pjCodeTexto('reset')}" id="kp-code-clear" onclick="kpCodeVaciar()" disabled><span aria-hidden="true">⌫</span> ${pjCodeTexto('reset')}</button>
       </div>
       <div class="code-pistas">
         <details class="code-ideas"><summary>${codeIconoSVG('ayuda')} ${pjCodeTexto('ideas')}</summary><div id="kp-code-ideas"></div></details>
@@ -3400,6 +3400,9 @@ function kpCodePintarPrograma() {
   const clear = document.getElementById('kp-code-clear');
   if (clear) clear.disabled = !programa.length || ejecutando;
   document.querySelectorAll('#kp-code-paleta button').forEach(boton => { boton.disabled = ejecutando; });
+  // En la fila deslizable, el bloque recién añadido queda a la vista
+  const recien = cont.querySelector('.cute-chip.nuevo');
+  if (recien && cont.scrollWidth > cont.clientWidth) { try { recien.scrollIntoView({ block: 'nearest', inline: 'end', behavior: 'smooth' }); } catch (e) { cont.scrollLeft = cont.scrollWidth; } }
 }
 
 // «Esto es lo que hace»: el bucle desplegado, una caja por vuelta, con las mismas flechas
@@ -3658,6 +3661,13 @@ async function kpCodeEjecutar(porPasos) {
       else if (t.accion === 'avanzar' || t.accion === 'retroceder') pjSonido.paso();
     }
     if (t.moneda) monedasCogidas++;
+    // Puntos en directo: verde por cada casilla nueva bien recorrida, rojo por cada choque o error
+    if (t.accion === 'error') { kpScore.rojos++; kpPintarPuntos(); }
+    else if (['avanzar', 'retroceder', 'saltar'].includes(t.accion)) {
+      const casilla = t.x + ',' + t.y;
+      est.casillasPuntuadas = est.casillasPuntuadas || [];
+      if (!est.casillasPuntuadas.includes(casilla)) { est.casillasPuntuadas.push(casilla); kpScore.verdes++; kpPintarPuntos(); }
+    }
   }
   kpCodeSiguiente = null;
   est.ejecutando = false;
@@ -3667,26 +3677,23 @@ async function kpCodeEjecutar(porPasos) {
     return;
   }
   est.superado = evalRes.superado;
-  // Las monedas también suman puntos verdes (solo si la ejecución llega al final)
-  if (monedasCogidas) {
-    kpScore.verdes += monedasCogidas;
-    if (window.PJProgreso) { PJProgreso.sumar(monedasCogidas, 0); try { window.dispatchEvent(new CustomEvent('pj:progreso')); } catch (e) { /* ok */ } }
-  }
+  // Las monedas suman un verde cada una (se pasan al progreso al terminar la actividad, una sola vez)
+  if (monedasCogidas) { kpScore.verdes += monedasCogidas; kpPintarPuntos(); }
   kpCodePintarPrograma();
   if (resultado.error) kpCodeIluminar(trazado[n - 1]?.ruta, 'fallo');
 
   const svg = document.getElementById('kp-code-escenario');
   if (evalRes.superado) {
-    kpScore.verdes++;
+    kpPintarPuntos();
     if (window.pjSonido) pjSonido.exito();
     kpCodeDibujarEscenario();
     if (window.PJEfectos && svg) PJEfectos.chispas(svg.querySelector('.cd-candela'), { cantidad: 70, fuerza: 10, dura: 1500 });
     const esUltimo = s.ejercicio >= (s.total_ejercicios || 1) - 1;
-    const extraMonedas = monedasCogidas > 0 ? ` +${monedasCogidas} 🪙` : '';
+    const extraMonedas = monedasCogidas > 0 ? ` +${monedasCogidas}` : '';
     const truco = s.permitidos.includes('repetir') && kpCodeSeRepite(programa) ? ' ' + pjCodeTexto('tipLoop') : '';
     kpCodeMostrarMsg((esUltimo
-      ? `🎉 ${pjCodeTexto('completed')} +1 ${pjCodeTexto('greenPoint')}` + extraMonedas
-      : `🎉 ${pjCodeTexto('exercisePassed').replace('{0}', String((s.ejercicio || 0) + 1))}` + extraMonedas) + truco, true);
+      ? pjCodeTexto('completed')
+      : pjCodeTexto('exercisePassed').replace('{0}', String((s.ejercicio || 0) + 1))) + truco, true);
     // Guarda el progreso (local); solo se marca completada al superar el último
     if (actividadActual && actividadActual.id && window.PJPartidas) {
       if (esUltimo) {
@@ -3699,12 +3706,20 @@ async function kpCodeEjecutar(porPasos) {
     guardarCodeEnServidor(s, programa, evalRes).catch(() => {});
     setTimeout(() => { if (pantallaIdx === idxInicial && pantallaIdx < pantallas.length - 1) { pantallaIdx++; renderPantalla(); } }, truco ? 4200 : 1900);
   } else {
-    kpScore.rojos++;
+    // Sin llegar a la meta, o un error sin choque (demasiados pasos…): un rojo. Los choques ya lo sumaron en directo.
+    if (!resultado.error || !trazado.some((t) => t.accion === 'error')) { kpScore.rojos++; kpPintarPuntos(); }
     if (window.pjSonido) pjSonido.error();
     const primerFallo = pjCodeTraducirFallo((evalRes.fallos && evalRes.fallos[0]) || pjCodeTexto('tryAgain'));
-    kpCodeMostrarMsg('💪 ' + primerFallo, false);
+    kpCodeMostrarMsg(primerFallo, false);
     guardarPartidaLocal();
   }
+}
+
+// Actualiza los marcadores verde y rojo sin volver a pintar la pantalla
+function kpPintarPuntos() {
+  document.querySelectorAll('.kp-chip-score.ok .pj-punto').forEach((e) => { e.textContent = kpScore.verdes; });
+  document.querySelectorAll('.kp-chip-score.bad .pj-punto').forEach((e) => { e.textContent = kpScore.rojos; });
+  try { guardarPartidaLocal(); } catch (e) { /* ok */ }
 }
 
 // Anima un paso del trazado sobre el tablero ya dibujado.
