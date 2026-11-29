@@ -7,17 +7,23 @@
    · Cambios de música suaves (crossfade de ganancia).
    ═══════════════════════════════════════════════════════════════════ */
 (function () {
+  // Un solo reproductor por ventana: si el archivo se carga dos veces, la segunda no crea otro
+  if (window.PJMusic) return;
   const SEMITONO = Math.pow(2, 1 / 12); // ≈1.0595 → +1 semitono
 
   const CANCIONES = {
-    dia: '/sounds/Dia.mp3',
-    noche: '/sounds/Noche.mp3',
+    dia: '/sounds/Charcos.mp3',      // Puddles and Play
+    noche: '/sounds/Luna.mp3',       // Moonlit Windowpane
     coding: '/sounds/Coding.mp3',
     animales: '/sounds/Animales.mp3',
     mundo: '/sounds/Mundo.mp3',
-    logicamente: '/sounds/Logicamente.mp3',
-    clasico: '/sounds/Clasico.mp3'
+    logicamente: '/sounds/Sol.mp3',  // Solving for Sunshine
+    lectura: '/sounds/Capitulo.mp3', // The Curious Chapter
+    arte: '/sounds/Manos.mp3'        // Steady Hands
   };
+  // Las canciones antiguas suenan un semitono más alto; las nuevas, tal cual
+  const ANTIGUAS = ['/sounds/Coding.mp3', '/sounds/Animales.mp3', '/sounds/Mundo.mp3'];
+  const ritmo = (url) => (ANTIGUAS.indexOf(url) >= 0 ? SEMITONO : 1);
 
   const cache = {};       // url -> AudioBuffer
   let ctx = null;
@@ -25,7 +31,16 @@
   let ganancia = null;    // GainNode actual
   let claveActual = null; // qué canción suena
   let contextoActivo = false;
-  let sonidoActivado = true; // respeta la accesibilidad (sonidos)
+  // Silencio común a toda la web: botón de música (Code y actividades) y «Sonidos» de accesibilidad
+  function musicaQuitada() {
+    try {
+      const m = localStorage.getItem('pj-musica');
+      if (m === 'no' || m === '0') return true;
+      const acc = JSON.parse(localStorage.getItem('junior_acc_web') || '{}') || {};
+      return acc.sonido === false;
+    } catch (e) { return false; }
+  }
+  let sonidoActivado = !musicaQuitada();
 
   function esDeDia() {
     const h = new Date().getHours();
@@ -39,10 +54,10 @@
     if (c.includes('natur') || c.includes('cien') || c.includes('bio') || c.includes('animal')) return CANCIONES.animales;
     if (c.includes('geo') || c.includes('hist') || c.includes('social') || c.includes('mundo')) return CANCIONES.mundo;
     if (c.includes('mate') || c.includes('lóg') || c.includes('log') || c.includes('razon')) return CANCIONES.logicamente;
-    if (c.includes('lengua') || c.includes('lect') || c.includes('ingl') || c.includes('idioma') || c.includes('catal')) return CANCIONES.noche;
-    if (c.includes('músic') || c.includes('music') || c.includes('plást') || c.includes('plast') || c.includes('arte')) return CANCIONES.clasico;
+    if (c.includes('lengua') || c.includes('lect') || c.includes('ingl') || c.includes('idioma') || c.includes('catal')) return CANCIONES.lectura;
+    if (c.includes('músic') || c.includes('music') || c.includes('plást') || c.includes('plast') || c.includes('arte')) return CANCIONES.arte;
     // Resto: alterna entre varias canciones para que no suene siempre la misma
-    const varias = [CANCIONES.clasico, CANCIONES.noche, CANCIONES.mundo, CANCIONES.animales];
+    const varias = [CANCIONES.arte, CANCIONES.lectura, CANCIONES.mundo, CANCIONES.animales, CANCIONES.dia];
     return varias[[...c].reduce((a, ch) => a + ch.charCodeAt(0), new Date().getDate()) % varias.length];
   }
 
@@ -81,7 +96,7 @@
     try {
       if (!claveActual || !fuente || !ctx) return;
       const dur = fuente.buffer ? fuente.buffer.duration : 0;
-      const seg = dur ? (desdeSeg + (ctx.currentTime - inicioReloj) * SEMITONO) % dur : 0;
+      const seg = dur ? (desdeSeg + (ctx.currentTime - inicioReloj) * fuente.playbackRate.value) % dur : 0;
       sessionStorage.setItem('pj-musica-punto', JSON.stringify({ k: claveActual, s: seg, t: Date.now() }));
     } catch (e) { /* sin almacenamiento */ }
   }
@@ -108,10 +123,10 @@
     if (!contextoActivo) { pendiente = [url, clave]; return; }
     pendiente = null;
     const c = asegurarCtx();
-    if (!c || !sonidoActivado) return;
+    if (!c || !sonidoActivado || musicaQuitada()) return;
     try {
       const buf = await cargarBuffer(url);
-      if (clave === claveActual || deseada !== clave) return; // ya cambió mientras se cargaba
+      if (clave === claveActual || deseada !== clave || !sonidoActivado) return; // ya cambió o se silenció mientras se cargaba
 
       // Una sola música en toda la pestaña: si otra ventana (portada o iframe del juego) ya suena, se calla
       try {
@@ -126,7 +141,7 @@
       const nuevo = c.createBufferSource();
       nuevo.buffer = buf;
       nuevo.loop = true;
-      nuevo.playbackRate.value = SEMITONO; // +1 semitono
+      nuevo.playbackRate.value = ritmo(url);
       nuevo.connect(nuevoGain);
       desdeSeg = claveActual === null ? puntoGuardado(clave) : 0;
       nuevo.start(0, desdeSeg % buf.duration); inicioReloj = c.currentTime;
@@ -159,7 +174,7 @@
   }
 
   function setSonido(on) {
-    sonidoActivado = !!on;
+    sonidoActivado = !!on && !musicaQuitada();
     if (!on) detener();
     else if (claveActual === null) menu();
   }
@@ -195,9 +210,12 @@
   });
   window.addEventListener('pagehide', () => { guardarPunto(); detener(); });
   // Si viene de otra página con música, se intenta seguir sin esperar a un toque
-  try { const p = JSON.parse(sessionStorage.getItem('pj-musica-punto') || 'null'); if (p && Date.now() - p.t < 20000) setTimeout(() => { if (sonidoActivado && !claveActual) { contextoActivo = true; menu(); } }, 50); } catch (e) { /* ok */ }
+  try { const p = JSON.parse(sessionStorage.getItem('pj-musica-punto') || 'null'); if (p && Date.now() - p.t < 20000) setTimeout(() => { if (sonidoActivado && !musicaQuitada() && !claveActual) { contextoActivo = true; menu(); } }, 50); } catch (e) { /* ok */ }
+
+  window.addEventListener('storage', (e) => { if ((e.key === 'pj-musica' || e.key === 'junior_acc_web') && musicaQuitada()) { sonidoActivado = false; detener(); } });
 
   window.PJMusic = {
+    quitada: musicaQuitada,
     menu, actividad, detener, setSonido, esDeDia, atenuar,
     cancionParaCategoria
   };

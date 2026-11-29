@@ -771,10 +771,10 @@ function verificarVerticales(root) {
 
 const PJ_NAV = { es: ['Atrás', 'Continuar', 'Música', 'Ficha en papel (profesorado)', 'Elegir otra unidad'], ca: ['Arrere', 'Continuar', 'Música', 'Fitxa en paper (professorat)', 'Triar una altra unitat'], eu: ['Atzera', 'Jarraitu', 'Musika', 'Paperezko fitxa (irakasleak)', 'Beste unitate bat aukeratu'], en: ['Back', 'Continue', 'Music', 'Paper worksheet (teachers)', 'Choose another unit'] };
 function pjNavTexto(i) { let l = 'es'; try { l = String(JSON.parse(localStorage.getItem('junior_acc_web') || '{}').idioma || 'es'); } catch (e) { /* ok */ } return (PJ_NAV[l === 'val' ? 'ca' : l] || PJ_NAV.es)[i]; }
-function pjMusicaActiva() { try { return localStorage.getItem('pj-musica') !== '0'; } catch (e) { return true; } }
+function pjMusicaActiva() { try { const m = localStorage.getItem('pj-musica'); return m !== '0' && m !== 'no'; } catch (e) { return true; } }
 function pjAlternarMusica(boton) {
   const si = !pjMusicaActiva();
-  try { localStorage.setItem('pj-musica', si ? '1' : '0'); } catch (e) { /* ok */ }
+  try { localStorage.setItem('pj-musica', si ? 'si' : 'no'); } catch (e) { /* ok */ }
   boton.setAttribute('aria-pressed', String(si));
   if (!window.PJMusic) return;
   PJMusic.setSonido(si);
