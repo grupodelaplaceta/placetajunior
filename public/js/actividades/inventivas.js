@@ -1,6 +1,6 @@
 /* Placeta Junior · Actividades inventivas (nuevas)
    maquina_reglas (descubre la regla oculta de una máquina de números)
-   ecosistema (equilibra hierba, conejos y zorros y simula los días)
+   ciclo_agua (etapas del ciclo del agua) · planetas (el sistema solar) · dictado (escucha y completa)
    mensaje_secreto (descifra un mensaje girando una rueda de cifrado)
    Mismo contrato que el resto: crear → render → acciones (js/actividades/core.js).
    Cada fallo intermedio suma un punto rojo; resolver() da el verde o el rojo final. */
@@ -77,75 +77,212 @@
   C.reg('maquina_reglas', { crear: crearMaquina, render: rMaquina, texto: () => 'La máquina de reglas', act: MR_ACT });
 
   /* =========================================================
-     2 · ECOSISTEMA EN EQUILIBRIO
-     La hierba crece cada día, los conejos comen hierba y los zorros comen conejos.
-     Hay que elegir cuántos conejos y zorros soltar para que las tres especies sobrevivan.
+     2 · EL CICLO DEL AGUA
+     Escena con sol, mar, montaña y nube. Modos: «etapa» (¿qué etapa señala la flecha?)
+     y «ordenar» (toca las etapas en orden; la gota recorre el dibujo).
      ========================================================= */
-  function simular(P, Cn, Z, dias) {
-    const h = [[P, Cn, Z]];
-    for (let d = 0; d < dias; d++) {
-      P = Math.min(40, P + 8); const comen = Math.min(Cn, P); P -= comen; Cn = comen; Cn += Math.floor(Cn / 3);
-      const cazan = Math.min(Z, Math.floor(Cn / 2)); Cn -= cazan; Z = cazan + Math.floor(cazan / 3);
-      Cn = Math.min(Cn, 40); Z = Math.min(Z, 20); h.push([P, Cn, Z]);
+  const ETAPAS = [
+    ['Evaporación', 'El sol calienta el agua del mar y sube en forma de vapor.'],
+    ['Condensación', 'El vapor se enfría arriba y forma las nubes.'],
+    ['Precipitación', 'Las gotas de la nube caen como lluvia o nieve.'],
+    ['Acumulación', 'El agua baja por ríos y vuelve al mar y a los lagos.']
+  ];
+  // Puntos de la gota en la escena para cada etapa (en orden)
+  const GOTA = [[120, 150], [210, 52], [330, 92], [262, 172]];
+  function escenaAgua(marca, recorrido) {
+    const flecha = (k) => ['<path d="M108 168 C100 130 110 100 118 80" />', '<path d="M140 50 C170 36 190 36 214 44" />', '<path d="M330 92 L322 128 M346 92 L338 128 M314 92 L306 128" />', '<path d="M360 150 C330 170 300 176 250 180" />'][k];
+    return `<svg class="ag-escena" viewBox="0 0 440 220" role="img" aria-label="El ciclo del agua">
+      <rect width="440" height="220" rx="22" fill="#BFE3FF"/>
+      <circle cx="58" cy="46" r="26" fill="#FFD21F"/><g stroke="#FFD21F" stroke-width="5" stroke-linecap="round"><path d="M58 8v-6M96 46h6M85 19l5-5M85 73l5 5M31 19l-5-5"/></g>
+      <path d="M0 178q40-14 80 0t80 0 80 0V220H0z" fill="#2E8BFF"/><path d="M0 190q40-12 80 0t80 0 80 0" fill="none" stroke="#fff" stroke-width="3" opacity=".6"/>
+      <path d="M230 220 330 70 440 220z" fill="#6FA968"/><path d="M330 70 352 102 338 98 326 108 312 98z" fill="#fff"/>
+      <path d="M268 220q30-30 40-70" fill="none" stroke="#2E8BFF" stroke-width="7" stroke-linecap="round"/>
+      <g fill="#fff"><circle cx="300" cy="62" r="20"/><circle cx="326" cy="52" r="26"/><circle cx="354" cy="64" r="18"/><rect x="282" y="62" width="90" height="20" rx="10"/></g>
+      <g class="ag-flechas" fill="none" stroke-width="4" stroke-linecap="round">${[0, 1, 2, 3].map((k) => `<g stroke="${k === marca ? '#FF4B4B' : 'rgba(29,23,68,.18)'}" ${k === marca ? 'class="ag-on"' : ''}>${flecha(k)}</g>`).join('')}</g>
+      ${recorrido >= 0 ? `<path class="ag-gota" transform="translate(${GOTA[recorrido][0]} ${GOTA[recorrido][1]})" d="M0-14C6-6 10-1 10 4a10 10 0 0 1-20 0c0-5 4-10 10-18z" fill="#2E8BFF" stroke="#fff" stroke-width="2.5"/>` : ''}
+    </svg>`;
+  }
+  function crearAgua(d) {
+    const lv = nivelDe(d), out = [];
+    for (let i = 0; i < cantidadDe(d, 4); i++) {
+      const modo = d.modo === 'etapa' || d.modo === 'ordenar' ? d.modo : (lv === 1 ? 'etapa' : lv === 2 ? (i % 2 ? 'ordenar' : 'etapa') : 'ordenar');
+      if (modo === 'etapa') { const k = (i + ri(0, 3)) % 4; out.push({ s: { modo, marca: k, ops: shuf(ETAPAS.map((x) => x[0])), sol: ETAPAS[k][0] }, e: { fallos: [] } }); }
+      else out.push({ s: { modo, cartas: shuf([0, 1, 2, 3]), sol: ETAPAS.map((x) => x[0]).join(' → ') }, e: { hechas: [] } });
     }
-    return h;
+    return out;
   }
-  function crearEco(d) {
-    const lv = nivelDe(d), dias = lv === 1 ? 6 : lv === 2 ? 8 : 10;
-    return Array.from({ length: cantidadDe(d, 2) }, () => ({ s: { dias, sol: 'Más o menos un zorro por cada tres conejos' }, e: { conejos: 2, zorros: 4, hist: null, intentos: 0 } }));
+  function rAgua(s, e, idx) {
+    if (s.modo === 'etapa') {
+      return cab('nube', 'El ciclo del agua', '¿Qué etapa señala la flecha roja?') + escenaAgua(s.marca, e.respondida ? s.marca : -1) +
+        `<div class="ag-ops">${s.ops.map((o) => `<button type="button" class="ag-op${e.respondida && o === s.sol ? ' ok' : ''}${e.fallos.includes(o) ? ' bad' : ''}" data-pn="ag_resp" data-i="${idx}" data-v="${esc(o)}" ${e.respondida || e.fallos.includes(o) ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>` +
+        (e.respondida ? `<p class="ag-explica">${esc(ETAPAS.find((x) => x[0] === s.sol)[1])}</p>` : '') + msg(e);
+    }
+    const n = e.hechas.length;
+    return cab('nube', 'El ciclo del agua', 'Toca las etapas en orden, empezando por el sol que calienta el mar') + escenaAgua(n ? n - 1 : -1, n ? n - 1 : -1) +
+      `<ol class="ag-orden">${e.hechas.map((k) => `<li>${esc(ETAPAS[k][0])}</li>`).join('')}</ol>
+       <div class="ag-ops">${s.cartas.map((k) => `<button type="button" class="ag-op${e.hechas.includes(k) ? ' ok' : ''}" data-pn="ag_orden" data-i="${idx}" data-v="${k}" ${e.respondida || e.hechas.includes(k) ? 'disabled' : ''}><b>${esc(ETAPAS[k][0])}</b><small>${esc(ETAPAS[k][1])}</small></button>`).join('')}</div>` + msg(e);
   }
-  function grafica(h, dias) {
-    const W = 300, H = 120, x = (i) => 16 + i * (W - 26) / dias, y = (v, max) => H - 14 - v * (H - 26) / max;
-    const linea = (k, max, col) => `<polyline points="${h.map((f, i) => x(i) + ',' + y(f[k], max)).join(' ')}" fill="none" stroke="${col}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`;
-    return `<svg class="eco-graf" viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolución durante ${dias} días">
-      <path d="M16 ${H - 14}H${W - 10}" stroke="#E7E2F4" stroke-width="2"/>${linea(0, 40, '#2FCB3B')}${linea(1, 40, '#B5651D')}${linea(2, 20, '#FF8A00')}
-      <text x="${W - 10}" y="${H - 2}" text-anchor="end" class="eco-eje">día ${dias}</text></svg>`;
-  }
-  // Dibujos planos con color (los mismos que en la ficha en papel)
-  const BICHO = {
-    conejo: '<g transform="scale(.42)" stroke="#6B4A2E" stroke-width="3" stroke-linejoin="round"><ellipse cx="0" cy="18" rx="26" ry="18" fill="#D9B48A"/><path d="M16-10q-6-26 2-30 6 4 4 30M26-10q2-26 10-28 4 6-4 30" fill="#D9B48A"/><circle cx="22" cy="2" r="14" fill="#D9B48A"/><circle cx="-24" cy="14" r="6" fill="#fff"/><circle cx="27" cy="0" r="2.6" fill="#1D1744" stroke="none"/></g>',
-    zorro: '<g transform="scale(.4)" stroke="#9A4A00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M-24 16q-34 0-30-26 10 14 30 14z" fill="#FF8A00"/><path d="M-52-8q4 8 10 9" fill="none" stroke="#fff" stroke-width="5"/><ellipse cx="-2" cy="18" rx="26" ry="13" fill="#FF8A00"/><path d="M-16 30v10M12 30v10" fill="none"/><path d="M14 10q6-16 18-16l20 12q-14 10-36 10z" fill="#FF8A00"/><path d="M24-3l2-18 8 14M32-6l8-14 2 16" fill="#FF8A00"/><circle cx="34" cy="0" r="2.6" fill="#1D1744" stroke="none"/><circle cx="52" cy="6" r="3" fill="#1D1744" stroke="none"/></g>',
-    hierba: '<g transform="scale(.5)" fill="none" stroke="#1FA535" stroke-width="5" stroke-linecap="round"><path d="M-14 24q-2-20-10-30M-6 24q0-26 4-38M2 24q2-22 12-32M10 24q4-14 14-18"/></g>'
-  };
-
-  function prado(P, Cn, Z) {
-    let s = '<svg class="eco-prado" viewBox="0 0 300 110" role="img" aria-label="El prado"><rect width="300" height="110" rx="16" fill="#CDEFB4"/>';
-    let semilla = 7; const azar = () => ((semilla = (semilla * 9301 + 49297) % 233280) / 233280);
-    for (let i = 0; i < Math.min(P, 24); i++) s += `<g transform="translate(${12 + azar() * 276} ${20 + azar() * 80}) scale(.6)">${BICHO.hierba}</g>`;
-    for (let i = 0; i < Math.min(Cn, 14); i++) s += `<g transform="translate(${18 + azar() * 264} ${26 + azar() * 70})">${BICHO.conejo}</g>`;
-    for (let i = 0; i < Math.min(Z, 8); i++) s += `<g transform="translate(${18 + azar() * 264} ${26 + azar() * 70})">${BICHO.zorro}</g>`;
-    return s + '</svg>';
-  }
-  function rEco(s, e, idx) {
-    const h = e.hist, fin = h ? h[h.length - 1] : [20, e.conejos, e.zorros];
-    const contador = (k, nombre, max) => `<div class="eco-cont"><span>${esc(nombre)}</span><button type="button" data-pn="eco_mas" data-i="${idx}" data-v="${k}:-1" aria-label="Uno menos" ${e.respondida ? 'disabled' : ''}>−</button><b>${e[k]}</b><button type="button" data-pn="eco_mas" data-i="${idx}" data-v="${k}:1" aria-label="Uno más" ${e.respondida ? 'disabled' : ''}>+</button><small>máx. ${max}</small></div>`;
-    return cab('arbol', 'Ecosistema en equilibrio', `Elige cuántos conejos y zorros soltar para que hierba, conejos y zorros sigan vivos ${s.dias} días`) +
-      `<div class="eco-zona"><div>${prado(fin[0], fin[1], fin[2])}${h ? grafica(h, s.dias) : ''}
-        <p class="eco-ley"><i class="v"></i>Hierba ${fin[0]} <i class="c"></i>Conejos ${fin[1]} <i class="z"></i>Zorros ${fin[2]}</p></div>
-        <div class="eco-mandos">${contador('conejos', 'Conejos', 12)}${contador('zorros', 'Zorros', 8)}
-        <p class="eco-regla">La hierba crece cada día. Cada conejo come hierba; cada zorro necesita conejos para comer.</p>
-        <button type="button" class="kp-btn eco-sim" data-pn="eco_sim" data-i="${idx}" ${e.respondida ? 'disabled' : ''}>${ico('jugar')} Simular ${s.dias} días</button></div></div>` + msg(e);
-  }
-  const ECO_ACT = {
-    eco_mas(idx, v) {
-      const e = st(idx); if (!e || e.respondida) return; const [k, d] = String(v).split(':'), max = k === 'conejos' ? 12 : 8;
-      e[k] = Math.min(max, Math.max(1, e[k] + Number(d))); e.hist = null; e.msg = null; if (window.pjSonido) pjSonido.clic(); ref();
-    },
-    eco_sim(idx) {
+  const AG_ACT = {
+    ag_resp(idx, v) {
       const s = cur(idx), e = st(idx); if (!s || !e || e.respondida) return;
-      e.hist = simular(20, e.conejos, e.zorros, s.dias); e.intentos++;
-      const muere = e.hist.findIndex((f) => !(f[0] > 0 && f[1] > 0 && f[2] > 0));
-      if (muere < 0) return resolver(idx, true, s.sol);
-      const f = e.hist[muere], quien = !f[2] ? 'los zorros se quedaron sin conejos' : !f[1] ? 'los conejos desaparecieron' : 'la hierba se acabó';
-      rojo();
-      if (e.intentos >= 4) return resolver(idx, false, s.sol);
-      e.msg = { txt: `El día ${muere} ${quien}. Cambia el número de animales y vuelve a probar.`, ok: false }; ref();
+      if (String(v) === s.sol) return resolver(idx, true, s.sol);
+      e.fallos.push(String(v)); rojo();
+      if (e.fallos.length >= 2) return resolver(idx, false, s.sol);
+      e.msg = { txt: 'Fíjate en hacia dónde va el agua en esa flecha.', ok: false }; ref();
+    },
+    ag_orden(idx, v) {
+      const s = cur(idx), e = st(idx); if (!s || !e || e.respondida) return;
+      const k = Number(v);
+      if (k !== e.hechas.length) { rojo(); e.fallos = (e.fallos || 0) + 1; e.msg = { txt: 'Esa no va ahora. ¿Qué le pasa antes al agua?', ok: false }; if (e.fallos >= 3) return resolver(idx, false, s.sol); ref(); return; }
+      e.hechas.push(k); e.msg = null; if (window.pjSonido) pjSonido.pop();
+      if (e.hechas.length === 4) return resolver(idx, true, s.sol);
+      ref();
     }
   };
-  C.reg('ecosistema', { crear: crearEco, render: rEco, texto: () => 'Ecosistema en equilibrio', act: ECO_ACT });
+  C.reg('ciclo_agua', { crear: crearAgua, render: rAgua, texto: () => 'El ciclo del agua', act: AG_ACT });
 
   /* =========================================================
-     3 · MENSAJE SECRETO (cifrado de rueda)
+     3 · LOS PLANETAS
+     Modos: «cual» (¿cuál es el planeta…?) y «orden» (tócalos en orden desde el Sol).
+     ========================================================= */
+  const PLANETAS = [
+    { n: 'Mercurio', c: '#B0A79A', r: 9, d: 'Es el más cercano al Sol.' },
+    { n: 'Venus', c: '#E8B866', r: 13, d: 'Es el más caliente.' },
+    { n: 'Tierra', c: '#2E8BFF', r: 14, d: 'Es nuestro planeta.', tierra: true },
+    { n: 'Marte', c: '#E0562C', r: 11, d: 'Es el planeta rojo.' },
+    { n: 'Júpiter', c: '#D9A066', r: 30, d: 'Es el más grande.', bandas: true },
+    { n: 'Saturno', c: '#E6C877', r: 25, d: 'Tiene unos anillos enormes.', anillos: true },
+    { n: 'Urano', c: '#7FD3E0', r: 19, d: 'Gira tumbado de lado.' },
+    { n: 'Neptuno', c: '#3E5BD8', r: 18, d: 'Es el más lejano del Sol.' }
+  ];
+  const PREG = [['¿Cuál es nuestro planeta?', 2], ['¿Cuál es el planeta rojo?', 3], ['¿Cuál es el planeta más grande?', 4], ['¿Qué planeta tiene unos anillos enormes?', 5], ['¿Cuál es el planeta más cercano al Sol?', 0], ['¿Cuál es el planeta más lejano del Sol?', 7]];
+  function planeta(k, tam) {
+    const p = PLANETAS[k], r = tam || p.r;
+    let g = `<circle r="${r}" fill="${p.c}"/>`;
+    if (p.bandas) g += `<path d="M${-r * .92} ${-r * .3}h${r * 1.84}M${-r} ${r * .1}h${r * 2}M${-r * .85} ${r * .5}h${r * 1.7}" stroke="#B8763E" stroke-width="${r * .12}" stroke-linecap="round"/><ellipse cx="${r * .35}" cy="${r * .3}" rx="${r * .2}" ry="${r * .12}" fill="#C0582E"/>`;
+    if (p.tierra) g += `<path d="M${-r * .5} ${-r * .5}q${r * .4} ${-r * .2} ${r * .5} ${r * .3}t${-r * .1} ${r * .6}q${-r * .4} ${r * .1} ${-r * .6} ${-r * .3}zM${r * .3} ${r * .1}q${r * .4} 0 ${r * .4} ${r * .4}t${-r * .5} ${r * .2}z" fill="#2FCB3B"/>`;
+    if (p.anillos) g = `<ellipse rx="${r * 1.9}" ry="${r * .5}" fill="none" stroke="#C9A85A" stroke-width="${r * .22}" transform="rotate(-18)"/>${g}<path d="M${-r * 1.8} ${r * .55}a${r * 1.9} ${r * .5} 0 0 0 ${r * 3.6} ${-r * 1.1}" fill="none" stroke="#C9A85A" stroke-width="${r * .22}" transform="rotate(-18)"/>`;
+    return g;
+  }
+  const planetaBtn = (k, idx, act, cls, des) => `<button type="button" class="ss-pl${cls || ''}" data-pn="${act}" data-i="${idx}" data-v="${k}" ${des ? 'disabled' : ''} aria-label="${esc(PLANETAS[k].n)}"><svg viewBox="-34 -34 68 68" aria-hidden="true"><g>${planeta(k, PLANETAS[k].anillos ? 15 : Math.max(12, Math.min(26, PLANETAS[k].r)))}</g></svg><span>${esc(PLANETAS[k].n)}</span></button>`;
+  function crearPlanetas(d) {
+    const lv = nivelDe(d), out = [];
+    for (let i = 0; i < cantidadDe(d, 4); i++) {
+      const modo = d.modo === 'cual' || d.modo === 'orden' ? d.modo : (lv === 1 ? 'cual' : i % 2 ? 'orden' : 'cual');
+      if (modo === 'cual') {
+        const [q, k] = PREG[(i + ri(0, 5)) % PREG.length], otros = shuf([0, 1, 2, 3, 4, 5, 6, 7].filter((x) => x !== k)).slice(0, 3);
+        out.push({ s: { modo, q, kp: k, ops: shuf([k, ...otros]), sol: PLANETAS[k].n }, e: { fallos: [] } });
+      } else {
+        const n = lv === 3 ? 8 : 4;
+        out.push({ s: { modo, n, ops: shuf(Array.from({ length: n }, (_, j) => j)), sol: PLANETAS.slice(0, n).map((p) => p.n).join(', ') }, e: { hechos: [], fallos: 0 } });
+      }
+    }
+    return out;
+  }
+  function sistemaSVG(hasta) {
+    let x = 64, g = '';
+    PLANETAS.forEach((p, k) => { const r = Math.max(5, p.r * .55); x += r + 12; if (k < hasta) g += `<g transform="translate(${x} 60)">${planeta(k, r)}</g>`; else g += `<circle cx="${x}" cy="60" r="${r}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-dasharray="3 3"/>`; x += r; });
+    return `<svg class="ss-sistema" viewBox="0 0 ${x + 14} 120" role="img" aria-label="El Sol y los planetas"><rect width="${x + 14}" height="120" rx="18" fill="#1D1744"/>
+      <g fill="#fff" opacity=".7"><circle cx="30" cy="16" r="1.5"/><circle cx="150" cy="104" r="1.5"/><circle cx="260" cy="14" r="1.5"/><circle cx="380" cy="108" r="1.5"/><circle cx="470" cy="20" r="1.5"/></g>
+      <circle cx="0" cy="60" r="56" fill="#FFB300"/><circle cx="0" cy="60" r="46" fill="#FFD21F"/>${g}</svg>`;
+  }
+  function rPlanetas(s, e, idx) {
+    if (s.modo === 'cual') {
+      return cab('mundo', 'Los planetas', s.q) + sistemaSVG(8) +
+        `<div class="ss-ops">${s.ops.map((k) => planetaBtn(k, idx, 'ss_resp', e.respondida && k === s.kp ? ' ok' : e.fallos.includes(k) ? ' bad' : '', e.respondida || e.fallos.includes(k))).join('')}</div>` +
+        (e.respondida ? `<p class="ag-explica">${esc(PLANETAS[s.kp].n)}: ${esc(PLANETAS[s.kp].d)}</p>` : '') + msg(e);
+    }
+    return cab('mundo', 'Los planetas', s.n === 8 ? 'Toca los ocho planetas en orden, del más cercano al Sol al más lejano' : 'Toca los cuatro planetas más cercanos al Sol, en orden') + sistemaSVG(e.hechos.length) +
+      `<div class="ss-ops">${s.ops.map((k) => planetaBtn(k, idx, 'ss_orden', e.hechos.includes(k) ? ' ok' : '', e.respondida || e.hechos.includes(k))).join('')}</div>` + msg(e);
+  }
+  const SS_ACT = {
+    ss_resp(idx, v) {
+      const s = cur(idx), e = st(idx); if (!s || !e || e.respondida) return;
+      const k = Number(v); if (k === s.kp) return resolver(idx, true, s.sol);
+      e.fallos.push(k); rojo(); if (e.fallos.length >= 2) return resolver(idx, false, s.sol);
+      e.msg = { txt: `Ese es ${PLANETAS[k].n}: ${PLANETAS[k].d.toLowerCase()} Prueba otra vez.`, ok: false }; ref();
+    },
+    ss_orden(idx, v) {
+      const s = cur(idx), e = st(idx); if (!s || !e || e.respondida) return;
+      const k = Number(v);
+      if (k !== e.hechos.length) { rojo(); e.fallos++; e.msg = { txt: 'Ese no toca todavía. ¿Cuál está más cerca del Sol?', ok: false }; if (e.fallos >= 3) return resolver(idx, false, s.sol); ref(); return; }
+      e.hechos.push(k); e.msg = null; if (window.pjSonido) pjSonido.pop();
+      if (e.hechos.length === s.n) return resolver(idx, true, s.sol);
+      ref();
+    }
+  };
+  C.reg('planetas', { crear: crearPlanetas, render: rPlanetas, texto: () => 'Los planetas', act: SS_ACT });
+
+  /* =========================================================
+     4 · DICTADO
+     Una voz lee la frase (síntesis del navegador, en el idioma de la web) y hay que escribir
+     las palabras que faltan. Nivel 1 no tiene en cuenta las tildes.
+     ========================================================= */
+  const FRASES = {
+    es: ['El gato duerme encima de la mesa.', 'Mañana iremos al parque con mis amigos.', 'La luna brilla mucho esta noche.', 'Mi hermana pinta un árbol verde.', 'Los pájaros cantan en la ventana.', 'En invierno hace frío y llueve.', 'Me gusta leer cuentos antes de dormir.', 'El perro corre detrás de la pelota.'],
+    ca: ['El gat dorm damunt de la taula.', 'Demà anirem al parc amb els amics.', 'La lluna brilla molt aquesta nit.', 'La meua germana pinta un arbre verd.', 'Els ocells canten a la finestra.', "A l'hivern fa fred i plou.", "M'agrada llegir contes abans de dormir.", 'El gos corre darrere de la pilota.'],
+    eu: ['Katua mahai gainean lo dago.', 'Bihar parkera joango gara lagunekin.', 'Ilargiak asko distiratzen du gaur gauean.', 'Nire ahizpak zuhaitz berde bat margotzen du.', 'Txoriak leihoan kantatzen ari dira.', 'Neguan hotz egiten du eta euria ari du.', 'Lo egin aurretik ipuinak irakurtzea gustatzen zait.', 'Txakurra pilotaren atzetik korrika doa.'],
+    en: ['The cat is sleeping on the table.', 'Tomorrow we will go to the park with our friends.', 'The moon is very bright tonight.', 'My sister is painting a green tree.', 'The birds are singing at the window.', 'In winter it is cold and it rains.', 'I like reading stories before bed.', 'The dog runs after the ball.']
+  };
+  const VOZ = { es: 'es-ES', ca: 'ca-ES', eu: 'eu-ES', en: 'en-GB' };
+  const sinTildes = (t) => String(t).normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const limpia = (t) => String(t).toLowerCase().replace(/[.,;:!?¡¿«»"()]/g, '').trim();
+  function crearDictado(d) {
+    const lv = nivelDe(d), l = idioma(), propias = Array.isArray(d.frases) ? d.frases.filter(Boolean).map(String) : [];
+    const lista = propias.length ? propias : shuf(FRASES[l].slice()), out = [];
+    for (let i = 0; i < Math.min(lista.length, cantidadDe(d, 4)); i++) {
+      const frase = lista[i], palabras = frase.split(/\s+/);
+      // Huecos: las palabras más largas (1 en nivel 1, 2 en nivel 2, 3 en nivel 3)
+      const candidatas = palabras.map((p, j) => [limpia(p).length, j]).filter(([n]) => n >= 3).sort((a, b) => b[0] - a[0]).slice(0, lv).map((x) => x[1]).sort((a, b) => a - b);
+      out.push({ s: { frase, huecos: candidatas, lang: VOZ[propias.length ? 'es' : l] || 'es-ES', tildes: lv > 1, sol: frase }, e: { escrito: {}, intentos: 0 } });
+    }
+    return out;
+  }
+  function hablar(texto, lang, lento) {
+    try {
+      const S = window.speechSynthesis; if (!S) return false;
+      S.cancel(); const u = new SpeechSynthesisUtterance(texto); u.lang = lang; u.rate = lento ? .6 : .85;
+      const v = S.getVoices().find((x) => x.lang && x.lang.toLowerCase().startsWith(lang.slice(0, 2))); if (v) u.voice = v;
+      if (window.PJMusic && PJMusic.atenuar) { PJMusic.atenuar(true); u.onend = () => PJMusic.atenuar(false); }
+      S.speak(u); return true;
+    } catch (e) { return false; }
+  }
+  function rDictado(s, e, idx) {
+    const palabras = s.frase.split(/\s+/), hayVoz = !!window.speechSynthesis;
+    const texto = palabras.map((p, j) => {
+      if (!s.huecos.includes(j)) return `<span>${esc(p)}</span>`;
+      const fin = (p.match(/[.,;:!?»"]+$/) || [''])[0], val = e.escrito[j] || '';
+      const cls = e.respondida ? (limpia(val) === limpia(p) || (!s.tildes && sinTildes(limpia(val)) === sinTildes(limpia(p))) ? ' ok' : ' bad') : '';
+      return `<input class="dc-hueco${cls}" data-dc="${j}" data-i="${idx}" value="${esc(val)}" size="${Math.max(4, limpia(p).length + 1)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Palabra ${j + 1}" ${e.respondida ? 'disabled' : ''}>${esc(fin)}`;
+    }).join(' ');
+    return cab('audio', 'Dictado', 'Escucha la frase y escribe las palabras que faltan') +
+      `<div class="dc-zona"><div class="dc-botones"><button type="button" class="kp-btn dc-oir" data-pn="dc_oir" data-i="${idx}">${ico('sonido')} Escuchar</button>
+        <button type="button" class="kp-btn dc-lento" data-pn="dc_lento" data-i="${idx}">${ico('reloj')} Más despacio</button></div>
+        ${hayVoz ? '' : '<p class="dc-aviso">Este navegador no puede leer en voz alta. Pide a alguien que te lea la frase.</p>'}
+        <p class="dc-frase">${texto}</p>
+        <button type="button" class="kp-btn dc-ok" data-pn="dc_chk" data-i="${idx}" ${e.respondida ? 'disabled' : ''}>${ico('hecho')} Comprobar</button></div>` + msg(e);
+  }
+  // Lo escrito se guarda al teclear (sin repintar, para no perder el cursor)
+  document.addEventListener('input', (ev) => { const t = ev.target; if (!t || !t.matches || !t.matches('.dc-hueco')) return; const e = st(Number(t.dataset.i)); if (e) e.escrito[t.dataset.dc] = t.value; });
+  document.addEventListener('keydown', (ev) => { const t = ev.target; if (ev.key === 'Enter' && t && t.matches && t.matches('.dc-hueco')) { ev.preventDefault(); DC_ACT.dc_chk(Number(t.dataset.i)); } });
+  const DC_ACT = {
+    dc_oir(idx) { const s = cur(idx); if (s && !hablar(s.frase, s.lang, false)) { const e = st(idx); e.msg = { txt: 'Este navegador no puede leer en voz alta.', ok: false }; ref(); } },
+    dc_lento(idx) { const s = cur(idx); if (s) hablar(s.frase, s.lang, true); },
+    dc_chk(idx) {
+      const s = cur(idx), e = st(idx); if (!s || !e || e.respondida) return;
+      const palabras = s.frase.split(/\s+/);
+      const bien = s.huecos.every((j) => { const a = limpia(e.escrito[j] || ''), b = limpia(palabras[j]); return a === b || (!s.tildes && sinTildes(a) === sinTildes(b)); });
+      if (bien) return resolver(idx, true, s.sol);
+      e.intentos++; rojo();
+      if (e.intentos >= 2) return resolver(idx, false, s.sol);
+      const tilde = s.huecos.some((j) => sinTildes(limpia(e.escrito[j] || '')) === sinTildes(limpia(palabras[j])) && limpia(e.escrito[j] || '') !== limpia(palabras[j]));
+      e.msg = { txt: tilde ? 'Casi: revisa las tildes.' : 'Escúchala otra vez y fíjate bien en cada letra.', ok: false }; ref();
+    }
+  };
+  C.reg('dictado', { crear: crearDictado, render: rDictado, texto: () => 'Dictado', act: DC_ACT });
+
+  /* =========================================================
+     5 · MENSAJE SECRETO (cifrado de rueda)
      Cada letra del mensaje está corrida unas posiciones. Se gira la rueda hasta que
      el mensaje se lee bien. Las palabras dependen del idioma de la web.
      ========================================================= */

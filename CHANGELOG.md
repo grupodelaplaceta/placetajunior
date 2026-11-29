@@ -3,6 +3,7 @@ Formato Keep a Changelog; versionado semantico.
 
 ## [Sin publicar] - 6.0.0
 ### Code, traducciones y música (29 de noviembre)
+- Se retira «Ecosistema en equilibrio» y llegan tres actividades nuevas: «El ciclo del agua» (etapas sobre una escena), «Los planetas» (preguntas y ordenar desde el Sol) y «Dictado» (una voz lee la frase en el idioma de la web y se completan las palabras). Con estudio, DEVAI, ficha PDF y traducción manual.
 - Fichas PDF con diseño de marca (cabecera del color de la asignatura, Fredoka One y Plus Jakarta Sans, campos del alumno), código QR propio (`js/pj-qr.js`, sin dependencias) para jugar la actividad en la web, en el idioma de la web y con opción de ahorro de tinta.
 - Nueva ventana para sacar el PDF con vista previa y nueva página de detalle de la actividad con botón de ficha para imprimir siempre visible.
 - Tres tipos de actividad nuevos (`js/actividades/inventivas.js`): La máquina de reglas (descubrir una regla oculta y predecir), Ecosistema en equilibrio (simular hierba, conejos y zorros) y Mensaje secreto (rueda de cifrado, palabras en el idioma de la web). Disponibles en Studio, DEVAI y fichas PDF (con soluciones para el profesorado y rueda de cifrado recortable).

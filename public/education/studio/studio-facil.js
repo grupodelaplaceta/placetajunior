@@ -10,7 +10,7 @@
     reloj: 'M12 7v5l3 2M12 3a9 9 0 100 18 9 9 0 000-18z', recta_numerica: 'M3 12h18M6 9v6M12 9v6M18 9v6', grafico: 'M4 20V10M10 20V4M16 20v-7M3 20h18', balanza: 'M12 4v16M7 20h10M4 8h16M6 8l-3 6h6zM18 8l-3 6h6z',
     mat: 'M5 8h6M8 5v6M14 8h5M5 16l5 5M10 16l-5 5M14 16h5M14 20h5', lengua: 'M4 19l5-14 5 14M6 14h6M16 10h5M18.500 10v9', logica: 'M10 4h4v3a2 2 0 100 4v3h-3a2 2 0 10-4 0H4v-4a2 2 0 100-4V4z'
   };
-  const ICO_TIPO = { maquina_reglas: 'ajustes', ecosistema: 'arbol', mensaje_secreto: 'candado', calendario: 'calendario', cartas_mates: 'mates', silabas_conectar: 'texto', musica: 'musica', colorimetria: 'pincel', pintura: 'pincel', texto: 'libro', test: 'pregunta', relacionar: 'enlace', completar: 'lapiz', ordenar: 'ordenar', sopa_letras: 'buscar', reloj: 'reloj', horas: 'reloj', recta_numerica: 'progreso', grafico: 'progreso', balanza: 'balanza', ahorcado: 'texto', anagrama: 'texto', silabas: 'texto', patrones: 'puzle', patron_visual: 'puzle', simetria: 'capas', simetria_dibujo: 'capas', vf_rapido: 'hecho', ruleta_preguntas: 'dado', dados: 'dado', code_blocks: 'robot', geometria: 'puzle', tangram: 'puzle', dinero: 'dinero', vertical: 'mates', abaco: 'mates', calculo_mental: 'mates', tesoro: 'mapa', batalla: 'trofeo', mapa_espana: 'mapa', mapa_mundi: 'mundo', mecanografia: 'teclado', trazo: 'lapiz', numero_bloques: 'capas', secuencia_visual: 'ordenar', tienda_matematica: 'tienda', salto_unidad: 'capas' };
+  const ICO_TIPO = { maquina_reglas: 'ajustes', ciclo_agua: 'nube', planetas: 'mundo', dictado: 'audio', mensaje_secreto: 'candado', calendario: 'calendario', cartas_mates: 'mates', silabas_conectar: 'texto', musica: 'musica', colorimetria: 'pincel', pintura: 'pincel', texto: 'libro', test: 'pregunta', relacionar: 'enlace', completar: 'lapiz', ordenar: 'ordenar', sopa_letras: 'buscar', reloj: 'reloj', horas: 'reloj', recta_numerica: 'progreso', grafico: 'progreso', balanza: 'balanza', ahorcado: 'texto', anagrama: 'texto', silabas: 'texto', patrones: 'puzle', patron_visual: 'puzle', simetria: 'capas', simetria_dibujo: 'capas', vf_rapido: 'hecho', ruleta_preguntas: 'dado', dados: 'dado', code_blocks: 'robot', geometria: 'puzle', tangram: 'puzle', dinero: 'dinero', vertical: 'mates', abaco: 'mates', calculo_mental: 'mates', tesoro: 'mapa', batalla: 'trofeo', mapa_espana: 'mapa', mapa_mundi: 'mundo', mecanografia: 'teclado', trazo: 'lapiz', numero_bloques: 'capas', secuencia_visual: 'ordenar', tienda_matematica: 'tienda', salto_unidad: 'capas' };
   const icono = (tipo, categoria) => window.PJIco ? PJIco.svg(ICO_TIPO[tipo] || (/matematic|fracciones|arquitectos|invasion|misterioso|carrera/.test(tipo) ? 'mates' : categoria === 'Lengua' ? 'lengua' : 'puzle'), 'sf-ico') : svg(D[tipo] || (categoria === 'Matemáticas' ? D.mat : categoria === 'Lengua' ? D.lengua : D.logica));
 
   const NIVEL = [[1, 'Fácil'], [2, 'Medio'], [3, 'Difícil']];
@@ -31,7 +31,9 @@
     patron_visual: { modo: [['formas', 'Figuras'], ['num', 'Números']], nivel: NIVEL },
     batalla: { nivel: NIVEL },
     maquina_reglas: { nivel: NIVEL },
-    ecosistema: { nivel: NIVEL },
+    ciclo_agua: { nivel: NIVEL },
+    planetas: { nivel: NIVEL },
+    dictado: { nivel: NIVEL },
     mensaje_secreto: { nivel: NIVEL },
     calendario: { modo: [['dentro', '¿Qué día será dentro de…?'], ['senala', 'Señala la fecha'], ['semana', '¿Qué día de la semana es?'], ['formato', 'Fecha corta y larga']], nivel: NIVEL },
     cartas_mates: { modo: [['iguales', 'Cartas con el mismo resultado'], ['operacion', 'Número → elige la operación'], ['resultado', 'Operación → elige el número'], ['parejas', 'Parejas de memoria']], cifras: [[1, '1 cifra'], [2, '2 cifras'], [3, '3 cifras']] },

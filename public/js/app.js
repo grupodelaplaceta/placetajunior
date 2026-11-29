@@ -591,7 +591,7 @@ function fichaGenericaPdf(b, textoPdf) {
   return html;
 }
 
-const PRIM_PDF_TIPOS = new Set(['maquina_reglas', 'ecosistema', 'mensaje_secreto', 'calendario', 'cartas_mates', 'silabas_conectar', 'musica', 'colorimetria', 'pintura', 'reloj', 'recta_numerica', 'grafico', 'balanza', 'ahorcado', 'anagrama', 'patrones', 'simetria', 'silabas', 'vf_rapido', 'ruleta_preguntas', 'geometria', 'dinero', 'vertical', 'abaco', 'calculo_mental', 'horas', 'dados', 'tesoro', 'simetria_dibujo', 'patron_visual', 'batalla', 'tangram']);
+const PRIM_PDF_TIPOS = new Set(['maquina_reglas', 'ciclo_agua', 'planetas', 'dictado', 'mensaje_secreto', 'calendario', 'cartas_mates', 'silabas_conectar', 'musica', 'colorimetria', 'pintura', 'reloj', 'recta_numerica', 'grafico', 'balanza', 'ahorcado', 'anagrama', 'patrones', 'simetria', 'silabas', 'vf_rapido', 'ruleta_preguntas', 'geometria', 'dinero', 'vertical', 'abaco', 'calculo_mental', 'horas', 'dados', 'tesoro', 'simetria_dibujo', 'patron_visual', 'batalla', 'tangram']);
 function fichaPrimariaPdf(b, h) {
   const wsImg = h.wsImg, textoPdf = h.textoPdf, d = Object.assign({}, b, b.datos || {}), A = (v) => Array.isArray(v) ? v : [], T = (t) => esc(textoPdf(t));
   const sec = (tit, cuerpo) => '<div class="ws-sec"><h4>' + T(tit) + '</h4>' + wsImg(b.imagen_url, b.fuente) + cuerpo + '</div>';
@@ -807,22 +807,28 @@ function fichaPrimariaPdf(b, h) {
     });
     return sec('La máquina de reglas', '<p>' + T('Cada máquina hace siempre lo mismo con los números que entran. Mira lo que sale, descubre la regla y completa la tabla.') + '</p>' + maquinas.join('') + solucionesPdf(sol));
   }
-  if (b.tipo === 'ecosistema') {
-    const dias = nivelPdf === 1 ? 3 : nivelPdf === 2 ? 4 : 5;
-    const simular = (P, C, Z) => { const h = [[P, C, Z]]; for (let i = 0; i < dias; i++) { P = Math.min(40, P + 8); const comen = Math.min(C, P); P -= comen; C = comen + Math.floor(comen / 3); const cazan = Math.min(Z, Math.floor(C / 2)); C -= cazan; Z = cazan + Math.floor(cazan / 3); h.push([P, C, Z]); } return h; };
-    const h = simular(20, 9, 2), celda = (v) => '<td style="border:1px solid #333;width:58px;height:30px;text-align:center;font-weight:700">' + v + '</td>';
-    const CONEJO = '<g fill="#fff" stroke="#111" stroke-width="2.5" stroke-linejoin="round"><ellipse cx="0" cy="18" rx="26" ry="18"/><circle cx="22" cy="2" r="14"/><path d="M16-10q-6-26 2-30 6 4 4 30M26-10q2-26 10-28 4 6-4 30"/><circle cx="-24" cy="14" r="6"/></g><circle cx="27" cy="0" r="2.2" fill="#111"/><path d="M34 6l2 1" stroke="#111" stroke-width="2" stroke-linecap="round"/>';
-    const ZORRO = '<g fill="#fff" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-24 16q-34 0-30-26 10 14 30 14z"/><path d="M-50 -6q4 6 10 8" fill="none"/><ellipse cx="-2" cy="18" rx="26" ry="13"/><path d="M-16 30v10M12 30v10"/><path d="M14 10q6-16 18-16l20 12q-14 10-36 10z"/><path d="M24-3l2-18 8 14M32-6l8-14 2 16"/></g><circle cx="34" cy="0" r="2.3" fill="#111"/><circle cx="52" cy="6" r="3" fill="#111"/>';
-    const HIERBA = '<g fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"><path d="M-14 24q-2-20-10-30M-6 24q0-26 4-38M2 24q2-22 12-32M10 24q4-14 14-18"/><path d="M-26 24h54"/></g>';
-    const cadena = '<svg viewBox="0 0 440 110" width="440" height="110" style="display:block;margin:6px auto;max-width:100%">' +
-      '<g transform="translate(60 52)">' + HIERBA + '</g><g transform="translate(212 50)">' + CONEJO + '</g><g transform="translate(372 50)">' + ZORRO + '</g>' +
-      '<g fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M104 50h52M148 42l8 8-8 8M262 50h52M306 42l8 8-8 8"/></g>' +
-      '<g font-size="14" font-weight="700" text-anchor="middle"><text x="60" y="104">' + T('Hierba') + '</text><text x="212" y="104">' + T('Conejos') + '</text><text x="372" y="104">' + T('Zorros') + '</text></g></svg>';
-    const tabla = '<table style="margin:8px auto;border-collapse:collapse"><tr><th style="padding:4px 8px"></th>' + h.map((_, i) => '<th style="padding:4px 8px">' + T('Día') + ' ' + i + '</th>').join('') + '</tr>' +
-      [['Hierba', 0], ['Conejos', 1], ['Zorros', 2]].map(([n, k]) => '<tr><th style="text-align:left;padding:4px 8px">' + T(n) + '</th>' + h.map((f, i) => celda(i === 0 ? f[k] : '')).join('') + '</tr>').join('') + '</table>';
-    return sec('Ecosistema en equilibrio', cadena + '<p>' + T('Reglas de cada día: la hierba crece 8 (como mucho 40). Cada conejo come 1 de hierba; si no come, se va. Por cada 3 conejos que comen nace 1. Cada zorro caza 1 conejo (como mucho la mitad de los conejos); si no caza, se va. Por cada 3 zorros que cazan nace 1.') + '</p>' + tabla +
-      line(1, T('Completa la tabla día a día con las reglas.')) + line(2, T('¿Qué crees que pasaría si soltamos 8 zorros? ¿Por qué?') + ' ______________________________') + line(3, T('Escribe una regla para que las tres especies sobrevivan:') + ' ______________________________') +
-      solucionesPdf(h.slice(1).map((f, i) => T('Día') + ' ' + (i + 1) + ': ' + f.join(' / '))));
+  if (b.tipo === 'ciclo_agua') {
+    const esc2 = '<svg viewBox="0 0 440 220" width="440" style="display:block;margin:6px auto;max-width:100%"><g fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="436" height="216" rx="20"/><circle cx="58" cy="46" r="24"/><path d="M58 10v-6M94 46h6M84 20l5-5M32 20l-5-5"/><path d="M2 178q40-14 80 0t80 0 80 0"/><path d="M230 218 330 70 438 218"/><path d="M268 218q30-30 40-70"/><path d="M282 72a18 18 0 0 1 20-28 26 26 0 0 1 48 6 16 16 0 0 1 4 30H286a12 12 0 0 1-4-8z"/><path d="M108 168C100 130 110 100 118 80M140 50c30-14 50-14 74-6M330 96l-8 30M346 96l-8 30M360 150c-30 20-60 26-110 30" stroke-dasharray="6 5"/></g>' +
+      [[96, 128, 1], [170, 30, 2], [362, 118, 3], [300, 196, 4]].map(([x, y, n]) => '<g><circle cx="' + x + '" cy="' + y + '" r="13" fill="#fff" stroke="#111" stroke-width="2.5"/><text x="' + x + '" y="' + (y + 5) + '" text-anchor="middle" font-size="14" font-weight="700">' + n + '</text></g>').join('') + '</svg>';
+    const et = ['Evaporación', 'Condensación', 'Precipitación', 'Acumulación'];
+    return sec('El ciclo del agua', esc2 + '<p>' + T('Escribe en cada número la etapa del ciclo del agua y colorea el dibujo.') + '</p>' +
+      [1, 2, 3, 4].map((n) => line(n, '____________________')).join('') + '<p class="ws-hint">' + et.map(T).join(' · ') + '</p>' +
+      line(5, T('Explica con tus palabras qué hace el sol en el ciclo del agua.') + ' ______________________________') + solucionesPdf(et.map((x, i) => (i + 1) + ': ' + T(x))));
+  }
+  if (b.tipo === 'planetas') {
+    const P = [['Mercurio', 8], ['Venus', 11], ['Tierra', 12], ['Marte', 10], ['Júpiter', 26], ['Saturno', 22], ['Urano', 16], ['Neptuno', 15]];
+    let x = 60, g = '<path d="M0 10a60 60 0 0 1 0 120" fill="none" stroke="#111" stroke-width="2.5"/>';
+    P.forEach(([n, r], k) => { x += r + 10; g += '<circle cx="' + x + '" cy="70" r="' + r + '" fill="#fff" stroke="#111" stroke-width="2.5"/>' + (k === 5 ? '<ellipse cx="' + x + '" cy="70" rx="' + r * 1.7 + '" ry="' + r * .45 + '" fill="none" stroke="#111" stroke-width="2"/>' : '') + '<text x="' + x + '" y="' + (70 + r + 18) + '" text-anchor="middle" font-size="13" font-weight="700">' + (k + 1) + '</text>'; x += r; });
+    return sec('Los planetas', '<svg viewBox="0 0 ' + (x + 20) + ' 130" width="100%" style="display:block;margin:6px auto;max-width:560px">' + g + '</svg><p>' + T('Escribe el nombre de cada planeta debajo de su número y coloréalos.') + '</p>' +
+      P.map((p, k) => line(k + 1, '____________________')).join('') +
+      line(9, T('¿Cuál es el planeta más grande?') + ' __________') + line(10, T('¿Cuál es el planeta rojo?') + ' __________') +
+      solucionesPdf(P.map((p, k) => (k + 1) + ': ' + T(p[0])).concat([T('Júpiter'), T('Marte')])));
+  }
+  if (b.tipo === 'dictado') {
+    const fr = (Array.isArray(d.frases) && d.frases.filter(Boolean).length ? d.frases.filter(Boolean) : ['El gato duerme encima de la mesa.', 'Mañana iremos al parque con mis amigos.', 'La luna brilla mucho esta noche.', 'Los pájaros cantan en la ventana.']).slice(0, Math.max(3, cantPdf));
+    return sec('Dictado', '<p>' + T('Una persona adulta lee cada frase en voz alta. Escúchala y escríbela en las líneas.') + '</p>' +
+      fr.map((f, k) => line(k + 1, '<span style="display:block;border-bottom:2px solid #333;height:34px"></span><span style="display:block;border-bottom:2px solid #333;height:34px"></span>')).join('') +
+      solucionesPdf(fr.map((f, k) => (k + 1) + ': ' + T(f))));
   }
   if (b.tipo === 'mensaje_secreto') {
     const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', correr = (t, k) => t.split('').map((ch) => { const i = ABC.indexOf(ch); return i < 0 ? ch : ABC[(i + k + 26) % 26]; }).join('');

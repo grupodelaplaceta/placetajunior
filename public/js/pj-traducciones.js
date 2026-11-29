@@ -278,14 +278,59 @@ Entra|Entra|Sartzen da|In
 Sale|Ix|Ateratzen da|Out
 La regla era|La regla era|Araua hau zen|The rule was
 Esa no es. Mira la tabla: ¿cuánto cambia la salida cuando la entrada sube 1?|No és eixa. Mira la taula: quant canvia l'eixida quan l'entrada puja 1?|Ez da hori. Begiratu taulari: zenbat aldatzen da irteera sarrera 1 igotzean?|Not that one. Look at the table: how much does the output change when the input goes up by 1?
-Ecosistema en equilibrio|Ecosistema en equilibri|Ekosistema orekan|Balanced ecosystem
-Conejos|Conills|Untxiak|Rabbits
-Zorros|Rabosots|Azeriak|Foxes
-Hierba|Herba|Belarra|Grass
-Uno menos|Un menys|Bat gutxiago|One fewer
-Uno más|Un més|Bat gehiago|One more
-La hierba crece cada día. Cada conejo come hierba; cada zorro necesita conejos para comer.|L'herba creix cada dia. Cada conill menja herba; cada rabosot necessita conills per a menjar.|Belarra egunero hazten da. Untxi bakoitzak belarra jaten du; azeri bakoitzak untxiak behar ditu jateko.|Grass grows every day. Each rabbit eats grass; each fox needs rabbits to eat.
-Más o menos un zorro por cada tres conejos|Més o menys un rabosot per cada tres conills|Gutxi gorabehera azeri bat hiru untxiko|About one fox for every three rabbits
+El ciclo del agua|El cicle de l'aigua|Uraren zikloa|The water cycle
+¿Qué etapa señala la flecha roja?|Quina etapa assenyala la fletxa roja?|Zein etapa adierazten du gezi gorriak?|Which stage is the red arrow pointing to?
+Evaporación|Evaporació|Lurruntzea|Evaporation
+Condensación|Condensació|Kondentsazioa|Condensation
+Precipitación|Precipitació|Prezipitazioa|Precipitation
+Acumulación|Acumulació|Metaketa|Collection
+El sol calienta el agua del mar y sube en forma de vapor.|El sol escalfa l'aigua de la mar i puja en forma de vapor.|Eguzkiak itsasoko ura berotzen du eta lurrun moduan igotzen da.|The sun warms the sea water and it rises as vapour.
+El vapor se enfría arriba y forma las nubes.|El vapor es refreda dalt i forma els núvols.|Lurruna goian hozten da eta hodeiak sortzen ditu.|The vapour cools high up and forms clouds.
+Las gotas de la nube caen como lluvia o nieve.|Les gotes del núvol cauen com a pluja o neu.|Hodeiko tantak euri edo elur gisa erortzen dira.|The drops in the cloud fall as rain or snow.
+El agua baja por ríos y vuelve al mar y a los lagos.|L'aigua baixa pels rius i torna a la mar i als llacs.|Ura ibaietatik jaisten da eta itsasora eta aintziretara itzultzen da.|The water flows down rivers back to the sea and lakes.
+Toca las etapas en orden, empezando por el sol que calienta el mar|Toca les etapes en ordre, començant pel sol que escalfa la mar|Ukitu etapak ordenan, itsasoa berotzen duen eguzkitik hasita|Tap the stages in order, starting with the sun warming the sea
+Fíjate en hacia dónde va el agua en esa flecha.|Fixa't cap a on va l'aigua en eixa fletxa.|Begiratu nora doan ura gezi horretan.|Look at where the water goes along that arrow.
+Esa no va ahora. ¿Qué le pasa antes al agua?|Eixa no va ara. Què li passa abans a l'aigua?|Hori ez da orain. Zer gertatzen zaio urari lehenago?|That one is not next. What happens to the water first?
+Escribe en cada número la etapa del ciclo del agua y colorea el dibujo.|Escriu en cada número l'etapa del cicle de l'aigua i acoloreix el dibuix.|Idatzi zenbaki bakoitzean uraren zikloaren etapa eta margotu marrazkia.|Write the water cycle stage at each number and colour the picture.
+Explica con tus palabras qué hace el sol en el ciclo del agua.|Explica amb les teues paraules què fa el sol en el cicle de l'aigua.|Azaldu zure hitzekin zer egiten duen eguzkiak uraren zikloan.|Explain in your own words what the sun does in the water cycle.
+Los planetas|Els planetes|Planetak|The planets
+Mercurio|Mercuri|Merkurio|Mercury
+Venus|Venus|Artizarra|Venus
+Tierra|Terra|Lurra|Earth
+Marte|Mart|Marte|Mars
+Júpiter|Júpiter|Jupiter|Jupiter
+Saturno|Saturn|Saturno|Saturn
+Urano|Urà|Urano|Uranus
+Neptuno|Neptú|Neptuno|Neptune
+Es el más cercano al Sol.|És el més pròxim al Sol.|Eguzkitik hurbilena da.|It is the closest to the Sun.
+Es el más caliente.|És el més calent.|Beroena da.|It is the hottest.
+Es nuestro planeta.|És el nostre planeta.|Gure planeta da.|It is our planet.
+Es el planeta rojo.|És el planeta roig.|Planeta gorria da.|It is the red planet.
+Es el más grande.|És el més gran.|Handiena da.|It is the biggest.
+Tiene unos anillos enormes.|Té uns anells enormes.|Eraztun erraldoiak ditu.|It has huge rings.
+Gira tumbado de lado.|Gira tombat de costat.|Etzanda biratzen du.|It spins on its side.
+Es el más lejano del Sol.|És el més llunyà del Sol.|Eguzkitik urrunena da.|It is the farthest from the Sun.
+¿Cuál es nuestro planeta?|Quin és el nostre planeta?|Zein da gure planeta?|Which one is our planet?
+¿Cuál es el planeta rojo?|Quin és el planeta roig?|Zein da planeta gorria?|Which one is the red planet?
+¿Cuál es el planeta más grande?|Quin és el planeta més gran?|Zein da planetarik handiena?|Which is the biggest planet?
+¿Qué planeta tiene unos anillos enormes?|Quin planeta té uns anells enormes?|Zein planetak ditu eraztun erraldoiak?|Which planet has huge rings?
+¿Cuál es el planeta más cercano al Sol?|Quin és el planeta més pròxim al Sol?|Zein da Eguzkitik hurbilen dagoen planeta?|Which planet is closest to the Sun?
+¿Cuál es el planeta más lejano del Sol?|Quin és el planeta més llunyà del Sol?|Zein da Eguzkitik urrunen dagoen planeta?|Which planet is farthest from the Sun?
+Toca los ocho planetas en orden, del más cercano al Sol al más lejano|Toca els huit planetes en ordre, del més pròxim al Sol al més llunyà|Ukitu zortzi planetak ordenan, Eguzkitik hurbilenetik urrunenera|Tap the eight planets in order, from closest to the Sun to farthest
+Toca los cuatro planetas más cercanos al Sol, en orden|Toca els quatre planetes més pròxims al Sol, en ordre|Ukitu Eguzkitik hurbilen dauden lau planetak, ordenan|Tap the four planets closest to the Sun, in order
+Ese no toca todavía. ¿Cuál está más cerca del Sol?|Eixe no toca encara. Quin està més prop del Sol?|Oraindik ez da horren txanda. Zein dago Eguzkitik hurbilago?|Not that one yet. Which one is closer to the Sun?
+El Sol y los planetas|El Sol i els planetes|Eguzkia eta planetak|The Sun and the planets
+Escribe el nombre de cada planeta debajo de su número y coloréalos.|Escriu el nom de cada planeta davall del seu número i acoloreix-los.|Idatzi planeta bakoitzaren izena bere zenbakiaren azpian eta margotu.|Write each planet's name under its number and colour them in.
+Dictado|Dictat|Diktaketa|Dictation
+Escucha la frase y escribe las palabras que faltan|Escolta la frase i escriu les paraules que falten|Entzun esaldia eta idatzi falta diren hitzak|Listen to the sentence and write the missing words
+Escuchar|Escolta|Entzun|Listen
+Más despacio|Més a poc a poc|Polikiago|Slower
+Comprobar|Comprova|Egiaztatu|Check
+Casi: revisa las tildes.|Quasi: revisa els accents.|Ia: begiratu azentuak.|Almost: check the accents.
+Escúchala otra vez y fíjate bien en cada letra.|Escolta-la una altra vegada i fixa't bé en cada lletra.|Entzun berriro eta begiratu ondo letra bakoitza.|Listen again and look carefully at each letter.
+Este navegador no puede leer en voz alta.|Aquest navegador no pot llegir en veu alta.|Nabigatzaile honek ezin du ozen irakurri.|This browser cannot read aloud.
+Este navegador no puede leer en voz alta. Pide a alguien que te lea la frase.|Aquest navegador no pot llegir en veu alta. Demana a algú que et llija la frase.|Nabigatzaile honek ezin du ozen irakurri. Eskatu norbaiti esaldia irakurtzeko.|This browser cannot read aloud. Ask someone to read you the sentence.
+Una persona adulta lee cada frase en voz alta. Escúchala y escríbela en las líneas.|Una persona adulta llig cada frase en veu alta. Escolta-la i escriu-la en les línies.|Heldu batek esaldi bakoitza ozen irakurtzen du. Entzun eta idatzi lerroetan.|An adult reads each sentence aloud. Listen and write it on the lines.
 Mensaje secreto|Missatge secret|Mezu sekretua|Secret message
 Gira la rueda hasta que el mensaje se pueda leer|Gira la roda fins que el missatge es puga llegir|Biratu gurpila mezua irakur daitekeen arte|Turn the wheel until you can read the message
 Mensaje cifrado|Missatge xifrat|Mezu zifratua|Coded message
