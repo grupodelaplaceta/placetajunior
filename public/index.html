@@ -323,7 +323,7 @@ main button:active{transform:scale(.97)}
 <dialog id="cd" aria-labelledby="ct"></dialog>
 <div id="live" class="sr" aria-live="polite" style="position:absolute;left:-9999px"></div>
 <div id="play" role="dialog" aria-modal="true"><div id="bar"><button class="b" id="pjb" type="button"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M15 4l-8 8 8 8" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div id="gi" style="width:44px;height:44px;flex:none" aria-hidden="true"></div><div id="t"></div><button class="b" id="rp" type="button"></button><button class="b" id="mu" type="button"></button><div class="b sc"><span id="st" style="width:22px;height:22px" aria-hidden="true"></span><span id="n">0</span></div></div><div id="g"></div></div>
-<script src="js/music.js?v=5"></script>
+<script src="js/music.js?v=6"></script>
 <script src="js/juegos-miniaturas.js?v=20261024"></script>
 <script src="js/infantil/sprites.js"></script>
 <script src="js/infantil/trazos.js"></script>
@@ -953,7 +953,7 @@ new MutationObserver(completarDocentes).observe(document.getElementById('root'),
 })();
 (function(){var SEL='a.card,.tile,.age,.game,.pick,.btn,.rb,.chip,.opt,.mn a,.arr button,.dots button,.crumb,summary,.logo,.menu button,footer nav a,.skip',lh=0,wm=0;
 function cue(el){if(el.matches('.chip,.opt,.dots button,.arr button,.menu button'))return['tap',{r:1.1}];if(el.matches('.crumb'))return['close',{}];if(el.matches('summary'))return['tap',{r:.9}];return['click',{}]}
-document.addEventListener('click',function(e){var el=e.target.closest&&e.target.closest(SEL);if(!el)return;if(!wm){wm=1;PJG.warm()}var c=cue(el);PJG.sfx(c[0],c[1])},true);
+document.addEventListener('click',function(e){var el=e.target.closest&&e.target.closest(SEL);if(!el)return;var c=cue(el);PJG.sfx(c[0],c[1])},true);
 document.addEventListener('mouseover',function(e){if(!matchMedia('(hover:hover)').matches||!wm)return;var el=e.target.closest&&e.target.closest('a.card,.tile,.age,.game,.pick,.btn,.chip,.mn a');if(!el||(e.relatedTarget&&el.contains(e.relatedTarget)))return;var n=Date.now();if(n-lh<90)return;lh=n;PJG.sfx('click',{v:.1,r:1.8})})})();
 stack.push({h:location.hash||'#/'});
 (function(){var q=new URLSearchParams(location.search),j=q.get('jugar'),i=q.get('id');if(j||i)history.replaceState(null,'',location.pathname+'#/'+(j?'a/'+encodeURIComponent(j):'i/'+encodeURIComponent(i)))})();

@@ -592,8 +592,10 @@ function abrirJuego(act) {
         ? pantallas.length - 1
         : Math.min(guardadoIdx, Math.max(1, pantallas.length - 2));
       pantallaIdx = idx;
-      if (Array.isArray(partida.kpEstado) && partida.kpEstado.length === kpEstado.length) {
-        kpEstado = partida.kpEstado;
+      // Solo se retoma si la actividad no ha cambiado desde que se guardó (misma secuencia de pantallas);
+      // cada pantalla conserva los campos nuevos que falten en lo guardado.
+      if (Array.isArray(partida.kpEstado) && partida.kpEstado.length === kpEstado.length && (!partida.huella || partida.huella === pjHuellaPantallas())) {
+        kpEstado = partida.kpEstado.map((g, i) => (g && typeof g === 'object' && kpEstado[i] && typeof kpEstado[i] === 'object' && !Array.isArray(g) ? Object.assign({}, kpEstado[i], g) : (g == null ? kpEstado[i] : g)));
       }
       kpScore = { verdes: Number(partida.kpScore?.verdes) || 0, rojos: Number(partida.kpScore?.rojos) || 0 };
     } catch (e) { /* si algo falla, se empieza de cero */ }
@@ -864,7 +866,7 @@ function renderPantalla() {
     <div class="kp-stage" data-screen-type="${esc(tipoPantalla)}" aria-live="polite">${cuerpo}</div>
     ${s.tipo === 'final' ? '' : `<div class="kp-nav-row kp-pie-nav">
       <button type="button" class="kp-nav-btn kp-atras" onclick="pantallaPrev()" ${pantallaIdx === 0 ? 'disabled' : ''} aria-label="${pjNavTexto(0)}">${pjI('atras')}<b>${pjNavTexto(0)}</b></button>
-      <span class="kp-dots" aria-label="Pantalla ${pantallaIdx + 1} de ${total}">${pantallas.map((_, i) => `<span class="kp-dot ${i === pantallaIdx ? 'on' : i < pantallaIdx ? 'hecho' : ''}" ${i === pantallaIdx ? 'aria-current="step"' : ''}></span>`).join('')}</span>
+      <span class="kp-dots" role="img" aria-label="Pantalla ${pantallaIdx + 1} de ${total}">${pantallas.map((_, i) => `<span class="kp-dot ${i === pantallaIdx ? 'on' : i < pantallaIdx ? 'hecho' : ''}" ${i === pantallaIdx ? 'aria-current="step"' : ''}></span>`).join('')}</span>
       <button type="button" class="kp-nav-btn kp-continuar" onclick="pantallaNext()" ${pantallaIdx === pantallas.length - 1 ? 'disabled' : ''} aria-label="${pjNavTexto(1)}"><b>${pjNavTexto(1)}</b>${pjI('adelante')}</button>
     </div>`}`;
   clearInterval(calcTimer);
@@ -1673,10 +1675,14 @@ function pjAjustarPantalla() {
     if (!scr.isConnected) return;
     scr.style.zoom = '';
     const cs = getComputedStyle(stage), pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
-    const libre = stage.clientHeight - pad - 4, alto = scr.getBoundingClientRect().height;
     if (stage.scrollHeight <= stage.clientHeight + 2) return;
-    const z = Math.max(0.62, libre / alto);
-    scr.style.zoom = z.toFixed(3);
+    // Hasta tres pasadas: al reducir, el texto se recoloca y la altura cambia
+    let z = 1;
+    for (let i = 0; i < 3 && stage.scrollHeight > stage.clientHeight + 2; i++) {
+      const libre = stage.clientHeight - pad - 4, alto = scr.getBoundingClientRect().height / z;
+      z = Math.max(0.56, Math.min(z, libre / alto) - (i ? 0.02 : 0));
+      scr.style.zoom = z.toFixed(3);
+    }
   };
   requestAnimationFrame(() => { ajustar(); setTimeout(ajustar, 250); });
 }
@@ -3870,6 +3876,9 @@ function pantallaNext() {
 function pantallaPrev() { if (pantallaIdx > 0 && pantallas[pantallaIdx]?.tipo !== 'final') { pantallaIdx--; if (window.pjSonido) pjSonido.hoja(); renderPantalla(); } }
 
 // Guarda la partida actual en localStorage (para retomarla después)
+function pjHuellaPantallas() {
+  return pantallas.map((p) => (p && (p.tipo + ':' + (p.k || p.bloque?.tipo || ''))) || '').join('|');
+}
 function guardarPartidaLocal() {
   try {
     if (!window.PJPartidas || !actividadActual || !actividadActual.id) return;
@@ -3889,6 +3898,7 @@ function guardarPartidaLocal() {
       code = { programa: est.programa || [] };
     }
     PJPartidas.set(clave, {
+      huella: pjHuellaPantallas(),
       pantallaIdx,
       kpEstado: JSON.parse(JSON.stringify(kpEstado)),
       kpScore: { ...kpScore },

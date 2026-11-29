@@ -20,7 +20,7 @@ body.tool *{box-sizing:border-box}
 body.tool .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:999px;padding:10px 18px;font:600 15px var(--tf);cursor:pointer;background:#fff;color:var(--tp);box-shadow:0 0 0 3px var(--tl2),0 4px 0 var(--tl2);transition:transform .12s,box-shadow .12s,filter .15s}
 body.tool .btn:hover{transform:translateY(-2px);filter:brightness(1.03)}body.tool .btn:active{transform:translateY(3px)}
 body.tool .btn-purple{background:var(--tp);color:#fff;box-shadow:0 4px 0 #3F0C95}
-body.tool .btn-green{background:var(--tg);color:#fff;box-shadow:0 4px 0 #0F7A37}
+body.tool .btn-green{background:#1B7A3A;color:#fff;box-shadow:0 4px 0 #0F5A28}
 body.tool .btn-outline{background:#fff;color:var(--tp)}
 body.tool .btn[disabled]{opacity:.5;cursor:not-allowed;transform:none}
 body.tool .btn .material-symbols-rounded{font-size:20px}

@@ -101,9 +101,12 @@
       vivas.delete(v);
     });
   }
+  let pendiente = null;   // canción pedida antes del primer toque: no se descarga hasta poder sonar
   async function cambiar(url, clave) {
     deseada = clave;
     if (clave === claveActual) return;
+    if (!contextoActivo) { pendiente = [url, clave]; return; }
+    pendiente = null;
     const c = asegurarCtx();
     if (!c || !sonidoActivado) return;
     try {
@@ -179,7 +182,8 @@
   function primeraInteraccion() {
     if (contextoActivo) return;
     contextoActivo = true;
-    if (sonidoActivado) menu();
+    if (!sonidoActivado) return;
+    if (pendiente) cambiar(pendiente[0], pendiente[1]); else menu();
   }
   ['pointerdown', 'keydown', 'touchstart'].forEach((ev) =>
     window.addEventListener(ev, primeraInteraccion, { once: false, passive: true })

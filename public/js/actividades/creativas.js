@@ -103,6 +103,8 @@
     if (s.modo === 'instrumento') return cabX('musica', 'Laboratorio musical', '¿Qué instrumento suena?') + `<div class="pn-row">${escuchar}</div>
       <div class="mu-instrumentos">${s.lista.map(k => `<button type="button" class="mu-inst" data-pn="mu_resp" data-i="${idx}" data-v="${esc(NOMBRE_INST[k])}">${instrumentoSVG(k)}<b>${esc(NOMBRE_INST[k])}</b></button>`).join('')}</div>` + msg(e);
     if (s.modo === 'ritmo') {
+      if (!Array.isArray(e.grid) || e.grid.length !== s.pistas) e.grid = Array.from({ length: s.pistas || 2 }, () => Array(s.pasos || 8).fill(0));
+      if (e.tempo == null) e.tempo = 1;
       const filas = e.grid.map((_, r) => `<div class="mu-fila"><span class="mu-pista">${esc(PISTAS[r][1])}</span>${Array.from({ length: s.pasos }, (_, k) => `<button type="button" class="mu-paso${e.grid[r][k] ? ' on' : ''}${k % 4 === 0 ? ' tiempo' : ''}" data-pn="mu_paso" data-i="${idx}" data-v="${r}:${k}" aria-pressed="${!!e.grid[r][k]}" aria-label="${esc(PISTAS[r][1])} ${k + 1}"></button>`).join('')}</div>`).join('');
       const golpes = e.grid.flat().filter(Boolean).length;
       const tempos = ['Lento', 'Normal', 'Rápido'].map((n, k) => `<button type="button" class="mu-tempo${e.tempo === k ? ' sel' : ''}" data-pn="mu_tempo" data-i="${idx}" data-v="${k}">${n}</button>`).join('');

@@ -32,7 +32,7 @@
     input, select { border: 1px solid var(--pj-gray-200); border-radius: 10px; padding: 8px 10px; font-size: 13px; }
     .btn { border: none; border-radius: 12px; padding: 10px 16px; font-weight: 700; font-size: 13px; cursor: pointer; font-family: inherit; }
     .btn-purple { background: var(--pj-purple); color: #fff; }
-    .btn-green { background: var(--pj-green); color: #fff; }
+    .btn-green { background: #1B7A3A; color: #fff; }
     .btn-outline { background: #fff; border: 1px solid var(--pj-gray-200); color: var(--pj-gray-800); }
     .btn:hover { filter: brightness(1.05); }
     .meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 12px 0; }
@@ -64,7 +64,7 @@
   <link rel="stylesheet" href="/css/accesibilidad.css" />
   <script src="/js/accesibilidad.js" defer></script>
   <script src="js/mapa-mundi.js"></script>
-<link rel="stylesheet" href="css/tools.css?v=1" />
+<link rel="stylesheet" href="css/tools.css?v=2" />
 <link rel="stylesheet" href="css/devai-skin.css?v=1" />
 <link rel="stylesheet" href="/css/pj-system.css?v=10">
 <link rel="stylesheet" href="/css/pj-pulido.css?v=1">
@@ -262,22 +262,22 @@ Reglas:
         <p class="sub">Edita o pega aquí el JSON (el de la IA o el generado). Puedes incluir `traducciones` (ca, val y en) en el mismo objeto; se conservarán al publicar. Con "Previsualizar" lo ves renderizado y con "Publicar" lo envías a revisión.</p>
         <textarea id="codigo" spellcheck="false" placeholder='Pega aquí el JSON de la actividad... o pulsa "Generar código" en el paso 2.'></textarea>
         <div class="meta">
-          <div class="field"><label class="campo-lbl">Título <span class="req">*</span></label><input id="titulo" placeholder="Título (si no está en el JSON)" /></div>
-          <div class="field"><label class="campo-lbl">Descripción <span class="req">*</span></label><input id="descripcion" placeholder="Descripción" /></div>
-          <div class="field"><label>Categoría</label>
+          <div class="field"><label for="titulo" class="campo-lbl">Título <span class="req">*</span></label><input id="titulo" placeholder="Título (si no está en el JSON)" /></div>
+          <div class="field"><label for="descripcion" class="campo-lbl">Descripción <span class="req">*</span></label><input id="descripcion" placeholder="Descripción" /></div>
+          <div class="field"><label for="categoria">Categoría</label>
             <select id="categoria">
               <option>Matemáticas</option><option>Lengua</option><option>Ciencias</option><option>Geografía</option>
               <option>Tecnología</option><option>Lógica</option><option>Pensamiento computacional</option><option>Arte y música</option><option>Cultura</option><option selected>General</option>
             </select>
           </div>
-          <div class="field"><label>Edad</label><input id="edad" value="6-12" /></div>
-          <div class="field"><label>Dificultad</label>
+          <div class="field"><label for="edad">Edad</label><input id="edad" value="6-12" /></div>
+          <div class="field"><label for="dificultad">Dificultad</label>
             <select id="dificultad"><option>facil</option><option selected>media</option><option>dificil</option></select>
           </div>
-          <div class="field"><label>Tiempo (min)</label><input id="tiempo" type="number" value="10" /></div>
-          <div class="field"><label>Precio licencia (Pz)</label><input id="precio-licencia" type="number" min="0" value="0" /></div>
-          <div class="field"><label>Precio intento (Pz)</label><input id="precio-intento" type="number" min="0" value="0" /></div>
-          <div class="field"><label>Recompensa (Pz)</label><input id="recompensa" type="number" min="0" value="0" /></div>
+          <div class="field"><label for="tiempo">Tiempo (min)</label><input id="tiempo" type="number" value="10" /></div>
+          <div class="field"><label for="precio-licencia">Precio licencia (Pz)</label><input id="precio-licencia" type="number" min="0" value="0" /></div>
+          <div class="field"><label for="precio-intento">Precio intento (Pz)</label><input id="precio-intento" type="number" min="0" value="0" /></div>
+          <div class="field"><label for="recompensa">Recompensa (Pz)</label><input id="recompensa" type="number" min="0" value="0" /></div>
           <div class="field"><label class="check" style="display:flex;align-items:center;gap:6px;"><input id="subvencionada" type="checkbox" /> 🎁 Subvencionada</label></div>
           <div class="field pjm-abrir"><label>Miniatura</label><img id="mini-prev" alt="Miniatura de la actividad" hidden><button type="button" class="btn btn-outline" id="mini-btn">Crear miniatura</button><small>Se crea en todos los idiomas y se envía a revisión con la actividad.</small></div>
         </div>

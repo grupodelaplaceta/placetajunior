@@ -121,7 +121,7 @@
     const estrellas = noche ? `<g fill="#fff" opacity=".9">${Array.from({ length: ev === 'solsticio' ? 110 : 50 }, (_, i) => `<circle cx="${(i * 233) % 1200}" cy="${(i * 97) % 300}" r="${(i % 3) + 1}" class="${i % 4 ? '' : 'nv-tintineo'}"/>`).join('')}</g>` : '';
     const astro = mom === 'noche' ? '<circle cx="1060" cy="90" r="42" fill="#FFF3C4"/><circle cx="1078" cy="80" r="40" fill="' + c1 + '"/>' : mom === 'atardecer' ? '<circle cx="1050" cy="330" r="70" fill="#FFB74D" opacity=".9"/>' : '<circle cx="1050" cy="110" r="55" fill="#FFE082"/><circle cx="1050" cy="110" r="80" fill="#FFE082" opacity=".25"/>';
     const nieve = ev === 'nevada' || noche || ev === 'solsticio' ? 34 : 14;
-    return { mom, ev, evTxt, svg: `<svg viewBox="0 0 1200 640" preserveAspectRatio="xMidYMax slice" class="nv-villa ${mom}" role="img" aria-label="La Villa de Navidad ${V.NOMBRE_MOMENTO[mom]}">
+    return { mom, ev, evTxt, svg: `<svg viewBox="0 0 1200 640" preserveAspectRatio="xMidYMax slice" class="nv-villa ${mom}" role="group" aria-label="La Villa de Navidad ${V.NOMBRE_MOMENTO[mom]}">
       <defs><linearGradient id="nv-cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
       <rect width="1200" height="640" fill="url(#nv-cielo)"/>${estrellas}${astro}
       <path d="M0 330L160 220 300 300 460 200 640 310 820 210 980 290 1200 200V640H0z" fill="${noche ? '#5B4AA8' : '#9FB7E0'}" opacity=".6"/>

@@ -46,7 +46,7 @@
 .cm-cara{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:5/7;max-height:150px;margin:auto;background:#fff;border-radius:12px;box-shadow:0 4px 0 rgba(0,0,0,.25);border:3px solid #fff;animation:cm-gira .3s}
 @keyframes cm-gira{from{transform:rotateY(90deg)}to{transform:none}}
 .cm-cara b{font:900 clamp(1.05rem,3.4vw,1.5rem) Outfit,sans-serif;color:#1D1744;white-space:nowrap}
-.cm-esq{position:absolute;top:5px;left:7px;font:700 .6rem Outfit,sans-serif;color:#E53935}.cm-esq.abajo{top:auto;left:auto;bottom:5px;right:7px;transform:rotate(180deg)}
+.cm-esq{position:absolute;top:5px;left:7px;font:700 .6rem Outfit,sans-serif;color:#B71C1C}.cm-esq.abajo{top:auto;left:auto;bottom:5px;right:7px;transform:rotate(180deg)}
 .cm-carta.num .cm-cara b{color:#5B14C8;font-size:clamp(1.4rem,4.5vw,2rem)}
 .cm-carta.sel .cm-cara{border-color:#FFD21F;box-shadow:0 0 0 4px #FFD21F,0 6px 0 rgba(0,0,0,.25);transform:translateY(-6px)}
 .cm-carta.hecha .cm-cara{border-color:#2FCB3B;background:#E9FBEA;opacity:.85}
@@ -108,18 +108,18 @@
 .pn-btn.ok{background:#2FCB3B;color:#fff}
 /* ---------- calendario ---------- */
 .cal-hoja{width:100%;max-width:420px;margin:8px auto;background:#fff;border-radius:22px;box-shadow:0 8px 0 #E7E2F4,0 10px 24px rgba(29,23,68,.1);overflow:hidden;box-sizing:border-box}
-.cal-mes{position:relative;background:#FF4B4B;color:#fff;text-align:center;padding:16px 10px 10px;font:600 1.05rem Outfit,sans-serif}
+.cal-mes{position:relative;background:#C62828;color:#fff;text-align:center;padding:16px 10px 10px;font:600 1.05rem Outfit,sans-serif}
 .cal-mes b{font-weight:900;font-size:1.35rem;text-transform:capitalize;margin-right:4px}
 .cal-anillas{position:absolute;top:-6px;left:0;right:0;display:flex;justify-content:space-around}
 .cal-anillas i{width:12px;height:22px;border-radius:8px;background:#1D1744;box-shadow:0 0 0 3px #fff}
 .cal-sem,.cal-rejilla{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:6px 10px}
 .cal-sem span{text-align:center;font:800 .85rem Outfit,sans-serif;color:#6B6290}
-.cal-sem .finde{color:#FF4B4B}
+.cal-sem .finde{color:#AD1457}
 .cal-rejilla{padding-bottom:12px}
 .cal-dia{aspect-ratio:1;max-height:46px;border:0;border-radius:12px;background:#F6F4FB;font:800 clamp(.9rem,2.8vw,1.1rem) Outfit,sans-serif;color:#1D1744;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .1s,background .15s}
 span.cal-dia{cursor:default}
 button.cal-dia:hover{transform:scale(1.08);background:#EDE6FF}
-.cal-dia.finde{color:#D6336C}
+.cal-dia.finde{color:#AD1457}
 .cal-dia.hoy{background:#FFD21F;color:#1D1744;box-shadow:inset 0 0 0 3px #E0A800}
 .cal-dia.marca{background:#5B14C8;color:#fff}
 .cal-dia.sel{background:#5B14C8;color:#fff}
