@@ -58,7 +58,7 @@ async function generarCaratula(a) {
     const alto = tam * 1.1, y0 = fy + fs / 2 - (lineas.length * alto) / 2 + tam * .82;
     lineas.forEach((t, i) => ctx.fillText(t, x, y0 + i * alto, maxW));
     // Etiqueta de asignatura
-    const cat = String(a.cat || 'General').toUpperCase();
+    const cat = String(Lp(a.cat || 'General')).toUpperCase();
     ctx.font = '700 18px "Plus Jakarta Sans",PJLetra,sans-serif';
     const cw = Math.min(W - 88, ctx.measureText(cat).width + 36);
     ctx.fillStyle = '#FFFFFF'; roundRectPath(ctx, fx, 238, cw, 40, 20); ctx.fill();
@@ -67,7 +67,7 @@ async function generarCaratula(a) {
     if (imgLogo) { const lh = 40, lw = imgLogo.width * lh / imgLogo.height; ctx.drawImage(imgLogo, W - lw - 22, 18, lw, lh); }
     const edad = String(a.edad || '').replace(/\s/g, '');
     if (edad) {
-      const te = edad + ' años'; ctx.font = '400 26px "Fredoka One","Fredoka",sans-serif'; const ew = ctx.measureText(te).width + 32, ex = W - 24 - ew, ey = H - 28 - 46;
+      const te = edad + ' ' + Lp('años'); ctx.font = '400 26px "Fredoka One","Fredoka",sans-serif'; const ew = ctx.measureText(te).width + 32, ex = W - 24 - ew, ey = H - 28 - 46;
       ctx.fillStyle = '#FFD21F'; roundRectPath(ctx, ex, ey, ew, 46, 16); ctx.fill();
       ctx.fillStyle = '#1D1744'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.fillText(te, ex + 16, ey + 24);
     }
@@ -76,7 +76,15 @@ async function generarCaratula(a) {
 }
 
   const cache = {};
-  function idioma() { try { return (localStorage.getItem('pj-idioma') || document.documentElement.lang || 'es').slice(0, 2); } catch (e) { return 'es'; } }
+  const Lp = (t) => { const l = idioma(); return (l !== 'es' && window.PJTraducciones && PJTraducciones.tr(t, l)) || t; };
+  function idioma() {
+    try {
+      const q = new URLSearchParams(location.search).get('lang'); if (q) return q === 'val' ? 'ca' : q.slice(0, 2);
+      const acc = JSON.parse(localStorage.getItem('junior_acc_web') || '{}') || {}; if (acc.idioma) return acc.idioma === 'val' ? 'ca' : acc.idioma;
+      const p = JSON.parse(localStorage.getItem('pj2') || '{}') || {}; if (p.l) return p.l === 'val' ? 'ca' : p.l;
+      return (document.documentElement.lang || 'es').slice(0, 2);
+    } catch (e) { return 'es'; }
+  }
   function guardada(a, lang) {
     if (!a) return '';
     const l = lang || idioma(), m = a.miniaturas && typeof a.miniaturas === 'object' ? a.miniaturas : null;
@@ -86,7 +94,7 @@ async function generarCaratula(a) {
   function de(a, lang) {
     const g = guardada(a, lang); if (g) return Promise.resolve(g);
     if (window.PJCodeMini && PJCodeMini.esCode(a)) return PJCodeMini.generar(a);
-    const k = (a.id || '') + '|' + (a.titulo || '') + '|' + (a.categoria || '') + '|' + (a.edad_recomendada || '');
+    const k = (a.id || '') + '|' + (a.titulo || '') + '|' + (a.categoria || '') + '|' + (a.edad_recomendada || '') + '|' + idioma();
     return cache[k] || (cache[k] = generarCaratula({ cat: a.categoria, tit: a.titulo, tipo: a.tipo, edad: a.edad_recomendada }));
   }
   window.PJPortada = { de, guardada, generarCaratula, temaCaratula };

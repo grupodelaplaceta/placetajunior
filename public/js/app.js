@@ -34,7 +34,7 @@ function obtenerPreferenciaPdf() {
     const general = JSON.parse(localStorage.getItem('junior_acc_web') || '{}') || {};
     const mayusculas = typeof general.mayus === 'boolean' ? general.mayus : !!(raw && raw.mayusculas);
     const modo = raw && raw.modo === 'marcar' ? 'marcar' : 'escribir';
-    return { mayusculas, modo };
+    return { mayusculas, modo, tinta: !!(raw && raw.tinta) };
   } catch (e) {
     return { mayusculas: false, modo: 'escribir' };
   }
@@ -44,14 +44,31 @@ function guardarPreferenciaPdf(pref) {
   try {
     const next = {
       mayusculas: !!(pref && pref.mayusculas),
-      modo: pref && pref.modo === 'marcar' ? 'marcar' : 'escribir'
+      modo: pref && pref.modo === 'marcar' ? 'marcar' : 'escribir',
+      tinta: !!(pref && pref.tinta)
     };
     localStorage.setItem('pj-pdf-config', JSON.stringify(next));
   } catch (e) { /* sin almacenamiento */ }
 }
 
+// Idioma de la ficha: el de la web. Los textos fijos se traducen con el diccionario manual.
+let pjIdiomaFicha = 'es';
+function idiomaWebFicha() {
+  try {
+    const q = new URLSearchParams(location.search).get('lang'); if (q) return q === 'val' ? 'ca' : q;
+    const acc = JSON.parse(localStorage.getItem('junior_acc_web') || '{}') || {}; if (acc.idioma) return acc.idioma === 'val' ? 'ca' : acc.idioma;
+    const p = JSON.parse(localStorage.getItem('pj2') || '{}') || {}; if (p.l) return p.l === 'val' ? 'ca' : p.l;
+  } catch (e) { /* ok */ }
+  return 'es';
+}
+function traducirFicha(texto) {
+  const t = String(texto ?? '');
+  if (pjIdiomaFicha === 'es' || !t.trim()) return t;
+  const man = window.PJTraducciones && PJTraducciones.tr(t.trim(), pjIdiomaFicha);
+  return man ? t.replace(t.trim(), man) : t;
+}
 function normalizarTextoPdf(texto, mayusculas) {
-  const s = String(texto ?? '');
+  const s = traducirFicha(texto);
   return mayusculas ? s.toUpperCase() : s.toLowerCase();
 }
 
@@ -404,50 +421,52 @@ function verInfo(id) {
     const accionUnidad = completada ? pjTextoUnidades('replay') : (recompensa ? `+${recompensa} Pz · ${pjTextoUnidades('start')}` : pjTextoUnidades('start'));
     return `<button class="detail-unit${disponible ? '' : ' is-locked'}${completada ? ' is-complete' : ''}" type="button" ${disponible ? `onclick="abrirUnidad('${a.id}',${i})"` : 'disabled'} aria-label="${disponible ? escapeHtml(pjTextoUnidades('playUnit', { n: i + 1, title: tituloUnidad })) : escapeHtml(pjTextoUnidades('lockedUnit', { n: i + 1 }))}"><span class="detail-unit-number">${i + 1}</span><span class="detail-unit-copy"><strong>${pjTextoUnidades('unit', { n: i + 1 })}${completada ? pjTextoUnidades('completed') : ''}</strong><span>${escapeHtml(tituloUnidad)}</span>${desc ? `<small>${escapeHtml(desc)}</small>` : ''}</span><b>${disponible ? accionUnidad : pjTextoUnidades('locked')}</b></button>`;
   }).join('')}</div></div></div>` : '';
-  document.getElementById('detail-page').innerHTML = `
-    <a class="detail-back" href="javascript:cerrarDetalle()">${dIco('arrow_back')} Volver a Actividades</a>
-    <div class="detail-top">
-    <div class="detail-hero">
-      <div class="detail-cover" id="detail-cover"></div>
-    </div>
-    <div class="detail-head">
-      <span class="chip" data-color="${color}">${escapeHtml(a.categoria)}</span>
-      <h1>${escapeHtml(a.titulo)}</h1>
-      <div class="detail-byline">
-        <span>${dIco('persona')}<b>Creado por</b> ${escapeHtml(colaborador)}</span>
-        ${fecha ? `<span>${dIco('calendar_today')}${escapeHtml(fecha)}</span>` : ''}
+  const L = (t) => escapeHtml(traducirFicha(t));
+  pjIdiomaFicha = ['ca', 'eu', 'en'].includes(idiomaWebFicha()) ? idiomaWebFicha() : 'es';
+  const minutos = Number(a.tiempo_estimado || 0);
+  const dato = (ico, lbl, val) => `<li>${dIco(ico)}<span><small>${L(lbl)}</small><b>${escapeHtml(String(val))}</b></span></li>`;
+  const jugarBtn = bloqueada
+    ? `<span class="pjd-bloq">${dIco('candado')} ${L('Actividad premium')}</span>`
+    : unidades.length
+      ? `<button class="pjd-jugar detail-units-cta" type="button" onclick="document.getElementById('detalle-unidades-tab')?.click();document.getElementById('detalle-unidades')?.scrollIntoView({behavior:'smooth'})">${dIco('capas')} ${pjTextoUnidades('chooser')}</button>`
+      : `<button class="pjd-jugar" type="button" onclick="abrirActividad('${a.id}', false)">${dIco('jugar')} ${L('Jugar ahora')}</button>`;
+  const page = document.getElementById('detail-page');
+  page.classList.add('pjd');
+  page.style.setProperty('--pjd-c', { blue: '#2E6BE6', red: '#E03131', green: '#1E9E4A', orange: '#E8590C', purple: '#5B14C8', yellow: '#B38F00' }[color] || '#5B14C8');
+  page.innerHTML = `
+    <a class="pjd-volver" href="javascript:cerrarDetalle()">${dIco('atras')} ${L('Volver a Actividades')}</a>
+    <section class="pjd-hero">
+      <div class="pjd-portada"><div class="detail-cover" id="detail-cover"></div></div>
+      <div class="pjd-cab">
+        <span class="pjd-cat">${escapeHtml(a.categoria || '')}</span>
+        <h1>${escapeHtml(a.titulo)}</h1>
+        ${a.descripcion ? `<p class="pjd-desc">${escapeHtml(a.descripcion)}</p>` : ''}
+        <ul class="pjd-datos">
+          ${dato('nino', 'Edad', (a.edad_recomendada || '6-12') + ' ' + traducirFicha('años'))}
+          ${dato('progreso', 'Dificultad', traducirFicha(DIF[String(a.dificultad || 'media').toLowerCase()] || 'Media'))}
+          ${dato('bandera', unidades.length ? 'Unidades' : 'Retos', unidades.length || nBloques || 1)}
+          ${minutos ? dato('reloj', 'Duración', minutos + ' min') : ''}
+        </ul>
+        <div class="pjd-acciones">${jugarBtn}
+          <button class="pjd-ficha" type="button" onclick="mostrarSelectorPdf('${a.id}')">${dIco('imprimir')} ${L('Ficha para imprimir')}</button></div>
+        <p class="pjd-autor">${dIco('persona')} ${L('Creado por')} <b>${escapeHtml(colaborador)}</b>${fecha ? ` · ${escapeHtml(fecha)}` : ''}${a.recompensa ? ` · <span class="pjd-pz">${dIco('trofeo')} +${a.recompensa} Pz</span>` : ''}</p>
       </div>
-      ${unidades.length && !bloqueada ? `<button class="detail-play detail-units-cta" type="button" onclick="document.getElementById('detalle-unidades-tab')?.click()"><span class="material-symbols-rounded">view_timeline</span> ${pjTextoUnidades('chooser')}</button>` : (!bloqueada ? `<button class="detail-play" type="button" onclick="abrirActividad('${a.id}', false)"><span class="material-symbols-rounded">play_arrow</span> Jugar ahora</button>` : '<span class="chip red detail-locked"><span class="material-symbols-rounded">lock</span> Actividad premium</span>')}
-    </div>
-    </div>
-
-    <div class="detail-body">
-      <nav class="detail-tabs${unidades.length ? '' : ' is-solo'}" role="tablist" aria-label="Secciones de la actividad">
-        <button class="${unidades.length ? '' : 'is-active'}" type="button" role="tab" aria-selected="${unidades.length ? 'false' : 'true'}" onclick="cambiarPestanaDetalle(this, 'info')">Información</button>
-        ${unidades.length ? `<button id="detalle-unidades-tab" class="is-active" type="button" role="tab" aria-selected="true" onclick="cambiarPestanaDetalle(this, 'slides')">${pjTextoUnidades('tab')} <span>${unidades.length}</span></button>` : ''}
-      </nav>
-      <div class="detail-panel detail-panel-info${unidades.length ? '' : ' is-active'}" data-detail-panel="info">
-      <div class="detail-stats">
-        <div class="dstat">${dIco('child_care')}<span class="dstat-lbl">Edad</span><span class="dstat-val">${escapeHtml(a.edad_recomendada || '6-12')}</span></div>
-        <div class="dstat">${dIco('estadisticas')}<span class="dstat-lbl">Dificultad</span><span class="dstat-val">${escapeHtml(DIF[String(a.dificultad || 'media').toLowerCase()] || a.dificultad)}</span></div>
-        ${nPreg ? `<div class="dstat">${dIco('pregunta')}<span class="dstat-lbl">Preguntas</span><span class="dstat-val">${nPreg}</span></div>` : ''}
-        <div class="dstat">${dIco('flag')}<span class="dstat-lbl">${unidades.length ? 'Unidades' : 'Retos'}</span><span class="dstat-val">${unidades.length || nBloques}</span></div>
+    </section>
+    ${unidades.length ? `<nav class="detail-tabs pjd-oculto" role="tablist"><button id="detalle-unidades-tab" class="is-active" type="button" role="tab" aria-selected="true" onclick="cambiarPestanaDetalle(this, 'slides')">${pjTextoUnidades('tab')}</button></nav>${unidadesHtml}` : ''}
+    <section class="pjd-profes">
+      <div class="pjd-mini" aria-hidden="true"><i class="c"></i><i class="a"></i><i class="l"></i><i class="l"></i><i class="b"></i><i class="l"></i><i class="q"></i></div>
+      <div>
+        <span class="pjd-cat suave">${dIco('escuela')} ${L('Para el profesorado')}</span>
+        <h2>${L('Llévala al aula en papel')}</h2>
+        <ul class="pjd-lista">
+          <li>${dIco('tic')} ${L('Ficha A4 con el diseño de Placeta Junior y en el idioma de la web')}</li>
+          <li>${dIco('tic')} ${L('Código QR para jugar la misma actividad en la web')}</li>
+          <li>${dIco('tic')} ${L('A color o en blanco y negro para ahorrar tinta')}</li>
+          ${unidades.length > 1 ? `<li>${dIco('tic')} ${L('Incluye todas las unidades.')}</li>` : ''}
+        </ul>
+        <button class="pjd-ficha grande" type="button" onclick="mostrarSelectorPdf('${a.id}')">${dIco('descargar')} ${L(unidades.length > 1 ? 'Descargar todas las unidades (PDF)' : 'Descargar ficha (PDF)')}</button>
       </div>
-      <div class="detail-card${a.descripcion || a.recompensa ? '' : ' is-empty'}" id="detalle-info">
-        ${a.descripcion ? `<h2>¿De qué trata esta actividad?</h2><p>${escapeHtml(a.descripcion)}</p>` : ''}
-        ${a.recompensa ? `<div class="detail-reward"><span class="material-symbols-rounded">military_tech</span><div><span class="reward-lbl">Recompensa</span><span class="reward-val">+${a.recompensa} Pz</span></div></div>` : ''}
-      </div>
-      </div>
-      ${unidadesHtml}
-      <div class="detail-actions">
-        ${unidades.length ? `<span class="detail-select-hint">${pjTextoUnidades('hint')}</span>` : (bloqueada
-          ? '<span class="chip red">🔒 De pago (no subvencionada)</span>'
-          : '')}
-      </div>
-    </div>
-    <details class="detail-profes"><summary><span class="material-symbols-rounded" aria-hidden="true">co_present</span> Para el profesorado</summary>
-      <div class="detail-profes-cuerpo"><p>Ficha en papel para hacerla con lápiz en clase. ${unidades.length > 1 ? 'Incluye todas las unidades.' : 'Lista para imprimir o guardar en PDF.'}</p>
-      <button class="btn btn-primary" type="button" onclick="mostrarSelectorPdf('${a.id}')">${unidades.length > 1 ? 'Descargar todas las unidades (PDF)' : 'Descargar ficha (PDF)'}</button></div></details>
+    </section>
   `;
   document.body.classList.add('mostrando-detalle');
   document.title = `${a.titulo} | Placeta Junior`;
@@ -880,61 +899,82 @@ function fichaPrimariaPdf(b, h) {
 function mostrarSelectorPdf(id) {
   const anterior = document.getElementById('pj-pdf-popup');
   if (anterior) anterior.remove();
+  const a = (typeof TODAS !== 'undefined' && TODAS.find(x => x.id === id)) || {};
   const pref = obtenerPreferenciaPdf();
+  pjIdiomaFicha = ['ca', 'eu', 'en'].includes(idiomaWebFicha()) ? idiomaWebFicha() : 'es';
+  const IDI = { es: 'Castellano', ca: 'Valencià / Català', eu: 'Euskara', en: 'English' };
+  const tr = (t) => esc(traducirFicha(t));
+  const ico = (n) => (window.PJIco ? PJIco.svg(n) : '');
   const popup = document.createElement('div');
   popup.id = 'pj-pdf-popup';
-  popup.className = 'pj-modal';
+  popup.className = 'pj-modal pj-pdf-modal';
+  popup.setAttribute('role', 'dialog'); popup.setAttribute('aria-modal', 'true'); popup.setAttribute('aria-labelledby', 'pj-pdf-titulo');
+  const opcion = (grupo, valor, activo, icono, titulo, texto) => `<button type="button" class="pj-pdf-op${activo ? ' active' : ''}" data-g="${grupo}" data-v="${valor}" aria-pressed="${activo}"><span class="pj-pdf-op-ico">${icono}</span><b>${tr(titulo)}</b><small>${tr(texto)}</small></button>`;
   popup.innerHTML = `
     <div class="pj-modal-card pj-pdf-card">
-      <button type="button" class="pj-modal-close" onclick="this.closest('#pj-pdf-popup')?.remove()" aria-label="Cerrar">×</button>
-      <span class="material-symbols-rounded pj-pdf-icon" aria-hidden="true">print</span>
-      <h2>Ficha para papel o PDF</h2>
-      <p>Elige el formato y, al continuar, selecciona «Guardar como PDF» o una impresora en el diálogo del navegador.</p>
-      <div class="pj-pdf-section">
-        <strong>Letra</strong>
-        <div class="pj-pdf-grid">
-          <button type="button" class="pj-escritura-opcion ${pref.mayusculas ? 'active' : ''}" data-pdf-case="mayus"><strong>ABC</strong><span>Mayúsculas</span></button>
-          <button type="button" class="pj-escritura-opcion ${!pref.mayusculas ? 'active' : ''}" data-pdf-case="minus"><strong>abc</strong><span>Minúsculas</span></button>
+      <button type="button" class="pj-pdf-cerrar" aria-label="${tr('Cerrar')}">${ico('cerrar')}</button>
+      <div class="pj-pdf-cols">
+        <div class="pj-pdf-vista" aria-hidden="true">
+          <div class="pj-pdf-hoja">
+            <div class="pj-pdf-h-cab"><i class="pj-pdf-h-logo"></i><div><em></em><strong></strong></div><i class="pj-pdf-h-qr"></i></div>
+            <div class="pj-pdf-h-arco"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="pj-pdf-h-campos"><i></i><i></i><i></i></div>
+            <div class="pj-pdf-h-sec"><b>1</b><span></span></div><p class="pj-pdf-h-txt">Aa Bb Cc</p><div class="pj-pdf-h-lin"></div><div class="pj-pdf-h-lin"></div>
+            <div class="pj-pdf-h-sec"><b>2</b><span></span></div><div class="pj-pdf-h-cajas"><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <div class="pj-pdf-panel">
+          <span class="pj-pdf-chip">${ico('imprimir')} ${tr('Ficha de trabajo')}</span>
+          <h2 id="pj-pdf-titulo">${esc(traducirFicha(a.titulo || 'Ficha de trabajo'))}</h2>
+          <p class="pj-pdf-idioma">${ico('idioma')} ${esc(IDI[pjIdiomaFicha])} · ${tr('con QR para jugar en la web')}</p>
+          <fieldset><legend>${tr('Letra')}</legend><div class="pj-pdf-ops">
+            ${opcion('mayus', '1', pref.mayusculas, '<span class="pj-pdf-letra">ABC</span>', 'Mayúsculas', 'Para quien empieza a leer')}
+            ${opcion('mayus', '0', !pref.mayusculas, '<span class="pj-pdf-letra">abc</span>', 'Minúsculas', 'Lectura habitual')}</div></fieldset>
+          <fieldset><legend>${tr('Respuestas')}</legend><div class="pj-pdf-ops">
+            ${opcion('modo', 'escribir', pref.modo !== 'marcar', ico('lapiz'), 'Para escribir', 'Líneas para responder')}
+            ${opcion('modo', 'marcar', pref.modo === 'marcar', ico('hecho'), 'Para marcar', 'Casillas para tachar')}</div></fieldset>
+          <fieldset><legend>${tr('Impresión')}</legend><div class="pj-pdf-ops">
+            ${opcion('tinta', '0', !pref.tinta, ico('pincel'), 'A color', 'Con los colores de la marca')}
+            ${opcion('tinta', '1', pref.tinta, ico('imprimir'), 'Ahorro de tinta', 'Blanco y negro')}</div></fieldset>
+          <button type="button" class="pj-pdf-ir" data-pdf-confirm="1">${ico('descargar')} ${tr('Imprimir o guardar en PDF')}</button>
+          <p class="pj-pdf-nota">${tr('En el diálogo del navegador, elige «Guardar como PDF» o tu impresora.')}</p>
         </div>
       </div>
-      <div class="pj-pdf-section">
-        <strong>Formato</strong>
-        <div class="pj-pdf-grid">
-          <button type="button" class="pj-escritura-opcion ${pref.modo === 'escribir' ? 'active' : ''}" data-pdf-modo="escribir"><strong>✍️</strong><span>Para escribir</span></button>
-          <button type="button" class="pj-escritura-opcion ${pref.modo === 'marcar' ? 'active' : ''}" data-pdf-modo="marcar"><strong>☑️</strong><span>Para marcar</span></button>
-        </div>
-      </div>
-      <button type="button" class="btn btn-primary" data-pdf-confirm="1">Imprimir / Guardar PDF</button>
     </div>`;
   document.body.appendChild(popup);
-
-  let casePref = pref.mayusculas ? 'mayus' : 'minus';
-  let modoPref = pref.modo;
-  popup.querySelectorAll('[data-pdf-case]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      casePref = btn.dataset.pdfCase || 'minus';
-      popup.querySelectorAll('[data-pdf-case]').forEach((el) => el.classList.toggle('active', el === btn));
-    });
-  });
-  popup.querySelectorAll('[data-pdf-modo]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      modoPref = btn.dataset.pdfModo || 'escribir';
-      popup.querySelectorAll('[data-pdf-modo]').forEach((el) => el.classList.toggle('active', el === btn));
-    });
-  });
+  const estado = { mayus: pref.mayusculas ? '1' : '0', modo: pref.modo === 'marcar' ? 'marcar' : 'escribir', tinta: pref.tinta ? '1' : '0' };
+  const hoja = popup.querySelector('.pj-pdf-hoja');
+  const pintar = () => {
+    hoja.classList.toggle('tinta', estado.tinta === '1'); hoja.classList.toggle('marcar', estado.modo === 'marcar');
+    popup.querySelector('.pj-pdf-h-txt').textContent = estado.mayus === '1' ? 'AA BB CC' : 'aa bb cc';
+  };
+  hoja.style.setProperty('--ws-c', { blue: '#2E6BE6', red: '#E03131', green: '#1E9E4A', orange: '#E8590C', purple: '#5B14C8', yellow: '#B38F00' }[categoriaColor(a.categoria || '')] || '#5B14C8');
+  pintar();
+  popup.querySelectorAll('.pj-pdf-op').forEach((b) => b.addEventListener('click', () => {
+    estado[b.dataset.g] = b.dataset.v;
+    popup.querySelectorAll(`.pj-pdf-op[data-g="${b.dataset.g}"]`).forEach((x) => { const on = x === b; x.classList.toggle('active', on); x.setAttribute('aria-pressed', String(on)); });
+    pintar();
+  }));
+  const cerrar = () => { popup.remove(); document.removeEventListener('keydown', esc_); };
+  const esc_ = (e) => { if (e.key === 'Escape') cerrar(); };
+  document.addEventListener('keydown', esc_);
+  popup.addEventListener('click', (e) => { if (e.target === popup) cerrar(); });
+  popup.querySelector('.pj-pdf-cerrar').addEventListener('click', cerrar);
   popup.querySelector('[data-pdf-confirm]').addEventListener('click', () => {
-    const next = { mayusculas: casePref === 'mayus', modo: modoPref === 'marcar' ? 'marcar' : 'escribir' };
+    const next = { mayusculas: estado.mayus === '1', modo: estado.modo, tinta: estado.tinta === '1' };
     guardarPreferenciaPdf(next);
-    popup.remove();
+    cerrar();
     descargarPdf(id, next);
   });
+  setTimeout(() => popup.querySelector('[data-pdf-confirm]').focus(), 50);
 }
 
 // Worksheet imprimible en PDF A4 (ventana de impresión del navegador)
 async function descargarPdf(id, pref = null) {
-  const a = TODAS.find(x => x.id === id) || null;
+  let a = TODAS.find(x => x.id === id) || null;
   if (!a) return;
   const opciones = pref || obtenerPreferenciaPdf();
+  pjIdiomaFicha = ['ca', 'eu', 'en'].includes(idiomaWebFicha()) ? idiomaWebFicha() : 'es';
   const styleId = 'pj-pdf-inline-style';
   if (!document.getElementById(styleId)) {
     const style = document.createElement('style');
@@ -963,6 +1003,10 @@ async function descargarPdf(id, pref = null) {
   document.body.appendChild(cargaPdf);
   if (window.pjSonido) pjSonido.clic();
   try {
+  // Contenido en el idioma de la web: diccionario manual primero y traducción automática solo para lo que falte
+  if (pjIdiomaFicha !== 'es' && window.PJAutoTraduccion && PJAutoTraduccion.actividad && !a._autoTradLista) {
+    try { const tr = await PJAutoTraduccion.actividad(Object.assign({}, a, { _autoTrad: pjIdiomaFicha }), 9000); if (tr) a = tr; } catch (e) { /* se imprime en castellano */ }
+  }
   const esCode = a.tipo === 'code_blocks' || (a.contenido && a.contenido.tipo === 'code_blocks');
   const bloques = (a.contenido && a.contenido.bloques) || [];
   const unidadesPdf = obtenerUnidadesActividad(a);
@@ -1084,18 +1128,32 @@ async function descargarPdf(id, pref = null) {
     if (url) portada = `<div class="ws-cover"><img src="${url}" alt="${esc(a.titulo)}"></div>`;
   }
   const ws = document.getElementById('print-worksheet');
-  cuerpo = cuerpo.replaceAll('__PJ_UNIT_HEADER__', `${portada}<div class="ws-meta">${esc(textoPdf('Nombre y apellidos'))}: ________________________________&nbsp;&nbsp; ${esc(textoPdf('Fecha'))}: _______________&nbsp;&nbsp; ${esc(textoPdf('Puntos'))}: ________</div>`);
+  cuerpo = cuerpo.replaceAll('__PJ_UNIT_HEADER__', `<div class="ws-meta"><span class="ws-campo">${esc(traducirFicha('Nombre y apellidos'))}<i></i></span><span class="ws-campo">${esc(traducirFicha('Fecha'))}<i></i></span><span class="ws-campo">${esc(traducirFicha('Curso'))}<i></i></span><span class="ws-campo pts">${esc(traducirFicha('Puntos'))}<i></i></span></div>`);
+  const COLOR_FICHA = { blue: '#2E6BE6', red: '#E03131', green: '#1E9E4A', orange: '#E8590C', purple: '#5B14C8', yellow: '#B38F00' };
   ws.dataset.color = categoriaColor(a.categoria || '');
+  ws.style.setProperty('--ws-c', COLOR_FICHA[ws.dataset.color] || '#5B14C8');
+  ws.classList.toggle('ws-tinta', !!opciones.tinta);
+  // QR a la misma actividad en la web (en el idioma de la ficha)
+  const urlWeb = location.origin.replace(/^http:\/\/localhost(:\d+)?/, 'https://junior.laplaceta.org') + '/#/a/' + encodeURIComponent(a.id) + (pjIdiomaFicha !== 'es' ? '?lang=' + pjIdiomaFicha : '');
+  let qr = '';
+  try { if (window.PJQR) qr = PJQR.svg(urlWeb, { tam: 90, etiqueta: textoPdf('Escanéame y juega en la web') }); } catch (e) { qr = ''; }
+  const DIF_FICHA = { facil: 'Fácil', media: 'Media', dificil: 'Difícil' };
+  const tituloFicha = traducirFicha(a.titulo || 'Ficha de trabajo');
   ws.innerHTML = `
-    <div class="ws-head">
-      <div class="ws-brand"><img class="ws-logo" src="img/PJ-COLOR-LOGO.png" alt="Placeta Junior" /></div>
-      <h1>${esc(textoPdf(a.titulo))}</h1>
-      <p>${esc(textoPdf(a.categoria || 'general'))} · ${esc(textoPdf('Edad'))} ${esc(a.edad_recomendada || '6-12')} · ${esc(textoPdf('Dificultad'))} ${esc(a.dificultad || 'media')}</p>
-    </div>
+    <header class="ws-head">
+      <img class="ws-logo" src="/img/miniaturas/logo.png" alt="Placeta Junior" />
+      <div>
+        <span class="ws-cat">${esc(textoPdf(a.categoria || 'Ficha de trabajo'))}</span>
+        <h1>${esc(opciones.mayusculas ? tituloFicha.toUpperCase() : tituloFicha)}</h1>
+        <p class="ws-datos"><span>${esc(textoPdf('Edad'))} ${esc(a.edad_recomendada || '6-12')}</span><span>${esc(textoPdf(DIF_FICHA[a.dificultad] || 'Media'))}</span></p>
+      </div>
+      ${qr ? `<div class="ws-qr">${qr}<small>${esc(traducirFicha('Escanéame y juega en la web'))}</small></div>` : ''}
+    </header>
+    <div class="ws-arcoiris" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     ${portada}
-    <div class="ws-meta">${esc(textoPdf('Nombre'))}: _______________&nbsp;&nbsp; ${esc(textoPdf('Fecha'))}: _______________&nbsp;&nbsp; ${esc(textoPdf('Puntos'))}: ________</div>
+    <div class="ws-meta"><span class="ws-campo">${esc(traducirFicha('Nombre y apellidos'))}<i></i></span><span class="ws-campo">${esc(traducirFicha('Fecha'))}<i></i></span><span class="ws-campo">${esc(traducirFicha('Curso'))}<i></i></span><span class="ws-campo pts">${esc(traducirFicha('Puntos'))}<i></i></span></div>
     ${cuerpo}
-    <div class="ws-foot">© Placeta Junior 2026 · junior.laplaceta.org · ${esc(textoPdf('Prohibida su comercialización'))} · ${esc(textoPdf('Solo para uso personal y docente'))}.</div>`;
+    <footer class="ws-foot"><img src="/img/PJ-COLOR-LOGO.png" alt="" /><span>junior.laplaceta.org · © Placeta Junior 2026 · ${esc(traducirFicha('Prohibida su comercialización'))} · ${esc(traducirFicha('Solo para uso personal y docente'))}.</span></footer>`;
   const mapaEls = ws.querySelectorAll('[data-mapa="1"]');
   for (const el of mapaEls) {
     let paises = [];
@@ -1114,8 +1172,9 @@ async function descargarPdf(id, pref = null) {
   try {
     if (document.fonts && document.fonts.load) {
       await Promise.all([
-        document.fonts.load('800 20px "Fredoka One"'),
-        document.fonts.load('400 14px "Outfit"')
+        document.fonts.load('400 20px "Fredoka One"'),
+        document.fonts.load('400 14px "Plus Jakarta Sans"'),
+        document.fonts.load('800 14px "Plus Jakarta Sans"')
       ]);
     }
   } catch (e) { /* sin tipografías web */ }

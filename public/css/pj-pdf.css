@@ -1,0 +1,49 @@
+/* Ventana para sacar la ficha en PDF: vista previa en miniatura y opciones claras */
+.pj-pdf-modal{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:16px;background:rgba(29,23,68,.55)}
+.pj-pdf-card{position:relative;width:min(860px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#fff;border-radius:28px;padding:24px;box-shadow:0 24px 60px -20px rgba(29,23,68,.6);text-align:left}
+.pj-pdf-cerrar{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;border-radius:50%;background:#F3EEFF;color:#1D1744;display:grid;place-items:center;cursor:pointer}
+.pj-pdf-cerrar svg{width:22px;height:22px}
+.pj-pdf-cols{display:grid;grid-template-columns:240px 1fr;gap:26px;align-items:start}
+.pj-pdf-vista{position:sticky;top:0;padding:14px;border-radius:20px;background:#F3EEFF}
+.pj-pdf-hoja{--ws-c:#5B14C8;aspect-ratio:210/297;background:#fff;border-radius:8px;padding:10px;box-shadow:0 10px 24px -12px rgba(29,23,68,.45);display:flex;flex-direction:column;gap:7px;transition:filter .2s}
+.pj-pdf-h-cab{display:flex;align-items:center;gap:6px;padding:7px;border-radius:6px 6px 0 0;background:var(--ws-c)}
+.pj-pdf-h-logo{width:24px;height:12px;border-radius:3px;background:rgba(255,255,255,.9)}
+.pj-pdf-h-cab div{flex:1;display:flex;flex-direction:column;gap:3px}
+.pj-pdf-h-cab em{width:40%;height:4px;border-radius:3px;background:rgba(255,255,255,.55)}
+.pj-pdf-h-cab strong{width:85%;height:8px;border-radius:3px;background:#fff}
+.pj-pdf-h-qr{width:26px;height:26px;border-radius:3px;background:#fff repeating-conic-gradient(#1D1744 0 25%,#fff 0 50%) 50%/8px 8px;border:3px solid #fff}
+.pj-pdf-h-arco{display:flex;height:3px;margin-top:-7px}.pj-pdf-h-arco i{flex:1}
+.pj-pdf-h-arco i:nth-child(1){background:#FF4B4B}.pj-pdf-h-arco i:nth-child(2){background:#FF8A00}.pj-pdf-h-arco i:nth-child(3){background:#FFD21F}.pj-pdf-h-arco i:nth-child(4){background:#2FCB3B}.pj-pdf-h-arco i:nth-child(5){background:#2E8BFF}
+.pj-pdf-h-campos{display:grid;grid-template-columns:2fr 1fr 1fr;gap:4px}.pj-pdf-h-campos i{height:9px;border:1.5px solid #C9C2E0;border-radius:3px}
+.pj-pdf-h-sec{display:flex;align-items:center;gap:5px;border-bottom:1.5px solid var(--ws-c);padding-bottom:3px}
+.pj-pdf-h-sec b{width:12px;height:12px;border-radius:50%;background:var(--ws-c);color:#fff;font:700 8px/12px sans-serif;text-align:center}
+.pj-pdf-h-sec span{width:50%;height:5px;border-radius:3px;background:#1D1744}
+.pj-pdf-h-txt{margin:0;font:700 11px 'Plus Jakarta Sans',PJLetra,sans-serif;color:#1D1744}
+.pj-pdf-h-lin{height:1.5px;background:#C9C2E0;margin:4px 0}
+.pj-pdf-hoja.marcar .pj-pdf-h-lin{height:9px;width:9px;background:none;border:1.5px solid #1D1744;border-radius:2px;display:inline-block}
+.pj-pdf-h-cajas{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.pj-pdf-h-cajas i{aspect-ratio:1;border:1.5px solid #1D1744;border-radius:5px}
+.pj-pdf-hoja.tinta{filter:grayscale(1)}
+.pj-pdf-hoja.tinta .pj-pdf-h-cab{background:#fff;border:1.5px solid #1D1744}.pj-pdf-hoja.tinta .pj-pdf-h-cab strong,.pj-pdf-hoja.tinta .pj-pdf-h-logo{background:#1D1744}.pj-pdf-hoja.tinta .pj-pdf-h-arco{visibility:hidden}
+.pj-pdf-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:#F3EEFF;color:#5B14C8;font:800 12px 'Plus Jakarta Sans',PJLetra,sans-serif;text-transform:uppercase;letter-spacing:.05em}
+.pj-pdf-chip svg{width:16px;height:16px}
+.pj-pdf-panel h2{margin:10px 46px 4px 0;font:400 clamp(22px,3vw,30px)/1.15 'Fredoka One',sans-serif;color:#1D1744}
+.pj-pdf-idioma{display:flex;align-items:center;gap:6px;margin:0 0 12px;font:600 14px 'Plus Jakarta Sans',PJLetra,sans-serif;color:#4A4270}
+.pj-pdf-idioma svg{width:18px;height:18px}
+.pj-pdf-panel fieldset{border:0;margin:0 0 12px;padding:0}
+.pj-pdf-panel legend{margin:0 0 6px;font:800 13px 'Plus Jakarta Sans',PJLetra,sans-serif;color:#5B14C8;text-transform:uppercase;letter-spacing:.06em}
+.pj-pdf-ops{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pj-pdf-op{display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;min-height:64px;padding:10px 12px;border:2px solid #E7E2F4;border-radius:16px;background:#fff;color:#1D1744;cursor:pointer;transition:border-color .15s,background .15s}
+.pj-pdf-op:hover{border-color:#C9B6F2}
+.pj-pdf-op.active{border-color:#5B14C8;background:#F3EEFF;box-shadow:inset 0 0 0 1px #5B14C8}
+.pj-pdf-op:focus-visible,.pj-pdf-ir:focus-visible,.pj-pdf-cerrar:focus-visible{outline:3px solid #FFD21F;outline-offset:2px}
+.pj-pdf-op-ico{grid-row:1/3;width:44px;height:44px;border-radius:12px;background:#F3EEFF;color:#5B14C8;display:grid;place-items:center}
+.pj-pdf-op.active .pj-pdf-op-ico{background:#5B14C8;color:#fff}
+.pj-pdf-op-ico svg{width:24px;height:24px}
+.pj-pdf-letra{font:400 16px 'Fredoka One',sans-serif}
+.pj-pdf-op b{font:800 15px 'Plus Jakarta Sans',PJLetra,sans-serif}
+.pj-pdf-op small{font:600 12px 'Plus Jakarta Sans',PJLetra,sans-serif;color:#6B6290}
+.pj-pdf-ir{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;margin-top:6px;border:0;border-radius:18px;background:#2FCB3B;color:#fff;font:400 20px 'Fredoka One',sans-serif;cursor:pointer;box-shadow:0 4px 0 #1E9E2A}
+.pj-pdf-ir svg{width:24px;height:24px}
+.pj-pdf-ir:active{transform:translateY(2px);box-shadow:0 2px 0 #1E9E2A}
+.pj-pdf-nota{margin:8px 0 0;font:600 12.5px 'Plus Jakarta Sans',PJLetra,sans-serif;color:#6B6290;text-align:center}
+@media(max-width:700px){.pj-pdf-cols{grid-template-columns:1fr}.pj-pdf-vista{display:none}.pj-pdf-card{padding:18px;border-radius:24px}.pj-pdf-ops{grid-template-columns:1fr}}

@@ -293,6 +293,172 @@ Mensaje cifrado|Missatge xifrat|Mezu zifratua|Coded message
 Girar hacia atrás|Gira cap arrere|Biratu atzera|Turn back
 Girar hacia delante|Gira cap avant|Biratu aurrera|Turn forward
 Todavía no se lee bien. Sigue girando la rueda.|Encara no es llig bé. Continua girant la roda.|Oraindik ez da ondo irakurtzen. Jarraitu gurpila biratzen.|It still does not read well. Keep turning the wheel.
+Actividad para realizar en papel: sigue las instrucciones y completa el espacio.|Activitat per a fer en paper: seguix les instruccions i completa l'espai.|Paperean egiteko jarduera: jarraitu argibideak eta bete tartea.|Paper activity: follow the instructions and fill in the space.
+Ahora cifra tú tu nombre para un compañero:|Ara xifra tu el teu nom per a un company:|Orain zifratu zure izena ikaskide batentzat:|Now code your own name for a classmate:
+Amarillo + azul = __________|Groc + blau = __________|Horia + urdina = __________|Yellow + blue = __________
+Rojo + amarillo = __________|Roig + groc = __________|Gorria + horia = __________|Red + yellow = __________
+Rojo + azul = __________|Roig + blau = __________|Gorria + urdina = __________|Red + blue = __________
+rojo|roig|gorria|red
+amarillo|groc|horia|yellow
+azul|blau|urdina|blue
+Avanza 3 casillas hacia el este y 2 hacia el sur.|Avança 3 caselles cap a l'est i 2 cap al sud.|Egin 3 lauki ekialderantz eta 2 hegoalderantz.|Go 3 squares east and 2 south.
+Avanza 3 casillas hacia el este y 2 hacia el sur. ¿Llegas al cofre?|Avança 3 caselles cap a l'est i 2 cap al sud. Arribes al cofre?|Egin 3 lauki ekialderantz eta 2 hegoalderantz. Kutxara iristen zara?|Go 3 squares east and 2 south. Do you reach the chest?
+Busca cada país en el mapamundi y señálalo.|Busca cada país en el mapamundi i assenyala'l.|Bilatu herrialde bakoitza mundu-mapan eta seinalatu.|Find each country on the world map and mark it.
+Busca y rodea las palabras.|Busca i encercla les paraules.|Bilatu eta inguratu hitzak.|Find and circle the words.
+Cada máquina hace siempre lo mismo con los números que entran. Mira lo que sale, descubre la regla y completa la tabla.|Cada màquina fa sempre el mateix amb els números que entren. Mira què ix, descobrix la regla i completa la taula.|Makina bakoitzak beti gauza bera egiten du sartzen diren zenbakiekin. Begiratu zer ateratzen den, aurkitu araua eta osatu taula.|Each machine always does the same thing to the numbers that go in. Look at what comes out, find the rule and complete the table.
+Calcula cuánto tiempo pasa desde|Calcula quant de temps passa des de|Kalkulatu zenbat denbora igarotzen den|Work out how much time passes from
+Calcula el cambio de|Calcula el canvi de|Kalkulatu itzulia:|Work out the change from
+Colorea la rueda de colores.|Pinta la roda de colors.|Margotu kolore-gurpila.|Colour in the colour wheel.
+Colorea la rueda: primarios, secundarios y mezclas.|Pinta la roda: primaris, secundaris i mescles.|Margotu gurpila: lehen mailakoak, bigarren mailakoak eta nahasketak.|Colour the wheel: primary, secondary and mixed colours.
+Colorea o numera cada zona en un mapa de España.|Pinta o numera cada zona en un mapa d'Espanya.|Margotu edo zenbakitu eremu bakoitza Espainiako mapan.|Colour or number each area on a map of Spain.
+Completa la mitad vacía como si hubiera un espejo en la línea discontinua.|Completa la meitat buida com si hi haguera un espill en la línia discontínua.|Osatu erdi hutsa, lerro etenean ispilu bat egongo balitz bezala.|Complete the empty half as if there were a mirror on the dashed line.
+Completa las frases|Completa les frases|Osatu esaldiak|Complete the sentences
+Cálculo mental|Càlcul mental|Buruzko kalkulua|Mental maths
+Dibuja el recorrido desde la bandera siguiendo las instrucciones:|Dibuixa el recorregut des de la bandera seguint les instruccions:|Marraztu ibilbidea banderatik argibideei jarraituz:|Draw the route from the flag following the instructions:
+Dibuja el recorrido desde la salida siguiendo las instrucciones:|Dibuixa el recorregut des de l'eixida seguint les instruccions:|Marraztu ibilbidea irteeratik argibideei jarraituz:|Draw the route from the start following the instructions:
+Dibuja las agujas o escribe la hora|Dibuixa les agulles o escriu l'hora|Marraztu orratzak edo idatzi ordua|Draw the hands or write the time
+Dibuja las agujas para marcar las|Dibuixa les agulles per a marcar les|Marraztu orratzak ordu hau markatzeko:|Draw the hands to show
+Dibuja o anota las monedas y billetes.|Dibuixa o anota les monedes i els bitllets.|Marraztu edo idatzi txanponak eta billeteak.|Draw or write down the coins and notes.
+Dibuja o escribe qué elemento continúa el patrón.|Dibuixa o escriu quin element continua el patró.|Marraztu edo idatzi zein elementuk jarraitzen duen patroia.|Draw or write which item continues the pattern.
+Dibuja tu flota en el tablero sin que te vean. Resuelve cada operación y dispara a la casilla que te diga el docente.|Dibuixa la teua flota en el tauler sense que et vegen. Resol cada operació i dispara a la casella que et diga el docent.|Marraztu zure flota taulan inork ikusi gabe. Ebatzi eragiketa bakoitza eta tiro egin irakasleak esandako laukira.|Draw your fleet on the board without being seen. Solve each sum and fire at the square your teacher says.
+Dificultad|Dificultat|Zailtasuna|Difficulty
+Día|Dia|Eguna|Day
+Edad|Edat|Adina|Age
+Elementos|Elements|Elementuak|Items
+Empieza a las|Comença a les|Ordu honetan hasten da:|Starts at
+Escribe el nombre de cada nota y colorea las teclas: Do rojo, Re naranja, Mi amarillo, Fa verde, Sol turquesa, La azul, Si morado.|Escriu el nom de cada nota i pinta les tecles: Do roig, Re taronja, Mi groc, Fa verd, Sol turquesa, La blau, Si morat.|Idatzi nota bakoitzaren izena eta margotu teklak: Do gorria, Re laranja, Mi horia, Fa berdea, Sol turkesa, La urdina, Si morea.|Write each note's name and colour the keys: C red, D orange, E yellow, F green, G turquoise, A blue, B purple.
+Escribe el nombre de la figura|Escriu el nom de la figura|Idatzi irudiaren izena|Write the name of the shape
+Escribe la fecha de hoy en corto (dd/mm/aaaa): __________|Escriu la data de hui en curt (dd/mm/aaaa): __________|Idatzi gaurko data laburrean (ee/hh/uuuu): __________|Write today's date in short form (dd/mm/yyyy): __________
+Escribe las instrucciones de otro recorrido:|Escriu les instruccions d'un altre recorregut:|Idatzi beste ibilbide baten argibideak:|Write the instructions for another route:
+Escribe las instrucciones para ir del cofre a la palmera:|Escriu les instruccions per a anar del cofre a la palmera:|Idatzi kutxatik palmondora joateko argibideak:|Write the instructions to go from the chest to the palm tree:
+Escribe tres colores cálidos y tres fríos.|Escriu tres colors càlids i tres freds.|Idatzi hiru kolore bero eta hiru hotz.|Write three warm colours and three cool ones.
+Fecha|Data|Data|Date
+Forma esta cantidad exacta:|Forma aquesta quantitat exacta:|Osatu kopuru zehatz hau:|Make this exact amount:
+Inventa un ritmo: dibuja un círculo relleno para cada golpe y uno vacío para cada silencio.|Inventa un ritme: dibuixa un cercle ple per a cada colp i un de buit per a cada silenci.|Asmatu erritmo bat: marraztu zirkulu bete bat kolpe bakoitzeko eta huts bat isilune bakoitzeko.|Make up a rhythm: draw a filled circle for each beat and an empty one for each rest.
+La regla de esta máquina es:|La regla d'aquesta màquina és:|Makina honen araua hau da:|This machine's rule is:
+Localiza en el mapamundi|Localitza en el mapamundi|Aurkitu mundu-mapan|Find on the world map
+Marca con una cruz el número|Marca amb una creu el número|Markatu zenbakia gurutze batekin|Mark the number with a cross
+Marca todas las figuras que tienen cuatro lados.|Marca totes les figures que tenen quatre costats.|Markatu lau alde dituzten irudi guztiak.|Mark every shape with four sides.
+Matemáticas|Matemàtiques|Matematika|Maths
+Nombre|Nom|Izena|Name
+Nombre y apellidos|Nom i cognoms|Izen-abizenak|Full name
+Curso|Curs|Maila|Class
+Observa el esquema y escribe qué representa cada elemento señalado.|Observa l'esquema i escriu què representa cada element assenyalat.|Begiratu eskemari eta idatzi seinalatutako elementu bakoitzak zer adierazten duen.|Look at the diagram and write what each marked item shows.
+Ordena los pasos (numéralos del 1 al N)|Ordena els passos (numera'ls de l'1 a l'N)|Ordenatu urratsak (zenbakitu 1etik N-ra)|Put the steps in order (number them from 1 to N)
+Pinta el lado derecho como si hubiera un espejo en la línea discontinua.|Pinta el costat dret com si hi haguera un espill en la línia discontínua.|Margotu eskuineko aldea lerro etenean ispilu bat egongo balitz bezala.|Colour the right side as if there were a mirror on the dashed line.
+Pinta la camiseta con dos colores complementarios (opuestos en la rueda): uno arriba y otro abajo.|Pinta la samarreta amb dos colors complementaris (oposats en la roda): un dalt i un altre baix.|Margotu kamiseta bi kolore osagarrirekin (gurpilean aurkakoak): bat goian eta bestea behean.|Colour the T-shirt with two complementary colours (opposite on the wheel): one on top and one below.
+Preguntas|Preguntes|Galderak|Questions
+Prohibida su comercialización|Prohibida la comercialització|Debekatuta dago saltzea|Not for sale
+Puntos|Punts|Puntuak|Points
+Recompensa de la unidad: +|Recompensa de la unitat: +|Unitatearen saria: +|Unit reward: +
+Recorta el círculo de dentro por la línea de puntos, ponlo encima con un encuadernador y gíralo.|Retalla el cercle de dins per la línia de punts, posa'l damunt amb un enquadernador i gira'l.|Moztu barruko zirkulua puntu-lerrotik, jarri gainean enkoadernatzaile batekin eta biratu.|Cut out the inner circle along the dotted line, pin it on top with a paper fastener and turn it.
+Recorta las piezas y colócalas para formar una figura.|Retalla les peces i col·loca-les per a formar una figura.|Moztu piezak eta jarri irudi bat osatzeko.|Cut out the pieces and arrange them to make a shape.
+Recorta por la línea discontinua y forma el pez negro con las siete piezas. Después dibuja tu solución.|Retalla per la línia discontínua i forma el peix negre amb les set peces. Després dibuixa la teua solució.|Moztu lerro etenetik eta osatu arrain beltza zazpi piezekin. Gero marraztu zure soluzioa.|Cut along the dashed line and make the black fish with the seven pieces. Then draw your solution.
+Relaciona cada pareja (dibuja una línea)|Relaciona cada parella (dibuixa una línia)|Lotu bikote bakoitza (marraztu lerro bat)|Match each pair (draw a line)
+Representa el número en el ábaco|Representa el número en l'àbac|Adierazi zenbakia abakoan|Show the number on the abacus
+Rodea el día de hoy. ¿Qué día será dentro de 3 días? __________|Encercla el dia de hui. Quin dia serà d'ací a 3 dies? __________|Inguratu gaurko eguna. Zein egun izango da 3 egun barru? __________|Circle today. What day will it be in 3 days? __________
+Rodea todas las cartas que dan 8.|Encercla totes les cartes que donen 8.|Inguratu 8 ematen duten karta guztiak.|Circle every card that makes 8.
+Sale|Ix|Ateratzen da|Out
+Entra|Entra|Sartzen da|In
+Solo para uso personal y docente|Només per a ús personal i docent|Erabilera pertsonal eta irakaskuntzarako soilik|For personal and teaching use only
+Soluciones (para el profesorado):|Solucions (per al professorat):|Soluzioak (irakasleentzat):|Answers (for teachers):
+Son las|Són les|Ordua:|It is
+Sopa de letras|Sopa de lletres|Letra-zopa|Word search
+Tu flota:|La teua flota:|Zure flota:|Your fleet:
+Une con una línea cada principio con su final.|Unix amb una línia cada principi amb el seu final.|Lotu hasiera bakoitza bere amaierarekin lerro batez.|Join each beginning to its ending with a line.
+hasta|fins a|arte|to
+minutos|minuts|minutu|minutes
+pesas|peses|pisuak|weights
+si cuesta|si costa|balio badu|if it costs
+y dura|i dura|eta irauten du|and lasts
+¿A qué hora termina?|A quina hora acaba?|Zer ordutan amaitzen da?|What time does it end?
+¿Cuánto dinero hay?|Quants diners hi ha?|Zenbat diru dago?|How much money is there?
+¿Cuántos lados tiene?|Quants costats té?|Zenbat alde ditu?|How many sides does it have?
+¿Qué día de la semana es el día 15? __________|Quin dia de la setmana és el dia 15? __________|Asteko zein egun da 15a? __________|What day of the week is the 15th? __________
+¿Qué hora marca el reloj?|Quina hora marca el rellotge?|Zer ordu markatzen du erlojuak?|What time does the clock show?
+¿Qué número marca el ábaco?|Quin número marca l'àbac?|Zer zenbaki markatzen du abakoak?|What number does the abacus show?
+Adivina la palabra|Endevina la paraula|Asmatu hitza|Guess the word
+Cada letra se ha corrido 3 posiciones hacia delante. Descifra las palabras.|Cada lletra s'ha desplaçat 3 posicions cap avant. Desxifra les paraules.|Letra bakoitza 3 posizio aurreratu da. Deszifratu hitzak.|Each letter has moved 3 places forward. Decode the words.
+Cada palabra tiene su propio giro. Prueba con la rueda hasta que se lea bien.|Cada paraula té el seu gir. Prova amb la roda fins que es llija bé.|Hitz bakoitzak bere biraketa du. Probatu gurpilarekin ondo irakurri arte.|Each word has its own turn. Try the wheel until it reads well.
+Calcula|Calcula|Kalkulatu|Work out
+Calcula el perímetro|Calcula el perímetre|Kalkulatu perimetroa|Work out the perimeter
+Calcula el área|Calcula l'àrea|Kalkulatu azalera|Work out the area
+Cartas de mates|Cartes de mates|Mate-kartak|Maths cards
+Clasifica las figuras|Classifica les figures|Sailkatu irudiak|Sort the shapes
+Completa el reflejo|Completa el reflex|Osatu isla|Complete the reflection
+Completa la simetría|Completa la simetria|Osatu simetria|Complete the symmetry
+Conecta las sílabas|Connecta les síl·labes|Lotu silabak|Join the syllables
+Continúa la serie|Continua la sèrie|Jarraitu segida|Continue the series
+Descargar ficha (PDF)|Baixa la fitxa (PDF)|Deskargatu fitxa (PDF)|Download worksheet (PDF)
+Descargar todas las unidades (PDF)|Baixa totes les unitats (PDF)|Deskargatu unitate guztiak (PDF)|Download all units (PDF)
+Difícil|Difícil|Zaila|Hard
+Fácil|Fàcil|Erraza|Easy
+Media|Mitjana|Ertaina|Medium
+Ejercicio 1|Exercici 1|1. ariketa|Exercise 1
+El calendario|El calendari|Egutegia|The calendar
+El ábaco|L'àbac|Abakoa|The abacus
+Euros: monedas y billetes|Euros: monedes i bitllets|Euroak: txanponak eta billeteak|Euros: coins and notes
+Geometría|Geometria|Geometria|Geometry
+Imagen|Imatge|Irudia|Picture
+Incluye todas las unidades.|Inclou totes les unitats.|Unitate guztiak barne.|Includes all units.
+La balanza|La balança|Balantza|The scales
+La recta numérica|La recta numèrica|Zenbaki-zuzena|The number line
+Laboratorio de pintura|Laboratori de pintura|Pintura-laborategia|Paint lab
+Laboratorio musical|Laboratori musical|Musika-laborategia|Music lab
+Las horas|Les hores|Orduak|Telling the time
+Lee el gráfico|Llig el gràfic|Irakurri grafikoa|Read the chart
+Lista para imprimir o guardar en PDF.|Llesta per a imprimir o guardar en PDF.|Inprimatzeko edo PDFn gordetzeko prest.|Ready to print or save as PDF.
+Mapa del tesoro|Mapa del tresor|Altxorraren mapa|Treasure map
+Medición de figuras|Mesura de figures|Irudien neurketa|Measuring shapes
+No se pudo preparar el PDF. Inténtalo de nuevo.|No s'ha pogut preparar el PDF. Torna-ho a provar.|Ezin izan da PDFa prestatu. Saiatu berriro.|Could not prepare the PDF. Please try again.
+Ordena las letras|Ordena les lletres|Ordenatu letrak|Put the letters in order
+Patrones visuales|Patrons visuals|Eredu bisualak|Visual patterns
+Respuesta|Resposta|Erantzuna|Answer
+Retos|Reptes|Erronkak|Challenges
+Retos con dados|Reptes amb daus|Dado-erronkak|Dice challenges
+Ruleta de preguntas|Ruleta de preguntes|Galdera-erruleta|Question wheel
+Separa en sílabas|Separa en síl·labes|Banatu silabatan|Split into syllables
+Siguiente unidad|Unitat següent|Hurrengo unitatea|Next unit
+Sumas y restas en vertical|Sumes i restes en vertical|Batuketak eta kenketak bertikalean|Column addition and subtraction
+Tangram|Tangram|Tangrama|Tangram
+Triángulo|Triangle|Hirukia|Triangle
+Unidades|Unitats|Unitateak|Units
+Verdadero o falso|Vertader o fals|Egia ala gezurra|True or false
+Viste con colores|Vestix amb colors|Jantzi koloreekin|Dress with colours
+comunidades autónomas|comunitats autònomes|autonomia-erkidegoak|regions
+¿Cuál tiene el valor más alto?|Quin té el valor més alt?|Zeinek du balio handiena?|Which has the highest value?
+¿Cuál tiene el valor más bajo?|Quin té el valor més baix?|Zeinek du balio txikiena?|Which has the lowest value?
+Escanéame y juega en la web|Escaneja'm i juga a la web|Eskaneatu eta jolastu webean|Scan me and play online
+Ficha de trabajo|Fitxa de treball|Lan-fitxa|Worksheet
+Imprimir o guardar en PDF|Imprimix o guarda en PDF|Inprimatu edo gorde PDFan|Print or save as PDF
+Preparando tu ficha…|Preparant la teua fitxa…|Zure fitxa prestatzen…|Preparing your worksheet…
+Cerrar|Tanca|Itxi|Close
+Letra|Lletra|Letra|Letters
+Respuestas|Respostes|Erantzunak|Answers
+Impresión|Impressió|Inprimatzea|Printing
+Para quien empieza a leer|Per a qui comença a llegir|Irakurtzen hasten denarentzat|For early readers
+Lectura habitual|Lectura habitual|Ohiko irakurketa|Everyday reading
+Para escribir|Per a escriure|Idazteko|To write
+Líneas para responder|Línies per a respondre|Erantzuteko lerroak|Lines to answer
+Para marcar|Per a marcar|Markatzeko|To tick
+Casillas para tachar|Caselles per a marcar|Markatzeko laukiak|Boxes to tick
+A color|A color|Koloretan|In colour
+Con los colores de la marca|Amb els colors de la marca|Markaren koloreekin|With the brand colours
+Ahorro de tinta|Estalvi de tinta|Tinta aurrezteko|Ink saver
+Blanco y negro|Blanc i negre|Zuri-beltzean|Black and white
+con QR para jugar en la web|amb QR per a jugar a la web|webean jolasteko QRarekin|with a QR code to play online
+En el diálogo del navegador, elige «Guardar como PDF» o tu impresora.|En el diàleg del navegador, tria «Guardar com a PDF» o la teua impressora.|Nabigatzailearen leihoan, aukeratu «Gorde PDF gisa» edo zure inprimagailua.|In the browser dialog, choose “Save as PDF” or your printer.
+Volver a Actividades|Torna a Activitats|Itzuli Jardueretara|Back to Activities
+Jugar ahora|Juga ara|Jolastu orain|Play now
+Ficha para imprimir|Fitxa per a imprimir|Inprimatzeko fitxa|Printable worksheet
+Actividad premium|Activitat prèmium|Premium jarduera|Premium activity
+Creado por|Creat per|Egilea:|Created by
+Duración|Durada|Iraupena|Duration
+Para el profesorado|Per al professorat|Irakasleentzat|For teachers
+Llévala al aula en papel|Porta-la a l'aula en paper|Eraman gelara paperean|Take it to class on paper
+Ficha A4 con el diseño de Placeta Junior y en el idioma de la web|Fitxa A4 amb el disseny de Placeta Junior i en l'idioma de la web|A4 fitxa, Placeta Juniorren diseinuarekin eta webaren hizkuntzan|A4 worksheet with the Placeta Junior design, in the website language
+Código QR para jugar la misma actividad en la web|Codi QR per a jugar la mateixa activitat a la web|QR kodea jarduera bera webean jolasteko|QR code to play the same activity online
+A color o en blanco y negro para ahorrar tinta|A color o en blanc i negre per a estalviar tinta|Koloretan edo zuri-beltzean tinta aurrezteko|In colour, or black and white to save ink
 retos|reptes|erronka|challenges
 reto|repte|erronka|challenge
 retos con bloques|reptes amb blocs|erronka blokeekin|block challenges

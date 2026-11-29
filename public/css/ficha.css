@@ -1,40 +1,65 @@
-/* Ficha de trabajo en blanco y negro, tipo «worksheet»: se imprime bien en cualquier impresora
-   y sirve para todos los tipos de actividad. */
+/* Ficha de trabajo de Placeta Junior (A4) con el diseño de la marca.
+   Títulos en Fredoka One, texto en Plus Jakarta Sans, color de la asignatura en cabecera y secciones,
+   QR para jugar la misma actividad en la web. Con «ahorro de tinta» (.ws-tinta) sale en blanco y negro. */
 @media print {
-  @page { size: A4; margin: 14mm 14mm 16mm; }
-  #print-worksheet, #print-worksheet * { color: #000 !important; background: #fff !important; box-shadow: none !important; text-shadow: none !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  #print-worksheet { font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; font-size: 12.5pt; line-height: 1.5; }
-  #print-worksheet img:not(.ws-brand img) { filter: grayscale(1); }
+  @page { size: A4; margin: 10mm 12mm 14mm; }
+  body > *:not(#print-worksheet) { display: none !important; }
+  #print-worksheet { display: block !important; position: static !important; width: auto !important; margin: 0 !important; padding: 0 !important;
+    font-family: 'Plus Jakarta Sans', PJLetra, 'Segoe UI', Roboto, sans-serif; font-size: 12pt; line-height: 1.5; color: #1D1744;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; counter-reset: ws-sec; background: #fff; }
+  #print-worksheet * { box-shadow: none !important; text-shadow: none !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   #print-worksheet .ws-cover { display: none !important; }
-  /* Cabecera: logo, título y datos del alumno */
-  #print-worksheet .ws-head { display: grid; grid-template-columns: auto 1fr; column-gap: 6mm; align-items: center; text-align: left; border: 0; border-bottom: 2.5pt solid #000; border-radius: 0; padding: 0 0 3mm; margin-bottom: 4mm; }
-  #print-worksheet .ws-brand { grid-row: span 2; margin: 0; padding: 0; filter: grayscale(1) contrast(1.4); }
-  #print-worksheet .ws-brand img { height: 14mm; width: auto; }
-  #print-worksheet .ws-head h1 { font-family: 'Fredoka One', 'Fredoka', sans-serif; font-weight: 400; font-size: 22pt; margin: 0; letter-spacing: .3px; }
-  #print-worksheet .ws-head p { font-size: 9.5pt; margin: 1mm 0 0; }
-  #print-worksheet .ws-meta { border: 1.2pt solid #000; border-radius: 2mm; padding: 3.5mm 4mm; font-size: 11.5pt; margin-bottom: 6mm; display: flex; gap: 8mm; flex-wrap: wrap; }
-  /* Apartados numerados con su enunciado */
-  #print-worksheet .ws-sec { break-inside: auto; margin-bottom: 6mm; }
-  #print-worksheet .ws-sec h4 { font-family: 'Fredoka One', 'Fredoka', sans-serif; font-weight: 400; font-size: 13.5pt; border: 0; border-bottom: 1pt solid #000; border-radius: 0; padding: 0 0 1mm; margin: 0 0 3mm; display: block; break-after: avoid; counter-increment: ws-sec; }
-  #print-worksheet { counter-reset: ws-sec; }
-  #print-worksheet .ws-sec h4::before { content: counter(ws-sec); display: inline-grid; place-items: center; width: 7mm; height: 7mm; margin-right: 2.5mm; border: 1.5pt solid #000; border-radius: 50%; font-size: 11pt; vertical-align: 1px; }
-  #print-worksheet .ws-q, #print-worksheet .ws-line { border: 0; border-radius: 0; padding: 1.5mm 0; margin: 0 0 2.5mm; break-inside: avoid; }
-  #print-worksheet .ws-n { display: inline-block; min-width: 6mm; font-weight: 700; background: none !important; border-radius: 0; height: auto; line-height: inherit; text-align: left; }
-  /* Respuestas: casillas, líneas y recuadros para escribir a lápiz */
-  #print-worksheet .ws-opt { display: inline-block; margin: 1mm 8mm 1mm 0; }
-  #print-worksheet .ws-opt::first-letter { font-size: 14pt; }
-  #print-worksheet .ws-hueco { display: inline-block; min-width: 60mm; border-bottom: 1pt solid #000; height: 6mm; vertical-align: bottom; }
-  #print-worksheet .ws-answer-box { border: 1pt solid #000; border-radius: 2mm; min-height: 24mm; background: repeating-linear-gradient(#fff 0 7.4mm, #888 7.4mm 7.6mm) !important; }
-  #print-worksheet .ws-hint, #print-worksheet .ws-words { font-size: 10.5pt; font-style: italic; }
-  #print-worksheet .ws-words { font-style: normal; font-weight: 700; border: 1pt dashed #000; padding: 2mm 3mm; border-radius: 2mm; }
-  #print-worksheet table, #print-worksheet td, #print-worksheet th { border-color: #000 !important; }
-  /* Code: cuadrícula y programa a lápiz */
-  #print-worksheet .ws-code-ej { border: 1pt solid #000; border-radius: 2mm; padding: 3mm; break-inside: avoid; }
-  #print-worksheet .ws-candela { filter: grayscale(1) contrast(1.3); }
+
+  /* Cabecera de marca */
+  #print-worksheet .ws-head { display: grid; grid-template-columns: auto 1fr auto; gap: 5mm; align-items: center; padding: 5mm 6mm; border-radius: 5mm 5mm 0 0; background: var(--ws-c, #5B14C8) !important; color: #fff; margin: 0; }
+  #print-worksheet .ws-logo { height: 15mm; width: auto; display: block; }
+  #print-worksheet .ws-cat { display: inline-block; padding: .6mm 3mm; border-radius: 10mm; background: rgba(255,255,255,.22) !important; color: #fff; font: 800 8.5pt 'Plus Jakarta Sans', PJLetra, sans-serif; text-transform: uppercase; letter-spacing: .06em; }
+  #print-worksheet .ws-head h1 { font-family: 'Fredoka One', 'Fredoka', sans-serif; font-weight: 400; font-size: 21pt; line-height: 1.12; margin: 1.2mm 0 1mm; color: #fff; }
+  #print-worksheet .ws-datos { display: flex; flex-wrap: wrap; gap: 2mm; margin: 0; }
+  #print-worksheet .ws-datos span { padding: .4mm 2.6mm; border-radius: 10mm; background: #fff !important; color: var(--ws-c, #5B14C8); font: 800 8.5pt 'Plus Jakarta Sans', PJLetra, sans-serif; }
+  #print-worksheet .ws-qr { display: flex; flex-direction: column; align-items: center; gap: 1mm; padding: 2mm; border-radius: 3mm; background: #fff !important; color: #1D1744; width: 27mm; }
+  #print-worksheet .ws-qr svg { width: 23mm; height: 23mm; display: block; }
+  #print-worksheet .ws-qr small { font: 700 6.5pt/1.15 'Plus Jakarta Sans', PJLetra, sans-serif; text-align: center; }
+  #print-worksheet .ws-arcoiris { display: flex; height: 2.2mm; margin: 0 0 4mm; border-radius: 0 0 2mm 2mm; overflow: hidden; }
+  #print-worksheet .ws-arcoiris i { flex: 1; }
+  #print-worksheet .ws-arcoiris i:nth-child(1) { background: #FF4B4B !important; } #print-worksheet .ws-arcoiris i:nth-child(2) { background: #FF8A00 !important; }
+  #print-worksheet .ws-arcoiris i:nth-child(3) { background: #FFD21F !important; } #print-worksheet .ws-arcoiris i:nth-child(4) { background: #2FCB3B !important; }
+  #print-worksheet .ws-arcoiris i:nth-child(5) { background: #2E8BFF !important; }
+
+  /* Datos del alumno */
+  #print-worksheet .ws-meta { display: grid; grid-template-columns: 2.2fr 1fr 1fr .9fr; gap: 3mm; margin: 0 0 6mm; padding: 0; border: 0; }
+  #print-worksheet .ws-campo { display: flex; flex-direction: column; gap: .5mm; font: 800 8pt 'Plus Jakarta Sans', PJLetra, sans-serif; text-transform: uppercase; letter-spacing: .05em; color: var(--ws-c, #5B14C8); }
+  #print-worksheet .ws-campo i { display: block; height: 8mm; border: 1.2pt solid #C9C2E0; border-radius: 2.5mm; background: #fff !important; }
+  #print-worksheet .ws-campo.pts i { background: #FFF7D1 !important; border-color: #E0B400; }
+
+  /* Secciones */
+  #print-worksheet .ws-sec { break-inside: auto; margin: 0 0 6mm; }
+  #print-worksheet .ws-sec h4 { display: flex; align-items: center; gap: 2.5mm; font-family: 'Fredoka One', 'Fredoka', sans-serif; font-weight: 400; font-size: 14pt; color: #1D1744; margin: 0 0 3mm; padding: 0 0 1.5mm; border: 0; border-bottom: 1.5pt solid var(--ws-c, #5B14C8); break-after: avoid; counter-increment: ws-sec; }
+  #print-worksheet .ws-sec h4::before { content: counter(ws-sec); display: inline-grid; place-items: center; flex: none; width: 8mm; height: 8mm; border-radius: 50%; background: var(--ws-c, #5B14C8) !important; color: #fff; font: 400 12pt 'Fredoka One', sans-serif; }
+  #print-worksheet .ws-q, #print-worksheet .ws-line { border: 0; padding: 1.5mm 0; margin: 0 0 2.5mm; break-inside: avoid; }
+  #print-worksheet .ws-n { display: inline-grid; place-items: center; min-width: 6.5mm; height: 6.5mm; margin-right: 1.5mm; border-radius: 1.8mm; background: #F3EEFF !important; color: var(--ws-c, #5B14C8); font-weight: 800; font-size: 10pt; }
+  #print-worksheet .ws-opt { display: inline-block; margin: 1mm 7mm 1mm 0; }
+  #print-worksheet .ws-hueco { display: inline-block; min-width: 60mm; border-bottom: 1pt solid #1D1744; height: 6mm; vertical-align: bottom; }
+  #print-worksheet .ws-answer-box { border: 1pt solid #C9C2E0; border-radius: 2.5mm; min-height: 24mm; background: repeating-linear-gradient(#fff 0 7.4mm, #DDD6F0 7.4mm 7.7mm) !important; }
+  #print-worksheet .ws-hint { font-size: 10pt; color: #4A4270; }
+  #print-worksheet .ws-words { font-weight: 700; border: 1pt dashed var(--ws-c, #5B14C8); padding: 2mm 3mm; border-radius: 2.5mm; }
+  #print-worksheet .ws-img img { max-height: 55mm; border-radius: 2.5mm; }
+  #print-worksheet table, #print-worksheet td, #print-worksheet th { border-color: #1D1744 !important; }
+  #print-worksheet .ws-code-ej { width: 100%; max-width: none; border: 1pt solid #C9C2E0; border-radius: 2.5mm; padding: 3mm; break-inside: avoid; }
   #print-worksheet .ws-code-answer { line-height: 2.4; }
+
   /* Pie */
-  #print-worksheet .ws-foot { border-top: 1pt solid #000; font-size: 8.5pt; margin-top: 6mm; padding-top: 2mm; }
-  #print-worksheet::before { display: none; }
-  #print-worksheet { filter: grayscale(1); }
-  #print-worksheet .ws-code-ej { width: 100%; max-width: none; }
+  #print-worksheet .ws-foot { display: flex; align-items: center; gap: 3mm; border-top: 1pt solid #E7E2F4; font-size: 8pt; color: #6B6290; margin-top: 6mm; padding-top: 2.5mm; }
+  #print-worksheet .ws-foot img { height: 7mm; width: auto; }
+
+  /* Ahorro de tinta: todo en blanco y negro, sin fondos */
+  #print-worksheet.ws-tinta { --ws-c: #000; color: #000; }
+  #print-worksheet.ws-tinta .ws-head { background: #fff !important; color: #000; border: 1.5pt solid #000; }
+  #print-worksheet.ws-tinta .ws-head h1, #print-worksheet.ws-tinta .ws-cat { color: #000; background: none !important; }
+  #print-worksheet.ws-tinta .ws-datos span { background: none !important; color: #000; border: 1pt solid #000; }
+  #print-worksheet.ws-tinta .ws-logo { filter: invert(1) grayscale(1); }
+  #print-worksheet.ws-tinta .ws-arcoiris { display: none; }
+  #print-worksheet.ws-tinta .ws-n, #print-worksheet.ws-tinta .ws-campo.pts i { background: none !important; }
+  #print-worksheet.ws-tinta .ws-sec h4::before { background: none !important; color: #000; border: 1.2pt solid #000; }
+  #print-worksheet.ws-tinta img:not(.ws-logo) { filter: grayscale(1); }
 }

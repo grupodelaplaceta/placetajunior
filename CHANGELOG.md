@@ -3,6 +3,8 @@ Formato Keep a Changelog; versionado semantico.
 
 ## [Sin publicar] - 6.0.0
 ### Code, traducciones y música (29 de noviembre)
+- Fichas PDF con diseño de marca (cabecera del color de la asignatura, Fredoka One y Plus Jakarta Sans, campos del alumno), código QR propio (`js/pj-qr.js`, sin dependencias) para jugar la actividad en la web, en el idioma de la web y con opción de ahorro de tinta.
+- Nueva ventana para sacar el PDF con vista previa y nueva página de detalle de la actividad con botón de ficha para imprimir siempre visible.
 - Tres tipos de actividad nuevos (`js/actividades/inventivas.js`): La máquina de reglas (descubrir una regla oculta y predecir), Ecosistema en equilibrio (simular hierba, conejos y zorros) y Mensaje secreto (rueda de cifrado, palabras en el idioma de la web). Disponibles en Studio, DEVAI y fichas PDF (con soluciones para el profesorado y rueda de cifrado recortable).
 - Ningún emoticono en la web: cada uno se muestra con un icono propio (también ✓ ✕ ★ y los símbolos de CSS); se quitan de atributos y títulos.
 - Traducciones manuales (`js/pj-traducciones.js`, ca/eu/en) de los textos fijos del reproductor, misiones de Candela, retos web y miniaturas; se consultan antes que `/api/traducir`, que queda solo para contenidos de centros y docentes.
