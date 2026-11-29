@@ -1397,6 +1397,8 @@ function iniciarTimerJuegoMatematico(e) {
   pjJuegoTimer = setInterval(() => { if (pantallas[pantallaIdx]?.tipo !== 'juego_matematico') { clearInterval(pjJuegoTimer); return; } e.tiempo = Math.max(0, e.tiempo - 1); if (!e.tiempo) pjFinalizarJuego(e, false); renderPantalla(); }, 1000);
 }
 function pjFinalizarJuego(e, victoria) {
+  if (e.terminado) return;
+  if (!victoria && e.tiempo === 0 && Number(e.tiempoInicial || 1) > 0) { kpScore.rojos++; kpPintarPuntos(); }   // se acabó el tiempo
   e.terminado = true; e.victoria = !!victoria; clearInterval(pjJuegoTimer); pjJuegoTimer = null;
   if (victoria && !e.premiado) { e.premiado = true; if (window.PJProgreso?.recompensar) { window.PJProgreso.recompensar(e.recompensa, e.tipo); window.dispatchEvent(new CustomEvent('pj:progreso')); } }
   // Son ejercicios, no minijuegos: al terminar se pasa al siguiente como en cualquier pregunta
@@ -1950,13 +1952,22 @@ function pintarSel(idx) {
     cell.classList.toggle('sel', inSel && !isFound);
   });
 }
+// Máximo de puntos de la partida. Hay ejercicios que dan varios verdes (casillas de Code, clasificar,
+// juegos…), así que nunca es menor que los puntos que se han jugado de verdad.
 function maxPuntosDePartida() {
-  return pantallas.reduce((total, x) => {
-    if (['portada', 'texto', 'final'].includes(x.tipo)) return total;
+  const base = pantallas.reduce((total, x) => {
+    if (['portada', 'texto', 'final', 'code_explica'].includes(x.tipo)) return total;
     const b = x.bi != null ? bloquesJuego[x.bi] : null;
     if (b?.tipo === 'clasificar_palabras') return total + datosClasificar(b.datos || b).items.length;
     return total + 1;
   }, 0);
+  return Math.max(base, kpScore.verdes + kpScore.rojos);
+}
+// Placetas según lo configurado en la actividad, en proporción a los aciertos
+function recompensaDePartida() {
+  const maxPuntos = maxPuntosDePartida();
+  const recompensaMax = Number(actividadActual?.recompensa || actividadActual?.contenido?.recompensa || Math.floor(maxPuntos / 10)) || 0;
+  return { maxPuntos, recompensaMax, recompensa: recompensaMax > 0 && maxPuntos > 0 ? Math.round(recompensaMax * Math.min(1, kpScore.verdes / maxPuntos)) : 0 };
 }
 
 // Estrellas de la pantalla final según la proporción de aciertos (siempre al menos una)
@@ -1969,15 +1980,7 @@ function pjEstrellasFinal(verdes, rojos) {
 }
 
 function screenFinal(s) {
-  const maxPuntos = pantallas.reduce((total, x) => {
-    if (['portada', 'texto', 'final'].includes(x.tipo)) return total;
-    const b = x.bi != null ? bloquesJuego[x.bi] : null;
-    if (b?.tipo === 'clasificar_palabras') return total + datosClasificar(b.datos || b).items.length;
-    return total + 1;
-  }, 0);
-  const recompensaMax = Number(actividadActual?.recompensa || actividadActual?.contenido?.recompensa || Math.floor(maxPuntos / 10)) || 0;
-  const recompensa = recompensaMax > 0 && maxPuntos > 0
-    ? Math.round(recompensaMax * Math.min(1, kpScore.verdes / maxPuntos)) : 0;
+  const { maxPuntos, recompensaMax, recompensa } = recompensaDePartida();
   // Si la actividad tiene más diapositivas/unidades por delante, ofrecemos
   // pasar a la siguiente; si no, solo volver al menú.
   const haySiguiente = (typeof window.pjHaySiguienteUnidad === 'function') && !!window.pjHaySiguienteUnidad();

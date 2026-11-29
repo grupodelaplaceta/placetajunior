@@ -33,7 +33,6 @@ async function generarCaratula(a) {
     // Formas planas de marca (sin degradados ni sombras)
     ctx.fillStyle = acento; ctx.beginPath(); ctx.arc(W - 40, 30, 92, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = 'rgba(255,255,255,.14)'; ctx.beginPath(); ctx.arc(40, H + 10, 130, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.arc(W - 130, H - 60, 26, 0, Math.PI * 2); ctx.fill();
     // Franja de colores de la marca
     ['#FF4B4B', '#FF8A00', '#FFD21F', '#2FCB3B', '#2E8BFF'].forEach((c, i) => { ctx.fillStyle = c; ctx.fillRect(i * W / 5, H - 12, W / 5 + 1, 12); });
     // Ficha blanca con el icono de la asignatura
@@ -45,9 +44,9 @@ async function generarCaratula(a) {
     ctx.stroke(new Path2D(icono)); ctx.restore();
     // Título (hasta 3 líneas) en Fredoka One
     const titulo = String(a.tit || 'Actividad').trim();
-    const maxW = W - fx - fs - 40 - 110, x = fx + fs + 30; // deja libre el círculo de la esquina
+    const x = fx + fs + 30, maxW = W - x - 36;
     let tam = 44, lineas = [];
-    for (; tam >= 26; tam -= 2) {
+    for (; tam >= 22; tam -= 2) {
       ctx.font = `400 ${tam}px "Fredoka One","Fredoka","Outfit",sans-serif`;
       lineas = []; let l = '';
       titulo.split(/\s+/).forEach((p) => { const pr = l ? `${l} ${p}` : p; if (l && ctx.measureText(pr).width > maxW) { lineas.push(l); l = p; } else l = pr; });
@@ -60,11 +59,18 @@ async function generarCaratula(a) {
     lineas.forEach((t, i) => ctx.fillText(t, x, y0 + i * alto, maxW));
     // Etiqueta de asignatura
     const cat = String(a.cat || 'General').toUpperCase();
-    ctx.font = '700 18px "Outfit","Plus Jakarta Sans",sans-serif';
+    ctx.font = '700 18px "Plus Jakarta Sans",PJLetra,sans-serif';
     const cw = Math.min(W - 88, ctx.measureText(cat).width + 36);
     ctx.fillStyle = '#FFFFFF'; roundRectPath(ctx, fx, 238, cw, 40, 20); ctx.fill();
     ctx.fillStyle = fondo; ctx.textBaseline = 'middle'; ctx.fillText(cat, fx + 18, 259, cw - 36);
-    if (imgLogo) { const lh = 46, lw = imgLogo.width * lh / imgLogo.height; ctx.drawImage(imgLogo, W - lw - 24, H - lh - 28, lw, lh); }
+    // logo blanco arriba a la derecha y edad siempre abajo a la derecha
+    if (imgLogo) { const lh = 40, lw = imgLogo.width * lh / imgLogo.height; ctx.drawImage(imgLogo, W - lw - 22, 18, lw, lh); }
+    const edad = String(a.edad || '').replace(/\s/g, '');
+    if (edad) {
+      const te = edad + ' años'; ctx.font = '400 26px "Fredoka One","Fredoka",sans-serif'; const ew = ctx.measureText(te).width + 32, ex = W - 24 - ew, ey = H - 28 - 46;
+      ctx.fillStyle = '#FFD21F'; roundRectPath(ctx, ex, ey, ew, 46, 16); ctx.fill();
+      ctx.fillStyle = '#1D1744'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.fillText(te, ex + 16, ey + 24);
+    }
     return cv.toDataURL('image/png');
   } catch (e) { return ''; }
 }
@@ -80,8 +86,8 @@ async function generarCaratula(a) {
   function de(a, lang) {
     const g = guardada(a, lang); if (g) return Promise.resolve(g);
     if (window.PJCodeMini && PJCodeMini.esCode(a)) return PJCodeMini.generar(a);
-    const k = (a.id || '') + '|' + (a.titulo || '') + '|' + (a.categoria || '');
-    return cache[k] || (cache[k] = generarCaratula({ cat: a.categoria, tit: a.titulo, tipo: a.tipo }));
+    const k = (a.id || '') + '|' + (a.titulo || '') + '|' + (a.categoria || '') + '|' + (a.edad_recomendada || '');
+    return cache[k] || (cache[k] = generarCaratula({ cat: a.categoria, tit: a.titulo, tipo: a.tipo, edad: a.edad_recomendada }));
   }
   window.PJPortada = { de, guardada, generarCaratula, temaCaratula };
 })();

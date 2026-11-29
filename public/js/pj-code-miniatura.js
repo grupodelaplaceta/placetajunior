@@ -226,6 +226,15 @@
     return NIVEL[v] || '';
   }
 
+  // Título corto para que quepa: sin prefijos repetidos («Misión de Candela:», «Evaluación:»)
+  function tituloCorto(a) {
+    let t = String(a.titulo_corto || a.titulo || 'Reto de programación').trim(), etiqueta = '', sub = '';
+    const m = /^(Misi[oó]n de Candela|Evaluaci[oó]n)\s*:\s*(.+)$/i.exec(t);
+    if (m) { etiqueta = /^eval/i.test(m[1]) ? 'Evaluación' : 'Candela'; t = m[2]; }
+    t = t.charAt(0).toUpperCase() + t.slice(1);
+    if (etiqueta === 'Candela') { const n = ejerciciosDe(a).length; sub = 'Misión de Candela · ' + n + (n === 1 ? ' reto' : ' retos'); }
+    return { titulo: t, etiqueta, sub };
+  }
   async function generar(a) {
     const clave = String(a.id || a.titulo || '');
     if (cache.has(clave)) return cache.get(clave);
@@ -247,40 +256,46 @@
         (T.textos || []).forEach((q) => { g.save(); g.translate(-T.w * k / 2 + q.x * k, -T.h * k / 2 + q.y * k); g.scale(k, k); g.font = q.f; g.fillStyle = q.c; g.textAlign = q.centro ? 'center' : 'left'; g.textBaseline = 'alphabetic'; g.fillText(q.t, 0, 0); g.restore(); });
         g.restore();
       }
-      // textos
-      // logo blanco de Placeta Junior y etiqueta «Code»
+      // textos (posiciones fijas: nada se mueve aunque el título sea largo)
+      const corto = tituloCorto(a);
+      // logo blanco de Placeta Junior y etiquetas
       const logo = await cargar('/img/miniaturas/logo.png');
       let lx = 64;
       if (logo) { const lh = 74, lw0 = lh * logo.width / logo.height; g.drawImage(logo, 64, 44, lw0, lh); lx = 64 + lw0 + 18; }
-      g.font = '700 26px "PJM Outfit", sans-serif'; const lw = g.measureText('CODE').width + 44;
-      g.fillStyle = '#2EC4B6'; g.beginPath(); g.roundRect(lx, 56, lw, 50, 25); g.fill();
-      g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.fillText('CODE', lx + 22, 82);
-      g.font = '700 74px "PJM Fredoka", "Fredoka One", sans-serif'; g.textBaseline = 'alphabetic';
-      const ls = lineas(g, a.titulo || 'Reto de programación', 500, 3);
-      g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 12; g.shadowOffsetY = 5;
-      ls.forEach((t, i) => g.fillText(t, 64, 230 + i * 84)); g.shadowColor = 'transparent';
-      const y2 = 230 + ls.length * 84 + 10;
-      g.font = '500 30px "PJM Outfit", Outfit, sans-serif'; g.fillStyle = 'rgba(255,255,255,.88)';
-      g.fillText(a._web ? 'Crea una página web con bloques' : ejs.length + (ejs.length === 1 ? ' reto' : ' retos') + ' con bloques', 64, y2);
-      // nivel del reto
+      const pastilla = (txt, fondo) => { g.font = '700 26px "PJM Outfit", sans-serif'; const w = g.measureText(txt).width + 44; g.fillStyle = fondo; g.beginPath(); g.roundRect(lx, 56, w, 50, 25); g.fill(); g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.fillText(txt, lx + 22, 82); lx += w + 10; };
+      pastilla('CODE', '#2EC4B6');
+      if (corto.etiqueta) pastilla(corto.etiqueta.toUpperCase(), corto.etiqueta === 'Evaluación' ? '#FF8A00' : '#E0388A');
+      // título: se reduce la letra hasta que quepa en dos líneas
+      g.textBaseline = 'alphabetic';
+      let tam = 76, ls;
+      do { g.font = `700 ${tam}px "PJM Fredoka", "Fredoka One", sans-serif`; ls = lineas(g, corto.titulo, 520, 9); tam -= 4; } while (ls.length > 2 && tam >= 48);
+      if (ls.length > 2) ls = lineas(g, corto.titulo, 520, 3);
+      tam += 4; const alto = tam * 1.12;
+      g.fillStyle = '#fff'; g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 12; g.shadowOffsetY = 5;
+      ls.forEach((t, i) => g.fillText(t, 64, 210 + tam * 0.8 + i * alto)); g.shadowColor = 'transparent';
+      // subtítulo y nivel: abajo a la izquierda, siempre en el mismo sitio
+      g.font = '500 30px "PJM Outfit", Outfit, sans-serif'; g.fillStyle = 'rgba(255,255,255,.9)';
+      g.fillText(corto.sub || (a._web ? 'Crea una página web con bloques' : ejs.length + (ejs.length === 1 ? ' reto' : ' retos') + ' con bloques'), 64, H - 128);
       const nivel = nivelDe(a, ejs);
       if (nivel) {
         const col = { Inicial: '#2FCB3B', Intermedio: '#FF8A00', Avanzado: '#FF4B4B' }[nivel];
-        g.font = '700 26px "PJM Outfit", Outfit, sans-serif'; const txt = 'Nivel ' + nivel.toLowerCase(), nw = g.measureText(txt).width + 70;
-        g.fillStyle = 'rgba(255,255,255,.14)'; g.beginPath(); g.roundRect(64, y2 + 34, nw, 52, 26); g.fill();
-        [0, 1, 2].forEach((k) => { g.fillStyle = k <= ['Inicial', 'Intermedio', 'Avanzado'].indexOf(nivel) ? col : 'rgba(255,255,255,.3)'; g.fillRect(84 + k * 10, y2 + 70 - k * 8 - 10, 7, 10 + k * 8); });
-        g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.fillText(txt, 124, y2 + 61); g.textBaseline = 'alphabetic';
+        g.font = '700 26px "PJM Outfit", Outfit, sans-serif'; const txt = 'Nivel ' + nivel.toLowerCase(), nw = g.measureText(txt).width + 70, ny = H - 100;
+        g.fillStyle = 'rgba(255,255,255,.16)'; g.beginPath(); g.roundRect(64, ny, nw, 52, 26); g.fill();
+        [0, 1, 2].forEach((k) => { g.fillStyle = k <= ['Inicial', 'Intermedio', 'Avanzado'].indexOf(nivel) ? col : 'rgba(255,255,255,.3)'; g.fillRect(84 + k * 10, ny + 36 - k * 8 - 10, 7, 10 + k * 8); });
+        g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.fillText(txt, 124, ny + 27); g.textBaseline = 'alphabetic';
       }
-      // edad en bocadillo
+      // edad y etapa: siempre abajo a la derecha
       const edad = String(a.edad_recomendada || '').replace(/\s/g, '');
       if (edad) {
-        g.font = '700 44px "PJM Fredoka", "Fredoka One", sans-serif'; const ew = g.measureText(edad).width + 50;
-        g.fillStyle = '#FFD21F'; g.beginPath(); g.roundRect(64, H - 170, ew, 78, 24); g.fill();
-        g.beginPath(); g.moveTo(84, H - 96); g.lineTo(76, H - 70); g.lineTo(112, H - 94); g.fill();
-        g.fillStyle = '#1D1744'; g.textBaseline = 'middle'; g.fillText(edad, 89, H - 129);
-        // etapa (la misma que se muestra en la web)
+        const txtEdad = edad + ' años';
+        g.font = '700 44px "PJM Fredoka", "Fredoka One", sans-serif'; const ew = g.measureText(txtEdad).width + 50, ex = W - 48 - ew, ey = H - 128;
+        g.shadowColor = 'rgba(0,0,0,.3)'; g.shadowBlur = 14; g.shadowOffsetY = 6;
+        g.fillStyle = '#FFD21F'; g.beginPath(); g.roundRect(ex, ey, ew, 78, 24); g.fill(); g.shadowColor = 'transparent';
+        g.fillStyle = '#1D1744'; g.textBaseline = 'middle'; g.fillText(txtEdad, ex + 25, ey + 41);
         const etapa = etapaDe(a);
-        g.font = '700 30px "PJM Outfit", sans-serif'; g.fillStyle = '#fff'; g.fillText(etapa, 64 + ew + 18, H - 131);
+        g.font = '700 28px "PJM Outfit", sans-serif'; const tw = g.measureText(etapa).width + 36;
+        g.fillStyle = '#1D1744'; g.beginPath(); g.roundRect(W - 48 - tw, ey - 56, tw, 46, 23); g.fill();
+        g.fillStyle = '#fff'; g.fillText(etapa, W - 48 - tw + 18, ey - 32); g.textBaseline = 'alphabetic';
       }
       // franja de colores de la marca
       ['#FF4B4B', '#FF8A00', '#FFD21F', '#2FCB3B', '#2E8BFF'].forEach((c, i) => { g.fillStyle = c; g.fillRect(i * W / 5, H - 14, W / 5, 14); });
@@ -290,5 +305,5 @@
     return p;
   }
 
-  window.PJCodeMini = { esCode, generar, camino, etapaDe };
+  window.PJCodeMini = { esCode, generar, camino, etapaDe, tituloCorto };
 })();
