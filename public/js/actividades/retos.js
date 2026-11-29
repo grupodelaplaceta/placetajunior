@@ -309,14 +309,23 @@
     });
   }
 
-  // Barco pirata de Candela (dibujo propio) y efectos de agua para «Hundir la flota»
-  const SOMBRERO = '<path d="M-30-30q30-22 60 0q-8 6-30 6t-30-6z" fill="#1D1744"/><path d="M-6-36l6-6 6 6-6 5z" fill="#fff"/><path d="M-30-30q30 10 60 0" fill="none" stroke="#FFD21F" stroke-width="3"/>';
-  function barcoPirata() {
-    const cara = window.PJCandela ? PJCandela.retrato('').replace('<svg ', '<svg x="16" y="22" width="40" height="49" ') : '';
+  // Barco pirata de Candela (dibujo propio) y efectos de agua para «Hundir la flota».
+  // Candela va de cuerpo entero en la cubierta, con el sombrero pegado a la cabeza; saluda y se balancea con el barco.
+  const SOMBRERO = '<path d="M-34-44q34-26 68 0q-10 8-34 8t-34-8z" fill="#1D1744"/><path d="M-26-50q26-16 52 0" fill="#1D1744"/><path d="M-34-44q34 11 68 0" fill="none" stroke="#FFD21F" stroke-width="3.5"/><path d="M-6-52l6-7 6 7-6 6z" fill="#fff"/><path d="M-3-50h6" stroke="#1D1744" stroke-width="1.6"/>';
+  function candelaPirata(anima) {
+    if (!window.PJCandela) return '';
+    // retrato() trae la figura de frente: se le quita el brazo derecho para dibujarlo saludando
+    const cuerpo = PJCandela.retrato('').replace(/^<svg[^>]*>|<\/svg>$/g, '').replace('M-14 8l-10 13M14 8l10 13', 'M-14 8l-10 13').replace(/<path d="M14-39l9-6v13zM14-39l-5-9 12 1z"[^>]*\/><circle cx="14" cy="-39" r="3.4"[^>]*\/>/, '');
+    const brazo = '<path d="M14 8l13-15" stroke="#F6C6A0" stroke-width="7" stroke-linecap="round"/><circle cx="27" cy="-8" r="5" fill="#F6C6A0"/>';
+    const mov = (tipo, valores, dur) => anima ? `<animateTransform attributeName="transform" type="${tipo}" values="${valores}" dur="${dur}" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>` : '';
+    return `<g transform="translate(42 44) scale(.56)"><g>${mov('rotate', '-4 0 40;4 0 40;-4 0 40', '2.4s')}
+      ${cuerpo}<g>${mov('rotate', '0 14 8;-38 14 8;0 14 8', '.9s')}${brazo}</g>${SOMBRERO}</g></g>`;
+  }
+  function barcoPirata(anima) {
     return `<svg class="pn-pirata" viewBox="0 0 120 110" aria-hidden="true">
       <path d="M82 4v66" stroke="#6B3F22" stroke-width="5"/><path d="M84 10q30 16 0 42z" fill="#fff" stroke="#C9C2E0" stroke-width="2"/>
       <path d="M82 2l18 6-18 6z" fill="#1D1744"/><circle cx="89" cy="7" r="2" fill="#fff"/>
-      ${cara}<g transform="translate(36 30) scale(.5)">${SOMBRERO}</g>
+      ${candelaPirata(anima)}
       <path d="M8 66h104l-14 30H22z" fill="#8A5530" stroke="#5C3418" stroke-width="3" stroke-linejoin="round"/>
       <path d="M14 74h92" stroke="#5C3418" stroke-width="3"/><circle cx="34" cy="82" r="4" fill="#1D1744"/><circle cx="60" cy="82" r="4" fill="#1D1744"/><circle cx="86" cy="82" r="4" fill="#1D1744"/>
       <path class="pn-ola" d="M0 98q10-8 20 0t20 0 20 0 20 0 20 0 20 0v12H0z" fill="#2E8BFF"/></svg>`;
@@ -338,11 +347,11 @@
     tablero += '</div>';
     const est = st(idx - s.qi) || e;
     const intro = s.qi === 0 && !est.introBat ? (est.introBat = true, `<div class="pn-bat-intro" onclick="this.remove()" role="dialog" aria-label="¡Al abordaje!">
-        <div class="pn-bat-cielo"></div><div class="pn-bat-barco">${barcoPirata()}</div>
+        <div class="pn-bat-cielo"></div><div class="pn-bat-barco">${barcoPirata(!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches))}</div>
         <p class="pn-bat-grito">¡Al abordaje!<small>Resuelve cada operación para disparar a esa casilla</small></p>
         <div class="pn-bat-mar"></div><button type="button" class="pj-intro-saltar">Saltar</button></div>`) : '';
     if (intro && typeof setTimeout === 'function') setTimeout(() => { const n = document.querySelector('.pn-bat-intro'); if (n) { n.classList.add('fuera'); setTimeout(() => n.remove(), 350); } }, 3200);
-    return intro + `<div class="pn-bat-cab"><span class="pn-bat-yo">${barcoPirata()}</span><p class="pn-big pn-bat-q">${esc(s.txt)}</p>
+    return intro + `<div class="pn-bat-cab"><span class="pn-bat-yo">${barcoPirata(false)}</span><p class="pn-big pn-bat-q">${esc(s.txt)}</p>
         <span class="pn-bat-cuenta" aria-label="${esc(t('bat.stat', { a: hundidos, b: s.ships.length }))}">${s.ships.map((sh, i) => `<i class="${i < hundidos ? 'on' : ''}"></i>`).join('')}</span></div>` + tablero +
       opts(idx, e, s.op, s.cor, 'pn_q', v => esc(String(v)), true) + msg(e);
   }

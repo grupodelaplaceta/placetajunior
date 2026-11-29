@@ -154,6 +154,32 @@
   var IMG_ANTIGUAS = { leon: 'gato', tortuga: 'pez', conejo: 'gato', panda: 'perro', zorro: 'perro', mono: 'perro', elefante: 'perro', mariposa: 'flor',
     delfin: 'pez', pulpo: 'pez', dinosaurio: 'monstruo', unicornio: 'mago', arcoiris: 'nube', avion: 'cohete', barco: 'coche', bici: 'coche', tren: 'coche',
     helado: 'caramelo', tarta: 'regalo', guitarra: 'musica', globo: 'fiesta' };
+  /* Textos que ponen los bloques por defecto, en los idiomas de la web. Lo que escribe el alumnado no se toca. */
+  var DEF_IDIOMAS = {
+    '¡Hola!': { ca: 'Hola!', eu: 'Kaixo!', en: 'Hello!' },
+    '¡Cambiado!': { ca: 'Canviat!', eu: 'Aldatuta!', en: 'Changed!' },
+    'Púlsame': { ca: "Prem-me", eu: 'Sakatu', en: 'Press me' },
+    'Hola {nombre}': { ca: 'Hola {nombre}', eu: 'Kaixo {nombre}', en: 'Hello {nombre}' },
+    'Ir arriba': { ca: 'Torna a dalt', eu: 'Gora joan', en: 'Back to top' },
+    'Mi título': { ca: 'El meu títol', eu: 'Nire izenburua', en: 'My title' },
+    'Me gusta': { ca: "M'agrada", eu: 'Gustatzen zait', en: 'I like it' },
+    'Puntos': { ca: 'Punts', eu: 'Puntuak', en: 'Points' },
+    'Tu nombre': { ca: 'El teu nom', eu: 'Zure izena', en: 'Your name' },
+    'Escribe aquí tu texto.': { ca: 'Escriu aquí el teu text.', eu: 'Idatzi hemen zure testua.', en: 'Write your text here.' },
+    'Uno\nDos\nTres': { ca: 'Un\nDos\nTres', eu: 'Bat\nBi\nHiru', en: 'One\nTwo\nThree' },
+    'Uno': { ca: 'Un', eu: 'Bat', en: 'One' }, 'Dos': { ca: 'Dos', eu: 'Bi', en: 'Two' }, 'Tres': { ca: 'Tres', eu: 'Hiru', en: 'Three' },
+    'Aquí aparecerá tu página. ¡Pon bloques en tu programa!': { ca: 'Aquí apareixerà la teva pàgina. Posa blocs al teu programa!', eu: 'Hemen agertuko da zure orria. Jarri blokeak zure programan!', en: 'Your page will appear here. Add blocks to your program!' },
+    'No se pudo mostrar la vista previa.': { ca: "No s'ha pogut mostrar la vista prèvia.", eu: 'Ezin izan da aurrebista erakutsi.', en: 'The preview could not be shown.' }
+  };
+  function textoDef(t, idioma) { var m = DEF_IDIOMAS[t]; return (m && idioma && m[idioma]) || t; }
+  // Traduce en una salida ya analizada solo los textos que siguen siendo los de por defecto
+  function traducirSalida(o, idioma) {
+    if (!idioma || idioma === 'es') return o;
+    if (typeof o === 'string') return textoDef(o, idioma);
+    if (Array.isArray(o)) return o.map(function (x) { return traducirSalida(x, idioma); });
+    if (o && typeof o === 'object') { var r = {}; Object.keys(o).forEach(function (k) { r[k] = /^(tipo|id|nombre|variable|objetivo|fuente|icono|color|fondo|clases?|estilo)$/.test(k) ? o[k] : traducirSalida(o[k], idioma); }); return r; }
+    return o;
+  }
   var FUENTES_ANTIGUAS = { sistema: 'jakarta', serif: 'jakarta', mono: 'jakarta', redondeada: 'fredoka', manuscrita: 'patrick' };
   var COLORES = [
     ['#FFFFFF', 'Blanco'], ['#FFE9A8', 'Amarillo'], ['#FFD0B0', 'Naranja claro'], ['#FFC2D1', 'Rosa'], ['#D7C2FF', 'Lila'], ['#BFE3FF', 'Azul claro'],
@@ -740,14 +766,14 @@
     };
   }
 
-  function bloqueNuevo(tipo) {
+  function bloqueNuevo(tipo, idioma) {
     var d = BLOQUES[tipo], params = {};
-    d.params.forEach(function (p) { params[p.k] = p.def == null ? '' : p.def; });
+    d.params.forEach(function (p) { params[p.k] = p.def == null ? '' : (typeof p.def === 'string' ? textoDef(p.def, idioma) : p.def); });
     return { id: nuevoId(), tipo: tipo, params: params, hijos: [] };
   }
 
   return {
-    permitido: permitido, BLOQUES: BLOQUES, IMAGENES: IMAGENES, ICONOS: ICONOS, icoSVG: icoSVG, icoSrc: icoSrc, COLORES: COLORES, OPC: OPC, MAX_BLOQUES: MAX_BLOQUES, CSS_PAGINA: CSS_PAGINA, ACCIONES: ACCIONES,
+    permitido: permitido, textoDef: textoDef, traducirSalida: traducirSalida, BLOQUES: BLOQUES, IMAGENES: IMAGENES, ICONOS: ICONOS, icoSVG: icoSVG, icoSrc: icoSrc, COLORES: COLORES, OPC: OPC, MAX_BLOQUES: MAX_BLOQUES, CSS_PAGINA: CSS_PAGINA, ACCIONES: ACCIONES,
     catalogo: catalogo, sanear: sanear, analizar: analizar, simular: simular, imgSrc: imgSrc, fondoCSS: fondoCSS, motor: motor,
     evaluar: evaluar, normalizarReto: normalizarReto, huella: huella, bloqueNuevo: bloqueNuevo, contraste: contraste, paramValido: paramValido, SLUG: SLUG
   };

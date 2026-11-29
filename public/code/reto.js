@@ -130,7 +130,7 @@
     } else if (padre && !puedeContener(padre, tipo)) return toast('Ese bloque no cabe ahí.');
     else if (!padre && padreId === null && d.soloEn) return toast('«' + d.etiqueta + '» necesita estar dentro de otro bloque.');
     snapshot();
-    var nuevo = W.bloqueNuevo(tipo), lista = padre ? padre.hijos : prog.bloques;
+    var nuevo = W.bloqueNuevo(tipo, idiomaWeb()), lista = padre ? padre.hijos : prog.bloques;
     lista.splice(indice == null ? lista.length : indice, 0, nuevo);
     if (d.hijos) destino = nuevo.id;
     abiertos = {}; abiertos[nuevo.id] = true; // solo queda abierto el último: el programa se lee de un vistazo
@@ -527,13 +527,14 @@
     if (txt === ultimaSalida && vistaLista) return;
     ultimaSalida = txt;
     if (!vistaLista || !f.contentWindow) { vistaPendiente = salida; return; }
-    f.contentWindow.postMessage({ salida: salida }, '*');
+    f.contentWindow.postMessage({ salida: salida, idioma: idiomaWeb() }, '*');
   }
+  function idiomaWeb() { try { return (window.PJIdioma && PJIdioma.actual) || document.documentElement.lang || 'es'; } catch (e) { return 'es'; } }
   window.addEventListener('message', function (e) {
     var f = $('#rt-vista');
     if (!f || e.source !== f.contentWindow || !e.data || !e.data.pjListo) return;
     vistaLista = true;
-    if (vistaPendiente) { f.contentWindow.postMessage({ salida: vistaPendiente }, '*'); vistaPendiente = null; }
+    if (vistaPendiente) { f.contentWindow.postMessage({ salida: vistaPendiente, idioma: idiomaWeb() }, '*'); vistaPendiente = null; }
   });
 
   /* ── Ciclo de cambio ── */
@@ -686,9 +687,9 @@
     var p = proyectoActual(); if (!p) return;
     var safe = function (s) { return s.replace(/<\/script/gi, '<\\/script'); };
     Promise.all([fetch('/code/web-engine.js').then(function (r) { return r.text(); }), fetch('/code/vista.js').then(function (r) { return r.text(); })]).then(function (a) {
-      var datos = JSON.stringify(ev.salida).replace(/</g, '\\u003c');
+      var datos = JSON.stringify(W.traducirSalida ? W.traducirSalida(ev.salida, idiomaWeb()) : ev.salida).replace(/</g, '\\u003c');
       var titulo = p.nombre.replace(/[<>&"]/g, '');
-      var html = '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + titulo + '</title></head><body>' +
+      var html = '<!doctype html><html lang="' + idiomaWeb() + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + titulo + '</title></head><body>' +
         '<script>' + safe(a[0]) + '<\/script><script>' + safe(a[1]) + '<\/script><script type="application/json" id="pj-datos">' + datos + '<\/script>' +
         '<script>PJVista.montar(document, JSON.parse(document.getElementById("pj-datos").textContent));<\/script></body></html>';
       descargar(nombreArchivo(p) + '.html', 'text/html;charset=utf-8', html);

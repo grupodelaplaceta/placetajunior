@@ -87,7 +87,7 @@
       return e;
     }
     salida.nodos.forEach(function (n) { raiz.appendChild(construir(n)); });
-    if (!salida.nodos.length) { var vacio = doc.createElement('p'); vacio.className = 'pv-vacio'; vacio.textContent = 'Aquí aparecerá tu página. ¡Pon bloques en tu programa!'; raiz.appendChild(vacio); }
+    if (!salida.nodos.length) { var vacio = doc.createElement('p'); vacio.className = 'pv-vacio'; vacio.textContent = W.textoDef ? W.textoDef('Aquí aparecerá tu página. ¡Pon bloques en tu programa!', W.idioma) : 'Aquí aparecerá tu página. ¡Pon bloques en tu programa!'; raiz.appendChild(vacio); }
     raiz.appendChild(msg);
     var fin = doc.createElement('a'); fin.id = 'pj-fin'; raiz.appendChild(fin);
     body.appendChild(raiz);
@@ -101,7 +101,10 @@
   if (document.documentElement.hasAttribute('data-pj-vista') && window.parent !== window) {
     window.addEventListener('message', function (e) {
       if (e.source !== window.parent || !e.data || typeof e.data !== 'object' || !e.data.salida) return;
-      try { montar(document, e.data.salida); } catch (x) { document.body.textContent = 'No se pudo mostrar la vista previa.'; }
+      var idioma = String(e.data.idioma || 'es').slice(0, 2);
+      try { document.documentElement.lang = idioma; } catch (x) { /* ok */ }
+      W.idioma = idioma;
+      try { montar(document, W.traducirSalida ? W.traducirSalida(e.data.salida, idioma) : e.data.salida); } catch (x) { document.body.textContent = W.textoDef ? W.textoDef('No se pudo mostrar la vista previa.', idioma) : 'No se pudo mostrar la vista previa.'; }
     });
     window.parent.postMessage({ pjListo: true }, '*');
   }
