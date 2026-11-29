@@ -88,7 +88,7 @@
     }
     return out;
   }
-  const teclado = (idx, inst, marcar) => `<div class="mu-piano" role="group" aria-label="Piano">${NOTAS.map((n, k) => `<button type="button" class="mu-tecla${marcar === k ? ' on' : ''}" style="--c:${COLOR_NOTA[k]}" data-pn="mu_tecla" data-i="${idx}" data-v="${k}" aria-label="${esc(n[0])}"><span>${esc(n[0])}</span></button>`).join('')}</div>`;
+  const teclado = (idx, inst, marcar) => `<div class="mu-piano" role="group" aria-label="Piano">${NOTAS.map((n, k) => `<button type="button" class="mu-tecla${marcar === k ? ' on' : ''}" style="--c:${COLOR_NOTA[k]}" data-pn="mu_tecla" data-i="${idx}" data-v="${k}" aria-label="${esc(n[0])}"><span>${esc(n[0])}</span></button>`).join('')}${[0, 1, 3, 4, 5].map((k) => `<i class="mu-negra" style="--k:${k}" aria-hidden="true"></i>`).join('')}</div>`;
   function tocarMel(mel, inst) { mel.forEach((k, j) => { tono(NOTAS[k][1], .45, inst, j * .5); setTimeout(() => { const b = document.querySelector(`.mu-tecla[data-v="${k}"]`); if (b) { b.classList.add('suena'); setTimeout(() => b.classList.remove('suena'), 380); } }, j * 500); }); }
   function rMusica(s, e, idx) {
     const escuchar = btn('mu_oir', idx, 'Escuchar', 'primary mu-oir');

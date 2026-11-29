@@ -143,3 +143,7 @@ button.cal-dia:hover{transform:scale(1.08);background:#EDE6FF}
 .kp-screen.pn-screen .cal-dias{gap:10px;margin:18px auto 8px;padding:0 10px}
 .kp-screen.pn-screen .cal-op{padding:13px 18px}
 .kp-screen.pn-screen .cal-tarjeta{margin:24px 0 18px}
+
+/* Teclas negras de adorno (el piano se toca con las blancas) */
+.mu-piano{position:relative}
+.mu-negra{position:absolute;top:12px;left:calc(12px + (100% - 24px + 6px) / 8 * (var(--k) + 1) - 3px - (100% - 24px) / 8 * .3);width:calc((100% - 24px) / 8 * .6);height:calc(clamp(110px,22vh,170px) * .58);background:#1D1744;border-radius:0 0 8px 8px;pointer-events:none;box-shadow:0 3px 0 #000}

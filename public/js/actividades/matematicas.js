@@ -119,7 +119,7 @@
     }
     if (s.modo === 'cambio') {
       return cab('dinero', t('din.change', { paid: eur(s.paid), p: eur(s.price) })) +
-        `<div class="pn-price">${esc(eur(s.price))}</div>` +
+        `<div class="pn-cambio"><div class="pn-ticket"><small>${esc(t('din.price'))}</small><b>${esc(eur(s.price))}</b></div><span class="pn-cambio-flecha" aria-hidden="true">→</span><div class="pn-money big">${mhtml(s.paid)}</div></div>` +
         opts(idx, e, s.op, s.cor, 'pn_q', v => esc(eur(v)), false) + msg(e);
     }
     const suma = arr(e.pago).reduce((a, b) => a + b, 0);

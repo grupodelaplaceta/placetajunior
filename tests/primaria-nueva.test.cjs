@@ -81,8 +81,8 @@ test('las nuevas actividades adaptan sus componentes a pantallas estrechas', () 
   assert.match(css, /\.pn-screen \.pn-vrow\s*\{[^}]*minmax\(38px,\s*1fr\)/);
   assert.match(css, /\.pn-screen \.pn-clockwrap:has\([^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/);
   assert.match(css, /\.pn-screen \.pn-keys\s*\{[^}]*minmax\(0,\s*1fr\)/);
-  assert.match(jugar, /primaria-nueva\.css\?v=20261129r/);
-  assert.match(preview, /primaria-nueva\.css\?v=20261129r/);
+  assert.match(jugar, /primaria-nueva\.css\?v=20261129t/);
+  assert.match(preview, /primaria-nueva\.css\?v=20261129t/);
   assert.match(sw, /placetajunior-assets-v29/);
 });
 

@@ -14,6 +14,14 @@
   const DIR = { n: [0, -1], s: [0, 1], e: [1, 0], o: [-1, 0] };
   const ARROW = { n: '↑', s: '↓', e: '→', o: '←' };
   const LM = [['palmera', 'palm_tree'], ['roca', 'landscape'], ['barco', 'sailing'], ['faro', 'light']];
+  // Dibujos propios de los lugares del mapa (colores planos)
+  const LM_SVG = {
+    palmera: '<path d="M25 44q2-14-1-24" fill="none" stroke="#8A5530" stroke-width="4" stroke-linecap="round"/><path d="M24 20q-12-8-20-2 10 0 20 2zM24 20q-2-12 10-16-4 8-10 16zM24 20q12-6 20 2-10-2-20-2zM24 20q-10 2-14 12 6-8 14-12z" fill="#2FA84A"/><circle cx="24" cy="22" r="3" fill="#8A5530"/>',
+    roca: '<path d="M6 40l8-16 8-4 10 2 10 12 2 6z" fill="#9C94BF"/><path d="M14 24l6 6 2 10M30 22l-2 10" fill="none" stroke="#6B6290" stroke-width="2" stroke-linecap="round"/>',
+    barco: '<path d="M24 6v28" stroke="#6B3F22" stroke-width="3"/><path d="M26 8q14 8 0 22z" fill="#fff" stroke="#C9C2E0" stroke-width="1.5"/><path d="M6 32h36l-6 10H12z" fill="#8A5530"/><path d="M24 6l8 3-8 3z" fill="#1D1744"/>',
+    faro: '<path d="M18 42l2-26h8l2 26z" fill="#fff" stroke="#1D1744" stroke-width="2"/><path d="M19 30h10M18.5 36h11" stroke="#FF4B4B" stroke-width="4"/><rect x="18" y="10" width="12" height="7" rx="2" fill="#FFD21F" stroke="#1D1744" stroke-width="2"/><path d="M17 10l7-6 7 6z" fill="#FF4B4B"/><path d="M31 13l10-4M31 14l10 2" stroke="#FFD21F" stroke-width="2.5" stroke-linecap="round"/>'
+  };
+  const lmDibujo = id => `<svg class="pn-lm" viewBox="0 0 48 48" aria-hidden="true">${LM_SVG[id] || ''}</svg>`;
 
   function genMapa(lv) {
     const W = lv === 3 ? 7 : 6, H = lv === 1 ? 4 : 5;
@@ -70,7 +78,7 @@
       const esS = s.S.x === x && s.S.y === y, malo = arr(e.malas).includes(key), paso = camino.indexOf(key);
       let cls = 'pn-tcell';
       if (lm) cls += ' lm'; if (esS) cls += ' start'; if (malo) cls += ' miss'; if (paso >= 0) cls += ' path';
-      const dentro = lm ? `<span class="material-symbols-rounded" aria-hidden="true">${lm.e}</span>` : paso >= 0 ? `<b>${paso + 1}</b>` : '';
+      const dentro = lm ? lmDibujo(lm.id) : paso >= 0 ? `<b>${paso + 1}</b>` : '';
       const etiqueta = lm ? t('lm.' + lm.id) : (x + 1) + ', ' + (y + 1);
       if (s.modo === 'pista' && puedes && !lm && !malo) mapa += `<button type="button" class="${cls}" data-pn="te_cell" data-i="${idx}" data-v="${key}" aria-label="${esc(etiqueta)}">${dentro}</button>`;
       else if (s.modo === 'dibujar' && puedes) mapa += `<button type="button" class="${cls}" data-pn="te_drawcell" data-i="${idx}" data-v="${key}" aria-label="${esc(etiqueta)}">${dentro}</button>`;

@@ -578,7 +578,8 @@ function fichaPrimariaPdf(b, h) {
   const sec = (tit, cuerpo) => '<div class="ws-sec"><h4>' + T(tit) + '</h4>' + wsImg(b.imagen_url, b.fuente) + cuerpo + '</div>';
   const line = (n, html) => '<div class="ws-line"><span class="ws-n">' + n + '.</span> ' + html + '</div>';
   const reloj = (h, m, marcar) => {
-    let t = ''; for (let i = 1; i <= 12; i++) { const a = i * Math.PI / 6; t += '<text x="' + (50 + 38 * Math.sin(a)).toFixed(1) + '" y="' + (54 - 38 * Math.cos(a)).toFixed(1) + '" text-anchor="middle" font-size="9" font-weight="700">' + i + '</text>'; }
+    let t = ''; for (let k = 0; k < 60; k++) { const a = k * Math.PI / 30, r1 = k % 5 ? 44 : 41; t += '<line x1="' + (50 + r1 * Math.sin(a)).toFixed(1) + '" y1="' + (50 - r1 * Math.cos(a)).toFixed(1) + '" x2="' + (50 + 46 * Math.sin(a)).toFixed(1) + '" y2="' + (50 - 46 * Math.cos(a)).toFixed(1) + '" stroke="#111" stroke-width="' + (k % 5 ? .8 : 1.8) + '"/>'; }
+    for (let i = 1; i <= 12; i++) { const a = i * Math.PI / 6; t += '<text x="' + (50 + 33 * Math.sin(a)).toFixed(1) + '" y="' + (54 - 33 * Math.cos(a)).toFixed(1) + '" text-anchor="middle" font-size="10" font-weight="700">' + i + '</text>'; }
     const hd = ((h % 12) * 30 + m * .5) * Math.PI / 180, md = m * 6 * Math.PI / 180;
     const ag = marcar ? '<line x1="50" y1="50" x2="' + (50 + 24 * Math.sin(hd)).toFixed(1) + '" y2="' + (50 - 24 * Math.cos(hd)).toFixed(1) + '" stroke="#000" stroke-width="3" stroke-linecap="round"/><line x1="50" y1="50" x2="' + (50 + 36 * Math.sin(md)).toFixed(1) + '" y2="' + (50 - 36 * Math.cos(md)).toFixed(1) + '" stroke="#000" stroke-width="1.8" stroke-linecap="round"/>' : '';
     return '<svg viewBox="0 0 100 100" width="110" height="110" style="vertical-align:middle"><circle cx="50" cy="50" r="47" fill="#fff" stroke="#000" stroke-width="2"/>' + t + ag + '<circle cx="50" cy="50" r="2.5"/></svg>';
@@ -651,7 +652,9 @@ function fichaPrimariaPdf(b, h) {
     const defaults = faces.map(caras => ({ caras, operacion: operation }));
     const count = Math.min(12, Math.max(1, Number(d.cantidad) || 5));
     const exercises = A(d.ejercicios).length ? A(d.ejercicios) : Array.from({ length: count }, (_, k) => defaults[k % defaults.length]);
-    const die = n => '<svg viewBox="0 0 100 100" width="48" height="48" style="vertical-align:middle"><rect x="5" y="5" width="90" height="90" rx="14" fill="#fff" stroke="#111" stroke-width="3"/><text x="50" y="64" text-anchor="middle" font-size="42" font-weight="700">' + Number(n) + '</text></svg>';
+    // Dado de verdad: puntos en su sitio y un poco de volumen
+    const PUNTOS = { 1: [[50, 50]], 2: [[28, 28], [72, 72]], 3: [[28, 28], [50, 50], [72, 72]], 4: [[28, 28], [72, 28], [28, 72], [72, 72]], 5: [[28, 28], [72, 28], [50, 50], [28, 72], [72, 72]], 6: [[28, 26], [72, 26], [28, 50], [72, 50], [28, 74], [72, 74]] };
+    const die = n => { const v = Math.min(6, Math.max(1, Number(n) || 1)); return '<svg viewBox="0 0 108 108" width="54" height="54" style="vertical-align:middle"><rect x="10" y="10" width="92" height="92" rx="18" fill="#000" opacity=".12"/><rect x="5" y="5" width="92" height="92" rx="18" fill="#fff" stroke="#111" stroke-width="3.5"/>' + PUNTOS[v].map(([x, y]) => '<circle cx="' + (x + 1) + '" cy="' + (y + 1) + '" r="8.5" fill="#111"/>').join('') + '</svg>'; };
     const signs = { suma: '+', resta: '−', multiplicacion: '×' };
     return sec('Retos con dados', exercises.map((x, k) => {
       const faces = A(x.caras).length ? A(x.caras) : [3, 5], op = signs[x.operacion || d.operacion] || '+';
@@ -682,8 +685,8 @@ function fichaPrimariaPdf(b, h) {
   }
   if (b.tipo === 'recta_numerica') {
     const mn = Number(d.min ?? 0), mx = Number(d.max ?? 10), st = Number(d.paso || 1), n = Math.max(1, Math.round((mx - mn) / st));
-    let svg = '<svg viewBox="0 0 400 44" width="100%" style="max-width:420px"><line x1="10" y1="16" x2="390" y2="16" stroke="#000" stroke-width="2"/>';
-    for (let i = 0; i <= n; i++) { const x = 10 + 380 * i / n; svg += '<line x1="' + x + '" y1="9" x2="' + x + '" y2="23" stroke="#000" stroke-width="1.5"/>' + ((i === 0 || i === n || i % Math.ceil(n / 10) === 0) ? '<text x="' + x + '" y="38" text-anchor="middle" font-size="11">' + (mn + i * st) + '</text>' : ''); }
+    let svg = '<svg viewBox="0 0 420 56" width="100%" style="max-width:520px"><line x1="14" y1="20" x2="404" y2="20" stroke="#000" stroke-width="3" stroke-linecap="round"/><path d="M396 12l12 8-12 8" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
+    for (let i = 0; i <= n; i++) { const x = 20 + 370 * i / n, grande = i === 0 || i === n || i % Math.ceil(n / 10) === 0; svg += '<line x1="' + x + '" y1="' + (grande ? 10 : 14) + '" x2="' + x + '" y2="' + (grande ? 30 : 26) + '" stroke="#000" stroke-width="' + (grande ? 2.5 : 1.5) + '" stroke-linecap="round"/>' + (grande ? '<text x="' + x + '" y="48" text-anchor="middle" font-size="14" font-weight="700">' + (mn + i * st) + '</text>' : ''); }
     return sec('La recta numérica', '<div>' + svg + '</svg></div>' + A(d.valores).map((v, k) => line(k + 1, T('Marca con una cruz el número') + ' <strong>' + esc(v) + '</strong>')).join(''));
   }
   if (b.tipo === 'grafico') {
@@ -716,12 +719,19 @@ function fichaPrimariaPdf(b, h) {
   if (b.tipo === 'abaco') {
     const cols = Math.max(2, Math.min(4, Number(d.columnas) || 3)), mode = d.modo || 'poner';
     const values = [243, 516, 382, 704].map(n => String(n).padStart(cols, '0').slice(-cols));
-    const rods = value => '<table style="border-collapse:collapse;display:inline-table;vertical-align:middle;margin:8px"><tr>' + [...value].map((digit, idx) => {
-      const beadCount = mode === 'leer' ? Number(digit) : 0;
-      return '<td style="width:28px;height:118px;border:1px solid #444;text-align:center;vertical-align:bottom;padding:4px"><div style="height:90px;display:flex;flex-direction:column-reverse;align-items:center;gap:2px">' +
-        Array.from({ length: 10 }, (_, j) => '<i style="width:15px;height:5px;border:1px solid #111;border-radius:4px;' + (j < beadCount ? 'background:#111;' : '') + '"></i>').join('') +
-        '</div><strong>' + ['U', 'D', 'C', 'UM'][cols - 1 - idx] + '</strong></td>';
-    }).join('') + '</tr></table>';
+    // Ábaco dibujado: marco de madera, varillas y cuentas con volumen
+    const rods = value => {
+      const n = value.length, W = 40 + n * 46;
+      let g = '<svg viewBox="0 0 ' + W + ' 190" width="' + Math.round(W * .8) + '" height="152" style="vertical-align:middle;margin:6px">';
+      g += '<rect x="6" y="6" width="' + (W - 12) + '" height="14" rx="5" fill="#fff" stroke="#111" stroke-width="3"/><rect x="6" y="150" width="' + (W - 12) + '" height="16" rx="5" fill="#fff" stroke="#111" stroke-width="3"/>';
+      [...value].forEach((digit, idx) => {
+        const x = 40 + idx * 46, cuentas = mode === 'leer' ? Number(digit) : 0;
+        g += '<line x1="' + x + '" y1="20" x2="' + x + '" y2="150" stroke="#111" stroke-width="3"/>';
+        for (let j = 0; j < cuentas; j++) g += '<ellipse cx="' + x + '" cy="' + (140 - j * 12) + '" rx="16" ry="6" fill="#fff" stroke="#111" stroke-width="2.5"/>';
+        g += '<text x="' + x + '" y="184" text-anchor="middle" font-size="15" font-weight="700">' + ['U', 'D', 'C', 'UM'][n - 1 - idx] + '</text>';
+      });
+      return g + '</svg>';
+    };
     return sec('El ábaco', values.map((value, k) => line(k + 1, (mode === 'poner' ? '<strong>' + value + '</strong> ' + T('Representa el número en el ábaco') : rods(value) + ' ' + T('¿Qué número marca el ábaco?') + ' ______') + (mode === 'poner' ? rods(value) : ''))).join(''));
   }
   if (b.tipo === 'calculo_mental') {
@@ -730,7 +740,18 @@ function fichaPrimariaPdf(b, h) {
   }
   if (b.tipo === 'tesoro') {
     const W = 6, H = 5;
-    const task = '<table style="border-collapse:collapse;margin:8px auto"><tbody>' + Array.from({ length: H }, (_, y) => '<tr>' + Array.from({ length: W }, (_, x) => '<td style="width:30px;height:30px;border:1px solid #555;text-align:center">' + (!x && !y ? '<strong>S</strong>' : '') + '</td>').join('') + '</tr>').join('') + '</tbody></table>';
+    // Mapa de pergamino con salida (bandera), cofre, palmera, rosa de los vientos y coordenadas
+    const c = 44, ox = 40, oy = 30;
+    let m = '<svg viewBox="0 0 ' + (ox + W * c + 90) + ' ' + (oy + H * c + 20) + '" width="100%" style="max-width:420px;display:block;margin:8px auto">';
+    m += '<path d="M' + (ox - 16) + ' ' + (oy - 14) + 'h' + (W * c + 32) + 'q8 ' + (H * c / 2) + ' 0 ' + (H * c + 28) + 'h-' + (W * c + 32) + 'q-8-' + (H * c / 2) + ' 0-' + (H * c + 28) + 'z" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round"/>';
+    for (let y = 0; y <= H; y++) m += '<line x1="' + ox + '" y1="' + (oy + y * c) + '" x2="' + (ox + W * c) + '" y2="' + (oy + y * c) + '" stroke="#777" stroke-width="1.2" stroke-dasharray="4 3"/>';
+    for (let x = 0; x <= W; x++) m += '<line x1="' + (ox + x * c) + '" y1="' + oy + '" x2="' + (ox + x * c) + '" y2="' + (oy + H * c) + '" stroke="#777" stroke-width="1.2" stroke-dasharray="4 3"/>';
+    m += '<g transform="translate(' + (ox + 12) + ' ' + (oy + 6) + ')" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"><path d="M4 32V2"/><path d="M4 3h18l-5 6 5 6H4" fill="#111"/></g>';
+    m += '<g transform="translate(' + (ox + 3 * c + 8) + ' ' + (oy + 2 * c + 12) + ')" stroke="#111" stroke-width="2.5" fill="#fff" stroke-linejoin="round"><path d="M2 12h26v16H2z"/><path d="M2 12q13-14 26 0"/><path d="M13 16h4v6h-4z" fill="#111"/></g>';
+    m += '<g transform="translate(' + (ox + 5 * c + 10) + ' ' + (oy + 4 * c + 4) + ')" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"><path d="M12 36q2-16-2-26"/><path d="M10 10q-10-4-14 4M10 10q2-10 12-8M10 10q10 0 12 8M10 10q-8 4-8 12"/></g>';
+    const rx = ox + W * c + 48, ry = oy + 40;
+    m += '<g stroke="#111" stroke-width="2" fill="#fff"><circle cx="' + rx + '" cy="' + ry + '" r="26"/><path d="M' + rx + ' ' + (ry - 24) + 'l6 18-6 6-6-6z" fill="#111"/><path d="M' + rx + ' ' + (ry + 24) + 'l6-18-6-6-6 6z"/></g><g font-size="12" font-weight="700" text-anchor="middle"><text x="' + rx + '" y="' + (ry - 30) + '">N</text><text x="' + rx + '" y="' + (ry + 40) + '">S</text><text x="' + (rx + 34) + '" y="' + (ry + 4) + '">E</text><text x="' + (rx - 34) + '" y="' + (ry + 4) + '">O</text></g>';
+    return sec('Mapa del tesoro', line(1, T('Dibuja el recorrido desde la bandera siguiendo las instrucciones:') + ' ' + T('Avanza 3 casillas hacia el este y 2 hacia el sur. ¿Llegas al cofre?')) + m + '</svg>' + line(2, T('Escribe las instrucciones para ir del cofre a la palmera:') + ' ______________________________'));
     return sec('Mapa del tesoro', line(1, T('Dibuja el recorrido desde la salida siguiendo las instrucciones:') + ' ' + T('Avanza 3 casillas hacia el este y 2 hacia el sur.') + task) + line(2, T('Escribe las instrucciones de otro recorrido:') + ' ______________________________'));
   }
   if (b.tipo === 'simetria_dibujo' || b.tipo === 'simetria') {
@@ -756,7 +777,12 @@ function fichaPrimariaPdf(b, h) {
       const f = (x) => r.m * x + r.b, dadas = [1, 2, 4], pedidas = [5, 10];
       sol.push((k + 1) + ') ' + (r.m !== 1 ? '×' + r.m + ' ' : '') + (r.b ? '+' + r.b : '') + ' → ' + pedidas.map(f).join(', '));
       const fila = (x, y) => '<tr><td style="border:1px solid #333;padding:6px 18px;text-align:center;font-weight:700">' + x + '</td><td style="border:1px solid #333;padding:6px 18px;text-align:center;font-weight:700;min-width:60px">' + y + '</td></tr>';
-      return '<div style="display:flex;gap:18px;align-items:center;margin:10px 0;break-inside:avoid"><svg viewBox="0 0 120 80" width="120" height="80"><rect x="22" y="12" width="76" height="58" rx="10" fill="#fff" stroke="#000" stroke-width="2.5"/><text x="60" y="48" text-anchor="middle" font-size="26" font-weight="700">?</text><path d="M2 40h20M98 40h20" stroke="#000" stroke-width="3"/><circle cx="44" cy="62" r="4" fill="none" stroke="#000" stroke-width="2"/><circle cx="76" cy="62" r="4" fill="none" stroke="#000" stroke-width="2"/></svg>' +
+      return '<div style="display:flex;gap:18px;align-items:center;margin:10px 0;break-inside:avoid"><svg viewBox="0 0 150 110" width="150" height="110" aria-hidden="true">' +
+        '<path d="M58 8h34l-8 16H66z" fill="#fff" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><rect x="34" y="24" width="82" height="66" rx="12" fill="#fff" stroke="#111" stroke-width="3"/>' +
+        '<rect x="46" y="34" width="58" height="26" rx="6" fill="#111"/><text x="75" y="54" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">?</text>' +
+        '<g fill="#fff" stroke="#111" stroke-width="2.2"><circle cx="56" cy="74" r="8"/><circle cx="56" cy="74" r="2.5" fill="#111"/><circle cx="94" cy="74" r="8"/><circle cx="94" cy="74" r="2.5" fill="#111"/>' +
+        '<path d="M56 64v-3M56 84v3M46 74h-3M66 74h3M94 64v-3M94 84v3M84 74h-3M104 74h3"/></g><rect x="30" y="90" width="90" height="10" rx="4" fill="#111"/>' +
+        '<path d="M4 58h30M116 58h30" stroke="#111" stroke-width="3" stroke-linecap="round"/><path d="M26 52l8 6-8 6M138 52l8 6-8 6" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
         '<table style="border-collapse:collapse"><tr><th style="border:1px solid #333;padding:4px 10px">' + T('Entra') + '</th><th style="border:1px solid #333;padding:4px 10px">' + T('Sale') + '</th></tr>' + dadas.map((x) => fila(x, f(x))).join('') + pedidas.map((x) => fila(x, '')).join('') + '</table>' +
         '<div style="flex:1">' + line(k + 1, T('La regla de esta máquina es:') + ' ____________________') + '</div></div>';
     });
@@ -766,10 +792,13 @@ function fichaPrimariaPdf(b, h) {
     const dias = nivelPdf === 1 ? 3 : nivelPdf === 2 ? 4 : 5;
     const simular = (P, C, Z) => { const h = [[P, C, Z]]; for (let i = 0; i < dias; i++) { P = Math.min(40, P + 8); const comen = Math.min(C, P); P -= comen; C = comen + Math.floor(comen / 3); const cazan = Math.min(Z, Math.floor(C / 2)); C -= cazan; Z = cazan + Math.floor(cazan / 3); h.push([P, C, Z]); } return h; };
     const h = simular(20, 9, 2), celda = (v) => '<td style="border:1px solid #333;width:58px;height:30px;text-align:center;font-weight:700">' + v + '</td>';
-    const cadena = '<svg viewBox="0 0 420 90" width="420" height="90" style="display:block;margin:6px auto"><g fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round"><path d="M30 70q4-26 8-34M44 70V30M58 70q-4-26-8-34"/><path d="M95 45h45M132 37l8 8-8 8M255 45h45M292 37l8 8-8 8"/></g>' +
-      '<ellipse cx="200" cy="54" rx="26" ry="20" fill="none" stroke="#000" stroke-width="2.5"/><ellipse cx="190" cy="24" rx="5" ry="14" fill="none" stroke="#000" stroke-width="2"/><ellipse cx="206" cy="24" rx="5" ry="14" fill="none" stroke="#000" stroke-width="2"/>' +
-      '<path d="M330 30 360 70 390 30 378 22 360 36 342 22z" fill="none" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>' +
-      '<g font-size="13" font-weight="700" text-anchor="middle"><text x="44" y="88">' + T('Hierba') + '</text><text x="200" y="88">' + T('Conejos') + '</text><text x="360" y="88">' + T('Zorros') + '</text></g></svg>';
+    const CONEJO = '<g fill="#fff" stroke="#111" stroke-width="2.5" stroke-linejoin="round"><ellipse cx="0" cy="18" rx="26" ry="18"/><circle cx="22" cy="2" r="14"/><path d="M16-10q-6-26 2-30 6 4 4 30M26-10q2-26 10-28 4 6-4 30"/><circle cx="-24" cy="14" r="6"/></g><circle cx="27" cy="0" r="2.2" fill="#111"/><path d="M34 6l2 1" stroke="#111" stroke-width="2" stroke-linecap="round"/>';
+    const ZORRO = '<g fill="#fff" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-24 16q-34 0-30-26 10 14 30 14z"/><path d="M-50 -6q4 6 10 8" fill="none"/><ellipse cx="-2" cy="18" rx="26" ry="13"/><path d="M-16 30v10M12 30v10"/><path d="M14 10q6-16 18-16l20 12q-14 10-36 10z"/><path d="M24-3l2-18 8 14M32-6l8-14 2 16"/></g><circle cx="34" cy="0" r="2.3" fill="#111"/><circle cx="52" cy="6" r="3" fill="#111"/>';
+    const HIERBA = '<g fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"><path d="M-14 24q-2-20-10-30M-6 24q0-26 4-38M2 24q2-22 12-32M10 24q4-14 14-18"/><path d="M-26 24h54"/></g>';
+    const cadena = '<svg viewBox="0 0 440 110" width="440" height="110" style="display:block;margin:6px auto;max-width:100%">' +
+      '<g transform="translate(60 52)">' + HIERBA + '</g><g transform="translate(212 50)">' + CONEJO + '</g><g transform="translate(372 50)">' + ZORRO + '</g>' +
+      '<g fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M104 50h52M148 42l8 8-8 8M262 50h52M306 42l8 8-8 8"/></g>' +
+      '<g font-size="14" font-weight="700" text-anchor="middle"><text x="60" y="104">' + T('Hierba') + '</text><text x="212" y="104">' + T('Conejos') + '</text><text x="372" y="104">' + T('Zorros') + '</text></g></svg>';
     const tabla = '<table style="margin:8px auto;border-collapse:collapse"><tr><th style="padding:4px 8px"></th>' + h.map((_, i) => '<th style="padding:4px 8px">' + T('Día') + ' ' + i + '</th>').join('') + '</tr>' +
       [['Hierba', 0], ['Conejos', 1], ['Zorros', 2]].map(([n, k]) => '<tr><th style="text-align:left;padding:4px 8px">' + T(n) + '</th>' + h.map((f, i) => celda(i === 0 ? f[k] : '')).join('') + '</tr>').join('') + '</table>';
     return sec('Ecosistema en equilibrio', cadena + '<p>' + T('Reglas de cada día: la hierba crece 8 (como mucho 40). Cada conejo come 1 de hierba; si no come, se va. Por cada 3 conejos que comen nace 1. Cada zorro caza 1 conejo (como mucho la mitad de los conejos); si no caza, se va. Por cada 3 zorros que cazan nace 1.') + '</p>' + tabla +
@@ -802,7 +831,7 @@ function fichaPrimariaPdf(b, h) {
   }
   if (b.tipo === 'cartas_mates') {
     const ops = ['3 + 5', '10 - 2', '4 + 4', '2 × 4', '9 - 3', '6 + 2', '16 ÷ 2', '1 + 6'];
-    return sec('Cartas de mates', '<p>' + T('Rodea todas las cartas que dan 8.') + '</p><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">' + ops.map(o => '<div style="width:80px;height:110px;border:2px solid #333;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700">' + o + '</div>').join('') + '</div>');
+    return sec('Cartas de mates', '<p>' + T('Rodea todas las cartas que dan 8.') + '</p><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">' + ops.map(o => '<svg viewBox="0 0 84 116" width="84" height="116"><rect x="6" y="6" width="76" height="108" rx="10" fill="#000" opacity=".1"/><rect x="2" y="2" width="76" height="108" rx="10" fill="#fff" stroke="#111" stroke-width="2.5"/><rect x="9" y="9" width="62" height="94" rx="6" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="3 3"/><path d="M15 16l4 6-4 6-4-6zM65 84l4 6-4 6-4-6z" fill="#111"/><text x="40" y="62" text-anchor="middle" font-size="19" font-weight="700">' + esc(o) + '</text></svg>').join('') + '</div>');
   }
   if (b.tipo === 'silabas_conectar') {
     const ps = (Array.isArray(d.palabras) && d.palabras.length ? d.palabras : ['ca-sa', 'me-sa', 'pe-lo-ta', 'lu-na']).slice(0, 6).map(p => String(p).split('-'));
@@ -810,21 +839,39 @@ function fichaPrimariaPdf(b, h) {
     return sec('Conecta las sílabas', '<p>' + T('Une con una línea cada principio con su final.') + '</p><table style="margin:auto;font-size:20px;font-weight:700">' + izq.map((x, i) => '<tr><td style="padding:8px 50px 8px 0">' + esc(x) + ' ●</td><td style="padding:8px 0 8px 50px">● ' + esc(der[i]) + '</td></tr>').join('') + '</table>');
   }
   if (b.tipo === 'musica') {
-    return sec('Laboratorio musical', '<p>' + T('Escribe el nombre de cada nota y colorea las teclas: Do rojo, Re naranja, Mi amarillo, Fa verde, Sol turquesa, La azul, Si morado.') + '</p><div style="display:flex;justify-content:center">' + ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si', 'Do'].map(() => '<div style="width:46px;height:150px;border:2px solid #333;margin-left:-2px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px">____</div>').join('') + '</div>' + line(1, T('Inventa un ritmo: dibuja ● para golpe y ○ para silencio en 8 casillas.')));
+    return sec('Laboratorio musical', '<p>' + T('Escribe el nombre de cada nota y colorea las teclas: Do rojo, Re naranja, Mi amarillo, Fa verde, Sol turquesa, La azul, Si morado.') + '</p>' + (() => {
+      // Teclado de piano de verdad (blancas y negras) y una casilla de ritmo
+      let p = '<svg viewBox="0 0 412 190" width="100%" style="max-width:440px;display:block;margin:6px auto"><rect x="2" y="2" width="408" height="16" rx="6" fill="#111"/>';
+      for (let i = 0; i < 8; i++) p += '<rect x="' + (6 + i * 50) + '" y="18" width="50" height="150" rx="6" fill="#fff" stroke="#111" stroke-width="2.5"/><line x1="' + (14 + i * 50) + '" y1="152" x2="' + (48 + i * 50) + '" y2="152" stroke="#111" stroke-width="1.5"/>';
+      [0, 1, 3, 4, 5].forEach((i) => { p += '<rect x="' + (42 + i * 50) + '" y="18" width="28" height="92" rx="4" fill="#111"/>'; });
+      return p + '</svg>';
+    })() + '<p>' + T('Inventa un ritmo: dibuja un círculo relleno para cada golpe y uno vacío para cada silencio.') + '</p><svg viewBox="0 0 412 56" width="100%" style="max-width:440px;display:block;margin:auto">' + Array.from({ length: 8 }, (_, i) => '<rect x="' + (6 + i * 50) + '" y="4" width="44" height="44" rx="10" fill="#fff" stroke="#111" stroke-width="2.5"/>').join('') + '</svg>');
   }
   if (b.tipo === 'colorimetria' || b.tipo === 'pintura') {
-    const rueda = '<svg viewBox="0 0 200 200" width="200"><g fill="none" stroke="#333" stroke-width="2">' + Array.from({ length: 12 }, (_, k) => { const a0 = (k * 30 - 90) * Math.PI / 180, a1 = ((k + 1) * 30 - 90) * Math.PI / 180, p = (a, r) => (100 + r * Math.cos(a)).toFixed(1) + ' ' + (100 + r * Math.sin(a)).toFixed(1); return '<path d="M' + p(a0, 40) + 'L' + p(a0, 90) + 'A90 90 0 0 1 ' + p(a1, 90) + 'L' + p(a1, 40) + 'A40 40 0 0 0 ' + p(a0, 40) + 'Z"/>'; }).join('') + '</g></svg>';
-    if (b.tipo === 'pintura') return sec('Laboratorio de pintura', '<div style="text-align:center">' + rueda + '</div>' + line(1, T('Rojo + amarillo = __________')) + line(2, T('Amarillo + azul = __________')) + line(3, T('Rojo + azul = __________')) + line(4, T('Colorea la rueda: primarios, secundarios y mezclas.')));
-    return sec('Viste con colores', '<div style="text-align:center">' + rueda + '</div>' + line(1, T('Colorea la rueda de colores.')) + line(2, T('Dibuja un personaje y vístelo con colores complementarios (opuestos en la rueda).')) + line(3, T('Escribe tres colores cálidos y tres fríos.')));
+    const rueda = '<svg viewBox="0 0 200 200" width="210"><circle cx="100" cy="100" r="96" fill="#fff" stroke="#111" stroke-width="3"/><g fill="none" stroke="#111" stroke-width="2">' + Array.from({ length: 12 }, (_, k) => { const a0 = (k * 30 - 90) * Math.PI / 180, a1 = ((k + 1) * 30 - 90) * Math.PI / 180, p = (a, r) => (100 + r * Math.cos(a)).toFixed(1) + ' ' + (100 + r * Math.sin(a)).toFixed(1); return '<path d="M' + p(a0, 40) + 'L' + p(a0, 90) + 'A90 90 0 0 1 ' + p(a1, 90) + 'L' + p(a1, 40) + 'A40 40 0 0 0 ' + p(a0, 40) + 'Z"/>'; }).join('') + '</g></svg>';
+    // Botes de pintura y camiseta para colorear
+    const bote = (txt) => '<svg viewBox="0 0 70 80" width="58" height="66" style="vertical-align:middle"><path d="M10 22h50v46a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8z" fill="#fff" stroke="#111" stroke-width="2.5"/><ellipse cx="35" cy="22" rx="25" ry="7" fill="#fff" stroke="#111" stroke-width="2.5"/><path d="M18 22q4 14 0 22M48 22q-3 10 1 16" fill="none" stroke="#111" stroke-width="2"/><text x="35" y="60" text-anchor="middle" font-size="11" font-weight="700">' + esc(txt) + '</text></svg>';
+    const mezcla = (a, c) => '<div class="ws-line" style="display:flex;align-items:center;gap:8px">' + bote(T(a)) + '<b style="font-size:22px">+</b>' + bote(T(c)) + '<b style="font-size:22px">=</b>' + bote('') + ' <span>__________</span></div>';
+    const camiseta = '<svg viewBox="0 0 220 170" width="200" height="155"><path d="M70 10q40 22 80 0l58 30-22 36-24-12v96H58V64L34 76 12 40z" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round"/><path d="M90 10q20 18 40 0" fill="none" stroke="#111" stroke-width="2.5"/><path d="M58 112h104" stroke="#111" stroke-width="2" stroke-dasharray="6 5"/></svg>';
+    if (b.tipo === 'pintura') return sec('Laboratorio de pintura', mezcla('rojo', 'amarillo') + mezcla('amarillo', 'azul') + mezcla('rojo', 'azul') + '<div style="text-align:center">' + rueda + '</div>' + line(1, T('Colorea la rueda: primarios, secundarios y mezclas.')));
+    if (false) return sec('Laboratorio de pintura', '<div style="text-align:center">' + rueda + '</div>' + line(1, T('Rojo + amarillo = __________')) + line(2, T('Amarillo + azul = __________')) + line(3, T('Rojo + azul = __________')) + line(4, T('Colorea la rueda: primarios, secundarios y mezclas.')));
+    return sec('Viste con colores', '<div style="display:flex;justify-content:center;align-items:center;gap:24px;flex-wrap:wrap">' + rueda + camiseta + '</div>' + line(1, T('Colorea la rueda de colores.')) + line(2, T('Pinta la camiseta con dos colores complementarios (opuestos en la rueda): uno arriba y otro abajo.')) + line(3, T('Escribe tres colores cálidos y tres fríos.')));
   }
   if (b.tipo === 'batalla') {
     const exercises = [[25, 17, '+'], [63, 28, '-'], [8, 7, '×'], [72, 9, '÷']];
-    const grid = '<table style="border-collapse:collapse;margin:10px auto">' + Array.from({ length: 5 }, (_, y) => '<tr>' + Array.from({ length: 5 }, (_, x) => '<td style="width:28px;height:28px;border:1px solid #555;text-align:center">' + (x === 0 && y === 0 ? 'S' : '') + '</td>').join('') + '</tr>').join('') + '</table>';
-    return sec('Batalla matemática', exercises.map(([a, c, op], k) => line(k + 1, a + ' ' + op + ' ' + c + ' = __________')).join('') + grid + '<p class="ws-hint">' + T('Resuelve las operaciones y marca en la cuadrícula las casillas indicadas por el docente.') + '</p>');
+    // Tablero de hundir la flota con olas, coordenadas y la flota para dibujar
+    let grid = '<svg viewBox="0 0 300 250" width="100%" style="max-width:340px;display:block;margin:10px auto">';
+    for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) grid += '<rect x="' + (40 + x * 46) + '" y="' + (20 + y * 42) + '" width="46" height="42" fill="#fff" stroke="#111" stroke-width="1.8"/><path d="M' + (48 + x * 46) + ' ' + (48 + y * 42) + 'q5-5 10 0t10 0t10 0" fill="none" stroke="#999" stroke-width="1.5"/>';
+    for (let i = 0; i < 5; i++) grid += '<text x="' + (63 + i * 46) + '" y="14" text-anchor="middle" font-size="14" font-weight="700">' + (i + 1) + '</text><text x="24" y="' + (46 + i * 42) + '" text-anchor="middle" font-size="14" font-weight="700">' + 'ABCDE'[i] + '</text>';
+    grid += '</svg>';
+    const barco = (n) => '<svg viewBox="0 0 ' + (n * 30 + 20) + ' 34" width="' + (n * 24 + 16) + '" height="28" style="vertical-align:middle;margin:0 8px"><path d="M4 12h' + (n * 30 + 12) + 'l-8 18H12z" fill="#fff" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><path d="M' + (n * 15 + 10) + ' 12V2l10 6z" fill="#111"/></svg>';
+    return sec('Batalla matemática', exercises.map(([a, c, op], k) => line(k + 1, a + ' ' + op + ' ' + c + ' = __________')).join('') + grid + '<p class="ws-hint" style="text-align:center">' + T('Tu flota:') + barco(3) + barco(2) + barco(2) + '</p><p class="ws-hint">' + T('Dibuja tu flota en el tablero sin que te vean. Resuelve cada operación y dispara a la casilla que te diga el docente.') + '</p>');
   }
   if (b.tipo === 'tangram') {
-    const pieces = '<svg viewBox="0 0 300 120" width="100%" style="max-width:400px"><g fill="#fff" stroke="#111" stroke-width="2"><polygon points="5,5 65,5 5,65"/><polygon points="70,5 130,5 130,65"/><polygon points="5,70 65,70 65,100"/><polygon points="75,70 105,70 105,100"/><rect x="110" y="70" width="30" height="30"/><polygon points="150,5 210,65 150,65"/><polygon points="215,5 275,5 245,65"/></g></svg>';
-    return sec('Tangram', '<p>' + T('Recorta las piezas y colócalas para formar una figura.') + '</p>' + pieces + '<div style="width:220px;height:170px;border:2px dashed #555;margin:12px auto"></div>' + '<p class="ws-hint">' + T('Dibuja la solución dentro del recuadro.') + '</p>');
+    // Las 7 piezas formando el cuadrado, con línea de corte y una figura para reproducir
+    const pieces = '<div style="display:flex;justify-content:center;align-items:center;gap:26px;flex-wrap:wrap"><svg viewBox="-6 -6 212 212" width="210" height="210"><g fill="#fff" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="7 4"><polygon points="0,0 200,0 100,100"/><polygon points="0,0 100,100 0,200"/><polygon points="100,100 150,50 200,100 150,150"/><polygon points="200,0 150,50 200,100"/><polygon points="200,100 200,200 150,150"/><polygon points="0,200 100,100 150,150"/><polygon points="0,200 150,150 200,200"/></g><path d="M-4 -14l10 6-2 3z" fill="#111"/></svg>' +
+      '<svg viewBox="-60 -10 270 220" width="200" height="163"><polygon points="0,0 200,0 150,50 200,100 200,200 0,200 0,100 -50,50" fill="#111"/><circle cx="40" cy="50" r="10" fill="#fff"/></svg></div>';
+    return sec('Tangram', '<p>' + T('Recorta las piezas y colócalas para formar una figura.') + '</p>' + pieces + '<p class="ws-hint">' + T('Recorta por la línea discontinua y forma el pez negro con las siete piezas. Después dibuja tu solución.') + '</p><div style="width:220px;height:170px;border:2px dashed #555;border-radius:12px;margin:12px auto"></div>');
   }
   const qs = A(d.preguntas);
   return sec('Ruleta de preguntas', qs.map((q, k) => line(k + 1, '<em>[' + T(q.categoria || 'Pregunta') + ']</em> ' + T(q.pregunta) + ' ' + A(q.opciones).map((o, j) => '(' + 'abcdefgh'[j] + ') ' + esc(o)).join('  '))).join(''));

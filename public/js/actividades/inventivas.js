@@ -101,11 +101,13 @@
       <path d="M16 ${H - 14}H${W - 10}" stroke="#E7E2F4" stroke-width="2"/>${linea(0, 40, '#2FCB3B')}${linea(1, 40, '#B5651D')}${linea(2, 20, '#FF8A00')}
       <text x="${W - 10}" y="${H - 2}" text-anchor="end" class="eco-eje">día ${dias}</text></svg>`;
   }
+  // Dibujos planos con color (los mismos que en la ficha en papel)
   const BICHO = {
-    conejo: '<ellipse cx="0" cy="6" rx="11" ry="9" fill="#C9A27A"/><ellipse cx="-4" cy="-10" rx="3" ry="9" fill="#C9A27A"/><ellipse cx="4" cy="-10" rx="3" ry="9" fill="#C9A27A"/><circle cx="-3" cy="3" r="1.6" fill="#1D1744"/><circle cx="3" cy="3" r="1.6" fill="#1D1744"/>',
-    zorro: '<path d="M-12-8 0 12 12-8 6-12 0-6-6-12z" fill="#FF8A00"/><path d="M-5 4 0 12 5 4z" fill="#fff"/><circle cx="-4" cy="-2" r="1.6" fill="#1D1744"/><circle cx="4" cy="-2" r="1.6" fill="#1D1744"/>',
-    hierba: '<path d="M-8 10q2-14 4-18M0 10V-10M8 10q-2-14-4-18" stroke="#2FCB3B" stroke-width="4" fill="none" stroke-linecap="round"/>'
+    conejo: '<g transform="scale(.42)" stroke="#6B4A2E" stroke-width="3" stroke-linejoin="round"><ellipse cx="0" cy="18" rx="26" ry="18" fill="#D9B48A"/><path d="M16-10q-6-26 2-30 6 4 4 30M26-10q2-26 10-28 4 6-4 30" fill="#D9B48A"/><circle cx="22" cy="2" r="14" fill="#D9B48A"/><circle cx="-24" cy="14" r="6" fill="#fff"/><circle cx="27" cy="0" r="2.6" fill="#1D1744" stroke="none"/></g>',
+    zorro: '<g transform="scale(.4)" stroke="#9A4A00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M-24 16q-34 0-30-26 10 14 30 14z" fill="#FF8A00"/><path d="M-52-8q4 8 10 9" fill="none" stroke="#fff" stroke-width="5"/><ellipse cx="-2" cy="18" rx="26" ry="13" fill="#FF8A00"/><path d="M-16 30v10M12 30v10" fill="none"/><path d="M14 10q6-16 18-16l20 12q-14 10-36 10z" fill="#FF8A00"/><path d="M24-3l2-18 8 14M32-6l8-14 2 16" fill="#FF8A00"/><circle cx="34" cy="0" r="2.6" fill="#1D1744" stroke="none"/><circle cx="52" cy="6" r="3" fill="#1D1744" stroke="none"/></g>',
+    hierba: '<g transform="scale(.5)" fill="none" stroke="#1FA535" stroke-width="5" stroke-linecap="round"><path d="M-14 24q-2-20-10-30M-6 24q0-26 4-38M2 24q2-22 12-32M10 24q4-14 14-18"/></g>'
   };
+
   function prado(P, Cn, Z) {
     let s = '<svg class="eco-prado" viewBox="0 0 300 110" role="img" aria-label="El prado"><rect width="300" height="110" rx="16" fill="#CDEFB4"/>';
     let semilla = 7; const azar = () => ((semilla = (semilla * 9301 + 49297) % 233280) / 233280);
