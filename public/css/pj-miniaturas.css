@@ -68,3 +68,8 @@ body.pjm-abierto{overflow:hidden}
 /* Botón y vista previa en Studio y DEVAI */
 .pjm-abrir{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .pjm-abrir img{width:192px;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:2px solid #E7E2F4}
+.pjm-fondos .pjm-fondo-img{display:inline-flex;align-items:center;gap:6px;width:100%;justify-content:center;background:#FFF8E1;border-color:#FFE08A}
+.pjm-fondo-img svg{width:16px;height:16px}
+.pjm-fondos .pjm-fondo-img.on{background:#1D1744;color:#fff;border-color:#1D1744}
+.pjm-derechos.pide{animation:pjm-pide .5s 3}
+@keyframes pjm-pide{50%{box-shadow:0 0 0 5px #FFD21F}}

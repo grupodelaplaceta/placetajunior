@@ -426,3 +426,12 @@ body.pj-home .kp-top>.kp-avatar{order:4}
 .pj-trazo-board{max-height:42vh}
 .pj-splash-msg{margin:0;color:#fff;font:700 clamp(.95rem,2.6vw,1.15rem) Outfit,sans-serif;text-align:center;opacity:.92;animation:pjup .4s both}
 .pj-splash-trad{z-index:10000}
+/* Las actividades siguen el ajuste de la web: en minúsculas no se fuerza nada a mayúsculas
+   (con «Mayúsculas» activado, accesibilidad.css lo pone todo en mayúsculas con !important) */
+body:not(.acces-mayusculas) .kp-screen h1,body:not(.acces-mayusculas) .kp-screen h2,body:not(.acces-mayusculas) .kp-screen h3,body:not(.acces-mayusculas) .kp-screen h4,
+body:not(.acces-mayusculas) .kp-screen .kp-q,body:not(.acces-mayusculas) .kp-screen .kp-qt,body:not(.acces-mayusculas) .kp-progress-label,body:not(.acces-mayusculas) .kp-title{text-transform:none!important;letter-spacing:normal}
+/* Calendario: aire entre la pregunta, el calendario y las respuestas */
+body.pj-home .kp-screen>.cal-hoy-txt{margin:16px auto 4px!important;padding:0 12px}
+body.pj-home .kp-screen>.cal-hoja{margin:26px auto 14px!important;width:calc(100% - 16px)}
+body.pj-home .kp-screen>.cal-dias{margin:16px auto 6px!important;padding:0 10px}
+body.pj-home .kp-screen>.cal-tarjeta{margin:24px 0 18px!important}

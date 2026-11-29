@@ -154,9 +154,9 @@
             <label>Color (normalmente el de la asignatura)</label><div class="pjm-colores">${COLORES.map(([c, n]) => `<button type="button" data-a="color" data-v="${c}" title="${esc(n)}" aria-label="${esc(n)}"></button>`).join('')}</div>
           </section>
           <section><h3>2 · Candela</h3><div class="pjm-cands">${CANDELAS.map((u, i) => `<button type="button" data-a="candela" data-v="${i}" aria-label="Candela ${i + 1}"><img src="${u}" alt=""></button>`).join('')}<button type="button" class="pjm-ninguna" data-a="candela" data-v="-1">Ninguna</button></div></section>
-          <section><h3>3 · Fondo y pegatinas</h3>
-            <div class="pjm-fondos">${Object.keys(FONDOS).map((k) => `<button type="button" data-a="fondo" data-v="${k}">${esc(NOMBRE_FONDO[k])}</button>`).join('')}</div>
-            <details class="pjm-peg"><summary>Pegatinas de Placeta Junior</summary><div class="pjm-pegs">${PEGATINAS.filter((p) => !window.PJIco || PJIco.tiene(p)).map((p, i) => `<button type="button" data-a="pegatina" data-v="${p}" data-c2="${COLOR_PEG[i % COLOR_PEG.length]}" aria-label="${p}"><span class="pjm-peg-c" data-color="${COLOR_PEG[i % COLOR_PEG.length]}">${ico(p)}</span></button>`).join('')}</div></details>
+          <section><h3>3 · Fondo</h3>
+            <div class="pjm-fondos"><button type="button" class="pjm-fondo-img" data-a="fondoimg">${ico('download')} Imagen de fondo propia</button>${Object.keys(FONDOS).map((k) => `<button type="button" data-a="fondo" data-v="${k}">${esc(NOMBRE_FONDO[k])}</button>`).join('')}</div>
+            <h3>4 · Pegatinas e imágenes</h3><details class="pjm-peg" open><summary>Pegatinas de Placeta Junior</summary><div class="pjm-pegs">${PEGATINAS.filter((p) => !window.PJIco || PJIco.tiene(p)).map((p, i) => `<button type="button" data-a="pegatina" data-v="${p}" data-c2="${COLOR_PEG[i % COLOR_PEG.length]}" aria-label="${p}"><span class="pjm-peg-c" data-color="${COLOR_PEG[i % COLOR_PEG.length]}">${ico(p)}</span></button>`).join('')}</div></details>
             <div class="pjm-derechos"><label class="pjm-check"><input type="checkbox" data-c="derechos"> Confirmo que tengo derecho a usar las imágenes que subo: son mías, tienen una licencia libre que lo permite o tengo autorización. No aparecen menores reconocibles.</label>
               <label>Fuente o autoría de las imágenes<input data-c="fuente" maxlength="120" placeholder="Ej.: Foto de Ana López · Pixabay"></label>
               <div class="pjm-fila"><label class="pjm-btn pjm-subir" aria-disabled="true">${ico('download')} Subir fondo<input type="file" accept="image/png,image/jpeg,image/webp" data-f="fondo" disabled hidden></label><label class="pjm-btn pjm-subir" aria-disabled="true">${ico('mas')} Subir pegatina<input type="file" accept="image/png,image/jpeg,image/webp" data-f="pegatina" disabled hidden></label></div>
@@ -207,7 +207,8 @@
       if (document.activeElement !== $('[data-c=subtitulo]')) $('[data-c=subtitulo]').value = T.subtitulo || '';
       $('[data-c=edad]').value = D.edad; $('[data-c=tam]').value = D.tamTitulo; $('[data-c=derechos]').checked = D.derechos; $('[data-c=fuente]').value = D.fuente;
       raiz.querySelectorAll('.pjm-colores button').forEach((b) => b.classList.toggle('on', b.dataset.v === D.color));
-      raiz.querySelectorAll('.pjm-fondos button').forEach((b) => b.classList.toggle('on', b.dataset.v === D.fondo));
+      raiz.querySelectorAll('.pjm-fondos button[data-v]').forEach((b) => b.classList.toggle('on', !D.capas.some((c) => c.tipo === 'fondo') && b.dataset.v === D.fondo));
+      $('.pjm-fondo-img').classList.toggle('on', D.capas.some((c) => c.tipo === 'fondo'));
       const cand = D.capas.find((c) => c.tipo === 'candela');
       raiz.querySelectorAll('.pjm-cands button').forEach((b) => b.classList.toggle('on', Number(b.dataset.v) === (cand ? cand.ci : -1)));
       raiz.querySelectorAll('[data-f]').forEach((i) => { i.disabled = !D.derechos; i.parentElement.setAttribute('aria-disabled', String(!D.derechos)); });
@@ -227,7 +228,7 @@
     function cambioTexto() { D.revisado = {}; }
 
     raiz.addEventListener('input', (e) => {
-      const c = e.target.dataset.c; if (!c) return; const v = e.target.value, T = D.textos[idioma];
+      const c = e.target.dataset.c; if (!c || e.target.type === 'checkbox' || e.target.type === 'file') return; const v = e.target.value, T = D.textos[idioma];
       if (c === 'titulo') { T.titulo = v; D.revisado[idioma] = false; }
       else if (c === 'subtitulo') { T.subtitulo = v; D.revisado[idioma] = false; }
       else if (c === 'edad') { D.edad = v.replace(/[^\d-]/g, ''); cambioTexto(); }
@@ -256,6 +257,11 @@
       if (a === 'color') { D.color = v; return pintar(); }
       if (a === 'fondo') { D.fondo = v; D.capas = D.capas.filter((c) => c.tipo !== 'fondo'); return pintar(); }
       if (a === 'candela') return ponerCandela(Number(v));
+      if (a === 'fondoimg') {
+        const caja = $('.pjm-derechos'); caja.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (!D.derechos) { caja.classList.add('pide'); setTimeout(() => caja.classList.remove('pide'), 1600); $('[data-c=derechos]').focus(); estado('Para usar una imagen de fondo, marca antes que tienes derecho a usarla.', true); return; }
+        return $('[data-f=fondo]').click();
+      }
       if (a === 'pegatina') { const im = await pegatinaImg(v, b.dataset.c2); if (!im) return; D.capas.push({ id: ++uid, tipo: 'pegatina', peg: v, color: b.dataset.c2, im, x: 330 + (uid % 4) * 40, y: 470, w: 150, h: 150, rot: -8, sh: 10, base: 150 / im.width }); sel = uid; return pintar(); }
       const s = actual();
       if (a === 'borrar' && s) { D.capas = D.capas.filter((c) => c !== s); sel = null; return pintar(); }

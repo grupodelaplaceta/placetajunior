@@ -9,6 +9,9 @@ Formato Keep a Changelog; versionado semantico.
 - La traducción automática se hace entera al abrir la actividad (todo su contenido y todas sus pantallas, en una pantalla de carga «Traduciendo…»), así ninguna pantalla aparece en castellano al avanzar.
 - Nueva actividad «El calendario»: qué día será dentro de unos días (o fue hace unos días), señalar fechas, qué día de la semana es y fechas cortas y largas, con tres niveles. En Studio, DEVAI y fichas PDF.
 - Editor de miniaturas de marca en Studio y DEVAI: plantilla fija (logo, asignatura, subtítulo, título y edad) con el color de la asignatura, Candela en cinco poses, fondos, pegatinas propias e imágenes subidas con declaración de derechos obligatoria y enlaces a bancos de imágenes libres. Traduce los textos y crea la miniatura en castellano, valenciano, inglés y euskera; cada idioma se revisa antes de enviarla. Se envía a RSP con la actividad en el campo `miniaturas` (y el diseño en `contenido.__miniaturaDiseno`).
+- Las actividades respetan el ajuste de mayúsculas o minúsculas de la web (antes las preguntas salían siempre en mayúsculas).
+- Calendario con más margen entre la pregunta, el calendario y las respuestas.
+- Miniaturas: botón «Imagen de fondo propia» y corregida la casilla de derechos, que se desmarcaba sola e impedía subir imágenes.
 - Taller de ritmos libre: los niños crean su propio ritmo (tempo lento, normal o rápido, bucle y borrar) en lugar de copiar uno.
 - Viste con colores: ya no se dice que el complementario es «el de enfrente»; el alumnado tiene que razonarlo.
 - Nueva asignatura «Arte y música» (portada, Studio y DEVAI) que agrupa Plástica y Música.
