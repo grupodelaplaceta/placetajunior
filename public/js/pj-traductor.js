@@ -306,6 +306,7 @@ Abrir copia|Obrir còpia|Ireki kopia|Open copy
   function tr(s) {
     var t = s.trim(); if (!t) return null;
     var r = T.get(t.replace(/\s+/g, ' '));
+    if (r === undefined && window.PJTraducciones) { var m = PJTraducciones.tr(t.replace(/\s+/g, ' '), idi); if (m) r = m; }
     if (r === undefined) {
       var nums = t.match(/\d+(?:[.,]\d+)*/g); if (!nums) return null;
       r = T.get(t.replace(/\d+(?:[.,]\d+)*/g, '#')); if (r === undefined) return null;

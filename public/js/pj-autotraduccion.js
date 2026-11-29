@@ -21,10 +21,14 @@
   function cargarCache(l) {
     if (cache[l]) return cache[l];
     try { cache[l] = JSON.parse(localStorage.getItem('pj-trad-' + l) || '{}') || {}; } catch (e) { cache[l] = {}; }
+    // Las traducciones manuales (js/pj-traducciones.js) van primero: así no se gasta la API en textos fijos
+    var man = window.PJTraducciones && PJTraducciones.tabla[l];
+    if (man) Object.keys(man).forEach(function (k) { cache[l][k] = man[k]; cache[l][man[k]] = man[k]; });
     return cache[l];
   }
   var guardarPendiente = null;
   function guardarCache(l) {
+    // (las manuales no se copian al almacenamiento: se cargan siempre del archivo)
     clearTimeout(guardarPendiente);
     guardarPendiente = setTimeout(function () {
       var c = cache[l], k = Object.keys(c);

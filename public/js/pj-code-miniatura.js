@@ -81,7 +81,7 @@
         const ficha = (x, c, d) => P.push(`<rect x="${x}" y="150" width="200" height="180" rx="28" fill="#fff"/><g transform="translate(${x + 100} 240)" fill="${c}">${d}</g>`);
         ficha(70, '#9C94BF', '<path d="M-55 20q-10-50 40-62 45-8 65 25 12 40-25 55-55 12-80-18z"/>');
         ficha(390, '#FF4B4B', '<circle cx="-30" cy="35" r="20" fill="none" stroke="#FF4B4B" stroke-width="10"/><circle cx="30" cy="35" r="20" fill="none" stroke="#FF4B4B" stroke-width="10"/><path d="M-18 18 40-55M18 18-40-55" stroke="#FF4B4B" stroke-width="12" stroke-linecap="round"/>');
-        txt(330, 255, 'contra', 26, '#6B6290', 700, 1); burbuja(200, 350, 260, '¡Ganas tú!', '#2FCB3B');
+        txt(330, 255, 'contra', 26, '#6B6290', 700, 1); burbuja(90, 345, 260, '¡Ganas tú!', '#2FCB3B');
       },
       'WEB-114': () => {   // tabla de multiplicar
         txt(70, 120, titulo, 36, '#1D1744');
@@ -227,16 +227,30 @@
   }
 
   // Título corto para que quepa: sin prefijos repetidos («Misión de Candela:», «Evaluación:»)
+  // Idioma de la web: las miniaturas se generan traducidas (diccionario manual de js/pj-traducciones.js)
+  function idioma() {
+    try {
+      const q = new URLSearchParams(location.search).get('lang'); if (q) return q === 'val' ? 'ca' : q;
+      const acc = JSON.parse(localStorage.getItem('junior_acc_web') || '{}') || {}; if (acc.idioma) return acc.idioma === 'val' ? 'ca' : acc.idioma;
+      const p = JSON.parse(localStorage.getItem('pj2') || '{}') || {}; if (p.l) return p.l === 'val' ? 'ca' : p.l;
+    } catch (e) { /* ok */ }
+    return 'es';
+  }
+  const L = (s) => { const l = idioma(); return (l !== 'es' && window.PJTraducciones && PJTraducciones.tr(s, l)) || s; };
   function tituloCorto(a) {
     let t = String(a.titulo_corto || a.titulo || 'Reto de programación').trim(), etiqueta = '', sub = '';
+    const original = t;
     const m = /^(Misi[oó]n de Candela|Evaluaci[oó]n)\s*:\s*(.+)$/i.exec(t);
     if (m) { etiqueta = /^eval/i.test(m[1]) ? 'Evaluación' : 'Candela'; t = m[2]; }
     t = t.charAt(0).toUpperCase() + t.slice(1);
-    if (etiqueta === 'Candela') { const n = ejerciciosDe(a).length; sub = 'Misión de Candela · ' + n + (n === 1 ? ' reto' : ' retos'); }
-    return { titulo: t, etiqueta, sub };
+    if (etiqueta === 'Candela') { const n = ejerciciosDe(a).length; sub = L('Misión de Candela') + ' · ' + n + ' ' + L(n === 1 ? 'reto' : 'retos'); }
+    // traducción: primero el título corto; si no está, el completo
+    const tc = L(t);
+    if (tc === t && L(original) !== original) { t = L(original).replace(/^[^:]+:\s*/, ''); t = t.charAt(0).toUpperCase() + t.slice(1); } else t = tc;
+    return { titulo: t, etiqueta: etiqueta === 'Evaluación' ? L('Evaluación') : etiqueta, sub };
   }
   async function generar(a) {
-    const clave = String(a.id || a.titulo || '');
+    const clave = String(a.id || a.titulo || '') + '|' + idioma();
     if (cache.has(clave)) return cache.get(clave);
     const p = (async () => {
       const ejs = a._web ? [a._web] : ejerciciosDe(a); if (!ejs.length) return '';
@@ -253,7 +267,7 @@
         g.save(); g.translate(1000, 400); g.rotate(-0.08); g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 40; g.shadowOffsetY = 18;
         g.drawImage(im, -T.w * k / 2, -T.h * k / 2, T.w * k, T.h * k);
         g.shadowColor = 'transparent';
-        (T.textos || []).forEach((q) => { g.save(); g.translate(-T.w * k / 2 + q.x * k, -T.h * k / 2 + q.y * k); g.scale(k, k); g.font = q.f; g.fillStyle = q.c; g.textAlign = q.centro ? 'center' : 'left'; g.textBaseline = 'alphabetic'; g.fillText(q.t, 0, 0); g.restore(); });
+        (T.textos || []).forEach((q) => { g.save(); g.translate(-T.w * k / 2 + q.x * k, -T.h * k / 2 + q.y * k); g.scale(k, k); g.font = q.f; g.fillStyle = q.c; g.textAlign = q.centro ? 'center' : 'left'; g.textBaseline = 'alphabetic'; g.fillText(L(q.t), 0, 0); g.restore(); });
         g.restore();
       }
       // textos (posiciones fijas: nada se mueve aunque el título sea largo)
@@ -264,7 +278,7 @@
       if (logo) { const lh = 74, lw0 = lh * logo.width / logo.height; g.drawImage(logo, 64, 44, lw0, lh); lx = 64 + lw0 + 18; }
       const pastilla = (txt, fondo) => { g.font = '700 26px "PJM Outfit", sans-serif'; const w = g.measureText(txt).width + 44; g.fillStyle = fondo; g.beginPath(); g.roundRect(lx, 56, w, 50, 25); g.fill(); g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.fillText(txt, lx + 22, 82); lx += w + 10; };
       pastilla('CODE', '#2EC4B6');
-      if (corto.etiqueta) pastilla(corto.etiqueta.toUpperCase(), corto.etiqueta === 'Evaluación' ? '#FF8A00' : '#E0388A');
+      if (corto.etiqueta) pastilla(corto.etiqueta.toUpperCase(), corto.etiqueta === 'Candela' ? '#E0388A' : '#FF8A00');
       // título: se reduce la letra hasta que quepa en dos líneas
       g.textBaseline = 'alphabetic';
       let tam = 76, ls;
@@ -275,11 +289,11 @@
       ls.forEach((t, i) => g.fillText(t, 64, 210 + tam * 0.8 + i * alto)); g.shadowColor = 'transparent';
       // subtítulo y nivel: abajo a la izquierda, siempre en el mismo sitio
       g.font = '500 30px "PJM Outfit", Outfit, sans-serif'; g.fillStyle = 'rgba(255,255,255,.9)';
-      g.fillText(corto.sub || (a._web ? 'Crea una página web con bloques' : ejs.length + (ejs.length === 1 ? ' reto' : ' retos') + ' con bloques'), 64, H - 128);
+      g.fillText(corto.sub || (a._web ? L('Crea una página web con bloques') : ejs.length + ' ' + L(ejs.length === 1 ? 'reto con bloques' : 'retos con bloques')), 64, H - 128);
       const nivel = nivelDe(a, ejs);
       if (nivel) {
         const col = { Inicial: '#2FCB3B', Intermedio: '#FF8A00', Avanzado: '#FF4B4B' }[nivel];
-        g.font = '700 26px "PJM Outfit", Outfit, sans-serif'; const txt = 'Nivel ' + nivel.toLowerCase(), nw = g.measureText(txt).width + 70, ny = H - 100;
+        g.font = '700 26px "PJM Outfit", Outfit, sans-serif'; const txt = L('Nivel ' + nivel.toLowerCase()), nw = g.measureText(txt).width + 70, ny = H - 100;
         g.fillStyle = 'rgba(255,255,255,.16)'; g.beginPath(); g.roundRect(64, ny, nw, 52, 26); g.fill();
         [0, 1, 2].forEach((k) => { g.fillStyle = k <= ['Inicial', 'Intermedio', 'Avanzado'].indexOf(nivel) ? col : 'rgba(255,255,255,.3)'; g.fillRect(84 + k * 10, ny + 36 - k * 8 - 10, 7, 10 + k * 8); });
         g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.fillText(txt, 124, ny + 27); g.textBaseline = 'alphabetic';
@@ -287,12 +301,12 @@
       // edad y etapa: siempre abajo a la derecha
       const edad = String(a.edad_recomendada || '').replace(/\s/g, '');
       if (edad) {
-        const txtEdad = edad + ' años';
+        const txtEdad = edad + ' ' + L('años');
         g.font = '700 44px "PJM Fredoka", "Fredoka One", sans-serif'; const ew = g.measureText(txtEdad).width + 50, ex = W - 48 - ew, ey = H - 128;
         g.shadowColor = 'rgba(0,0,0,.3)'; g.shadowBlur = 14; g.shadowOffsetY = 6;
         g.fillStyle = '#FFD21F'; g.beginPath(); g.roundRect(ex, ey, ew, 78, 24); g.fill(); g.shadowColor = 'transparent';
         g.fillStyle = '#1D1744'; g.textBaseline = 'middle'; g.fillText(txtEdad, ex + 25, ey + 41);
-        const etapa = etapaDe(a);
+        const etapa = L(etapaDe(a));
         g.font = '700 28px "PJM Outfit", sans-serif'; const tw = g.measureText(etapa).width + 36;
         g.fillStyle = '#1D1744'; g.beginPath(); g.roundRect(W - 48 - tw, ey - 56, tw, 46, 23); g.fill();
         g.fillStyle = '#fff'; g.fillText(etapa, W - 48 - tw + 18, ey - 32); g.textBaseline = 'alphabetic';

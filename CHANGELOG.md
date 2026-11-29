@@ -2,6 +2,12 @@
 Formato Keep a Changelog; versionado semantico.
 
 ## [Sin publicar] - 6.0.0
+### Code, traducciones y música (29 de noviembre)
+- Traducciones manuales (`js/pj-traducciones.js`, ca/eu/en) de los textos fijos del reproductor, misiones de Candela, retos web y miniaturas; se consultan antes que `/api/traducir`, que queda solo para contenidos de centros y docentes.
+- Miniaturas de Code traducidas, con título corto, posiciones fijas y edad abajo a la derecha; portada automática con edad y logo.
+- Misiones de Code: los ejercicios se cargan bien (meta, obstáculos y monedas); verde por casilla nueva y rojo por choque o fallo; scroll arreglado y móvil compacto.
+- Motor web: Plus Jakarta Sans, Fredoka One y Patrick Hand; iconos de la biblioteca en botones; bloques Icono, Cambiar dibujo, Número al azar, Calcular, Guardar texto y Repetir acciones; retos avanzados de ESO; vista previa en el idioma de la web.
+- Música: un solo reproductor, silencio común en toda la web y cinco canciones nuevas.
 ### Centros, aulas y actividades (revisión de noviembre)
 - Nuevas actividades: Laboratorio musical (repetir melodía, nota, agudo o grave, instrumentos, taller de ritmos y componer, con sonidos sintetizados), Conecta las sílabas, Cartas de mates (mismo resultado, número → operación, operación → número y parejas; + − × ÷; 1 a 3 cifras), Viste con colores (complementarios, análogos, cálidos, fríos y según el tiempo; tienda, pasarela, carnaval, playa y nieve) y Laboratorio de pintura (mezclar hasta un tono, primarios de un color, primario o secundario). Disponibles en Studio, DEVAI y fichas PDF.
 - Música de fondo más variada según la asignatura (Lengua, Plástica y Música tienen la suya; el resto alterna entre varias canciones).
