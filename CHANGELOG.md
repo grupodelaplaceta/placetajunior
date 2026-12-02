@@ -3,7 +3,7 @@ Formato Keep a Changelog; versionado semantico.
 
 ## [Sin publicar] - 6.0.0
 ### Code para niñas y niños (2 de diciembre)
-- Editor de retos rehecho al estilo Scratch, en una sola pantalla fija sin scroll de página: cabecera con volver, «Misiones» y «¡Terminar!»; tarjeta de misión actual con barra de puntos; bloques por categorías con color; programa en el centro; botón grande «Ver paso a paso» con deshacer, rehacer y sonido; y «Tu página» con «Ver grande». Disposición propia para móvil vertical y horizontal, tablet, pantalla cuadrada y ordenador. Es una capa nueva (`code/juego.js`, `code/juego.css`) que solo lee lo que ya pinta `reto.js`; no cambia el motor, no recoge datos y no usa recursos externos.
+- Editor de retos rehecho al estilo Scratch, en una sola pantalla fija sin scroll de página: cabecera con volver, «Misiones» y «¡Terminar!»; tarjeta de misión actual con barra de puntos; bloques por categorías con color; programa en el centro; botón grande «Ver paso a paso» con deshacer, rehacer y sonido; y «Tu página» con «Ver grande». Disposición propia para móvil vertical y horizontal, tablet, pantalla cuadrada y ordenador, con la letra de marca en todos los textos (también en la vista previa vacía). Es una capa nueva (`code/juego.js`, `code/juego.css`) que solo lee lo que ya pinta `reto.js`; no cambia el motor, no recoge datos y no usa recursos externos.
 - La portada de Code (`/code`) no se toca.
 - Pendiente: probar con niñas y niños reales y en dispositivos reales.
 ### Code, traducciones y música (29 de noviembre)

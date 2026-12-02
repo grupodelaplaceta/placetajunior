@@ -76,8 +76,8 @@ body.rt-juego .jg-b-cerrar{display:inline-flex;position:sticky;top:0;float:right
 
 /* ================= DISPOSICIONES ================= */
 /* Móvil (estrecho): arriba tu página, en medio el programa, abajo los bloques */
-body.rt-juego #rt-app:not([hidden]){grid-template-areas:"top" "mision" "stage" "tools" "prog" "pal";grid-template-rows:auto auto minmax(96px,19dvh) auto minmax(96px,1fr) minmax(0,31dvh)}
-body.rt-juego .rt-paleta-card{max-height:31dvh}
+body.rt-juego #rt-app:not([hidden]){grid-template-areas:"top" "mision" "stage" "tools" "prog" "pal";grid-template-rows:auto auto minmax(84px,17dvh) auto minmax(120px,1fr) minmax(0,26dvh)}
+body.rt-juego .rt-paleta-card{max-height:26dvh}
 .jg-b-mis span,.jg-b-fin span{font-size:15px}
 @media (max-width:559px){
   .jg-b-mis span,.jg-b-rei,.jg-b-pro span{display:none}
@@ -105,4 +105,47 @@ body.rt-juego .rt-paleta-card{max-height:31dvh}
   body.rt-juego .jg-mision{padding:6px 10px}body.rt-juego .jg-como,body.rt-juego .jg-m-p{display:none}
   .jg-btn{min-height:40px}
 }
+/* ===== v3: letra de marca, bloques con más cuerpo, móvil de lado ===== */
+body.rt-juego,body.rt-juego :is(button,input,select,textarea){font-family:var(--f2)}
+body.rt-juego :is(.rt-apartado,.rt-pieza,.bl-t,.bl .bl-cab,.rt-herr,.jg-btn){font-family:var(--f1);font-weight:400}
+body.rt-juego .rt-apartado{font-size:12.5px;min-height:62px;border-width:3px}
+body.rt-juego .rt-apartado .pji{width:26px;height:26px}
+body.rt-juego .rt-pieza{min-height:58px;font-size:17px;border-radius:16px}
+body.rt-juego .rt-grupo{padding-bottom:72px}
+body.rt-juego .rt-programa{padding-bottom:64px;background:#fff linear-gradient(#fff,#fff)}
+body.rt-juego .rt-programa :is(.rt-vacio,.bl-vacio,.bl-zona-vacia){font-family:var(--f2);font-size:16px;color:#5B14C8}
+body.rt-juego #juniorAccBtn{width:44px!important;height:44px!important;right:10px!important;bottom:10px!important;opacity:.95}
+@media (max-height:600px) and (min-aspect-ratio:3/2){
+  body.rt-juego #rt-app:not([hidden]){gap:6px;padding:0 6px 6px;grid-template-columns:clamp(210px,36%,330px) minmax(0,1fr) clamp(170px,30%,320px);grid-template-areas:"top top top" "pal mision stage" "pal tools stage" "pal prog stage";grid-template-rows:auto auto auto minmax(0,1fr)}
+  body.rt-juego .jg-arriba{margin:0 -6px;padding:5px 8px}
+  .jg-btn{min-height:40px;min-width:40px;padding:0 10px;font-size:15px}
+  body.rt-juego .rt-paleta-card{max-height:none}
+  body.rt-juego .rt-grupo .rt-paleta{grid-template-columns:minmax(0,1fr)}
+  body.rt-juego .rt-apartado{min-height:46px;font-size:0}
+  body.rt-juego .rt-apartado span{display:none}
+  body.rt-juego .rt-apartados{gap:4px}
+  body.rt-juego .jg-m-t{font-size:17px}
+  body.rt-juego .jg-puntos{margin-top:3px}
+  body.rt-juego .jg-insignia{width:38px;height:38px}
+  body.rt-juego .jg-insignia .jg-ic{width:22px;height:22px}
+  body.rt-juego .rt-barra-edicion .rt-herr{min-height:40px}
+  body.rt-juego .rt-pieza{min-height:46px;font-size:15px}
+  body.rt-juego .rt-barra-edicion .principal{min-width:0;flex:1 1 0;overflow:hidden;font-size:12.5px;gap:3px;padding:0 6px}
+  body.rt-juego .rt-barra-edicion .rt-herr:not(.principal){width:40px}
+  body.rt-juego .jg-b-gra span{display:none}
+  body.rt-juego .jg-b-gra{min-width:40px;padding:0}
+}
+body.rt-juego .jg-b-gra{right:10px;bottom:auto;top:10px;min-height:40px;padding:0 12px}
+body.rt-juego .rt-barra-edicion .principal{white-space:nowrap;font-size:15px;padding:0 8px}
+/* Gana siempre a las reglas de columnas de bloques.css */
+body.rt-juego #rt-app #rt-barra-edicion{grid-area:tools!important;position:static!important}
+body.rt-juego #rt-app #rt-programa{grid-area:prog!important}
+body.rt-juego #rt-app #rt-narra{grid-area:prog!important}
+body.rt-juego #rt-app .rt-paleta-card{grid-area:pal!important;position:static!important;top:auto!important}
+body.rt-juego #rt-app .jg-escena{grid-area:stage!important}
+body.rt-juego #rt-app .jg-mision{grid-area:mision!important}
+@media (min-width:880px) and (min-aspect-ratio:5/4){
+  body.rt-juego #rt-app:not([hidden]){grid-template-columns:clamp(300px,26vw,380px) minmax(0,1fr) clamp(300px,34vw,520px);grid-template-areas:"top top top" "pal mision stage" "pal tools stage" "pal prog stage";grid-template-rows:auto auto auto minmax(0,1fr)}
+}
+body.rt-juego .rt-apartado{overflow-wrap:normal;word-break:normal;hyphens:none;font-size:12px}
 @media (prefers-reduced-motion:reduce){.jg-b-fin.lista,body.jg-vacio .rt-pieza:first-child,.jg-insignia.hecho{animation:none}}
