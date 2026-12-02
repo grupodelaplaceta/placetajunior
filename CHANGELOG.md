@@ -2,6 +2,10 @@
 Formato Keep a Changelog; versionado semantico.
 
 ## [Sin publicar] - 6.0.0
+### Code para niñas y niños (2 de diciembre)
+- Pantalla de retos en móvil rehecha tras las pruebas con niños: una misión cada vez (grande, con barra de puntos) y solo dos sitios, «Construir» y «Mi página», en vez de tres pestañas. Se quitan la cabecera grande y el menú inferior; botones y bloques más grandes, categorías en una fila y herramientas como iconos. La lista completa sigue en «Todas las misiones». Es una capa nueva (`code/juego.js`, `code/juego.css`) que solo lee lo que ya pinta `reto.js`; no cambia el motor, no recoge datos y no usa recursos externos.
+- Listado de retos en móvil: una fila por reto con título grande y sin miniaturas ilegibles.
+- Pendiente: probar con niñas y niños reales y en dispositivos reales; el ordenador solo mantiene su diseño.
 ### Code, traducciones y música (29 de noviembre)
 - Panel de contenidos: al abrir una actividad ya no se arrastran el título y la descripción de la anterior (parecía que abría otra y al guardar se copiaban).
 - Panel de contenidos en móvil: el editor de actividad pasa a capa propia (el editor de miniaturas ya queda encima y se puede tocar), sin desbordes laterales y con botones fijos abajo. Editor de miniaturas táctil: el primer toque solo selecciona y para mover hay que arrastrar lo ya seleccionado, así se puede desplazar sin mover nada sin querer. El editor recibe los títulos de cada idioma. Los cambios se ven antes en la web (caché de 15–30 s).
