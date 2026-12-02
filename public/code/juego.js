@@ -1,117 +1,133 @@
-/* Placeta Junior Code · Pantalla de juego para niñas y niños.
- * Una misión cada vez, siempre visible, y solo dos sitios donde estar: construir y ver tu página.
- * Solo lee lo que ya pinta reto.js (lista de requisitos y pasos); no cambia el motor ni recoge datos. */
+/* Placeta Junior Code · Taller de bloques para niñas y niños (estilo Scratch, para páginas web).
+ * Una pantalla fija con cuatro sitios que no se mueven: bloques (izquierda o abajo), tu programa (centro),
+ * tu página (derecha o arriba) y tu misión. Solo cambia la disposición: reto.js sigue pintando y evaluando.
+ * No recoge datos ni usa recursos externos. */
 (function () {
   'use strict';
   var NS = 'http://www.w3.org/2000/svg';
   var $ = function (s, r) { return (r || document).querySelector(s); };
+  var app = $('#rt-app'), grid = $('#rt-grid');
+  if (!app || !grid) return;
+  var body = document.body;
+  body.classList.add('rt-juego');
+
   function el(t, a, h) {
     var n = document.createElement(t), k;
     for (k in a || {}) { if (k === 'text') n.textContent = a[k]; else n.setAttribute(k, a[k]); }
     (h || []).forEach(function (c) { if (c) n.appendChild(c); });
     return n;
   }
-  function icono(d) {
+  var D = {
+    atras: 'M15 5l-7 7 7 7', estrella: 'M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z',
+    lista: 'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01', reinicio: 'M4 12a8 8 0 108-8M4 4v5h5',
+    grande: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5', cerrar: 'M6 6l12 12M18 6L6 18', carpeta: 'M3 6h6l2 2h10v11H3z',
+    mano: 'M9 11V5a2 2 0 014 0v5m0 0V8a2 2 0 014 0v4m0 0V10a2 2 0 014 0v5a7 7 0 01-7 7h-2a7 7 0 01-6-3l-3-5a2 2 0 013-2l2 2'
+  };
+  function ic(d) {
     var s = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path');
     s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); s.setAttribute('class', 'jg-ic');
     p.setAttribute('d', d); s.appendChild(p); return s;
   }
-  var D = {
-    bloques: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
-    ojo: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 100 6 3 3 0 000-6z',
-    estrella: 'M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z',
-    lista: 'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',
-    atras: 'M15 5l-7 7 7 7'
-  };
-  var grid = $('#rt-grid'), app = $('#rt-app');
-  if (!grid || !app) return;
-  document.body.classList.add('rt-juego');
-
-  /* Barra superior corta: volver, nombre del reto y estrellas */
-  var titulo = el('span', { class: 'jg-titulo', text: 'Reto' });
-  var cuenta = el('span', { class: 'jg-cuenta', 'aria-live': 'polite' });
-  var arriba = el('div', { class: 'jg-arriba' }, [
-    el('a', { class: 'jg-atras', href: '/code', 'aria-label': 'Volver a los retos' }, [icono(D.atras)]),
-    titulo, cuenta]);
-
-  /* Tarjeta de misión */
-  var mTit = el('p', { class: 'jg-m-t' }), mPista = el('p', { class: 'jg-m-p' }), mEt = el('p', { class: 'jg-m-e' });
-  var puntos = el('div', { class: 'jg-puntos', 'aria-hidden': 'true' });
-  var todas = el('button', { type: 'button', class: 'jg-todas' }, [icono(D.lista), el('span', { text: 'Todas las misiones' })]);
-  var insignia = el('div', { class: 'jg-insignia', 'aria-hidden': 'true' }, [icono(D.estrella)]);
-  var mision = el('section', { class: 'jg-mision', 'aria-live': 'polite' }, [insignia, el('div', { class: 'jg-m-c' }, [mEt, mTit, mPista, puntos]), todas]);
-
-  /* Barra de abajo: construir · mi página · terminar */
-  function boton(clase, ic, txt) { return el('button', { type: 'button', class: 'jg-b ' + clase }, [icono(ic), el('span', { text: txt })]); }
-  var bCons = boton('', D.bloques, 'Construir'), bVer = boton('', D.ojo, 'Mi página'), bFin = boton('fin', D.estrella, '¡Terminar!');
-  bFin.hidden = true;
-  var barra = el('nav', { class: 'jg-barra', 'aria-label': 'Qué quieres hacer' }, [bCons, bVer, bFin]);
-
-  var tabs = $('#rt-tabs');
-  function ir(v) { var t = tabs && tabs.querySelector('[data-vista="' + v + '"]'); if (t) t.click(); }
-  bCons.addEventListener('click', function () { ir('blo'); });
-  bVer.addEventListener('click', function () { ir('vis'); });
-  todas.addEventListener('click', function () { ir(grid.getAttribute('data-vista') === 'req' ? 'blo' : 'req'); });
-  bFin.addEventListener('click', function () { var b = $('#rt-entregar'); if (b) b.click(); });
-
-  var cab = $('#rt-app .rt-cab');
-  var hueco = tabs ? tabs.parentNode : app;
-  app.insertBefore(arriba, app.firstChild);
-  hueco.insertBefore(mision, hueco.firstChild);
-  document.body.appendChild(barra);
-
-  function vista() {
-    var v = grid.getAttribute('data-vista') || 'blo';
-    document.body.setAttribute('data-jg', v);
-    bCons.setAttribute('aria-pressed', String(v === 'blo' || v === 'req'));
-    bVer.setAttribute('aria-pressed', String(v === 'vis'));
-    todas.querySelector('span').textContent = v === 'req' ? 'Volver a construir' : 'Todas las misiones';
+  function boton(clase, d, txt, etiqueta) {
+    var b = el('button', { type: 'button', class: 'jg-btn ' + clase }, [ic(d), txt ? el('span', { text: txt }) : null]);
+    if (etiqueta) b.setAttribute('aria-label', etiqueta);
+    return b;
   }
+
+  /* --- Barra de arriba: siempre igual --- */
+  var titulo = el('h1', { class: 'jg-titulo', text: 'Reto' });
+  var bMis = boton('jg-b-mis', D.lista, 'Misiones', 'Ver todas las misiones');
+  var bPro = boton('jg-b-pro', D.carpeta, 'Proyectos', 'Mis proyectos'); bPro.hidden = true;
+  var bRei = boton('jg-b-rei', D.reinicio, '', 'Empezar de nuevo');
+  var bFin = boton('jg-b-fin', D.estrella, '¡Terminar!', 'Terminar el reto');
+  var arriba = el('header', { class: 'jg-arriba' }, [
+    el('a', { class: 'jg-btn jg-b-atras', href: '/code', 'aria-label': 'Volver a los retos' }, [ic(D.atras)]),
+    titulo, el('div', { class: 'jg-acc' }, [bMis, bPro, bRei, bFin])]);
+
+  /* --- Misión --- */
+  var mEt = el('p', { class: 'jg-m-e' }), mTit = el('p', { class: 'jg-m-t' }), mPista = el('p', { class: 'jg-m-p' });
+  var puntos = el('div', { class: 'jg-puntos', 'aria-hidden': 'true' });
+  var insignia = el('div', { class: 'jg-insignia', 'aria-hidden': 'true' }, [ic(D.estrella)]);
+  var pasos = el('ol', { class: 'jg-como', 'aria-label': 'Cómo se juega' }, [
+    el('li', { text: 'Toca un bloque' }), el('li', { text: 'Cae en tu programa' }), el('li', { text: 'Mira tu página' })]);
+  var mision = el('section', { class: 'jg-mision', 'aria-live': 'polite' }, [insignia, el('div', { class: 'jg-m-c' }, [mEt, mTit, mPista, puntos, pasos])]);
+
+  /* --- Tu página: ampliable --- */
+  var escena = $('.rt-vis .pjs-card');
+  if (escena) escena.classList.add('jg-escena');
+  var bGra = boton('jg-b-gra', D.grande, 'Ver grande', 'Ver mi página en grande');
+  if (escena) escena.appendChild(bGra);
+
+  /* --- Paneles (misiones, proyectos) --- */
+  var velo = el('div', { class: 'jg-velo', hidden: '' });
+  var cReq = $('#rt-card-req'), cTal = $('#rt-card-taller');
+  function cierre(panel, nombre) {
+    if (!panel) return;
+    panel.classList.add('jg-panel');
+    var c = el('button', { type: 'button', class: 'jg-btn jg-b-cerrar', 'aria-label': 'Cerrar' }, [ic(D.cerrar)]);
+    c.addEventListener('click', cerrar); panel.insertBefore(c, panel.firstChild);
+    panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', nombre);
+  }
+  cierre(cReq, 'Todas las misiones'); cierre(cTal, 'Mis proyectos');
+  function abrir(cual) { body.setAttribute('data-panel', cual); velo.hidden = false; }
+  function cerrar() { body.removeAttribute('data-panel'); velo.hidden = true; }
+  velo.addEventListener('click', cerrar);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { cerrar(); grande(false); } });
+  bMis.addEventListener('click', function () { abrir('req'); });
+  bPro.addEventListener('click', function () { abrir('taller'); });
+  bRei.addEventListener('click', function () { var b = $('#rt-reiniciar'); if (b) b.click(); });
+  bFin.addEventListener('click', function () { var b = $('#rt-entregar'); if (b) b.click(); });
+  function grande(si) {
+    body.classList.toggle('jg-grande', si);
+    bGra.querySelector('span').textContent = si ? 'Volver' : 'Ver grande';
+    bGra.firstChild.firstChild.setAttribute('d', si ? D.cerrar : D.grande);
+  }
+  bGra.addEventListener('click', function () { grande(!body.classList.contains('jg-grande')); });
+
+  app.insertBefore(arriba, app.firstChild);
+  app.insertBefore(mision, grid.parentNode === app ? grid : $('.rt-cab', app).nextSibling);
+  document.body.appendChild(velo);
 
   function pinta() {
     var items = [].slice.call(document.querySelectorAll('#rt-lista > li'));
     var h1 = $('#rt-titulo'); if (h1 && h1.textContent) titulo.textContent = h1.textContent;
+    var taller = !!(cTal && !cTal.hidden);
+    bPro.hidden = !taller; bMis.hidden = taller;
+    var fin = $('#rt-entregar'); bFin.hidden = taller || !!(fin && fin.hidden);
+    mision.hidden = taller;
+    var vacio = !document.querySelector('#rt-programa .bl');
+    body.classList.toggle('jg-vacio', vacio);
+    pasos.hidden = !vacio;
     var cont = ($('#rt-contador') || {}).textContent || '';
     var oculto = /req\./.test(cont) || !items.length;
-    var ok = items.filter(function (l) { return l.classList.contains('ok'); }).length;
-    var total = items.length;
-    var pasos = $('#rt-pasos'), actual = pasos && !pasos.hidden ? pasos.querySelector('.rt-paso.actual') : null;
+    var ok = items.filter(function (l) { return l.classList.contains('ok'); }).length, total = items.length;
     puntos.textContent = '';
     if (oculto) {
       mEt.textContent = 'Tu misión';
-      mTit.textContent = (($('#rt-objetivo') || {}).textContent || 'Construye lo que pide el reto.');
+      mTit.textContent = ($('#rt-objetivo') || {}).textContent || 'Construye lo que pide el reto.';
       mPista.textContent = 'Al terminar, tu profe lo revisa.';
-      cuenta.textContent = '';
-      document.body.classList.remove('jg-listo'); bFin.hidden = false; insignia.classList.remove('hecho');
-      return;
+      body.classList.remove('jg-listo'); insignia.classList.remove('hecho'); bFin.classList.remove('lista'); return;
     }
     var m = cont.match(/(\d+)\s*\/\s*(\d+)/); if (m) { ok = +m[1]; total = Math.max(total, +m[2]); }
     for (var i = 0; i < total; i += 1) puntos.appendChild(el('i', { class: i < ok ? 'on' : '' }));
-    cuenta.textContent = ok + ' de ' + total;
     var listo = total > 0 && ok >= total;
-    document.body.classList.toggle('jg-listo', listo);
-    insignia.classList.toggle('hecho', listo);
-    bFin.hidden = !listo;
-    if (listo) {
-      mEt.textContent = '¡Lo has conseguido!'; mTit.textContent = 'Has hecho todas las misiones.'; mPista.textContent = 'Mira tu página y pulsa «¡Terminar!».';
-      return;
-    }
+    body.classList.toggle('jg-listo', listo); insignia.classList.toggle('hecho', listo); bFin.classList.toggle('lista', listo);
+    bMis.querySelector('span').textContent = 'Misiones ' + ok + '/' + total;
+    if (listo) { mEt.textContent = '¡Lo has conseguido!'; mTit.textContent = 'Has hecho todas las misiones.'; mPista.textContent = 'Pulsa «¡Terminar!» arriba.'; return; }
     var sig = items.filter(function (l) { return !l.classList.contains('ok'); })[0];
-    mEt.textContent = 'Misión ' + (ok + 1) + ' de ' + total;
+    var pasoAct = $('#rt-pasos .rt-paso.actual span:not(.n)');
     var b = sig && sig.querySelector('b'), s = sig && sig.querySelector('small');
+    mEt.textContent = 'Misión ' + (ok + 1) + ' de ' + total;
     mTit.textContent = (b && b.textContent) || 'Sigue construyendo';
-    var instr = actual && actual.querySelector('span:not(.n)');
-    mPista.textContent = (s && s.textContent) || (instr && instr.textContent) || '';
+    mPista.textContent = (pasoAct && pasoAct.textContent) || (s && s.textContent) || '';
   }
 
   var pend = 0;
-  function reprograma() { if (pend) return; pend = requestAnimationFrame(function () { pend = 0; pinta(); vista(); }); }
+  function reprograma() { if (pend) return; pend = requestAnimationFrame(function () { pend = 0; pinta(); }); }
   var mo = new MutationObserver(reprograma);
-  ['#rt-lista', '#rt-pasos', '#rt-contador', '#rt-titulo'].forEach(function (s) { var n = $(s); if (n) mo.observe(n, { childList: true, subtree: true, characterData: true, attributes: true }); });
-  mo.observe(grid, { attributes: true, attributeFilter: ['data-vista'] });
+  ['#rt-lista', '#rt-pasos', '#rt-contador', '#rt-titulo', '#rt-programa'].forEach(function (s) { var n = $(s); if (n) mo.observe(n, { childList: true, subtree: true, characterData: true }); });
+  [cTal, $('#rt-entregar')].forEach(function (n) { if (n) mo.observe(n, { attributes: true, attributeFilter: ['hidden'] }); });
   mo.observe(app, { attributes: true, attributeFilter: ['hidden'] });
-  /* Al abrir, directo a construir (la lista de requisitos queda en «Todas las misiones») */
-  var ini = setInterval(function () { if (!app.hidden) { clearInterval(ini); if (grid.getAttribute('data-vista') === 'req') ir('blo'); reprograma(); } }, 150);
-  setTimeout(function () { clearInterval(ini); }, 8000);
   reprograma();
+  window.addEventListener('resize', reprograma);
 })();

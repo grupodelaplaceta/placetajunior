@@ -50,18 +50,3 @@
 
 body.pjs .pjc2-codigo input{background:transparent!important;border:0!important;box-shadow:none!important;color:#fff!important}
 .pjc2-card .pjc2-meta span{white-space:nowrap}.pjc2-card .pjc2-meta{flex-wrap:wrap}
-
-/* Móvil: una lista de filas cortas, con título grande y toda la fila pulsable (antes, tarjetas altas a dos columnas) */
-@media (max-width:600px){
-  .pjc2-grid{grid-template-columns:1fr;gap:10px}
-  .pjc2-card{border-radius:20px}
-  .pjc2-link{display:block!important;border-left:10px solid #5B14C8;border-radius:20px}
-  .pjc2-card.web .pjc2-link,.pjc2-card:has(.pjc2-tipo.web) .pjc2-link{border-left-color:#0E9C8C}
-  .pjc2-img{display:none!important}   /* a este tamaño la miniatura es un borrón: título grande y ya */
-  .pjc2-card.hecho .pjc2-cuerpo h3::after{content:" ✓";color:#1B7A3A}
-  .pjc2-cuerpo{padding:10px 12px;display:grid;gap:4px}
-  .pjc2-cuerpo h3{font-size:18px;line-height:1.15;margin:0}
-  .pjc2-edad{display:none}
-  .pjc2-jugar{justify-self:start;padding:6px 16px;min-height:40px;font-size:16px}
-  .pjc2-etapa h2{font-size:24px}
-}
