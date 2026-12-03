@@ -123,7 +123,7 @@ body.rt-juego .rt-pieza{min-height:58px;font-size:17px;border-radius:16px}
 body.rt-juego .rt-grupo{padding-bottom:72px}
 body.rt-juego .rt-programa{padding-bottom:64px;background:#fff linear-gradient(#fff,#fff)}
 body.rt-juego .rt-programa :is(.rt-vacio,.bl-vacio,.bl-zona-vacia){font-family:var(--f2);font-size:16px;color:#5B14C8}
-body.rt-juego #juniorAccBtn{width:44px!important;height:44px!important;right:10px!important;bottom:10px!important;opacity:.95}
+html body.rt-juego.rt-juego.rt-juego.rt-juego #juniorAccBtn{width:44px!important;height:44px!important;right:10px!important;bottom:10px!important;opacity:.95}
 @media (max-height:600px) and (min-aspect-ratio:3/2){
   body.rt-juego #rt-app:not([hidden]){gap:6px;padding:0 6px 6px;grid-template-columns:clamp(210px,36%,330px) minmax(0,1fr) clamp(170px,30%,320px);grid-template-areas:"top top top" "pal mision stage" "pal tools stage" "pal prog stage";grid-template-rows:auto auto auto minmax(0,1fr)}
   body.rt-juego .jg-arriba{margin:0 -6px;padding:5px 8px}
@@ -191,3 +191,15 @@ body.rt-juego .rt-pieza.jg-sug{outline:4px solid #FFD21F;outline-offset:2px;posi
 body.rt-juego .rt-pieza.jg-sug::after{content:"¡Este!";position:absolute;top:-10px;right:8px;padding:2px 8px;border-radius:99px;background:#FFD21F;color:#1D1744;font:400 12px var(--f1)}
 @keyframes jg-sug{50%{transform:scale(1.04)}}
 @media (prefers-reduced-motion:reduce){body.rt-juego .rt-pieza.jg-sug{animation:none}}
+/* ===== móvil pequeño ===== */
+@media (max-width:600px){
+  html body.rt-juego.rt-juego.rt-juego.rt-juego #juniorAccBtn{width:38px!important;height:38px!important;right:6px!important;bottom:6px!important}
+  body.rt-juego .rt-grupo{padding-bottom:48px}
+  .jg-arriba{padding:6px 8px}
+  .jg-titulo{font-size:15px!important}
+}
+@media (max-height:700px) and (max-width:600px){
+  body.rt-juego .jg-m-p{display:none}
+  body.rt-juego .jg-mision{padding:6px 10px}
+  body.rt-juego .jg-insignia{width:34px;height:34px}
+}
