@@ -98,22 +98,50 @@
     [/pulsar|clic/, 'evento', 'Al pulsar']];
   function norm(t) { return (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
   var ultimo = '';
-  function sugiere(tituloMision) {
-    var cual = null;
-    var tieneInicio = [].some.call(document.querySelectorAll('#rt-programa .bl'), function (n) { return /al abrir la pagina/.test(norm(n.textContent)); });
-    if (tituloMision !== null && !tieneInicio) cual = MAPA[0];
-    else if (tituloMision) { var t = norm(tituloMision); for (var i = 0; i < MAPA.length; i += 1) if (MAPA[i][0].test(t)) { cual = MAPA[i]; break; } }
-    [].forEach.call(document.querySelectorAll('.rt-apartado'), function (a) { a.classList.toggle('jg-sug', !!cual && a.getAttribute('data-cat') === cual[1]); });
-    [].forEach.call(document.querySelectorAll('.rt-pieza'), function (z) { z.classList.toggle('jg-sug', !!cual && norm(z.textContent).indexOf(norm(cual[2])) === 0); });
-    body.classList.toggle('jg-sin-inicio', !!cual && cual[1] === 'evento' && !tieneInicio && tituloMision !== null && !/inicio|abrir/.test(norm(tituloMision)));
-    if (cual) {
-      var clave = cual[1] + cual[2] + (tieneInicio ? '1' : '0');
-      if (clave !== ultimo) { ultimo = clave; var a = $('.rt-apartado[data-cat="' + cual[1] + '"]'); if (a && !a.classList.contains('on') && a.getAttribute('aria-pressed') !== 'true') a.click(); }
-      return cual;
-    }
+  var CATN = { evento: 'Eventos', texto: 'Texto', media: 'Imágenes y enlaces', estilo: 'Estilo', accion: 'Acciones' };
+  function busca(txt) {
+    var W = window.PJWeb, m = /«([^»]+)»/.exec(txt || ''); if (!W || !m) return null;
+    var e = norm(m[1]);
+    for (var t in W.BLOQUES) if (norm(W.BLOQUES[t].etiqueta) === e) return [W.BLOQUES[t].cat, W.BLOQUES[t].etiqueta, t];
     return null;
   }
-
+  function hay(progs, et) { var e = norm(et); return progs.some(function (n) { return norm(n.textContent).indexOf(e) === 0; }); }
+  /* Si el bloque solo cabe dentro de otro (p. ej. «Al pulsar» dentro de «Botón»), se sugiere antes el que falta. */
+  function cadena(t, progs) {
+    var W = window.PJWeb, d = W && W.BLOQUES[t], guard = 0, previo = false, dentro = '';
+    while (d && d.soloEn && guard++ < 5) {
+      var ex = d.soloEn.filter(function (x) { return hay(progs, W.BLOQUES[x].etiqueta); })[0];
+      if (ex) { dentro = W.BLOQUES[ex].etiqueta; break; }
+      t = d.soloEn[0]; d = W.BLOQUES[t]; previo = true;
+    }
+    return d ? { cual: [d.cat, d.etiqueta, t], previo: previo, dentro: dentro } : null;
+  }
+  function sugiere(tituloMision, pendiente) {
+    var cual = null, yaEsta = false;
+    var progs = [].slice.call(document.querySelectorAll('#rt-programa .bl'));
+    var tieneInicio = progs.some(function (n) { return /al abrir la pagina/.test(norm(n.textContent)); });
+    if (tituloMision !== null && !tieneInicio) cual = MAPA[0].slice(1).concat(['inicio']);
+    else if (tituloMision) {
+      cual = busca(pendiente && pendiente.textContent) || busca(tituloMision);
+      if (!cual) { var t = norm(tituloMision); for (var i = 0; i < MAPA.length; i += 1) if (MAPA[i][0].test(t)) { cual = MAPA[i].slice(1); break; } }
+      if (cual) yaEsta = progs.some(function (n) { return n.getAttribute('data-tipo') === cual[2] || norm(n.textContent).indexOf(norm(cual[1])) >= 0; });
+    }
+    var extra = null;
+    if (cual && !yaEsta) {
+      var W2 = window.PJWeb, tipo = cual[2];
+      if (!tipo && W2) for (var k in W2.BLOQUES) if (norm(W2.BLOQUES[k].etiqueta) === norm(cual[1])) tipo = k;
+      extra = tipo && tipo !== 'inicio' ? cadena(tipo, progs) : null;
+      if (extra) { if (extra.previo) cual = extra.cual; }
+    }
+    var pinta_ = cual && !yaEsta;
+    [].forEach.call(document.querySelectorAll('.rt-apartado'), function (a) { a.classList.toggle('jg-sug', !!pinta_ && a.getAttribute('data-cat') === cual[0]); });
+    [].forEach.call(document.querySelectorAll('.rt-pieza'), function (z) { z.classList.toggle('jg-sug', !!pinta_ && norm(z.textContent).indexOf(norm(cual[1])) === 0); });
+    if (pinta_) {
+      var clave = cual[0] + cual[1] + (tieneInicio ? '1' : '0');
+      if (clave !== ultimo) { ultimo = clave; var ap = $('.rt-apartado[data-cat="' + cual[0] + '"]'); if (ap && ap.getAttribute('aria-pressed') !== 'true') ap.click(); }
+    }
+    return cual ? { cual: cual, yaEsta: yaEsta, extra: extra } : null;
+  }
   function pinta() {
     var items = [].slice.call(document.querySelectorAll('#rt-lista > li'));
     var h1 = $('#rt-titulo'); if (h1 && h1.textContent) titulo.textContent = h1.textContent;
@@ -147,8 +175,8 @@
     mEt.textContent = 'Misión ' + (ok + 1) + ' de ' + total;
     mTit.textContent = (b && b.textContent) || 'Sigue construyendo';
     mPista.textContent = (pasoAct && pasoAct.textContent) || (s && s.textContent) || '';
-    var cual = sugiere(mTit.textContent);
-    if (cual) mPista.textContent = 'Usa este bloque: «' + cual[2] + '» (' + ({ evento: 'Eventos', texto: 'Texto', media: 'Imágenes y enlaces', estilo: 'Estilo', accion: 'Acciones' })[cual[1]] + '). ' + mPista.textContent;
+    var sg = sugiere(mTit.textContent, sig), cual = sg && sg.cual;
+    if (cual) mPista.textContent = sg.yaEsta ? 'Ya tienes «' + cual[1] + '». Ahora ábrelo y rellénalo. ' + mPista.textContent : (sg.extra && sg.extra.previo ? 'Primero pon «' + cual[1] + '» (' + CATN[cual[0]] + '). ' : 'Usa este bloque: «' + cual[1] + '» (' + CATN[cual[0]] + ')' + (sg.extra && sg.extra.dentro ? ', dentro de «' + sg.extra.dentro + '»' : '') + '. ') + mPista.textContent;
   }
 
   var pend = 0;
