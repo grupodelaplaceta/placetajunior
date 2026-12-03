@@ -184,3 +184,10 @@ body.rt-juego .rt-grupo .rt-paleta{gap:6px}
   body.rt-juego .rt-apartados{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
   body.rt-juego .rt-apartado{font-size:11.5px}
 }
+/* ===== Bloque que toca ahora ===== */
+body.rt-juego .rt-apartado.jg-sug{outline:4px solid #FFD21F;outline-offset:2px;position:relative}
+body.rt-juego .rt-apartado.jg-sug::after{content:"";position:absolute;top:-6px;right:-6px;width:16px;height:16px;border-radius:50%;background:#FF8A00;border:3px solid #fff}
+body.rt-juego .rt-pieza.jg-sug{outline:4px solid #FFD21F;outline-offset:2px;position:relative;animation:jg-sug 1.1s ease-in-out infinite}
+body.rt-juego .rt-pieza.jg-sug::after{content:"¡Este!";position:absolute;top:-10px;right:8px;padding:2px 8px;border-radius:99px;background:#FFD21F;color:#1D1744;font:400 12px var(--f1)}
+@keyframes jg-sug{50%{transform:scale(1.04)}}
+@media (prefers-reduced-motion:reduce){body.rt-juego .rt-pieza.jg-sug{animation:none}}

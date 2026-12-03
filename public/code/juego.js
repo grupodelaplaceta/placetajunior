@@ -90,6 +90,30 @@
   app.insertBefore(mision, grid.parentNode === app ? grid : $('.rt-cab', app).nextSibling);
   document.body.appendChild(velo);
 
+  /* --- Qué bloque toca ahora: se marca en el menú y se abre su apartado --- */
+  var MAPA = [
+    [/inicio|abrir la pagina/, 'evento', 'Al abrir la página'], [/titulo/, 'texto', 'Título'], [/parrafo|texto/, 'texto', 'Párrafo'],
+    [/imagen|dibujo|foto/, 'media', 'Imagen'], [/boton/, 'accion', 'Botón'], [/color de fondo|fondo/, 'estilo', 'Fondo de la página'],
+    [/mensaje/, 'accion', 'Mostrar mensaje'], [/sonido/, 'accion', 'Hacer sonido'], [/animar|animacion/, 'accion', 'Animar…'],
+    [/pulsar|clic/, 'evento', 'Al pulsar']];
+  function norm(t) { return (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  var ultimo = '';
+  function sugiere(tituloMision) {
+    var cual = null;
+    var tieneInicio = [].some.call(document.querySelectorAll('#rt-programa .bl'), function (n) { return /al abrir la pagina/.test(norm(n.textContent)); });
+    if (tituloMision !== null && !tieneInicio) cual = MAPA[0];
+    else if (tituloMision) { var t = norm(tituloMision); for (var i = 0; i < MAPA.length; i += 1) if (MAPA[i][0].test(t)) { cual = MAPA[i]; break; } }
+    [].forEach.call(document.querySelectorAll('.rt-apartado'), function (a) { a.classList.toggle('jg-sug', !!cual && a.getAttribute('data-cat') === cual[1]); });
+    [].forEach.call(document.querySelectorAll('.rt-pieza'), function (z) { z.classList.toggle('jg-sug', !!cual && norm(z.textContent).indexOf(norm(cual[2])) === 0); });
+    body.classList.toggle('jg-sin-inicio', !!cual && cual[1] === 'evento' && !tieneInicio && tituloMision !== null && !/inicio|abrir/.test(norm(tituloMision)));
+    if (cual) {
+      var clave = cual[1] + cual[2] + (tieneInicio ? '1' : '0');
+      if (clave !== ultimo) { ultimo = clave; var a = $('.rt-apartado[data-cat="' + cual[1] + '"]'); if (a && !a.classList.contains('on') && a.getAttribute('aria-pressed') !== 'true') a.click(); }
+      return cual;
+    }
+    return null;
+  }
+
   function pinta() {
     var items = [].slice.call(document.querySelectorAll('#rt-lista > li'));
     var h1 = $('#rt-titulo'); if (h1 && h1.textContent) titulo.textContent = h1.textContent;
@@ -108,7 +132,7 @@
       mEt.textContent = 'Tu misión';
       mTit.textContent = ($('#rt-objetivo') || {}).textContent || 'Construye lo que pide el reto.';
       mPista.textContent = 'Al terminar, tu profe lo revisa.';
-      body.classList.remove('jg-listo'); insignia.classList.remove('hecho'); bFin.classList.remove('lista'); return;
+      body.classList.remove('jg-listo'); insignia.classList.remove('hecho'); bFin.classList.remove('lista'); sugiere(null); return;
     }
     var m = cont.match(/(\d+)\s*\/\s*(\d+)/); if (m) { ok = +m[1]; total = Math.max(total, +m[2]); }
     for (var i = 0; i < total; i += 1) puntos.appendChild(el('i', { class: i < ok ? 'on' : '' }));
@@ -116,19 +140,21 @@
     body.classList.toggle('jg-listo', listo); insignia.classList.toggle('hecho', listo); bFin.classList.toggle('lista', listo);
     bMis.querySelector('span').textContent = 'Misiones ' + ok + '/' + total;
     var pb = $('.jg-prog i', arriba); if (pb) pb.style.width = (total ? Math.round(100 * ok / total) : 0) + '%';
-    if (listo) { mEt.textContent = '¡Lo has conseguido!'; mTit.textContent = 'Has hecho todas las misiones.'; mPista.textContent = 'Pulsa «¡Terminar!» arriba.'; return; }
+    if (listo) { mEt.textContent = '¡Lo has conseguido!'; mTit.textContent = 'Has hecho todas las misiones.'; mPista.textContent = 'Pulsa «¡Terminar!» arriba.'; sugiere(null); return; }
     var sig = items.filter(function (l) { return !l.classList.contains('ok'); })[0];
     var pasoAct = $('#rt-pasos .rt-paso.actual span:not(.n)');
     var b = sig && sig.querySelector('b'), s = sig && sig.querySelector('small');
     mEt.textContent = 'Misión ' + (ok + 1) + ' de ' + total;
     mTit.textContent = (b && b.textContent) || 'Sigue construyendo';
     mPista.textContent = (pasoAct && pasoAct.textContent) || (s && s.textContent) || '';
+    var cual = sugiere(mTit.textContent);
+    if (cual) mPista.textContent = 'Usa este bloque: «' + cual[2] + '» (' + ({ evento: 'Eventos', texto: 'Texto', media: 'Imágenes y enlaces', estilo: 'Estilo', accion: 'Acciones' })[cual[1]] + '). ' + mPista.textContent;
   }
 
   var pend = 0;
   function reprograma() { if (pend) return; pend = requestAnimationFrame(function () { pend = 0; pinta(); }); }
   var mo = new MutationObserver(reprograma);
-  ['#rt-lista', '#rt-pasos', '#rt-contador', '#rt-titulo', '#rt-programa'].forEach(function (s) { var n = $(s); if (n) mo.observe(n, { childList: true, subtree: true, characterData: true }); });
+  ['#rt-lista', '#rt-pasos', '#rt-contador', '#rt-titulo', '#rt-programa', '#rt-paleta'].forEach(function (s) { var n = $(s); if (n) mo.observe(n, { childList: true, subtree: true, characterData: true }); });
   [cTal, $('#rt-entregar')].forEach(function (n) { if (n) mo.observe(n, { attributes: true, attributeFilter: ['hidden'] }); });
   mo.observe(app, { attributes: true, attributeFilter: ['hidden'] });
   reprograma();
