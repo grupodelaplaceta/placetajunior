@@ -903,7 +903,8 @@ function fichaPrimariaPdf(b, h) {
     let sem = 0; for (const ch of String(h.semilla || '') + '|' + (b.titulo || '') + '|' + (b.estilo || '') + '|' + (b.modo || '')) sem = (sem * 31 + ch.charCodeAt(0)) >>> 0;
     const rnd = () => { sem = (Math.imul(sem, 1664525) + 1013904223) >>> 0; return sem / 4294967296; };
     const barajar = (l) => l.map(x => [rnd(), x]).sort((m, n) => m[0] - n[0]).map(x => x[1]);
-    const figs = barajar(TANGRAM_FIGURAS.length ? TANGRAM_FIGURAS : [{ w: 200, h: 200, p: PIEZAS }]);
+    const figuras = typeof TANGRAM_FIGURAS !== 'undefined' ? TANGRAM_FIGURAS : [];
+    const figs = barajar(figuras.length ? figuras : [{ w: 200, h: 200, p: PIEZAS }]);
     const poli = (pts, estilo) => '<polygon points="' + pts.map(q => q.join(',')).join(' ') + '" ' + estilo + ' stroke-linejoin="round"/>';
     const svgFig = (f, ancho, pieza) => '<svg viewBox="-8 -8 ' + (f.w + 16) + ' ' + (f.h + 16) + '" width="' + ancho + '" height="' + Math.round(ancho * (f.h + 16) / (f.w + 16)) + '" style="vertical-align:middle;margin:6px">' + f.p.map((q, i) => poli(q, pieza === i ? 'fill="#bbb" stroke="#111" stroke-width="3"' : 'fill="#fff" stroke="#111" stroke-width="2.4"')).join('') + '</svg>';
     const silueta = (f, ancho) => '<svg viewBox="-8 -8 ' + (f.w + 16) + ' ' + (f.h + 16) + '" width="' + ancho + '" height="' + Math.round(ancho * (f.h + 16) / (f.w + 16)) + '" style="display:block;margin:8px auto">' + f.p.map(q => poli(q, 'fill="#111" stroke="#111" stroke-width="1.2"')).join('') + '</svg>';
