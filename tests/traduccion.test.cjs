@@ -49,3 +49,18 @@ test('traducir: con TRADUCTOR_URL usa un servidor compatible con LibreTranslate'
     assert.equal(destino, 'https://traductor.ejemplo/translate');
   } finally { global.fetch = original; }
 });
+
+test('un texto repetido se traduce una sola vez y se limita el abuso por IP', async () => {
+  const original = global.fetch; let llamadas = 0;
+  global.fetch = async (url, op) => { llamadas++; const b = JSON.parse(op.body); return { ok: true, json: async () => ({ translatedText: b.target + ':' + b.q }) }; };
+  try {
+    _cache.clear();
+    const r = await traducir(['hola unico', 'hola unico', 'adios unico'], 'ca', { TRADUCTOR_URL: 'http://x' });
+    assert.deepStrictEqual(r, ['ca:hola unico', 'ca:hola unico', 'ca:adios unico']);
+    assert.strictEqual(llamadas, 2);
+  } finally { global.fetch = original; }
+  const { demasiadas } = require('../lib/traduccion.js');
+  let bloqueada = false;
+  for (let i = 0; i < 160; i++) bloqueada = demasiadas('9.9.9.9', 1000);
+  assert.strictEqual(bloqueada, true);
+});

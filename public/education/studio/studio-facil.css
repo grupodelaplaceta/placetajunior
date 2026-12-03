@@ -73,3 +73,6 @@ body #studio-menu button{min-height:46px;font-size:15px;padding:6px}
 main.st{grid-template-columns:minmax(0,1fr)!important;min-width:0}
 main.st>*{min-width:0}
 .st-panel{grid-template-columns:minmax(0,1fr)!important;min-width:0}.st-panel>*{min-width:0}
+
+/* El menú sigue oculto hasta que hay sesión autorizada (también en móvil) */
+body #studio-menu[hidden]{display:none!important}

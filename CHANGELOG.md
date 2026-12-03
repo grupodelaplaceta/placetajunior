@@ -1,6 +1,11 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## Studio y traducciones
+
+- Studio: el menú de pestañas ya no se muestra en móvil sin sesión autorizada.
+- `/api/traducir`: tiempo máximo por proveedor, textos repetidos traducidos una vez y límite por IP. Informe en `docs/audits/2026-12-03-edu-analisis.md`.
+
 ## Unificación de CSS en jugar
 
 - `jugar.html` carga un solo `css/jugar.bundle.css` (23 hojas unidas en el mismo orden, sin cambiar reglas) en lugar de 23 peticiones. Se genera con `node tools/bundle-css.cjs`; una prueba avisa si queda desactualizado. Capturas antes/después idénticas.
