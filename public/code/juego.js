@@ -41,8 +41,10 @@
   var bRei = boton('jg-b-rei', D.reinicio, '', 'Empezar de nuevo');
   var bFin = boton('jg-b-fin', D.estrella, '¡Terminar!', 'Terminar el reto');
   var arriba = el('header', { class: 'jg-arriba' }, [
-    el('a', { class: 'jg-btn jg-b-atras', href: '/code', 'aria-label': 'Volver a los retos' }, [ic(D.atras)]),
-    titulo, el('div', { class: 'jg-acc' }, [bMis, bPro, bRei, bFin])]);
+    el('a', { class: 'jg-btn jg-b-atras', href: '/code', 'aria-label': 'Volver a los retos', title: 'Volver a los retos' }, [ic(D.atras), el('span', { text: 'Retos' })]),
+    el('div', { class: 'jg-centro' }, [el('p', { class: 'jg-eti', text: 'Reto de Code' }), titulo,
+      el('div', { class: 'jg-prog', 'aria-hidden': 'true' }, [el('i')])]),
+    el('div', { class: 'jg-acc' }, [bMis, bPro, bRei, bFin])]);
 
   /* --- Misión --- */
   var mEt = el('p', { class: 'jg-m-e' }), mTit = el('p', { class: 'jg-m-t' }), mPista = el('p', { class: 'jg-m-p' });
@@ -113,6 +115,7 @@
     var listo = total > 0 && ok >= total;
     body.classList.toggle('jg-listo', listo); insignia.classList.toggle('hecho', listo); bFin.classList.toggle('lista', listo);
     bMis.querySelector('span').textContent = 'Misiones ' + ok + '/' + total;
+    var pb = $('.jg-prog i', arriba); if (pb) pb.style.width = (total ? Math.round(100 * ok / total) : 0) + '%';
     if (listo) { mEt.textContent = '¡Lo has conseguido!'; mTit.textContent = 'Has hecho todas las misiones.'; mPista.textContent = 'Pulsa «¡Terminar!» arriba.'; return; }
     var sig = items.filter(function (l) { return !l.classList.contains('ok'); })[0];
     var pasoAct = $('#rt-pasos .rt-paso.actual span:not(.n)');
