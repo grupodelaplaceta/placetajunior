@@ -134,7 +134,6 @@
   .rt-programa .bl-cab{flex-wrap:nowrap;gap:4px}
   .rt-programa .bl-cab .bl-btn{min-width:34px;width:34px;height:38px}
   .rt-programa .bl-cab .bl-btn:disabled{display:none}
-  .rt-programa .bl-asa{display:none}
 }
 @media(max-width:999px){
   .rt-programa .bl-cab>.bl-abrir{flex:1 1 0;min-width:0}
@@ -145,8 +144,6 @@
 }
 
 /* Móvil: pestañas del reto arriba; el menú de la app queda abajo */
-@media(max-width:999px){
-}
 
 /* Galería de iconos y dibujos */
 .bl-params .bl-p-gal{grid-column:1/-1}

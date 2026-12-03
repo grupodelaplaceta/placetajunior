@@ -75,25 +75,13 @@ body.pj-home .kp-pie-nav .kp-nav-btn:disabled,.kp-pie-nav .kp-nav-btn:disabled{o
 .kp-pie-nav .kp-dots{max-height:30px;overflow:hidden}
 body.pj-home .kp-top .kp-nav-btn.kp-musica,.kp-musica{font-size:22px;min-width:42px}
 .kp-musica[aria-pressed="false"]{opacity:.55;text-decoration:line-through}
-.kp-screen .kp-ficha{background:#fff;color:#4D0DB3;border:2px solid #CDB6FF}
 @media(max-width:600px){.kp-pie-nav .kp-atras b{display:none}.kp-pie-nav .kp-dots{display:none}.kp-pie-nav .kp-continuar{flex:1}}
 @media(prefers-reduced-motion:reduce){.kp-continuar *{animation:none!important}}
 /* ── Elegir unidad: tarjetas grandes ── */
 .detail-units-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
-.detail-body .detail-unit{border:3px solid #E6E2F6;border-radius:18px;padding:12px;background:#fff;text-align:left;cursor:pointer;align-items:flex-start;flex-wrap:wrap;transition:transform .15s,border-color .15s}
-.detail-body .detail-unit:hover:not(:disabled){transform:translateY(-3px);border-color:#5B14C8}
-.detail-body .detail-unit .detail-unit-number{width:46px;height:46px;border-radius:14px;background:#5B14C8;color:#fff;display:grid;place-items:center;font-size:22px;font-weight:800;flex:none}
-.detail-body .detail-unit .detail-unit-copy{flex:1;min-width:140px}
-.detail-body .detail-unit b{flex-basis:100%;text-align:center;border-radius:99px;padding:9px;background:#FF8A00;color:#1D1744}
-.detail-body .detail-unit.is-complete{border-color:#2FCB3B}.detail-body .detail-unit.is-complete .detail-unit-number{background:#1E9E2A}
-.detail-body .detail-unit.is-complete b{background:#D6F7D9}
-.detail-body .detail-unit.is-locked{opacity:.6;cursor:not-allowed}.detail-body .detail-unit.is-locked b{background:#E6E2F6}
-.detail-ficha{display:flex;flex-wrap:wrap;align-items:center;gap:12px;max-width:920px;margin:10px auto;padding:12px 16px;border:2px solid #CDB6FF;border-left:8px solid #5B14C8;border-radius:16px;background:#fff;color:#1D1744}
-.detail-ficha>span{font-size:30px}.detail-ficha div{flex:1;min-width:200px;display:flex;flex-direction:column}
 body .kp-pie-nav button.kp-continuar{background:#2FCB3B!important;border-color:#2FCB3B!important;color:#10331a!important}
 body .kp-pie-nav button.kp-atras::before{content:"←";font-size:20px}
 body .kp-pie-nav button.kp-atras .material-symbols-rounded{display:none}
-body:has(.kp-pie-nav) :is(.acc-fab,.acces-fab,#acces-btn,[class*="acces"][class*="btn"]:not(.kp-nav-btn)){bottom:86px!important}
 body:has(.kp-pie-nav) #juniorAccBtn{bottom:86px!important}
 .kp-unidad-inicio{text-align:center;align-items:center}
 .kp-unidad-num{display:grid;place-items:center;width:96px;height:96px;margin:0 auto 12px;border-radius:28px;background:#FFD21F;border:5px solid #5B14C8;color:#1D1744;font-size:52px;font-weight:800;box-shadow:0 8px 0 #3A0A8C}
@@ -102,11 +90,9 @@ body .kp-top button.kp-salir .material-symbols-rounded{display:none}
 .kp-aviso-trad{margin:0 0 10px;padding:8px 14px;border-radius:14px;background:#FFF6D6;border:2px solid #FFD21F;color:#4a3b00;font-size:13px;line-height:1.35}
 /* La barra de avance va siempre pegada abajo de la pantalla, nunca a media página */
 body .kp-nav-row.kp-pie-nav{position:fixed!important;left:0;right:0;bottom:0;z-index:40;max-width:none;margin:0;box-shadow:0 -4px 16px rgba(29,23,68,.08)}
-body:has(.kp-pie-nav) :is(#game-page,#player-content,.kp-wrap){padding-bottom:calc(80px + env(safe-area-inset-bottom))}
 @media(min-width:900px){body .kp-nav-row.kp-pie-nav{left:50%;transform:translateX(-50%);width:min(1100px,100%);border-radius:22px 22px 0 0}}
 /* Barra de avance dentro del reproductor a pantalla completa: siempre al pie, sin huecos */
 body .kp-nav-row.kp-pie-nav{position:static!important;transform:none!important;left:auto;right:auto;width:auto;border-radius:0 0 22px 22px;box-shadow:none;flex:none}
-body:has(.kp-pie-nav) :is(#game-page,#player-content,.kp-wrap){padding-bottom:0}
 body.pj-home.mostrando-juego .game-page{padding-bottom:max(6px,env(safe-area-inset-bottom))!important}
 /* Móvil: menos aire, más espacio para la actividad */
 @media(max-width:600px){
@@ -133,7 +119,6 @@ body.pj-home .kp-screen .kp-chip{display:inline-flex;align-items:center;gap:6px;
 body.pj-home .kp-screen .kp-start{align-self:center;min-width:min(100%,280px);min-height:56px;font-size:20px}
 /* Preguntas y opciones */
 body.pj-home .kp-screen .kp-qcard{margin:0!important}
-body.pj-home .kp-screen :is(.kp-opts,.kp-options,.pj-math-options){display:grid;gap:10px}
 body.pj-home .kp-screen .kp-opt{margin:0!important}
 body.pj-home .kp-screen :is(.kp-check,.kp-btn){align-self:center}
 body.pj-home .kp-screen .kp-qt{margin:0 auto!important}
@@ -306,7 +291,6 @@ body.pj-home .kp-screen .kp-qt{margin:0 auto!important}
 /* Trazo: letra guía y lienzo superpuestos */
 .pj-trazo-board{position:relative;width:100%;max-width:560px;aspect-ratio:720/420;margin:0 auto;border-radius:22px;background:#fff;border:3px solid #E6E0FA;background-image:linear-gradient(transparent 49%,#F2D98B 49% 50.5%,transparent 50.5%);overflow:hidden;touch-action:none}
 .pj-trazo-board canvas{position:absolute;inset:0;width:100%;height:100%}
-.pj-trazo-board .pj-trazo-guide{display:none}
 .pj-trazo-botones{display:flex;justify-content:center;gap:10px}
 .pj-trazo-borrar{background:#fff!important;color:#5B14C8!important;border:3px solid #CDB6FF!important;box-shadow:none!important}
 /* Retos de eficiencia: pasos como bloques */
@@ -436,13 +420,6 @@ body.pj-home .kp-screen>.cal-hoja{margin:26px auto 14px!important;width:calc(100
 body.pj-home .kp-screen>.cal-dias{margin:16px auto 6px!important;padding:0 10px}
 body.pj-home .kp-screen>.cal-tarjeta{margin:24px 0 18px!important}
 /* Página de detalle de actividad */
-body.pj-home .detail-head .chip{display:inline-flex;width:fit-content;align-self:flex-start;font-size:14px;padding:6px 14px}
-body.pj-home .detail-byline{display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0 14px;font-size:15px;color:#4A4270}
-body.pj-home .detail-byline>span{display:inline-flex;align-items:center;gap:6px}
-body.pj-home .detail-byline svg,body.pj-home .dstat svg,body.pj-home .detail-back svg{width:20px;height:20px;flex:none}
-body.pj-home .dstat svg{width:26px;height:26px;color:#5B14C8;margin-bottom:2px}
-body.pj-home .detail-back{display:inline-flex;align-items:center;gap:6px}
 body.pj-home #detalle-info h2{font-size:clamp(20px,3vw,26px);margin:0 0 8px}
 body.pj-home #detalle-info p{font-size:clamp(16px,2.2vw,18px);line-height:1.6;color:#2A2350}
-body:not(.acces-mayusculas) .detail-page h1,body:not(.acces-mayusculas) .detail-page h2,body:not(.acces-mayusculas) .detail-page h3,body:not(.acces-mayusculas) .detail-page .dstat-lbl,body:not(.acces-mayusculas) .detail-page .chip{text-transform:none!important}
-body.pj-home .dstat-lbl{font-size:13px;letter-spacing:.02em}
+body:not(.acces-mayusculas) .detail-page h1,body:not(.acces-mayusculas) .detail-page h2,body:not(.acces-mayusculas) .detail-page h3,body:not(.acces-mayusculas) .detail-page .chip{text-transform:none!important}

@@ -116,13 +116,11 @@ body.rt-juego .rt-paleta-card{max-height:26dvh}
 }
 /* ===== v3: letra de marca, bloques con más cuerpo, móvil de lado ===== */
 body.rt-juego,body.rt-juego :is(button,input,select,textarea){font-family:var(--f2)}
-body.rt-juego :is(.rt-apartado,.rt-pieza,.bl-t,.bl .bl-cab,.rt-herr,.jg-btn){font-family:var(--f1);font-weight:400}
 body.rt-juego .rt-apartado{font-size:12.5px;min-height:62px;border-width:3px}
 body.rt-juego .rt-apartado .pji{width:26px;height:26px}
 body.rt-juego .rt-pieza{min-height:58px;font-size:17px;border-radius:16px}
 body.rt-juego .rt-grupo{padding-bottom:72px}
 body.rt-juego .rt-programa{padding-bottom:64px;background:#fff linear-gradient(#fff,#fff)}
-body.rt-juego .rt-programa :is(.rt-vacio,.bl-vacio,.bl-zona-vacia){font-family:var(--f2);font-size:16px;color:#5B14C8}
 html body.rt-juego.rt-juego.rt-juego.rt-juego #juniorAccBtn{width:44px!important;height:44px!important;right:10px!important;bottom:10px!important;opacity:.95}
 @media (max-height:600px) and (min-aspect-ratio:3/2){
   body.rt-juego #rt-app:not([hidden]){gap:6px;padding:0 6px 6px;grid-template-columns:clamp(210px,36%,330px) minmax(0,1fr) clamp(170px,30%,320px);grid-template-areas:"top top top" "pal mision stage" "pal tools stage" "pal prog stage";grid-template-rows:auto auto auto minmax(0,1fr)}

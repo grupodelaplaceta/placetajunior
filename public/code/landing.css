@@ -46,7 +46,7 @@
 .pjc2-proy ul{list-style:none;margin:0;padding:0;display:flex;gap:8px;flex-wrap:wrap}
 .pjc2-proy a{display:inline-block;background:#fff;border:2px solid #E7E2F4;border-radius:999px;padding:8px 14px;font-weight:700;color:#1D1744;text-decoration:none}
 .pjc2-info{text-align:center;margin:26px 0 10px}.pjc2-info a{font:700 14px "Plus Jakarta Sans",sans-serif;color:#5B14C8}
-@media (max-width:600px){.pjc2-grid{grid-template-columns:1fr 1fr;gap:10px}.pjc2-cuerpo{padding:10px}.pjc2-cuerpo h3{font-size:15px}.pjc2-meta{font-size:12px}.pjc2-sep{display:none}}
+@media (max-width:600px){.pjc2-grid{grid-template-columns:1fr 1fr;gap:10px}.pjc2-cuerpo{padding:10px}.pjc2-cuerpo h3{font-size:15px}.pjc2-meta{font-size:12px}}
 
 body.pjs .pjc2-codigo input{background:transparent!important;border:0!important;box-shadow:none!important;color:#fff!important}
 .pjc2-card .pjc2-meta span{white-space:nowrap}.pjc2-card .pjc2-meta{flex-wrap:wrap}

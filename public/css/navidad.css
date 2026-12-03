@@ -21,16 +21,13 @@ body.nv{margin:0;min-height:100vh;background:#F3EEFF;color:#1D1744;font-family:O
 .nv-casa-ico svg{color:#5B14C8}
 .nv-ventana{animation:nv-brilla 3s ease-in-out infinite}
 @keyframes nv-brilla{50%{fill:#FFC107}}
-.nv-dia-grande{font:700 34px 'Fredoka One',sans-serif;fill:#FFD21F}
 .nv-luz{animation:nv-luz 1.6s ease-in-out infinite}.nv-luz.d1{animation-delay:.4s}.nv-luz.d2{animation-delay:.8s}.nv-luz.d3{animation-delay:1.2s}
 @keyframes nv-luz{50%{opacity:.35}}
 .nv-nieve circle{fill:#fff;opacity:.9;animation:nv-cae 9s linear infinite}
 .nv-nieve .c1{animation-duration:7s;animation-delay:-3s}.nv-nieve .c2{animation-duration:11s;animation-delay:-6s}.nv-nieve .c3{animation-duration:8s;animation-delay:-1s}.nv-nieve .c4{animation-duration:10s;animation-delay:-8s}.nv-nieve .c5{animation-duration:12s;animation-delay:-4s}
 @keyframes nv-cae{to{transform:translate(-20px,640px)}}
-.nv-candela{animation:nv-salta 2.4s ease-in-out infinite}
 @keyframes nv-salta{50%{transform:translate(600px,444px) scale(1.25)}}
-.nv-vecino{animation:nv-mece 3s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom}
-@media (prefers-reduced-motion:reduce){.nv-nieve,.nv-candela,.nv-vecino,.nv-luz,.nv-ventana{animation:none}}
+@media (prefers-reduced-motion:reduce){.nv-nieve,.nv-luz,.nv-ventana{animation:none}}
 .nv-lugares{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .nv-lugar{display:grid;grid-template-columns:48px 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;text-align:left;border:3px solid #E7E2F4;background:#fff;border-radius:20px;padding:14px;cursor:pointer;font-family:Outfit,sans-serif;color:#1D1744;transition:transform .12s,border-color .12s}
 .nv-lugar svg{grid-row:span 2}
@@ -104,7 +101,6 @@ body.nv{margin:0;min-height:100vh;background:#F3EEFF;color:#1D1744;font-family:O
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #FFD21F;outline-offset:2px}
 @media (max-width:760px){.nv-taller{grid-template-columns:1fr}.nv-adviento{grid-template-columns:repeat(4,1fr);gap:8px;padding:12px}.nv-cab h1{font-size:1.15rem}.nv-volver{padding:8px 12px;font-size:.85rem}.nv-memoria{gap:8px}}
 .nv-candado{color:#fff}
-.nv-dia-grande{fill:#B71C1C}
 @media (min-width:761px){.nv-lugares{grid-template-columns:repeat(3,1fr)}}
 
 /* Villa viva */
@@ -158,13 +154,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #FFD2
 .nv-pajaros{animation:nv-pajaros 22s linear infinite}
 @keyframes nv-pajaros{from{transform:translate(-120px,150px)}to{transform:translate(1320px,90px)}}
 .nv-farol{animation:nv-luz 3s ease-in-out infinite}
-.nv-paseo{animation:nv-paseo 26s linear infinite}
-.nv-paseo>g{animation:nv-pasos .5s ease-in-out infinite alternate}
 @keyframes nv-paseo{from{transform:translate(-80px,500px)}to{transform:translate(1280px,520px)}}
 @keyframes nv-pasos{to{transform:scale(.9) translateY(-4px) rotate(2deg)}}
 .nv-casa{transition:transform .2s}
 .nv-casa:hover{transform-box:fill-box}
-@media (prefers-reduced-motion:reduce){.nv-humo circle,.nv-nubes,.nv-pajaros,.nv-farol,.nv-paseo,.nv-paseo>g{animation:none}.nv-paseo{display:none}}
+@media (prefers-reduced-motion:reduce){.nv-humo circle,.nv-nubes,.nv-pajaros,.nv-farol{animation:none}}
 /* Paseo: balanceo al andar */
 .nv-pj.andando>.nv-cuerpo{animation:nv-andar .42s ease-in-out infinite alternate}
 @keyframes nv-andar{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-4px) rotate(2deg)}}

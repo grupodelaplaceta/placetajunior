@@ -415,8 +415,7 @@ body.pj-home .kp-stage:has(> .kp-screen.kp-code) { justify-content: flex-start; 
 }
 
 /* Iconos: sin palabras en bruto mientras la fuente no está lista */
-html:not(.icons-ready) .material-symbols-rounded,
-html:not(.icons-ready) .material-symbols-outlined { font-size: 0 !important; }
+html:not(.icons-ready) .material-symbols-rounded { font-size: 0 !important; }
 
 /* ── Refuerzo: gana a las reglas heredadas de styles.css y player-skin.css ── */
 body .kp-code .code-topline .code-pill-id,

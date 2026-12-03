@@ -14,7 +14,6 @@
 .rt-contador{font:400 26px var(--f1);color:var(--purple)}
 :root[data-theme="dark"] .rt-contador{color:var(--yellow)}
 .rt-req .pjs-req{margin-top:14px}
-.rt-req .pjs-req li.ver-solo .caja{opacity:.5}
 .rt-pasos{margin-top:14px;border-top:2px dashed var(--line);padding-top:12px}
 .rt-paso{display:flex;gap:10px;padding:8px 0;opacity:.55}
 .rt-paso.actual{opacity:1}
@@ -83,10 +82,6 @@
 .rt-dlg-cab{background:var(--purple-d);color:#fff;padding:18px 22px;border-bottom:5px solid var(--yellow)}
 .rt-dlg-cab h2{font-size:24px;text-transform:uppercase}
 .rt-dlg-cuerpo{padding:20px 22px 22px;display:grid;gap:14px}
-.rt-comp{border:3px dashed var(--purple);border-radius:16px;padding:14px;text-align:center;background:color-mix(in srgb,var(--purple) 6%,var(--card))}
-.rt-comp code{display:block;font:400 22px var(--f1);letter-spacing:.06em;word-break:break-all;color:var(--purple)}
-:root[data-theme="dark"] .rt-comp code{color:var(--yellow)}
-.rt-comp small{color:var(--mute)}
 .rt-dlg-acc{display:flex;gap:8px;flex-wrap:wrap}
 .rt-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font:400 15px var(--f1);z-index:80;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:calc(100% - 32px);text-align:center}
 
@@ -120,11 +115,7 @@
 .rt-importar{cursor:pointer}
 .rt-celebra{text-align:center}.rt-celebra .grande{font-size:64px;line-height:1}
 .rt-celebra h3{font-size:26px;margin:6px 0}
-.rt-confeti{position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden}
-.rt-confeti i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:rt-cae 2.6s ease-in forwards}
 @keyframes rt-cae{to{transform:translateY(110vh) rotate(720deg);opacity:.9}}
-@media(prefers-reduced-motion:reduce){.rt-confeti{display:none}}
-.rt-logro{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
 
 #pj-musica{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;width:48px;height:48px;border-radius:50%;border:3px solid #5B14C8;background:#FFD21F;color:#1D1744;font-size:24px;font-weight:800;cursor:pointer}
 #pj-musica[aria-pressed="false"]{background:#fff;text-decoration:line-through;opacity:.75}
