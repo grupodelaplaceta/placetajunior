@@ -1,6 +1,13 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## Nuevo inicio y catálogo
+
+- Inicio compacto: diapositivas con Candela, «¿A qué jugamos hoy?» y tres botones grandes (Actividades, Juegos, Code). Debajo, «Sigue jugando» (lo último jugado en este dispositivo), «Misiones de Candela» y «Más actividades», sin repetir tarjetas.
+- Una sola banda para docentes y centros (código y opciones para centros), en lugar de dos.
+- `#/actividades` es ahora un catálogo propio: buscador sin tildes ni mayúsculas, edades, asignaturas con icono, «¡Sorpréndeme!», contador y estado vacío con «Quitar filtros». La edad elegida se recuerda.
+- Las tarjetas ya no desbordan en móvil. Estilos en `css/pj-inicio.css`. Textos en castellano, catalán, inglés y euskera.
+
 ## Limpieza y navegación rápida
 
 - Eliminados 5 archivos sin uso (`colecciones.css`, `pictogramas.js`, `gdlp-intro.png`, `ICONO CUADRADO.jpg`, `bannerpj.jpg`).
