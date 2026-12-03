@@ -201,3 +201,13 @@ body.rt-juego .rt-pieza.jg-sug::after{content:"¡Este!";position:absolute;top:-1
   body.rt-juego .jg-mision{padding:6px 10px}
   body.rt-juego .jg-insignia{width:34px;height:34px}
 }
+
+/* Móvil: la paleta deja hueco al botón de accesibilidad y a la barra de abajo,
+   así el último bloque siempre se puede tocar. Y «¡Este!» se queda solo en el contorno
+   (en pantallas estrechas tapaba el nombre del bloque). */
+@media (max-width:879px){
+  html body.rt-juego #rt-paleta{padding-bottom:64px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+}
+@media (max-width:559px){
+  body.rt-juego .rt-pieza.jg-sug::after{content:none}
+}

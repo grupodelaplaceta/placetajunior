@@ -1,6 +1,12 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## Code: móvil más usable para niños
+
+- En el editor de retos, en móvil, la paleta de bloques se desplaza y deja hueco al botón de accesibilidad: el último bloque ya se puede tocar.
+- En móvil, la etiqueta «¡Este!» ya no tapa el nombre del bloque; el contorno amarillo se mantiene.
+- Escritorio sin cambios (capturas idénticas).
+
 ## Nuevo inicio y catálogo
 
 - Inicio compacto: diapositivas con Candela, «¿A qué jugamos hoy?» y tres botones grandes (Actividades, Juegos, Code). Debajo, «Sigue jugando» (lo último jugado en este dispositivo), «Misiones de Candela» y «Más actividades», sin repetir tarjetas.
