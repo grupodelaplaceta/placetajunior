@@ -477,6 +477,34 @@
     });
   }
 
+  /* Pasos automáticos: cada requisito se convierte en un paso que se abre al terminar el anterior.
+     Así todos los retos guían a la niña o al niño de uno en uno, aunque el reto no traiga pasos escritos a mano. */
+  var EFECTO_BLOQUE = { mensaje: 'mostrar_mensaje', sonido: 'sonido' };
+  function pasosAutomaticos(requisitos) {
+    var pasos0 = [], conInicio = requisitos.some(function (q) { return q.tipo === 'bloque' && q.bloque === 'inicio'; });
+    if (!conInicio) pasos0.push({ titulo: 'Paso 1 · Empieza', instruccion: 'Busca «Al abrir la página» en «Eventos» y ponlo en tu programa. Todo lo demás va dentro.', requisitos: [],
+      ya: function () { return prog.bloques.some(function (b) { return b.tipo === 'inicio'; }); } });
+    return pasos0.concat(requisitos.map(function (q, i) {
+      var txt = '', d = q.bloque && W.BLOQUES[q.bloque];
+      if (q.tipo === 'bloque' && d) {
+        txt = 'Busca «' + d.etiqueta + '» en «' + L.t(CAT_NOMBRE[d.cat] || '') + '» y ponlo en tu programa.';
+        if (d.soloEn && d.soloEn.length) txt += ' Va dentro de ' + d.soloEn.map(function (t) { return '«' + W.BLOQUES[t].etiqueta + '»'; }).join(' o ') + '.';
+        var pr = q.params || {};
+        if (pr.texto) txt += ' Escribe algo dentro.';
+        if (pr.color) txt += ' Elige otro color.';
+      } else if (q.tipo === 'orden' && Array.isArray(q.orden)) {
+        txt = 'Pon los bloques en este orden: ' + q.orden.map(function (t) { return W.BLOQUES[t] ? '«' + W.BLOQUES[t].etiqueta + '»' : t; }).join(', luego ') + '.';
+      } else if (q.tipo === 'resultado' && q.tipo_nodo && W.BLOQUES[q.tipo_nodo]) {
+        txt = 'Pon ' + (q.min > 1 ? 'al menos ' + q.min + ' bloques' : 'un bloque') + ' «' + W.BLOQUES[q.tipo_nodo].etiqueta + '» en tu programa.';
+      } else if (q.tipo === 'resultado') {
+        var eb = EFECTO_BLOQUE[q.efecto], de = eb && W.BLOQUES[eb];
+        txt = de ? 'Añade «' + de.etiqueta + '» dentro de «Al pulsar». Después pulsa «Ver paso a paso» para comprobarlo.' : 'Mira cómo queda tu página y cambia lo que haga falta. Pulsa «Ver paso a paso» para comprobarlo.';
+      }
+      if (q.pista) txt = q.pista;
+      return { titulo: 'Paso ' + (i + 1 + pasos0.length) + ' · ' + reqEtiqueta(q), instruccion: txt || 'Cumple este requisito con tus bloques.', requisitos: [q.id] };
+    }));
+  }
+
   /* ── Requisitos y pasos ── */
   function pintarRequisitos() {
     if (taller) return;
@@ -484,15 +512,17 @@
     ev.requisitos.forEach(function (r) { res[r.id] = r; });
     lista.textContent = '';
     var visibles = norm.requisitos, pasos = $('#rt-pasos'), actual = -1;
-    if (modal === 'guiado' && Array.isArray(reto.pasos) && reto.pasos.length) {
+    var guia = modal === 'evaluacion' ? null : (modal === 'guiado' && Array.isArray(reto.pasos) && reto.pasos.length ? reto.pasos : pasosAutomaticos(norm.requisitos));
+    if (guia && guia.length) {
       pasos.hidden = false; pasos.textContent = '';
-      var hechos = reto.pasos.map(function (p) { return p.requisitos.every(function (id) { return res[id] && res[id].ok; }); });
-      actual = hechos.indexOf(false); if (actual < 0) actual = reto.pasos.length;
-      reto.pasos.forEach(function (p, i) {
+      var hechos = guia.map(function (p) { if (p.ya) return p.ya(); return p.requisitos.every(function (id) { return res[id] && res[id].ok; }); });
+      actual = hechos.indexOf(false); if (actual < 0) actual = guia.length;
+      guia.forEach(function (p, i) {
         pasos.appendChild(el('div', { class: 'rt-paso ' + (i < actual ? 'hecho' : i === actual ? 'actual' : '') }, [el('span', { class: 'n', text: i < actual ? '✓' : String(i + 1) }), el('div', {}, [el('b', { text: p.titulo }), i <= actual ? el('span', { text: p.instruccion }) : null])]));
       });
-      var vis = {}; reto.pasos.forEach(function (p, i) { if (i <= actual) p.requisitos.forEach(function (id) { vis[id] = true; }); });
+      var vis = {}; guia.forEach(function (p, i) { if (i <= actual) p.requisitos.forEach(function (id) { vis[id] = true; }); });
       visibles = norm.requisitos.filter(function (q) { return vis[q.id]; });
+      if (guia[0].ya) { res.__inicio = { ok: guia[0].ya(), detalle: '' }; visibles = [{ id: '__inicio', etiqueta: 'Empezar con «Al abrir la página»' }].concat(visibles); }
     }
     var oculto = modal === 'evaluacion';
     visibles.forEach(function (q) {

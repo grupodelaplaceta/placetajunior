@@ -265,7 +265,7 @@
     caja: { cat: 'estructura', etiqueta: 'Caja', ayuda: 'Agrupa bloques con un fondo y un marco.', etapas: KP, hijos: CONTENIDO, params: [
       K('color', 'Color de la caja', '#F3EEFF'), S('borde', 'Borde', 'borde', 'no'), S('redondeo', 'Esquinas', 'redondeo', 'medio'),
       S('sombra', 'Sombra', 'sombra', 'no', true), S('relleno', 'Espacio interior', 'relleno', 'normal', true), S('alineacion', 'Alineación', 'alin', 'izquierda', true), NOMBRE] },
-    columnas: { cat: 'estructura', etiqueta: 'Columnas', ayuda: 'Cada bloque de dentro va en su columna.', etapas: ['pro'], hijos: CONTENIDO, params: [
+    columnas: { cat: 'estructura', etiqueta: 'Columnas', ayuda: 'Cada bloque de dentro va en su columna.', etapas: KP, hijos: CONTENIDO, params: [
       S('n', 'Columnas', 'cols', '2')] },
     repetir: { cat: 'control', etiqueta: 'Repetir', ayuda: 'Repite lo de dentro varias veces.', etapas: ['pro'], hijos: CONTENIDO, params: [
       req(N('veces', 'Veces (1 a 12)', 3, 1, 12))] },
@@ -598,7 +598,7 @@
     '.pv-b-fino{border:2px solid rgba(0,0,0,.35)}.pv-b-grueso{border:6px solid rgba(0,0,0,.35)}.pv-b-punteado{border:3px dotted rgba(0,0,0,.5)}' +
     '.pv-s-suave{box-shadow:0 6px 18px rgba(0,0,0,.18)}.pv-s-fuerte{box-shadow:6px 6px 0 rgba(0,0,0,.35)}.pv-p-grande{padding:28px}.pv-p-peque{padding:6px}' +
     '.pv-cols{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}.pv-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}' +
-    '@media(max-width:520px){.pv-cols{grid-template-columns:1fr}}' +
+    '@media(max-width:340px){.pv-cols{grid-template-columns:1fr}}' +
     '.pv-lista{padding-left:1.4em}.pv-lista li{margin:4px 0}.pv-lista li::marker{color:#7A2BE6;font-weight:800}.pv-lista-sin{list-style:none;padding-left:0}hr.pv-sep{border:0;border-top:3px solid currentColor;opacity:.4;width:100%}' +
     '.pv-campo{display:flex;flex-direction:column;gap:4px}.pv-campo input[type=text]{font:inherit;padding:8px 12px;border-radius:10px;border:2px solid rgba(0,0,0,.3);max-width:360px}' +
     '.pv-check{display:flex;gap:8px;align-items:center}.pv-check input{width:22px;height:22px}' +

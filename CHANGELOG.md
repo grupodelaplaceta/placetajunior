@@ -2,6 +2,10 @@
 Formato Keep a Changelog; versionado semantico.
 
 ## [Sin publicar] - 6.0.0
+### Code: columnas y ayuda paso a paso (3 de diciembre)
+- El bloque «Columnas» solo existía en la etapa avanzada, así que no aparecía en el taller ni en los retos de peques; ahora está en las dos. La vista previa también dejaba las columnas apiladas en una sola por un límite de 520 px pensado para móviles; ahora solo se apilan por debajo de 340 px.
+- Todos los retos con requisitos (menos las evaluaciones) se guían ahora paso a paso y de uno en uno: cada requisito se convierte en un paso con su indicación automática (qué bloque buscar, en qué apartado y dentro de cuál ponerlo), y se abre el siguiente al terminar el anterior. Si el reto no pide el bloque de inicio, se añade primero un paso «Empieza».
+
 ### Code: visitas y misiones de Candela (3 de diciembre)
 - Los retos web oficiales (WEB-001 a WEB-115) ya suman una visita en la biblioteca de actividades al abrirse (una por pestaña y reto). Es un contador local del navegador, como el de las demás actividades; un contador compartido entre dispositivos necesita un endpoint en el servidor y queda pendiente.
 - Misiones de Candela: de 2 misiones y 8 ejercicios a 4 misiones y 19 (primeros pasos, bucles, decisiones, retos finales), con escenarios nuevos y todos los ejercicios comprobados con el motor. Datos y soluciones de referencia en `tools/misiones-candela.cjs` (genera `js/pj-code-oficiales.js`; las soluciones no se publican) y prueba `tests/candela-misiones.test.cjs`.
