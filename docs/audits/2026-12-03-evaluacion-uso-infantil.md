@@ -15,7 +15,7 @@ Fecha: 2026-12-03 · Alcance: Code (editor de retos) y portada · **Método: rev
 | 12 a 15 años | WEB-107 a 115 | Fácil (índice 78 a 103); objetivos de hasta 46 palabras | Instrucciones largas con nombres de bloques | Se acortaron las frases de WEB-114 y WEB-115; el resto, pendiente |
 
 ## Medidas de interfaz (móvil)
-- Objetivos táctiles menores de 40 px: de 47 a 1 en la portada, de 22 a 2 en `/privacidad`, de 14 a 3 en `/code`.
+- Objetivos táctiles menores de 40 px: de 47 a 1 en la portada, de 22 a 2 en `/privacidad`, `/code` sin cambios (14), porque su portada no se toca.
 - Ayuda de bloques: señala un bloque en 17 de los 22 retos; en WEB-103, 109 y 115 la misión no nombra bloques y no señala ninguno.
 
 ## Lo que no se puede concluir sin niñas y niños
