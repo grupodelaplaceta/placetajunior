@@ -33,7 +33,7 @@ test('player icons render as inline SVG and the SVG assets are cached offline', 
   assert.match(icons, /createElementNS\('http:\/\/www\.w3\.org\/2000\/svg', 'svg'\)/);
   assert.match(icons, /svg\.setAttribute\('aria-hidden', 'true'\)/);
   assert.match(icons, /observer\.observe\(document\.body/);
-  assert.match(read('public/sw.js'), /placetajunior-assets-v30/);
+  assert.match(read('public/sw.js'), /placetajunior-assets-v31/);
 });
 
 test('code blocks have an organized workbench and accessible edit controls', () => {
@@ -57,8 +57,8 @@ test('code blocks have an organized workbench and accessible edit controls', () 
   assert.match(responsive, /@media \(max-width: 360px\)/);
   assert.match(read('public/jugar.html'), /player\.js\?v=20261129g/);
   assert.match(read('public/preview.html'), /player\.js\?v=20261129g/);
-  assert.match(read('public/jugar.html'), /responsive\.css\?v=education-code-folders-1/);
-  assert.match(read('public/jugar.html'), /code\/responsive\.css/);
+  assert.match(read('public/jugar.html'), /jugar\.bundle\.css/);
+  assert.match(read('public/css/jugar.bundle.css'), /code\/responsive\.css/);
   assert.match(read('public/preview.html'), /code\/responsive\.css/);
   assert.match(read('public/css/home.css'), /\.pj-home a \{ color: var\(--pj-purple\); \}/);
   assert.match(read('public/css/home.css'), /\.print-worksheet a \{ color: #111827 !important/);

@@ -1,6 +1,10 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## Unificación de CSS en jugar
+
+- `jugar.html` carga un solo `css/jugar.bundle.css` (23 hojas unidas en el mismo orden, sin cambiar reglas) en lugar de 23 peticiones. Se genera con `node tools/bundle-css.cjs`; una prueba avisa si queda desactualizado. Capturas antes/después idénticas.
+
 ## Fase 2 y 3: calidad y limpieza
 
 - Nueva prueba `tests/calidad.test.cjs`: comprueba la sintaxis de todo el JS propio y que las páginas no enlazan CSS/JS/imágenes locales inexistentes.

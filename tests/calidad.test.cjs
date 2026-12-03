@@ -42,3 +42,7 @@ test('las páginas HTML no enlazan CSS/JS/imágenes locales inexistentes', () =>
   }
   assert.deepStrictEqual(rotos, []);
 });
+test('jugar.bundle.css está al día con sus fuentes', () => {
+  const r = spawnSync(process.execPath, [path.join(raiz, 'tools', 'bundle-css.cjs'), '--check'], { encoding: 'utf8' });
+  assert.strictEqual(r.status, 0, r.stderr);
+});

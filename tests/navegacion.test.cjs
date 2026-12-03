@@ -135,7 +135,7 @@ test('todas las páginas HTML cargan el botón global de accesibilidad y sus est
   assert.ok(pages.length > 0);
   for (const page of pages) {
     const html = fs.readFileSync(page, 'utf8');
-    assert.match(html, /accesibilidad\.css/, `${path.relative(raiz, page)} debe cargar los estilos`);
+    assert.match(html, /accesibilidad\.css|jugar\.bundle\.css/, `${path.relative(raiz, page)} debe cargar los estilos`);
     assert.match(html, /accesibilidad\.js/, `${path.relative(raiz, page)} debe cargar el panel`);
   }
   const accessibility = leer('public/js/accesibilidad.js');
