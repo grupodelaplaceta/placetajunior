@@ -2,6 +2,10 @@
 Formato Keep a Changelog; versionado semantico.
 
 ## [Sin publicar] - 6.0.0
+### Code: visitas y misiones de Candela (3 de diciembre)
+- Los retos web oficiales (WEB-001 a WEB-115) ya suman una visita en la biblioteca de actividades al abrirse (una por pestaña y reto). Es un contador local del navegador, como el de las demás actividades; un contador compartido entre dispositivos necesita un endpoint en el servidor y queda pendiente.
+- Misiones de Candela: de 2 misiones y 8 ejercicios a 4 misiones y 19 (primeros pasos, bucles, decisiones, retos finales), con escenarios nuevos y todos los ejercicios comprobados con el motor. Datos y soluciones de referencia en `tools/misiones-candela.cjs` (genera `js/pj-code-oficiales.js`; las soluciones no se publican) y prueba `tests/candela-misiones.test.cjs`.
+
 ### Mejoras de interfaz y SEO del portal (3 de diciembre)
 - Objetivos táctiles de al menos 44 px en pantallas táctiles (`css/pj-tactil.css`, en todas las páginas menos la portada de Code); en la portada pasan de 47 a 1 por debajo de 40 px.
 - `sitemap.xml` con las páginas públicas que faltaban; `canonical`, descripción y Open Graph en las páginas públicas; un `h1` en `jugar.html` y `navidad.html`.

@@ -785,8 +785,23 @@
     $('#rt-grid').setAttribute('data-vista', v);
     document.querySelectorAll('#rt-tabs [data-vista]').forEach(function (o) { o.setAttribute('aria-selected', String(o.getAttribute('data-vista') === v)); });
   }
+  /* Suma una visita al reto oficial en la biblioteca de actividades (misma clave que usa js/app.js).
+     Una por pestaña y reto, para que recargar no infle el número. Solo se guarda un contador, nada personal. */
+  function contarVisita(codigo) {
+    try {
+      var marca = 'pj-visto-' + codigo;
+      if (sessionStorage.getItem(marca)) return;
+      sessionStorage.setItem(marca, '1');
+      var id = 'pjw-' + codigo, mapa = JSON.parse(localStorage.getItem('pj-visitas-actividad') || '{}');
+      if (!mapa || typeof mapa !== 'object') mapa = {};
+      mapa[id] = (Number(mapa[id]) || 0) + 1;
+      localStorage.setItem('pj-visitas-actividad', JSON.stringify(mapa));
+    } catch (e) { /* sin almacenamiento: el reto sigue funcionando */ }
+  }
+
   function iniciar(r) {
     reto = r;
+    if (r && (r.origen === 'oficial' || (window.PJRetosBase && window.PJRetosBase.buscar && window.PJRetosBase.buscar(r.codigo)))) contarVisita(r.codigo);
     document.title = reto.nombre + ' · Placeta Junior Code';
     $('#rt-estado').parentNode.hidden = true; $('#rt-app').hidden = false;
     var chips = $('#rt-chips');
