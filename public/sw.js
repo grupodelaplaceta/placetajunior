@@ -6,7 +6,7 @@
    ═══════════════════════════════════════════════════════════════════ */
 // Versionar la caché fuerza la actualización del reproductor y estilos en
 // dispositivos que ya visitaron la web.
-const CACHE = 'placetajunior-assets-v34';
+const CACHE = 'placetajunior-assets-v35';
 
 const ASSETS = [
   '/css/styles.css',
@@ -16,6 +16,7 @@ const ASSETS = [
   '/css/jugar.bundle.css',
   '/js/pj-rapido.js',
   '/css/pj-inicio.css',
+  '/js/pj-horario.js',
   '/css/404.css',
   '/js/404.js',
   '/js/pj-appnav.js',

@@ -228,3 +228,17 @@ body.pjs{font-size:15px;line-height:1.45}
   .pjs-g2.pjs-grid,.pjs-grid.pjs-g4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .pjs-tile p,.pjc-pasos p{font-size:13px;line-height:1.35}
 }
+
+/* ── Móvil (≤700px): cabecera y pestañas con áreas táctiles de 44 px ── */
+@media(max-width:700px){
+  .pjs-top::before{height:4px}
+  .pjs-bar{gap:6px;padding:6px 10px;min-height:0}
+  .pjs-logo{margin-right:auto}
+  .pjs-logo img{height:30px}
+  .pjs-der{gap:6px;margin-left:0}
+  .pjs-pill{min-height:44px;padding:0 12px;font-size:14px}
+  select.pjs-idioma,.pjs-idiomas>button{min-height:44px;min-width:44px}
+  .pjs-son{width:44px;height:44px}
+  .pjs-subnav .pjs-wrap{padding:6px 10px;scroll-snap-type:x proximity;scroll-padding-inline:10px;-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent)}
+  .pjs-subnav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font-size:15px;scroll-snap-align:start}
+}

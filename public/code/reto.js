@@ -181,13 +181,13 @@
     var hay = CAT_ORDEN.filter(function (c) { return cat.some(function (t) { return W.BLOQUES[t].cat === c; }); });
     if (hay.indexOf(apartado) < 0) apartado = hay[0];
     p.appendChild(el('div', { class: 'rt-apartados', role: 'group', 'aria-label': L.t('Bloques') }, hay.map(function (c) {
-      return el('button', { type: 'button', class: 'rt-apartado cat-' + c, 'data-cat': c, 'aria-pressed': String(c === apartado), onclick: function () { apartado = c; FX.sonar('tab'); pintarPaleta(); $('#rt-paleta [data-cat="' + c + '"]').focus(); } },
+      return el('button', { type: 'button', class: 'rt-apartado cat-' + c, 'data-cat': c, 'aria-pressed': String(c === apartado), onclick: function () { apartado = c; FX.sonar('tab'); pintarPaleta(); $('#rt-paleta [data-cat="' + c + '"]').focus({ preventScroll: true }); } },
         [IC.nodo(CAT_ICONO[c]), el('span', { text: L.t(CAT_NOMBRE[c]) })]);
     })));
     hay.forEach(function (c) {
       if (c !== apartado) return;
       var tipos = cat.filter(function (t) { return W.BLOQUES[t].cat === c; });
-      p.appendChild(el('div', { class: 'rt-grupo' }, [ el('div', { class: 'rt-paleta' }, tipos.map(function (t) {
+      var grupo = el('div', { class: 'rt-grupo' }, [ el('div', { class: 'rt-paleta' }, tipos.map(function (t) {
         var d = W.BLOQUES[t];
         var pieza = el('button', { type: 'button', class: 'rt-pieza cat-' + d.cat, title: d.ayuda, 'data-tipo': t, 'aria-describedby': 'rt-ficha',
           onclick: function () { if (arrastre.reciente()) return; mostrarFicha(t); añadir(t); },
@@ -195,7 +195,20 @@
           [el('span', { class: 'rt-pieza-ico' }, [IC.nodo(t)]), el('span', { class: 'rt-pieza-txt', text: d.etiqueta })]);
         arrastre.activar(pieza, { nuevo: t });
         return pieza;
-      }))]));
+      }))]);
+      p.appendChild(grupo);
+      // Explicación fija de las variables: qué son y en qué orden se usan
+      if (c === 'datos') {
+        grupo.appendChild(el('div', { class: 'rt-explica', role: 'note' }, [
+          el('b', { text: L.t('¿Qué es una variable?') }),
+          el('span', { text: L.t('Una caja con nombre que guarda un número o un texto.') }),
+          el('ol', {}, [
+            el('li', { text: L.t('Crea la caja con «Variable».') }),
+            el('li', { text: L.t('Cámbiala con «Sumar» o «Calcular».') }),
+            el('li', { text: L.t('Enséñala con «Mostrar variable».') })
+          ])
+        ]));
+      }
     });
   }
   /* Ficha del bloque: qué hace y qué idea de programación practica */

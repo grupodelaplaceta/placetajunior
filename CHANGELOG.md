@@ -1,6 +1,13 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## Horario, cabecera de centros y paleta de Code
+
+- Aviso de hora de dormir: entre las 22:00 y las 7:00 aparece una vez por sesión con el botón «Continuar igualmente». Espera a que se cierre la bienvenida (`js/pj-horario.js`).
+- Centros y administración: en móvil la cabecera cabe en una fila y las pestañas se desplazan, con áreas táctiles de 44 px (`css/pj-system.css`).
+- Code, «Variables y datos»: explicación paso a paso de qué es una variable, bajo los bloques.
+- Code, móvil: las categorías quedan fijas en una fila que se desplaza y los bloques se desplazan dentro de su zona. Corregido que el foco de una pestaña arrastrara la paleta fuera de la pantalla.
+
 ## Code: móvil más usable para niños
 
 - En el editor de retos, en móvil, la paleta de bloques se desplaza y deja hueco al botón de accesibilidad: el último bloque ya se puede tocar.
