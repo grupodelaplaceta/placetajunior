@@ -1,0 +1,44 @@
+'use strict';
+// Calidad básica: sintaxis de todo el JS y enlaces/recursos internos de las páginas estáticas.
+const test = require('node:test');
+const assert = require('node:assert');
+const fs = require('fs');
+const path = require('path');
+const { spawnSync } = require('child_process');
+const raiz = path.join(__dirname, '..');
+function lista(dir, ext, out = []) {
+  if (!fs.existsSync(dir)) return out;
+  for (const n of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, n.name);
+    if (n.isDirectory()) { if (n.name !== 'node_modules' && n.name !== 'vendor') lista(p, ext, out); }
+    else if (ext.some(e => n.name.endsWith(e))) out.push(p);
+  }
+  return out;
+}
+test('todo el JS propio tiene sintaxis válida', () => {
+  const ficheros = [...lista(path.join(raiz, 'public'), ['.js']), ...lista(path.join(raiz, 'api'), ['.js']), ...lista(path.join(raiz, 'lib'), ['.js', '.cjs'])]
+    .filter(f => !/\.min\.js$|leaflet|\/vendor\//.test(f));
+  const fallos = [];
+  for (const f of ficheros) {
+    const r = spawnSync(process.execPath, ['--check', f], { encoding: 'utf8' });
+    if (r.status !== 0) fallos.push(path.relative(raiz, f) + ': ' + (r.stderr || '').split('\n')[0]);
+  }
+  assert.deepStrictEqual(fallos, []);
+});
+test('las páginas HTML no enlazan CSS/JS/imágenes locales inexistentes', () => {
+  const pub = path.join(raiz, 'public');
+  const rotos = [];
+  for (const f of lista(pub, ['.html'])) {
+    const html = fs.readFileSync(f, 'utf8');
+    const re = /(?:src|href)="([^"#?]+)(?:\?[^"]*)?"/g;
+    let m;
+    while ((m = re.exec(html))) {
+      const u = m[1];
+      if (/^(https?:|\/\/|mailto:|tel:|data:|javascript:)/.test(u)) continue;
+      if (!/\.(css|js|png|jpe?g|webp|svg|ico|mp3|woff2?)$/i.test(u)) continue;
+      const dest = u.startsWith('/') ? path.join(pub, u) : path.join(path.dirname(f), u);
+      if (!fs.existsSync(dest)) rotos.push(path.relative(pub, f) + ' -> ' + u);
+    }
+  }
+  assert.deepStrictEqual(rotos, []);
+});

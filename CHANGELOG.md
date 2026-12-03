@@ -1,6 +1,13 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## Fase 2 y 3: calidad y limpieza
+
+- Nueva prueba `tests/calidad.test.cjs`: comprueba la sintaxis de todo el JS propio y que las páginas no enlazan CSS/JS/imágenes locales inexistentes.
+- `vercel.json`: Cache-Control para `/fonts` (30 días) y `/img`, `/sounds` (7 días).
+- CI también se ejecuta al subir a `master`.
+- Code: eliminadas de `bloques.css` las reglas heredadas `rt-fijo` (comprobado con capturas idénticas en 5 tamaños).
+
 ## [Sin publicar] - 6.0.0
 ### Tangram en PDF (3 de diciembre)
 - Las fichas de tangram en PDF eran todas iguales (siempre el mismo pez). Ahora cada actividad saca figuras distintas de una biblioteca de 24 siluetas hechas con las siete piezas del juego, y los ejercicios siguen el modo elegido: completar la pieza que falta, contar piezas o reconocer piezas. Las figuras se generan con `tools/generar-tangram.cjs` y la prueba `tests/tangram-figuras.test.cjs` comprueba que no se solapan y que usan las siete piezas.

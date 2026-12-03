@@ -25,7 +25,15 @@
     {
       "src": "/fonts/(.*)",
       "headers": {
-        "Access-Control-Allow-Origin": "*"
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=2592000, stale-while-revalidate=86400"
+      },
+      "continue": true
+    },
+    {
+      "src": "/(img|sounds)/(.*)",
+      "headers": {
+        "Cache-Control": "public, max-age=604800, stale-while-revalidate=86400"
       },
       "continue": true
     },
