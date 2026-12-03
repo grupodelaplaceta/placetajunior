@@ -2,6 +2,9 @@
 Formato Keep a Changelog; versionado semantico.
 
 ## [Sin publicar] - 6.0.0
+### Tangram en PDF (3 de diciembre)
+- Las fichas de tangram en PDF eran todas iguales (siempre el mismo pez). Ahora cada actividad saca figuras distintas de una biblioteca de 24 siluetas hechas con las siete piezas del juego, y los ejercicios siguen el modo elegido: completar la pieza que falta, contar piezas o reconocer piezas. Las figuras se generan con `tools/generar-tangram.cjs` y la prueba `tests/tangram-figuras.test.cjs` comprueba que no se solapan y que usan las siete piezas.
+
 ### Code: columnas y ayuda paso a paso (3 de diciembre)
 - El bloque «Columnas» solo existía en la etapa avanzada, así que no aparecía en el taller ni en los retos de peques; ahora está en las dos. La vista previa también dejaba las columnas apiladas en una sola por un límite de 520 px pensado para móviles; ahora solo se apilan por debajo de 340 px.
 - Todos los retos con requisitos (menos las evaluaciones) se guían ahora paso a paso y de uno en uno: cada requisito se convierte en un paso con su indicación automática (qué bloque buscar, en qué apartado y dentro de cuál ponerlo), y se abre el siguiente al terminar el anterior. Si el reto no pide el bloque de inicio, se añade primero un paso «Empieza».
