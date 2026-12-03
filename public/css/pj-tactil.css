@@ -1,0 +1,12 @@
+/* Objetivos táctiles de al menos 44 px en pantallas táctiles (WCAG 2.5.5 / uso en niñas y niños de 6 a 15 años).
+   Solo se aplica con puntero grueso, así que en ordenador no cambia nada. */
+@media (pointer:coarse){
+  button,[role="button"],summary,select,input[type="button"],input[type="submit"],input[type="checkbox"],input[type="radio"],
+  .btn,.chip,.infb,.pjs-btn,.pj-btn{min-width:44px;min-height:44px}
+  .btn,.chip,.pjs-btn,.pj-btn{display:inline-flex;align-items:center;justify-content:center}
+  .chip{padding-inline:14px}
+  nav a,footer a,.pjs-pie a,.pjs-nav a,li>a:only-child{min-height:44px;display:inline-flex;align-items:center}
+  p a,li a:not(:only-child){padding-block:10px;margin-block:-10px}
+  .skip,.pjs-skip{min-height:44px;display:inline-flex;align-items:center}
+  a.logo,.pjs-logo{min-height:44px;display:inline-flex;align-items:center}
+}

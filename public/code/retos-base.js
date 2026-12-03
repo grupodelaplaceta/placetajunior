@@ -278,7 +278,7 @@
       codigo: 'WEB-114', etapa: 'pro', modalidad: 'proyecto', dificultad: 'avanzada', origen: 'oficial',
       min_bloques: 10,
       nombre: 'Tabla de multiplicar',
-      objetivo: 'Escribe un número y al pulsar la página enseña su tabla del 1 al 10.',
+      objetivo: 'Escribe un número. Al pulsar, la página enseña su tabla del 1 al 10.',
       instrucciones: 'Usa «Repetir acciones» 10 veces: suma 1 al contador, calcula el resultado y añade una línea con «Guardar texto» ({tabla} {n} × {i} = {r}).',
       requisitos: [
         { id: 'r1', tipo: 'bloque', bloque: 'repetir_acciones', etiqueta: 'Usa «Repetir acciones»' },
@@ -292,7 +292,7 @@
       codigo: 'WEB-115', etapa: 'pro', modalidad: 'evaluacion', dificultad: 'avanzada', origen: 'oficial',
       umbral: 80, min_bloques: 12,
       nombre: 'Evaluación: marcador del partido',
-      objetivo: 'Haz un marcador con dos equipos: cada uno tiene su botón para sumar, hay un botón para reiniciar y un aviso cuando un equipo llega a 10.',
+      objetivo: 'Haz un marcador con dos equipos. Cada equipo tiene su botón para sumar. Hay un botón para reiniciar. Cuando un equipo llega a 10, sale un aviso.',
       instrucciones: 'En una evaluación solo ves el resultado al entregar.',
       requisitos: [
         { id: 'r1', tipo: 'bloque', bloque: 'variable', etiqueta: 'Variables para los dos equipos' },
