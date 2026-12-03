@@ -163,3 +163,24 @@ body.rt-juego .rt-apartado{overflow-wrap:normal;word-break:normal;hyphens:none;f
   .jg-titulo{white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:16px!important;line-height:1.1}
   .jg-b-fin{padding:0 10px}
 }
+/* ===== v5: menu de bloques compacto ===== */
+body.rt-juego .rt-apartado{min-height:46px;padding:2px 4px;font-size:11px;gap:1px;border-width:2px;border-radius:12px}
+body.rt-juego .rt-apartado .pji{width:20px;height:20px}
+body.rt-juego .rt-apartados{gap:5px}
+body.rt-juego .rt-pieza{min-height:42px;font-size:15px;border-radius:12px;padding:0 8px;gap:6px}
+body.rt-juego .rt-pieza .pji,body.rt-juego .rt-pieza svg{width:20px;height:20px}
+body.rt-juego .rt-paleta-card{padding:8px}
+body.rt-juego .rt-grupo{padding-bottom:60px}
+body.rt-juego .rt-grupo .rt-paleta{gap:6px}
+@media (max-width:879px) and (max-aspect-ratio:3/2){
+  body.rt-juego #rt-app:not([hidden]){grid-template-rows:auto auto minmax(84px,17dvh) auto minmax(120px,1fr) minmax(0,21dvh)}
+  body.rt-juego .rt-paleta-card{max-height:21dvh}
+}
+@media (min-width:880px) and (min-aspect-ratio:5/4){
+  body.rt-juego #rt-app:not([hidden]){grid-template-columns:clamp(250px,20vw,300px) minmax(0,1fr) clamp(300px,36vw,540px)}
+  body.rt-juego .rt-grupo .rt-paleta{grid-template-columns:minmax(0,1fr)}
+}
+@media (min-width:880px) and (min-aspect-ratio:5/4){
+  body.rt-juego .rt-apartados{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  body.rt-juego .rt-apartado{font-size:11.5px}
+}
