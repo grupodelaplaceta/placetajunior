@@ -46,3 +46,10 @@ test('jugar.bundle.css está al día con sus fuentes', () => {
   const r = spawnSync(process.execPath, [path.join(raiz, 'tools', 'bundle-css.cjs'), '--check'], { encoding: 'utf8' });
   assert.strictEqual(r.status, 0, r.stderr);
 });
+test('las páginas cargan la navegación rápida y hay transición entre páginas', () => {
+  const pub = path.join(raiz, 'public');
+  const sin = lista(pub, ['.html']).filter(f => !/jugar\.html|vista\.html|reservado/.test(f) && /accesibilidad\.js/.test(fs.readFileSync(f, 'utf8')) && !/pj-rapido\.js/.test(fs.readFileSync(f, 'utf8')));
+  assert.deepStrictEqual(sin, []);
+  assert.match(fs.readFileSync(path.join(pub, 'css/accesibilidad.css'), 'utf8'), /@view-transition\{navigation:auto\}/);
+  assert.match(fs.readFileSync(path.join(pub, 'js/pj-rapido.js'), 'utf8'), /prefetch/);
+});

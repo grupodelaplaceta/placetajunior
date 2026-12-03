@@ -1,6 +1,12 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## Limpieza y navegación rápida
+
+- Eliminados 5 archivos sin uso (`colecciones.css`, `pictogramas.js`, `gdlp-intro.png`, `ICONO CUADRADO.jpg`, `bannerpj.jpg`).
+- Eliminadas ~1.030 reglas CSS de clases que ya no existen (-168 KB de CSS). Herramienta: `tools/css-muerto.cjs`. Capturas de 32 páginas en escritorio y móvil sin cambios.
+- Saltos entre páginas: transición suave (`@view-transition`, desactivada con movimiento reducido) y precarga del enlace al acercar el dedo o el ratón (`js/pj-rapido.js`, solo prefetch, respeta el ahorro de datos).
+
 ## Studio y traducciones
 
 - Studio: el menú de pestañas ya no se muestra en móvil sin sesión autorizada.

@@ -121,3 +121,8 @@ body.acces-letra-grande .kp-screen :is(p,h3,h4,label,.kp-hint,.kp-qt,.kp-opt>spa
 body.acces-letra-grande .kp-screen :is(.kp-opt){min-height:54px}
 /* Con la barra de navegación inferior, el botón flotante va por encima de ella y no tapa ninguna pestaña */
 body:has(> .pj-appnav) #juniorAccBtn:not([style*="static"]){bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}
+
+/* Saltos entre páginas: fundido suave del contenido; cabecera y barra inferior quietas */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.18s;animation-timing-function:ease-out}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}

@@ -3740,6 +3740,11 @@ body.acces-letra-grande .kp-screen :is(.kp-opt){min-height:54px}
 /* Con la barra de navegación inferior, el botón flotante va por encima de ella y no tapa ninguna pestaña */
 body:has(> .pj-appnav) #juniorAccBtn:not([style*="static"]){bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}
 
+/* Saltos entre páginas: fundido suave del contenido; cabecera y barra inferior quietas */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.18s;animation-timing-function:ease-out}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+
 /* ==== css/player-skin.css ==== */
 /* ═══ Placeta Junior · skin del motor de actividades (se carga tras styles/home/redesign) ═══ */
 :root{--pp:#5B14C8;--pp2:#7A2BE6;--po:#FF8A00;--py:#FFD21F;--pg:#16A34A;--pr:#E23B5A;--pink:#F7B9D2;--pink2:#FFE6F0;--pink3:#EFE9FF;--pink4:#1D1744;--pf:'Fredoka','Outfit',PJLetra,system-ui,sans-serif}
