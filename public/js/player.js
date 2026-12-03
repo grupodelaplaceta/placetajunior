@@ -912,7 +912,8 @@ const FB_TEXT = {
     answer: 'La respuesta correcta era «{answer}». ¡A por la siguiente!',
     tryNext: '¡A por la siguiente!',
     next: 'Siguiente',
-    continue: 'Continuar'
+    continue: 'Continuar',
+    skip: 'Saltar'
   },
   ca: {
     ok: ['Correcte!', 'Genial!', 'Molt bé!', 'Això és!', 'Ben fet!', 'Perfecte!'],
@@ -923,7 +924,8 @@ const FB_TEXT = {
     answer: 'La resposta correcta era «{answer}». Som-hi amb la següent!',
     tryNext: 'Som-hi amb la següent!',
     next: 'Següent',
-    continue: 'Continua'
+    continue: 'Continua',
+    skip: 'Salta'
   },
   en: {
     ok: ['Correct!', 'Great!', 'Well done!', 'That’s it!', 'Nice work!', 'Perfect!'],
@@ -934,7 +936,8 @@ const FB_TEXT = {
     answer: 'The correct answer was “{answer}”. On to the next one!',
     tryNext: 'On to the next one!',
     next: 'Next',
-    continue: 'Continue'
+    continue: 'Continue',
+    skip: 'Skip'
   },
   eu: {
     ok: ['Zuzena!', 'Bikain!', 'Oso ondo!', 'Hori da!', 'Lan bikaina!', 'Primeran!'],
@@ -945,7 +948,8 @@ const FB_TEXT = {
     answer: 'Erantzun zuzena «{answer}» zen. Goazen hurrengora!',
     tryNext: 'Goazen hurrengora!',
     next: 'Hurrengoa',
-    continue: 'Jarraitu'
+    continue: 'Jarraitu',
+    skip: 'Saltatu'
   }
 };
 function pjFeedbackIdioma() {
@@ -956,7 +960,8 @@ function pjFeedbackIdioma() {
   const lang = String(window.__juniorLocale || saved || 'es').toLowerCase().replace('_', '-').split('-')[0];
   return lang === 'val' || lang === 'va' ? 'ca' : (FB_TEXT[lang] ? lang : 'es');
 }
-function mostrarFeedback(acierto, correctaTexto, onNext) {
+// opts.saltada: el niño no respondió («No lo sé»), así que el botón dice «Saltar», no «Continuar»
+function mostrarFeedback(acierto, correctaTexto, onNext, opts) {
   __pjRacha = acierto ? __pjRacha + 1 : 0;
   const pick = (a) => a[Math.floor(Math.random() * a.length)];
   const lang = pjFeedbackIdioma();
@@ -975,7 +980,7 @@ function mostrarFeedback(acierto, correctaTexto, onNext) {
         <div class="kp-fb-ico">${pjI('cerrar')}</div>
         <h3 class="kp-fb-title">${pick(t.bad)}</h3>
         <p class="kp-fb-sub">${correctaTexto ? t.answer.replace('{answer}', esc(correctaTexto)) : t.tryNext}</p>
-        <button type="button" class="kp-btn kp-fb-next" onclick="window.__kpNext()">${t.continue}</button>
+        <button type="button" class="kp-btn kp-fb-next" onclick="window.__kpNext()">${opts && opts.saltada ? t.skip : t.continue}</button>
       </div>`;
   fb.classList.remove('hidden');
   if (acierto && __pjRacha >= 3 && __pjRacha % 3 === 0 && typeof lluviaConfetti === 'function') lluviaConfetti();
@@ -1970,10 +1975,11 @@ function recompensaDePartida() {
   return { maxPuntos, recompensaMax, recompensa: recompensaMax > 0 && maxPuntos > 0 ? Math.round(recompensaMax * Math.min(1, kpScore.verdes / maxPuntos)) : 0 };
 }
 
-// Estrellas de la pantalla final según la proporción de aciertos (siempre al menos una)
+// Estrellas de la pantalla final según la proporción de aciertos.
+// Sin ningún intento (0 correctos y 0 incorrectos) no hay estrellas.
 function pjEstrellasFinal(verdes, rojos) {
   const total = verdes + rojos;
-  const n = !total ? 3 : verdes / total >= 0.85 ? 3 : verdes / total >= 0.5 ? 2 : 1;
+  const n = !total ? 0 : verdes / total >= 0.85 ? 3 : verdes / total >= 0.5 ? 2 : 1;
   if (window.PJEfectos) setTimeout(() => { if (document.querySelector('.kp-final-estrellas:not(.vista)')) { document.querySelector('.kp-final-estrellas').classList.add('vista'); PJEfectos.fiesta(); PJEfectos.sonar('victoria'); } }, 150);
   const forma = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l6 12.600 13.600 1.800-10 9.500 2.600 13.600L24 34.800 11.800 41.500l2.600-13.600-10-9.500L18 16.600z"/></svg>';
   return `<div class="kp-final-estrellas" role="img" aria-label="${n} de 3 estrellas">${[1, 2, 3].map(i => `<span class="${i <= n ? 'si' : 'no'}">${forma}</span>`).join('')}</div>`;
@@ -2485,7 +2491,7 @@ function kpMecaSkip(idx) {
   est.respondida = true; est.acierto = false;
   kpScore.rojos++; if (window.pjSonido) pjSonido.error();
   renderPantalla();
-  mostrarFeedback(false, 'La palabra era «' + s.target + '»', function () { if (pantallaIdx < pantallas.length - 1) pantallaIdx++; renderPantalla(); });
+  mostrarFeedback(false, 'La palabra era «' + s.target + '»', function () { if (pantallaIdx < pantallas.length - 1) pantallaIdx++; renderPantalla(); }, { saltada: true });
 }
 
 // ── Números y operaciones con bloques (estilo "cubitos") ────────────

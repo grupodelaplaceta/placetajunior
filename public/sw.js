@@ -6,7 +6,7 @@
    ═══════════════════════════════════════════════════════════════════ */
 // Versionar la caché fuerza la actualización del reproductor y estilos en
 // dispositivos que ya visitaron la web.
-const CACHE = 'placetajunior-assets-v35';
+const CACHE = 'placetajunior-assets-v36';
 
 const ASSETS = [
   '/css/styles.css',

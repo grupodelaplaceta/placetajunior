@@ -1,6 +1,11 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## Saltar y estrellas
+
+- Actividades de escribir: al pulsar «No lo sé», el botón tras la retroalimentación dice «Saltar» (no «Continuar»). Textos en es, ca, en y eu.
+- Pantalla final: sin ningún intento (0 correctos y 0 incorrectos) no hay estrellas. Antes salían 3.
+
 ## Horario, cabecera de centros y paleta de Code
 
 - Aviso de hora de dormir: entre las 22:00 y las 7:00 aparece una vez por sesión con el botón «Continuar igualmente». Espera a que se cierre la bienvenida (`js/pj-horario.js`).
