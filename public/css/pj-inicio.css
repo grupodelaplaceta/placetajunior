@@ -89,4 +89,3 @@
   .cat-ed::-webkit-scrollbar{display:none}
   .cat-ed .chip{flex:none}
 }
-@media (prefers-reduced-motion:reduce){.door,.cchip,.door-go{transition:none}.door:hover,.cchip:hover{transform:none}}
