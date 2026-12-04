@@ -10,8 +10,8 @@
   --pn-bad: #ff4d6d;
   --pn-warn: #ff9f1c;
   --pn-radius: 20px;
-  --pn-font: 'Outfit', PJLetra,system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --pn-title: 'Handly', 'Outfit', PJLetra,system-ui, sans-serif;
+  --pn-font: 'Plus Jakarta Sans', PJLetra,system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --pn-title: 'Handly', 'Plus Jakarta Sans', PJLetra,system-ui, sans-serif;
 }
 
 .pn-screen { font-family: var(--pn-font); color: var(--pn-ink); width: 100%; min-width: 0; max-width: 760px; margin: 0 auto; overflow-wrap: anywhere; }
@@ -270,7 +270,7 @@ button.pn-tcell:hover { filter: brightness(1.05); transform: translateY(-2px); }
 @keyframes pn-baja{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
 /* Bocadillo de «lo que pienso» */
 .pn-piensa{max-width:420px;margin:12px auto 0;padding:12px 16px;border-radius:20px;background:#5B14C8;color:#fff;text-align:center}
-.pn-piensa-tit{margin:0 0 6px;font:700 15px 'Outfit',sans-serif;opacity:.9}
+.pn-piensa-tit{margin:0 0 6px;font:700 15px 'Plus Jakarta Sans',sans-serif;opacity:.9}
 .pn-piensa-q{margin:0 0 10px;font:400 24px 'Fredoka One','Fredoka',sans-serif}
 .pn-piensa-op{display:flex;align-items:center;justify-content:center;gap:10px;margin:0;font:400 30px 'Fredoka One','Fredoka',sans-serif}
 .pn-piensa-caja{display:grid;place-items:center;min-width:72px;height:54px;padding:0 8px;border-radius:14px;background:#fff;color:#1D3C8F;font:400 38px 'HandlyCasual','Patrick Hand',cursive;box-shadow:inset 0 0 0 3px #FFD21F}
@@ -336,7 +336,7 @@ button.pn-tcell:hover { filter: brightness(1.05); transform: translateY(-2px); }
 @keyframes pn-navega{from{transform:translateX(-110vw) rotate(-6deg)}}
 @keyframes pn-mece{50%{transform:rotate(3deg) translateY(4px)}}
 .pn-bat-grito{grid-row:2;position:relative;z-index:3;margin:12px 0;padding:10px 20px;border-radius:20px;background:#1D1744;color:#FFD21F;text-align:center;font:400 44px 'Fredoka One','Fredoka',sans-serif;animation:pj-alerta .5s 1.6s ease both}
-.pn-bat-grito small{display:block;font:700 16px 'Outfit',sans-serif;color:#fff}
+.pn-bat-grito small{display:block;font:700 16px 'Plus Jakarta Sans',sans-serif;color:#fff}
 .pn-bat-mar{grid-row:3;width:100%;height:28vh;background:#1C6FD1;background-image:repeating-linear-gradient(170deg,rgba(255,255,255,.12) 0 10px,transparent 10px 26px);border-top:8px solid #5AA9FF}
 @media(prefers-reduced-motion:reduce){.pn-bat-intro{display:none}.pn-bala,.pn-bcell.nuevo::after,.pn-ola{animation:none!important}}
 

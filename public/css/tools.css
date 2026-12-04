@@ -1,5 +1,5 @@
 /* ═══ Placeta Junior · herramientas (Studio y DevAI) — rediseño ═══ */
-:root{--tp:#5B14C8;--tp2:#7A2BE6;--to:#FF8A00;--ty:#FFD21F;--tg:#16A34A;--tr:#E23B5A;--tink:#1D1744;--tmut:#6c6791;--tbg:#EEEAFD;--tl:#F5EFFF;--tl2:#E3D7FA;--tf:'Fredoka','Outfit',PJLetra,system-ui,sans-serif;
+:root{--tp:#5B14C8;--tp2:#7A2BE6;--to:#FF8A00;--ty:#FFD21F;--tg:#16A34A;--tr:#E23B5A;--tink:#1D1744;--tmut:#6c6791;--tbg:#EEEAFD;--tl:#F5EFFF;--tl2:#E3D7FA;--tf:'Fredoka','Plus Jakarta Sans',PJLetra,system-ui,sans-serif;
  --pj-purple:#5B14C8;--pj-purple-light:#F1EAFE;--pj-green:#16A34A;--pj-green-light:#E8F9EE;--pj-orange:#FF8A00;--pj-blue:#2563EB;--radius:22px}
 html:not(.ic-ok) .material-symbols-rounded{visibility:hidden;width:1em;overflow:hidden;white-space:nowrap}
 body.tool{margin:0;background:var(--tbg);color:var(--tink);font-family:var(--tf);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}

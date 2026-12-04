@@ -213,7 +213,7 @@ body.rt-juego .rt-pieza.jg-sug::after{content:"¡Este!";position:absolute;top:-1
 }
 
 /* Explicación de variables en la paleta (aparece con la categoría «Variables y datos») */
-body.rt-juego .rt-explica{margin:6px 2px 4px;padding:10px 12px;border-radius:16px;background:#fff;border:2px dashed #5B14C8;color:#1D1744;font:500 14px/1.4 var(--f2,Outfit,system-ui,sans-serif);display:grid;gap:4px}
+body.rt-juego .rt-explica{margin:6px 2px 4px;padding:10px 12px;border-radius:16px;background:#fff;border:2px dashed #5B14C8;color:#1D1744;font:500 14px/1.4 var(--f2,Plus Jakarta Sans,system-ui,sans-serif);display:grid;gap:4px}
 body.rt-juego .rt-explica b{font:400 16px/1.2 var(--f1,"Fredoka One",system-ui,sans-serif);color:#5B14C8}
 body.rt-juego .rt-explica ol{margin:4px 0 0;padding-left:20px}
 body.rt-juego .rt-explica li{margin:2px 0}

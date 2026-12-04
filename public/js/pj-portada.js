@@ -47,7 +47,7 @@ async function generarCaratula(a) {
     const x = fx + fs + 30, maxW = W - x - 36;
     let tam = 44, lineas = [];
     for (; tam >= 22; tam -= 2) {
-      ctx.font = `400 ${tam}px "Fredoka One","Fredoka","Outfit",sans-serif`;
+      ctx.font = `400 ${tam}px "Fredoka One","Fredoka","Plus Jakarta Sans",sans-serif`;
       lineas = []; let l = '';
       titulo.split(/\s+/).forEach((p) => { const pr = l ? `${l} ${p}` : p; if (l && ctx.measureText(pr).width > maxW) { lineas.push(l); l = p; } else l = pr; });
       if (l) lineas.push(l);

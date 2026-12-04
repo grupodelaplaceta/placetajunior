@@ -25,7 +25,7 @@
   font-display: swap;
 }
 
-/* Rediseño 2026: Fredoka One (títulos, mayúsculas bold) + Outfit (texto).
+/* Rediseño 2026: Fredoka One (títulos, mayúsculas bold) + Plus Jakarta Sans (texto).
    Aristotelica se aplica automáticamente al añadir el .otf a fonts/. */
 @font-face {
   font-family:'Outfit';
@@ -95,9 +95,9 @@
   --shadow: none;
   --shadow-lg: none;
 
-  /* Rediseño 2026: Fredoka One (títulos, mayúsculas bold) + Outfit (texto) */
-  --font-head: 'Fredoka One', 'Outfit', 'Plus Jakarta Sans', sans-serif;
-  --font-body: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  /* Rediseño 2026: Fredoka One (títulos, mayúsculas bold) + Plus Jakarta Sans (texto) */
+  --font-head: 'Fredoka One', 'Plus Jakarta Sans', 'Plus Jakarta Sans', sans-serif;
+  --font-body: 'Plus Jakarta Sans', 'Plus Jakarta Sans', sans-serif;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -1529,7 +1529,7 @@ footer p { color: rgba(255, 255, 255, .75); }
 }
 
 /* ═══════════════════════════════════════════════════════════════════
-   REDISEÑO 2026 — Paleta plana · Fredoka One / Outfit
+   REDISEÑO 2026 — Paleta plana · Fredoka One / Plus Jakarta Sans
    Mayúsculas siempre · letras juntas (tracking -60) · pastillas · animado
    ═══════════════════════════════════════════════════════════════════ */
 body {

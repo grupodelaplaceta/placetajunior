@@ -4,8 +4,8 @@
 .pjav-cab{display:flex;flex-direction:column;align-items:center;gap:10px}
 .pjav-grande{width:clamp(120px,32vw,170px);box-shadow:0 0 0 5px #fff,0 0 0 8px #CDB6FF;animation:pjav-salta .35s ease}
 @keyframes pjav-salta{0%{transform:scale(.92)}60%{transform:scale(1.04)}100%{transform:none}}
-.pjav-azar{min-height:40px;padding:0 18px;border-radius:999px;border:2px solid #5B14C8;background:#fff;color:#5B14C8;font:700 15px 'Outfit',sans-serif;cursor:pointer}
-.pjav-tit{margin:0 0 6px;font:700 14px 'Outfit',sans-serif;color:#1D1744}
+.pjav-azar{min-height:40px;padding:0 18px;border-radius:999px;border:2px solid #5B14C8;background:#fff;color:#5B14C8;font:700 15px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.pjav-tit{margin:0 0 6px;font:700 14px 'Plus Jakarta Sans',sans-serif;color:#1D1744}
 .pjav-ops{display:flex;flex-wrap:wrap;gap:8px}
 .pjav-op{display:grid;place-items:center;width:54px;height:54px;padding:3px;border:3px solid #E6E0FA;border-radius:16px;background:#fff;cursor:pointer;transition:transform .12s,border-color .12s}
 .pjav-op:hover{transform:translateY(-2px)}

@@ -39,8 +39,8 @@
   --pj-muted: #6B7280;
   --pj-bg: #F9FAFB;
   --pj-line: #ECEEF3;
-  --font-head: 'Fredoka One', 'Outfit', 'Plus Jakarta Sans', sans-serif;
-  --font-body: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  --font-head: 'Fredoka One', 'Plus Jakarta Sans', 'Plus Jakarta Sans', sans-serif;
+  --font-body: 'Plus Jakarta Sans', 'Plus Jakarta Sans', sans-serif;
   --r: 18px;
   --r-sm: 12px;
   --r-pill: 999px;
@@ -212,7 +212,7 @@ body.pj-home {
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  font-family: 'Fredoka One', 'Outfit', sans-serif;
+  font-family: 'Fredoka One', 'Plus Jakarta Sans', sans-serif;
 }
 
 .pj-escritura-idiomas {
@@ -263,7 +263,7 @@ body.pj-home {
   display: block;
   font-size: clamp(1.1rem, 2.5vw, 1.6rem);
   line-height: 1;
-  font-family: 'Fredoka One', 'Outfit', sans-serif;
+  font-family: 'Fredoka One', 'Plus Jakarta Sans', sans-serif;
   letter-spacing: 0.04em;
 }
 
@@ -313,7 +313,7 @@ body.pj-home {
   display: block;
   font-size: clamp(2.2rem, 5vw, 3rem);
   line-height: 1;
-  font-family: 'Fredoka One', 'Outfit', sans-serif;
+  font-family: 'Fredoka One', 'Plus Jakarta Sans', sans-serif;
 }
 
 .pj-escritura-mayus span,
@@ -802,7 +802,7 @@ body.pj-home.mostrando-detalle .detail-page { display: block; }
 .print-worksheet[data-color="pink"] { --ws-theme: #E6007E; --ws-soft: #ffe6f2; }
 .print-worksheet .ws-head { text-align: center; border-bottom: 3px solid var(--ws-theme); padding-bottom: 8px; margin-bottom: 10px; page-break-inside: avoid; break-inside: avoid; }
 .print-worksheet .ws-logo { height: 42px; }
-.print-worksheet .ws-head h1 { font-family: 'Fredoka One', 'Outfit', sans-serif; font-size: 22px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin: 4px 0 2px; color: var(--ws-theme); }
+.print-worksheet .ws-head h1 { font-family: 'Fredoka One', 'Plus Jakarta Sans', sans-serif; font-size: 22px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin: 4px 0 2px; color: var(--ws-theme); }
 .print-worksheet .ws-head p { margin: 0; font-size: 11px; color: #6B7280; }
 .print-worksheet .ws-meta { border: 1px solid #d1d5db; border-radius: 8px; padding: 5px 10px; margin-bottom: 10px; font-size: 12px; page-break-inside: avoid; break-inside: avoid; }
 .print-worksheet .ws-sec { margin-bottom: 10px; }
@@ -835,7 +835,7 @@ body.pj-home.mostrando-detalle .detail-page { display: block; }
   .kp-screen { max-width: 850px; margin: 0 auto; }
   .kp-map { min-height: 520px; max-height: 620px; }
 }
-.print-worksheet .ws-sec h4 { font-family: 'Fredoka One', 'Outfit', sans-serif; font-size: 15px; font-weight: 800; text-transform: uppercase; color: var(--ws-theme); border-bottom: 2px solid var(--ws-soft); padding-bottom: 3px; margin: 0 0 6px; }
+.print-worksheet .ws-sec h4 { font-family: 'Fredoka One', 'Plus Jakarta Sans', sans-serif; font-size: 15px; font-weight: 800; text-transform: uppercase; color: var(--ws-theme); border-bottom: 2px solid var(--ws-soft); padding-bottom: 3px; margin: 0 0 6px; }
 .print-worksheet .ws-q, .print-worksheet .ws-line { margin-bottom: 6px; font-size: 13px; line-height: 1.4; page-break-inside: avoid; break-inside: avoid; }
 .print-worksheet .ws-n { font-weight: 800; color: var(--ws-theme); }
 .print-worksheet .ws-opts { margin: 3px 0 0 16px; font-size: 12px; color: #374151; }
@@ -851,11 +851,11 @@ body.pj-home.mostrando-detalle .detail-page { display: block; }
 .print-worksheet .ws-map-wrap { page-break-inside: avoid; break-inside: avoid; }
 .print-worksheet .ws-sopa { text-align: center; }
 .print-worksheet .ws-grid { border-collapse: collapse; }
-.print-worksheet .ws-grid td { font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; }
+.print-worksheet .ws-grid td { font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans', sans-serif; }
 .print-worksheet .ws-code { column-count: 2; column-gap: 6mm; column-fill: auto; }
 .print-worksheet .ws-code > h4, .print-worksheet .ws-code-web { column-span: all; }
 .print-worksheet .ws-code-ej { display: inline-block; width: 100%; page-break-inside: avoid; break-inside: avoid; margin-bottom: 8px; }
-.print-worksheet .ws-code-ej h5 { font-family: 'Fredoka One', 'Outfit', sans-serif; font-size: 13px; font-weight: 800; text-transform: uppercase; color: #FF6D00; margin: 8px 0 4px; }
+.print-worksheet .ws-code-ej h5 { font-family: 'Fredoka One', 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 800; text-transform: uppercase; color: #FF6D00; margin: 8px 0 4px; }
 .print-worksheet .ws-code-grid { border-collapse: collapse; }
 .print-worksheet .ws-code-grid td { font-size: 16px; font-weight: 700; }
 .print-worksheet .ws-code-web { margin: 6px 0 10px; padding: 8px 10px; border: 1px solid #9ca3af; border-radius: 6px; color: #1f2937; font-size: 10px; line-height: 1.4; }

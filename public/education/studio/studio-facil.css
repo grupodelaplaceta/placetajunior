@@ -41,9 +41,9 @@ body #studio-menu button{min-height:48px;height:auto;align-self:center;font-size
 
 /* Galería de plantillas tipo Canva */
 .sg-filtros{display:flex;flex-direction:column;gap:12px;margin-bottom:16px}
-#sg-buscar{width:100%;min-height:52px;border:2px solid #CDB6FF;border-radius:99px;padding:0 22px;font:600 17px 'Outfit',sans-serif}
+#sg-buscar{width:100%;min-height:52px;border:2px solid #CDB6FF;border-radius:99px;padding:0 22px;font:600 17px 'Plus Jakarta Sans',sans-serif}
 .sg-chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
-.sg-chips button{flex:none;min-height:40px;padding:0 16px;border-radius:99px;border:2px solid #E6E0FA;background:#fff;color:#4D0DB3;font:700 15px 'Outfit',sans-serif;cursor:pointer}
+.sg-chips button{flex:none;min-height:40px;padding:0 16px;border-radius:99px;border:2px solid #E6E0FA;background:#fff;color:#4D0DB3;font:700 15px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
 .sg-chips button[aria-pressed="true"]{background:#5B14C8;border-color:#5B14C8;color:#fff}
 .sg-galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:16px}
 .sg-tarjeta{display:flex;flex-direction:column;border:2px solid #E6E0FA;border-radius:22px;background:#fff;overflow:hidden;box-shadow:0 4px 0 #E6E0FA;transition:transform .15s,border-color .15s,box-shadow .15s;animation:pj-entra .35s both}
@@ -57,12 +57,12 @@ body #studio-menu button{min-height:48px;height:auto;align-self:center;font-size
 .sg-ico{width:42%;aspect-ratio:1;display:grid;place-items:center;border-radius:24%;background:#fff;font-size:clamp(30px,4vw,44px);box-shadow:0 5px 0 rgba(0,0,0,.18);transition:transform .2s}
 .sg-blanco .sg-ico{color:#5B14C8;font-weight:800;box-shadow:none;border:3px dashed #CDB6FF}
 .sg-tarjeta:hover .sg-ico{transform:rotate(-6deg) scale(1.08)}
-.sg-edad{position:absolute;left:10px;bottom:10px;background:#fff;color:#1D1744;border-radius:99px;padding:3px 10px;font:700 12px 'Outfit',sans-serif}
+.sg-edad{position:absolute;left:10px;bottom:10px;background:#fff;color:#1D1744;border-radius:99px;padding:3px 10px;font:700 12px 'Plus Jakarta Sans',sans-serif}
 .sg-tarjeta strong{padding:8px 14px 0;font:400 18px 'Fredoka One','Fredoka',sans-serif;color:#1D1744}
 .sg-tarjeta small{padding:0 14px;color:#464064;font-size:14px;line-height:1.35}
 .sg-acciones{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 12px 12px}
-.sg-cat{font:700 11px 'Outfit',sans-serif;text-transform:uppercase;color:var(--c);letter-spacing:.4px}
-.sg-ver{min-height:36px;padding:0 12px;border-radius:99px;border:2px solid var(--c,#5B14C8);background:#fff;color:var(--c,#5B14C8);font:700 13px 'Outfit',sans-serif;cursor:pointer}
+.sg-cat{font:700 11px 'Plus Jakarta Sans',sans-serif;text-transform:uppercase;color:var(--c);letter-spacing:.4px}
+.sg-ver{min-height:36px;padding:0 12px;border-radius:99px;border:2px solid var(--c,#5B14C8);background:#fff;color:var(--c,#5B14C8);font:700 13px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
 .sg-ver:hover{background:var(--c);color:#fff}
 @media(prefers-reduced-motion:reduce){.sg-tarjeta{animation:none}.sg-tarjeta:hover,.sg-tarjeta:hover .sg-ico{transform:none}}
 #templates.st-plantillas{display:block!important}

@@ -10,3 +10,6 @@
 @font-face{font-family:'Fredoka One';src:url('/fonts/fredoka_one.woff2') format('woff2');font-weight:100 900;font-display:swap}
 @font-face{font-family:'HandlyCasual';src:url('/fonts/handly_casual.woff2') format('woff2'),url('/fonts/handly_casual.ttf') format('truetype');font-weight:100 900;font-display:swap}
 button,input,select,textarea{font-family:inherit}
+/* Plus Jakarta Sans: letra de texto de Placeta Junior (la de reserva PJLetra es la misma familia). */
+@font-face{font-family:'Plus Jakarta Sans';src:url('/fonts/plus_jakarta_regular.woff2') format('woff2');font-weight:100 550;font-display:swap}
+@font-face{font-family:'Plus Jakarta Sans';src:url('/fonts/plus_jakarta_bold.woff2') format('woff2');font-weight:551 1000;font-display:swap}

@@ -32,7 +32,7 @@
     const fondo = ['#FFE8F0', '#E3F4FF', '#E9FBEA', '#FFF4D6', '#F1EAFF'][semilla % 5];
     const titulo = String(r.nombre || 'Mi página').split(':').pop().trim();
     const T = [], P = [];   // textos (se escriben luego con las letras de marca) y piezas SVG
-    const txt = (x, y, t, tam, c, peso, centro) => T.push({ x, y, t, f: `${peso || 700} ${tam}px ${tam >= 30 ? '"PJM Fredoka"' : '"PJM Outfit"'}, sans-serif`, c, centro });
+    const txt = (x, y, t, tam, c, peso, centro) => T.push({ x, y, t, f: `${peso || 700} ${tam}px ${tam >= 30 ? '"PJM Fredoka"' : '"PJM Plus Jakarta Sans"'}, sans-serif`, c, centro });
     const lineas = (x, y, n, w) => { for (let i = 0; i < n; i++) P.push(`<rect x="${x}" y="${y + i * 30}" width="${w - i * 50}" height="14" rx="7" fill="#9C94BF" opacity=".5"/>`); };
     const boton = (x, y, w, t, c) => { P.push(`<rect x="${x}" y="${y}" width="${w}" height="54" rx="27" fill="${c || '#5B14C8'}"/>`); txt(x + w / 2, y + 36, t, 22, '#fff', 700, 1); };
     const gato = (x, y, k) => P.push(`<g transform="translate(${x} ${y}) scale(${k || 1})"><path d="M-40 -30l8-30 22 18zM40 -30l-8-30-22 18z" fill="#FFB74D"/><circle r="48" fill="#FFB74D"/><circle cx="-17" cy="-6" r="7" fill="#1D1744"/><circle cx="17" cy="-6" r="7" fill="#1D1744"/><path d="M-16 16q16 14 32 0" stroke="#1D1744" stroke-width="5" fill="none" stroke-linecap="round"/></g>`);
@@ -216,7 +216,7 @@
   let listas = null;
   function fuentes() {
     if (listas) return listas;
-    const caras = [['PJM Fredoka', '/fonts/fredoka_one.woff2', '400 700'], ['PJM Outfit', '/fonts/plus_jakarta_bold.woff2', '600 800'], ['PJM Outfit', '/fonts/plus_jakarta_regular.woff2', '400 500']];
+    const caras = [['PJM Fredoka', '/fonts/fredoka_one.woff2', '400 700'], ['PJM Plus Jakarta Sans', '/fonts/plus_jakarta_bold.woff2', '600 800'], ['PJM Plus Jakarta Sans', '/fonts/plus_jakarta_regular.woff2', '400 500']];
     listas = Promise.race([Promise.all(caras.map(([n, u, w]) => { try { const f = new FontFace(n, `url(${u})`, { weight: w }); document.fonts.add(f); return f.load().catch(() => null); } catch (e) { return null; } })), new Promise((r) => setTimeout(r, 2500))]);
     return listas;
   }
@@ -276,7 +276,7 @@
       const logo = await cargar('/img/miniaturas/logo.png');
       let lx = 64;
       if (logo) { const lh = 74, lw0 = lh * logo.width / logo.height; g.drawImage(logo, 64, 44, lw0, lh); lx = 64 + lw0 + 18; }
-      const pastilla = (txt, fondo) => { g.font = '700 26px "PJM Outfit", sans-serif'; const w = g.measureText(txt).width + 44; g.fillStyle = fondo; g.beginPath(); g.roundRect(lx, 56, w, 50, 25); g.fill(); g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.fillText(txt, lx + 22, 82); lx += w + 10; };
+      const pastilla = (txt, fondo) => { g.font = '700 26px "PJM Plus Jakarta Sans", sans-serif'; const w = g.measureText(txt).width + 44; g.fillStyle = fondo; g.beginPath(); g.roundRect(lx, 56, w, 50, 25); g.fill(); g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.fillText(txt, lx + 22, 82); lx += w + 10; };
       pastilla('CODE', '#2EC4B6');
       if (corto.etiqueta) pastilla(corto.etiqueta.toUpperCase(), corto.etiqueta === 'Candela' ? '#E0388A' : '#FF8A00');
       // título: se reduce la letra hasta que quepa en dos líneas
@@ -288,12 +288,12 @@
       g.fillStyle = '#fff'; g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 12; g.shadowOffsetY = 5;
       ls.forEach((t, i) => g.fillText(t, 64, 210 + tam * 0.8 + i * alto)); g.shadowColor = 'transparent';
       // subtítulo y nivel: abajo a la izquierda, siempre en el mismo sitio
-      g.font = '500 30px "PJM Outfit", Outfit, sans-serif'; g.fillStyle = 'rgba(255,255,255,.9)';
+      g.font = '500 30px "PJM Plus Jakarta Sans", Plus Jakarta Sans, sans-serif'; g.fillStyle = 'rgba(255,255,255,.9)';
       g.fillText(corto.sub || (a._web ? L('Crea una página web con bloques') : ejs.length + ' ' + L(ejs.length === 1 ? 'reto con bloques' : 'retos con bloques')), 64, H - 128);
       const nivel = nivelDe(a, ejs);
       if (nivel) {
         const col = { Inicial: '#2FCB3B', Intermedio: '#FF8A00', Avanzado: '#FF4B4B' }[nivel];
-        g.font = '700 26px "PJM Outfit", Outfit, sans-serif'; const txt = L('Nivel ' + nivel.toLowerCase()), nw = g.measureText(txt).width + 70, ny = H - 100;
+        g.font = '700 26px "PJM Plus Jakarta Sans", Plus Jakarta Sans, sans-serif'; const txt = L('Nivel ' + nivel.toLowerCase()), nw = g.measureText(txt).width + 70, ny = H - 100;
         g.fillStyle = 'rgba(255,255,255,.16)'; g.beginPath(); g.roundRect(64, ny, nw, 52, 26); g.fill();
         [0, 1, 2].forEach((k) => { g.fillStyle = k <= ['Inicial', 'Intermedio', 'Avanzado'].indexOf(nivel) ? col : 'rgba(255,255,255,.3)'; g.fillRect(84 + k * 10, ny + 36 - k * 8 - 10, 7, 10 + k * 8); });
         g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.fillText(txt, 124, ny + 27); g.textBaseline = 'alphabetic';
@@ -307,7 +307,7 @@
         g.fillStyle = '#FFD21F'; g.beginPath(); g.roundRect(ex, ey, ew, 78, 24); g.fill(); g.shadowColor = 'transparent';
         g.fillStyle = '#1D1744'; g.textBaseline = 'middle'; g.fillText(txtEdad, ex + 25, ey + 41);
         const etapa = L(etapaDe(a));
-        g.font = '700 28px "PJM Outfit", sans-serif'; const tw = g.measureText(etapa).width + 36;
+        g.font = '700 28px "PJM Plus Jakarta Sans", sans-serif'; const tw = g.measureText(etapa).width + 36;
         g.fillStyle = '#1D1744'; g.beginPath(); g.roundRect(W - 48 - tw, ey - 56, tw, 46, 23); g.fill();
         g.fillStyle = '#fff'; g.fillText(etapa, W - 48 - tw + 18, ey - 32); g.textBaseline = 'alphabetic';
       }

@@ -314,7 +314,7 @@
     function regalo(r) {
       g.save(); g.translate(r.x, r.y); g.fillStyle = r.c; g.beginPath(); g.roundRect(-58, -34, 116, 68, 10); g.fill();
       g.fillStyle = '#FFC107'; g.fillRect(-6, -34, 12, 68); g.fillStyle = 'rgba(255,255,255,.95)'; g.beginPath(); g.roundRect(-50, -16, 100, 32, 8); g.fill();
-      g.fillStyle = '#1D1744'; g.font = '800 24px "Fredoka One", Outfit, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(r.txt, 0, 1); g.restore();
+      g.fillStyle = '#1D1744'; g.font = '800 24px "Fredoka One", Plus Jakarta Sans, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(r.txt, 0, 1); g.restore();
     }
     function paso(t) {
       if (!vivo || !cv.isConnected) return;
@@ -335,7 +335,7 @@
         return r.y < 620;
       });
       trineo();
-      if (aviso && t - aviso.t < 1300) { g.font = '800 30px "Fredoka One", Outfit, sans-serif'; g.textAlign = 'center'; g.fillStyle = aviso.ok ? '#FFE082' : '#FF8A80'; g.fillText(aviso.txt, 450, 60); }
+      if (aviso && t - aviso.t < 1300) { g.font = '800 30px "Fredoka One", Plus Jakarta Sans, sans-serif'; g.textAlign = 'center'; g.fillStyle = aviso.ok ? '#FFE082' : '#FF8A80'; g.fillText(aviso.txt, 450, 60); }
       if (cogidos >= hacen) { vivo = false; return terminado(zona, dia, '¡Has atrapado todos los regalos!'); }
       requestAnimationFrame(paso);
     }
@@ -449,12 +449,12 @@
     const W = 1754, H = 1240; borde(g, W, H);
     g.textAlign = 'center'; g.fillStyle = '#5B14C8'; g.font = '700 64px "Fredoka One", sans-serif'; g.fillText('PLACETA JUNIOR', W / 2, 200);
     g.fillStyle = '#B71C1C'; g.font = '700 120px "Fredoka One", sans-serif'; g.fillText('Diploma de Adviento', W / 2, 360);
-    g.fillStyle = '#4A4270'; g.font = '500 44px Outfit, "Fredoka One", sans-serif'; g.fillText('Se entrega con mucha alegría a', W / 2, 470);
+    g.fillStyle = '#4A4270'; g.font = '500 44px Plus Jakarta Sans, "Fredoka One", sans-serif'; g.fillText('Se entrega con mucha alegría a', W / 2, 470);
     g.fillStyle = '#1D1744'; g.font = '700 110px HandlyCasual, "Fredoka One", sans-serif'; g.fillText(nombre || '________________', W / 2, 620);
     g.strokeStyle = '#FFC107'; g.lineWidth = 5; g.beginPath(); g.moveTo(W / 2 - 480, 655); g.lineTo(W / 2 + 480, 655); g.stroke();
-    g.fillStyle = '#4A4270'; g.font = '500 44px Outfit, "Fredoka One", sans-serif';
+    g.fillStyle = '#4A4270'; g.font = '500 44px Plus Jakarta Sans, "Fredoka One", sans-serif';
     envolver(g, `por abrir las ventanitas del calendario de Adviento ${ANIO} de la Villa de Navidad y completar ${nHechos()} días de juegos y retos.`, W / 2, 760, 1200, 62);
-    g.font = '700 46px HandlyCasual, "Fredoka One", sans-serif'; g.fillStyle = '#5B14C8'; g.fillText('Candela', W / 2 + 470, 1040); g.font = '500 30px Outfit, sans-serif'; g.fillStyle = '#6B6290'; g.fillText('Villa de Navidad · Diciembre de ' + ANIO, W / 2 - 400, 1040);
+    g.font = '700 46px HandlyCasual, "Fredoka One", sans-serif'; g.fillStyle = '#5B14C8'; g.fillText('Candela', W / 2 + 470, 1040); g.font = '500 30px Plus Jakarta Sans, sans-serif'; g.fillStyle = '#6B6290'; g.fillText('Villa de Navidad · Diciembre de ' + ANIO, W / 2 - 400, 1040);
     ['estrella', 'campana', 'bola', 'baston', 'copo', 'regalo'].forEach((k, i) => adornoCanvas(g, k, 170 + i * 283, 1130, 1.8, ['#E53935', '#1E88E5', '#43A047', '#FFC107', '#8E24AA', '#E53935'][i]));
   }
   function pintaCarta(g, nombre) {
@@ -462,7 +462,7 @@
     g.textAlign = 'left'; g.fillStyle = '#5B14C8'; g.font = '700 44px "Fredoka One", sans-serif'; g.fillText('Villa de Navidad, 25 de diciembre de ' + ANIO, 140, 210);
     g.fillStyle = '#1D1744'; g.font = '700 80px HandlyCasual, "Fredoka One", sans-serif'; g.fillText('Hola, ' + (nombre || '________') + ':', 140, 360);
     g.fillStyle = '#B71C1C'; g.font = '700 66px HandlyCasual, "Fredoka One", sans-serif'; g.fillText(C[0], 140, 480);
-    g.fillStyle = '#2A2350'; g.font = '500 54px HandlyCasual, Outfit, sans-serif';
+    g.fillStyle = '#2A2350'; g.font = '500 54px HandlyCasual, Plus Jakarta Sans, sans-serif';
     let y = envolver(g, C[1], 140, 590, 960, 78); y = envolver(g, C[2], 140, y + 40, 960, 78);
     g.fillStyle = '#5B14C8'; g.font = '700 70px HandlyCasual, "Fredoka One", sans-serif'; g.fillText('Un abrazo,', 700, Math.min(H - 330, y + 90)); g.fillText('Candela', 760, Math.min(H - 240, y + 180));
     ['bola', 'estrella', 'campana', 'regalo'].forEach((k, i) => adornoCanvas(g, k, 180 + i * 120, H - 200, 1.6, ['#E53935', '#FFC107', '#FFC107', '#1E88E5'][i]));

@@ -1,5 +1,5 @@
 /* ═══ Placeta Junior · skin del motor de actividades (se carga tras styles/home/redesign) ═══ */
-:root{--pp:#5B14C8;--pp2:#7A2BE6;--po:#FF8A00;--py:#FFD21F;--pg:#16A34A;--pr:#E23B5A;--pink:#F7B9D2;--pink2:#FFE6F0;--pink3:#EFE9FF;--pink4:#1D1744;--pf:'Fredoka','Outfit',PJLetra,system-ui,sans-serif}
+:root{--pp:#5B14C8;--pp2:#7A2BE6;--po:#FF8A00;--py:#FFD21F;--pg:#16A34A;--pr:#E23B5A;--pink:#F7B9D2;--pink2:#FFE6F0;--pink3:#EFE9FF;--pink4:#1D1744;--pf:'Fredoka','Plus Jakarta Sans',PJLetra,system-ui,sans-serif}
 body.pj-home{font-family:var(--pf)}
 /* Iconos SVG nítidos, independientes de fuentes externas. */
 .material-symbols-rounded.pj-icon-svg{display:inline-flex;align-items:center;justify-content:center;line-height:1;vertical-align:middle}
