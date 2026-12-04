@@ -693,6 +693,52 @@ Variables para los dos equipos|Variables per als dos equips|Bi taldeetarako alda
 Botones que suman puntos|Botons que sumen punts|Puntuak batzen dituzten botoiak|Buttons that add points
 Un botón para reiniciar|Un botó per a reiniciar|Berrabiarazteko botoi bat|A reset button
 Aviso al llegar a 10|Avís en arribar a 10|Abisua 10era iristean|Warning at 10
+Programa con bloques: guía a Candela y crea tus propias páginas web.|Programa amb blocs: guia Candela i crea les teues pròpies pàgines web.|Programatu blokeekin: Candela gidatu eta zure web orriak sortu.|Program with blocks: guide Candela and create your own web pages.
+Todo|Tot|Dena|All
+Abrir|Obrir|Ireki|Open
+Crea webs|Crea webs|Sortu webguneak|Build websites
+Creadas por|Creades per|Hauek sortu dituzte|Created by
+Placeta Junior y la comunidad|Placeta Junior i la comunitat|Placeta Junior eta komunitatea|Placeta Junior and the community
+Solo Placeta Junior|Només Placeta Junior|Placeta Junior bakarrik|Only Placeta Junior
+Solo la comunidad|Només la comunitat|Komunitatea bakarrik|Only the community
+Primaria · 6-9 años|Primària · 6-9 anys|Lehen hezkuntza · 6-9 urte|Primary · ages 6-9
+Primaria · 7-10 años|Primària · 7-10 anys|Lehen hezkuntza · 7-10 urte|Primary · ages 7-10
+Primaria · 8-12 años|Primària · 8-12 anys|Lehen hezkuntza · 8-12 urte|Primary · ages 8-12
+Primaria y ESO · 10-14 años|Primària i ESO · 10-14 anys|Lehen hezkuntza eta DBH · 10-14 urte|Primary and secondary · ages 10-14
+Secundaria · 12-16 años|Secundària · 12-16 anys|DBH · 12-16 urte|Secondary · ages 12-16
+Jugar|Jugar|Jolastu|Play
+Misión de Candela: bucles|Missió de Candela: bucles|Candelaren misioa: begiztak|Candela's mission: loops
+Misión de Candela: decisiones|Missió de Candela: decisions|Candelaren misioa: erabakiak|Candela's mission: decisions
+Misión de Candela: retos finales|Missió de Candela: reptes finals|Candelaren misioa: azken erronkak|Candela's mission: final challenges
+Información para familias y docentes|Informació per a famílies i docents|Informazioa familientzat eta irakasleentzat|Information for families and teachers
+Volver a Placeta Junior Code|Tornar a Placeta Junior Code|Itzuli Placeta Junior Code-ra|Back to Placeta Junior Code
+Abre un reto desde la portada de Code o con el código que te dé tu profe (por ejemplo, WEB-001).|Obri un repte des de la portada de Code o amb el codi que et done el teu professorat (per exemple, WEB-001).|Ireki erronka bat Code-ren azaletik edo zure irakasleak emandako kodearekin (adibidez, WEB-001).|Open a challenge from the Code home page or with the code your teacher gives you (for example, WEB-001).
+Construye colgando los bloques de «Al abrir la página». Los bloques sueltos no cuentan.|Construeix penjant els blocs de «En obrir la pàgina». Els blocs solts no compten.|Eraiki «Orria irekitzean» blokeak zintzilikatuz. Libre dauden blokeak ez dira kontatzen.|Build by hanging the «When the page opens» blocks. Loose blocks don't count.
+Mira los requisitos: se marcan solos cuando el programa los cumple de verdad.|Mira els requisits: es marquen sols quan el programa els compleix de veritat.|Begiratu eskakizunak: programak benetan betetzen dituenean markatzen dira berez.|Check the requirements: they tick themselves when your program really meets them.
+Al superarlo se celebra y el progreso se guarda en el navegador.|En superar-lo es celebra i el progrés es guarda al navegador.|Gainditzean ospatzen da, eta aurrerapena nabigatzailean gordetzen da.|When you finish it we celebrate, and your progress is saved in the browser.
+El alumnado de Code no tiene cuentas: no pedimos nombre, correo ni contraseña, y en las entregas no se recoge ni la IP ni el navegador.|L'alumnat de Code no té comptes: no demanem nom, correu ni contrasenya, i en les entregues no es recull ni la IP ni el navegador.|Code-ko ikasleek ez dute kontu-irik: ez dugu izena, posta ez pasahitza eskatzen, eta bidalketetan ez da IPa ez nabigatzailea jasotzen.|Code students have no accounts: we don't ask for a name, email or password, and submissions don't collect the IP address or browser.
+Privacidad|Privacitat|Pribatutasuna|Privacy
+Niveles|Nivells|Mailak|Levels
+Primaria (KIDS): pocos bloques, colores grandes y pasos guiados. ESO (PRO): cajas, listas, repeticiones, variables y botones que responden.|Primària (KIDS): pocs blocs, colors grans i passos guiats. ESO (PRO): caixes, llistes, repeticions, variables i botons que responen.|Lehen hezkuntza (KIDS): bloke gutxi, kolore handiak eta urratsak gidatuta. DBH (PRO): kutxak, zerrendak, errepikapenak, aldagaiak eta erantzuten duten botoiak.|Primary (KIDS): few blocks, big colours and guided steps. Secondary (PRO): boxes, lists, repeats, variables and buttons that respond.
+Crea retos con requisitos, publícalos con un enlace o un código y consulta los resultados de tu clase desde Placeta Junior Centros. Tu alumnado no necesita cuenta.|Crea reptes amb requisits, publica'ls amb un enllaç o un codi i consulta els resultats de la classe des de Placeta Junior Centres. El teu alumnat no necessita compte.|Sortu erronkak eskakizunekin, argitaratu esteka edo kode baten bidez eta begiratu zure klaseko emaitzak Placeta Junior Ikastetxeetatik. Zure ikasleek ez dute kontua behar.|Create challenges with requirements, publish them with a link or a code, and check your class results from Placeta Junior Centres. Your students don't need an account.
+© 2026 Placeta Junior · Grupo de La Placeta · Calidad y seguridad · Privacidad · Aviso legal · Términos · Cookies · junior@laplaceta.org|© 2026 Placeta Junior · Grup de La Placeta · Qualitat i seguretat · Privacitat · Avís legal · Termes · Galetes · junior@laplaceta.org|© 2026 Placeta Junior · La Placeta taldea · Kalitatea eta segurtasuna · Pribatutasuna · Lege-oharra · Baldintzak · Cookieak · junior@laplaceta.org|© 2026 Placeta Junior · Grupo de La Placeta · Quality and safety · Privacy · Legal notice · Terms · Cookies · junior@laplaceta.org
+RETO DE CODE|REPTE DE CODE|CODE ERRONKA|CODE CHALLENGE
+Misiones 0/5|Missions 0/5|Misioak 0/5|Missions 0/5
+¡Terminar!|Acaba!|Amaitu!|Finish!
+MISIÓN 1 DE 5|MISSIÓ 1 DE 5|MISIOA 1 DE 5|MISSION 1 OF 5
+Usa este bloque: «Al abrir la página» (Eventos). Busca «Al abrir la página» en «Eventos» y ponlo en tu programa. Todo lo demás va dentro.|Fes servir este bloc: «En obrir la pàgina» (Esdeveniments). Busca «En obrir la pàgina» a «Esdeveniments» i posa'l al teu programa. Tot la resta va dins.|Erabili bloke hau: «Orria irekitzean» (Gertaerak). Bilatu «Orria irekitzean» «Gertaerak» atalean eta jarri zure programan. Gainerako guztia barruan doa.|Use this block: «When the page opens» (Events). Find «When the page opens» in «Events» and put it in your program. Everything else goes inside.
+Toca un bloque|Toca un bloc|Ukitu bloke bat|Tap a block
+Cae en tu programa|Cau al teu programa|Erori zure programan|Drop it into your program
+Mira tu página|Mira la teua pàgina|Begiratu zure orria|Look at your page
+Control|Control|Kontrola|Control
+Ver grande|Veure gran|Ikusi handia|View large
+Misión # de #|Missió # de #|Missió # de #|Mission # of #
+Misiones #/#|Missions #/#|Misioak #/#|Missions #/#
+Reto de Code|Repte de Code|Code erronka|Code challenge
+desde la portada de Code o con el código que te dé tu profe (por ejemplo, WEB-001).|des de la portada de Code o amb el codi que et done el teu professorat (per exemple, WEB-001).|Code-ren azaletik edo zure irakasleak emandako kodearekin (adibidez, WEB-001).|from the Code home page or with the code your teacher gives you (for example, WEB-001).
+se celebra y el progreso se guarda en el navegador.|es celebra i el progrés es guarda al navegador.|ospatzen da, eta aurrerapena nabigatzailean gordetzen da.|we celebrate and your progress is saved in the browser.
+pocos bloques, colores grandes y pasos guiados.|pocs blocs, colors grans i passos guiats.|bloke gutxi, kolore handiak eta urratsak gidatuta.|few blocks, big colours and guided steps.
+cajas, listas, repeticiones, variables y botones que responden.|caixes, llistes, repeticions, variables i botons que responen.|kutxak, zerrendak, errepikapenak, aldagaiak eta erantzuten duten botoiak.|boxes, lists, repeats, variables and buttons that respond.
 `;
   var T = { ca: {}, eu: {}, en: {} };
   // Los emoticonos se cambian por iconos al pintar la página: se guarda también la versión sin ellos
