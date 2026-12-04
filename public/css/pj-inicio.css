@@ -89,3 +89,8 @@
   .cat-ed::-webkit-scrollbar{display:none}
   .cat-ed .chip{flex:none}
 }
+
+/* ---------- Actividades y Juegos: contenido más ancho y tarjetas mayores (como en Inicio) ---------- */
+.cat .wrap,.games .wrap{max-width:1200px}
+.cat-g{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:16px}
+.games .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
