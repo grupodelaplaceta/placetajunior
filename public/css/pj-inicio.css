@@ -94,3 +94,13 @@
 .cat .wrap,.games .wrap{max-width:1200px}
 .cat-g{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:16px}
 .games .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+/* Móvil: dos columnas en Actividades y Juegos (una sola columna dejaba tarjetas enormes) */
+@media (max-width:560px){
+  .cat-g,.games .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+}
+@media (max-width:560px){
+  .ini-filas .track>.card{flex-basis:min(56vw,200px)}
+}
+/* Puntos de la diapositiva: visibles pequeños; el área de toque se amplía con borde transparente */
+.ini-foto .dots button{width:12px!important;height:12px!important;min-width:0!important;min-height:0!important;max-width:none;border:9px solid transparent!important;background-clip:padding-box!important;box-sizing:content-box;padding:0!important;margin:0}
+.ini-foto .dots button[aria-current="true"]{width:24px!important;background-clip:padding-box!important}
