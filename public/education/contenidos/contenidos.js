@@ -208,10 +208,44 @@
     } catch (e) { aviso(mensaje(e.codigo), 'mal'); }
   }
 
+  // ── Solicitudes de centros ────────────────────────────────────────
+  async function cargarCentros() {
+    const z = $('#ct-centros-lista'), av = $('#ct-centros-aviso');
+    z.innerHTML = ''; av.textContent = 'Cargando solicitudes…'; av.className = 'ct-aviso';
+    try {
+      const d = await api('/api/rsp/solicitudes');
+      av.textContent = '';
+      z.innerHTML = d.solicitudes.length ? d.solicitudes.map((s) => `<article class="ct-tarjeta ct-centro" data-sol="${esc(s.id)}">
+        <h3>${esc(s.nombreCentro)}</h3><p>${esc([s.tipoCentro, s.ciudad, s.codigoCentroOficial].filter(Boolean).join(' · '))}</p>
+        <p>${esc([s.responsable, s.cargo, s.telefono, s.emailContacto].filter(Boolean).join(' · '))}</p><p>Cuenta: ${esc(s.cuentaSolicitante)}</p>
+        <div class="ct-fila"><button type="button" class="ct-btn verde" data-decidir="aprobar">Aprobar</button><button type="button" class="ct-btn rojo" data-decidir="rechazar">Rechazar</button></div></article>`).join('') : '<p class="ct-vacio">No hay solicitudes pendientes.</p>';
+    } catch (e) { av.textContent = mensaje(e.codigo); av.className = 'ct-aviso mal'; }
+  }
+  async function decidir(boton) {
+    const tarjeta = boton.closest('[data-sol]'), accion = boton.dataset.decidir, nombre = tarjeta.querySelector('h3').textContent;
+    const cuerpo = { accion };
+    if (accion === 'aprobar') { if (!confirm('¿Aprobar «' + nombre + '»?')) return; }
+    else { const m = prompt('Motivo del rechazo (mínimo 10 caracteres):'); if (m === null) return; if (m.trim().length < 10) return alert('El motivo es demasiado corto.'); cuerpo.motivo = m.trim(); }
+    tarjeta.querySelectorAll('button').forEach((b) => { b.disabled = true; });
+    const av = $('#ct-centros-aviso');
+    try {
+      const r = await api('/api/rsp/solicitudes/' + encodeURIComponent(tarjeta.dataset.sol), cuerpo);
+      await cargarCentros();
+      av.textContent = accion === 'aprobar' ? `«${nombre}» aprobado. Código del centro: ${r.codigoCentro}` : `«${nombre}» rechazado.`; av.className = 'ct-aviso ok';
+    } catch (e) { av.textContent = mensaje(e.codigo); av.className = 'ct-aviso mal'; tarjeta.querySelectorAll('button').forEach((b) => { b.disabled = false; }); }
+  }
+  function seccion(s) {
+    document.querySelectorAll('.ct-secciones button').forEach((b) => b.classList.toggle('on', b.dataset.s === s));
+    $('#ct-centros').hidden = s !== 'centros'; $('#ct-actividades').hidden = s === 'centros';
+    if (s === 'centros') cargarCentros();
+  }
+
   document.addEventListener('click', (e) => {
+    const sec = e.target.closest('.ct-secciones button'); if (sec) return seccion(sec.dataset.s);
+    const dec = e.target.closest('[data-decidir]'); if (dec) return decidir(dec);
     const it = e.target.closest('.ct-item'); if (it) return abrir(it.dataset.id);
-    const f = e.target.closest('.ct-filtros button');
-    if (f) { filtro = f.dataset.f; document.querySelectorAll('.ct-filtros button').forEach((b) => b.classList.toggle('on', b === f)); return pintar(); }
+    const f = e.target.closest('.ct-filtros button[data-f]');
+    if (f) { filtro = f.dataset.f; document.querySelectorAll('.ct-filtros button[data-f]').forEach((b) => b.classList.toggle('on', b === f)); return pintar(); }
     const l = e.target.closest('.ct-idiomas button'); if (l) return idioma(l.dataset.l);
     if (e.target.closest('[data-cerrar]')) return cerrarCapa();
     if (e.target.closest('#ct-mini-editar')) return editarMiniatura();

@@ -60,3 +60,9 @@ body.ct-bloq{overflow:hidden}
 .ct-vacio{grid-column:1/-1;text-align:center;color:#6B6290;padding:40px}
 @media(max-width:760px){.ct-capa{padding:0;align-items:stretch}.ct-editor{border-radius:0;max-height:100dvh}.ct-ed-cuerpo{grid-template-columns:1fr;padding:16px}.ct-ed-cab{position:sticky;top:0;background:#fff;z-index:2}.ct-ed-pie{position:sticky;bottom:0;background:#fff;padding:12px 16px}.ct-ed-pie .ct-hueco{display:none}.ct-ed-pie .ct-btn{flex:1 1 auto}.ct-dos{grid-template-columns:1fr 1fr}.ct-cab{flex-wrap:wrap}.ct-usuario{display:none}}
 body.ct-bloq #juniorAccBtn{display:none!important}
+
+.ct-secciones{margin-bottom:14px}
+#ct-centros [hidden],#ct-centros[hidden],#ct-actividades[hidden]{display:none}
+.ct-centro{margin-bottom:12px}
+.ct-centro h3{margin:0 0 6px}
+.ct-centro p{margin:0 0 4px;overflow-wrap:anywhere}

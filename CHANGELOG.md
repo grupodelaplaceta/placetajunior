@@ -1,6 +1,9 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## Aprobación de centros desde Contenidos
+- `/edu/contenidos` incluye «Aprobar centros». Las cuentas de `ADMIN_USER` pasan a ser revisoras (se añaden a `PJ27_rsp_usuarios` al entrar).
+
 ## Panel de centros para Placeta Junior IO
 - Bloqueo automático de equipos cuyo programa no coincide con las huellas de `public/descargas/integridad.json` (vacío = desactivado).
 - Presentaciones del alumnado guardadas en el centro (opción desactivada por defecto), cifradas, en la tabla `pj_io_trabajos` (migración `0005`). Se borran al eliminar la cuenta.
