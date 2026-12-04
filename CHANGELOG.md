@@ -12,6 +12,8 @@ Formato Keep a Changelog; versionado semantico.
 - Centros y Education: barra inferior compartida más baja (44 px por botón) y menos espacio bajo el contenido, como en Inicio.
 - Móvil: Actividades y Juegos vuelven a dos columnas; las tarjetas de las filas de Inicio son más pequeñas.
 - Móvil: los puntos de la diapositiva de Inicio ya no se ven enormes (el área de toque se mantiene).
+- Education: registro con tarjetas de la misma altura y título legible; la píldora de la cabecera pasa a «Entrar como centro», distinta de «Centros» en la barra inferior.
+- Code: el contador de misiones («Misiones 0/5», «Misión 1 de 5») y el mensaje final se traducen.
 - Móvil: el botón flotante de la Villa de Navidad es más pequeño y no tapa tarjetas.
 
 ## Saltar y estrellas

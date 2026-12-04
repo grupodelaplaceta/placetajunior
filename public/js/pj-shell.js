@@ -36,7 +36,7 @@
   document.documentElement.lang = idioma;
   var T = {
     'Inicio': ['Inici', 'Hasiera', 'Home'], 'Actividades': ['Activitats', 'Jarduerak', 'Activities'], 'Juegos': ['Jocs', 'Jolasak', 'Games'], 'Centros': ['Centres', 'Ikastetxeak', 'Schools'], 'Familias': ['Famílies', 'Familiak', 'Families'],
-    'Acceso centros': ['Accés centres', 'Ikastetxeen sarbidea', 'School sign-in'], 'Salir': ['Ix', 'Irten', 'Sign out'], 'Sonido': ['So', 'Soinua', 'Sound'], 'Tengo un código': ['Tinc un codi', 'Kode bat daukat', 'I have a code'],
+    'Entrar como centro': ['Entrar com a centre', 'Sartu ikastetxe gisa', 'Sign in as school'], 'Salir': ['Ix', 'Irten', 'Sign out'], 'Sonido': ['So', 'Soinua', 'Sound'], 'Tengo un código': ['Tinc un codi', 'Kode bat daukat', 'I have a code'],
     'Resumen': ['Resum', 'Laburpena', 'Overview'], 'Mis centros': ['Els meus centres', 'Nire ikastetxeak', 'My schools'], 'Retos Code': ['Reptes Code', 'Code erronkak', 'Code challenges'], 'Misiones de Candela': ['Missions de Candela', 'Candelaren misioak', 'Candela missions'], 'Alta de centro': ['Alta de centre', 'Ikastetxea eman alta', 'Register a school'],
     'Privacidad': ['Privacitat', 'Pribatutasuna', 'Privacy'], 'Calidad y seguridad': ['Qualitat i seguretat', 'Kalitatea eta segurtasuna', 'Quality and safety'], 'Términos': ['Termes', 'Baldintzak', 'Terms'], 'Aviso legal': ['Avís legal', 'Lege-oharra', 'Legal notice'], 'Idioma': ['Idioma', 'Hizkuntza', 'Language'], 'Saltar al contenido': ['Salta al contingut', 'Joan edukira', 'Skip to content'],
     'Retos': ['Reptes', 'Erronkak', 'Challenges'], 'Bloques': ['Blocs', 'Blokeak', 'Blocks'], 'Vista': ['Vista', 'Ikuspegia', 'Preview'], 'Proyectos': ['Projectes', 'Proiektuak', 'Projects'], 'Requisitos': ['Requisits', 'Baldintzak', 'Goals'],
@@ -103,7 +103,7 @@
   /* Zona derecha */
   var der = el('div', { class: 'pjs-der' });
   if (activo === 'centros') {
-    der.appendChild(enlace('/edu/acceso', 'Acceso centros', { class: 'pjs-pill blanca', id: 'pjs-acceso', hidden: sesion }));
+    der.appendChild(enlace('/edu/acceso', 'Entrar como centro', { class: 'pjs-pill blanca', id: 'pjs-acceso', hidden: sesion }));
     der.appendChild(el('button', { class: 'pjs-pill blanca', id: 'cerrar', type: 'button', 'data-pjs-salir': true, hidden: !sesion, text: tr('Salir') }));
   } else if (activo === 'code') {
     var cod = enlace('/code#tengo-codigo', 'Tengo un código', { class: 'pjs-pill blanca' });

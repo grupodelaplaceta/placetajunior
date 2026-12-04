@@ -166,13 +166,13 @@
     for (var i = 0; i < total; i += 1) puntos.appendChild(el('i', { class: i < ok ? 'on' : '' }));
     var listo = total > 0 && ok >= total;
     body.classList.toggle('jg-listo', listo); insignia.classList.toggle('hecho', listo); bFin.classList.toggle('lista', listo);
-    bMis.querySelector('span').textContent = 'Misiones ' + ok + '/' + total;
+    bMis.querySelector('span').textContent = (window.PJIdioma?PJIdioma.t('Misiones ' + ok + '/' + total):'Misiones ' + ok + '/' + total);
     var pb = $('.jg-prog i', arriba); if (pb) pb.style.width = (total ? Math.round(100 * ok / total) : 0) + '%';
-    if (listo) { mEt.textContent = '¡Lo has conseguido!'; mTit.textContent = 'Has hecho todas las misiones.'; mPista.textContent = 'Pulsa «¡Terminar!» arriba.'; sugiere(null); return; }
+    if (listo) { mEt.textContent = (window.PJIdioma?PJIdioma.t('¡Lo has conseguido!'):'¡Lo has conseguido!'); mTit.textContent = (window.PJIdioma?PJIdioma.t('Has hecho todas las misiones.'):'Has hecho todas las misiones.'); mPista.textContent = (window.PJIdioma?PJIdioma.t('Pulsa «¡Terminar!» arriba.'):'Pulsa «¡Terminar!» arriba.'); sugiere(null); return; }
     var sig = items.filter(function (l) { return !l.classList.contains('ok'); })[0];
     var pasoAct = $('#rt-pasos .rt-paso.actual span:not(.n)');
     var b = sig && sig.querySelector('b'), s = sig && sig.querySelector('small');
-    mEt.textContent = 'Misión ' + (ok + 1) + ' de ' + total;
+    mEt.textContent = (window.PJIdioma?PJIdioma.t('Misión ' + (ok + 1) + ' de ' + total):'Misión ' + (ok + 1) + ' de ' + total);
     mTit.textContent = (b && b.textContent) || 'Sigue construyendo';
     mPista.textContent = (pasoAct && pasoAct.textContent) || (s && s.textContent) || '';
     var sg = sugiere(mTit.textContent, sig), cual = sg && sg.cual;

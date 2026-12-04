@@ -244,3 +244,9 @@ html:not(.icons-ready) .material-symbols-rounded { font-size: 0 !important; }
   .education-nav { width: 100%; margin-left: 0; flex-wrap: wrap; justify-content: flex-start; gap: 4px 12px; }
   .education-nav a { white-space: nowrap; }
 }
+
+/* Registro: tarjetas de altura uniforme, título legible en móvil y foco visible */
+#eleccion-alta h1 { font-size: clamp(22px, 6vw, 30px); line-height: 1.15; text-transform: none; }
+.opciones-alta { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.opciones-alta .opcion-alta { height: 100%; min-height: 104px; align-items: center; }
+.opcion-alta:focus-visible { outline: 4px solid #FFD21F; outline-offset: 3px; }

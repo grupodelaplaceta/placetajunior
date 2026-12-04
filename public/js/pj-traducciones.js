@@ -739,6 +739,9 @@ desde la portada de Code o con el código que te dé tu profe (por ejemplo, WEB-
 se celebra y el progreso se guarda en el navegador.|es celebra i el progrés es guarda al navegador.|ospatzen da, eta aurrerapena nabigatzailean gordetzen da.|we celebrate and your progress is saved in the browser.
 pocos bloques, colores grandes y pasos guiados.|pocs blocs, colors grans i passos guiats.|bloke gutxi, kolore handiak eta urratsak gidatuta.|few blocks, big colours and guided steps.
 cajas, listas, repeticiones, variables y botones que responden.|caixes, llistes, repeticions, variables i botons que responen.|kutxak, zerrendak, errepikapenak, aldagaiak eta erantzuten duten botoiak.|boxes, lists, repeats, variables and buttons that respond.
+¡Lo has conseguido!|Ho has aconseguit!|Lortu duzu!|You did it!
+Has hecho todas las misiones.|Has fet totes les missions.|Misio guztiak egin dituzu.|You have completed all the missions.
+Pulsa «¡Terminar!» arriba.|Prem «Acaba!» a dalt.|Sakatu goian «Amaitu!».|Press “Finish!” at the top.
 `;
   var T = { ca: {}, eu: {}, en: {} };
   // Los emoticonos se cambian por iconos al pintar la página: se guarda también la versión sin ellos
