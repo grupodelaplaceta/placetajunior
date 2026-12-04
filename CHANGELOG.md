@@ -7,6 +7,9 @@ Formato Keep a Changelog; versionado semantico.
 - Panel del centro: cambiar el nombre de cada equipo; el equipo lo recibe en su política. La versión instalada ya se veía en la lista.
 - El nombre por defecto del navegador pasa a ser «Internet».
 - El centro puede bloquear o desbloquear equipos (uno o todos) con motivo y fecha. Si se publican condiciones nuevas y el centro no las acepta en 15 días, sus equipos se bloquean.
+- Límites de peticiones en la API de dispositivos, lista de IPs vetadas (`PJ_IPS_BLOQUEADAS`) y menos escrituras al consultar la política.
+- El hash del programa se comprueba en cada petición firmada.
+- Al volver a vincular un equipo bloqueado se mantiene el bloqueo.
 - API de dispositivos: peticiones firmadas con el secreto del equipo y nueva ruta `/api/dispositivo/catalogo`.
 - Nueva sección `io` en la política de equipos: perfiles (usuario local, por grupo o por alumno), etapa de cada grupo, programas del escritorio, juegos y actividades visibles y páginas https permitidas. No requiere migración de base de datos.
 - `/descargas/PlacetaJuniorIO-Setup.exe` redirige a la última versión publicada en el repositorio `pjio`.
