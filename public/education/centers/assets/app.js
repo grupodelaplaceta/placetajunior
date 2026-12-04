@@ -523,15 +523,22 @@
     const pedir = async (cuerpo, ev) => { ev.target.disabled = true; try { await cambiar('/actualizacion', cuerpo); } catch (e) { $('#aviso-dispositivos').textContent = mensaje(e); ev.target.disabled = false; } };
     poner($('#actualizaciones-centro'),
       titulo('Actualizaciones', 'Pulsa una vez: los equipos conectados reciben el aviso y los apagados, al encenderse.',
-        activos.length ? boton('Actualizar todos', (ev) => pedir({ equipos: 'todos' }, ev), 'principal') : null),
+        activos.some((d) => d.plataforma !== 'chromebook') ? boton('Actualizar todos', (ev) => pedir({ equipos: 'todos' }, ev), 'principal') : null),
       el('p', { class: 'cp-aviso' }, estadoPunto(instalador?.disponible ? 'verde' : 'rojo', instalador?.disponible ? `Instalador de Windows publicado: versión ${instalador.version}` : 'Todavía no hay instalador de Windows publicado en el servidor.')),
       activos.length ? el('div', { class: 'cp-equipos' }, activos.map((d) => {
         const e = actualizacion?.equipos?.[d.id];
         const [tono, texto] = e ? ESTADOS_ORDEN[e.estado] || ['gris', e.estado] : ['gris', 'Sin aviso pendiente'];
-        return el('article', { class: 'cp-equipo' }, [estadoPunto(tono, texto), el('div', {}, [el('strong', { text: d.nombre }), el('small', { text: d.appVersion ? `Versión ${d.appVersion}` : 'Versión no informada' })]), boton('Actualizar', (ev) => pedir({ equipos: [d.id] }, ev))]);
+        const play = d.plataforma === 'chromebook';
+        return el('article', { class: 'cp-equipo' }, [estadoPunto(play ? 'gris' : tono, play ? 'Se actualiza desde Google Play' : texto), el('div', {}, [el('strong', { text: d.nombre }), el('small', { text: d.appVersion ? `Versión ${d.appVersion}` : 'Versión no informada' })]), play ? null : boton('Actualizar', (ev) => pedir({ equipos: [d.id] }, ev))]);
       })) : vacio('No hay equipos conectados.'),
       actualizacion ? boton('Cancelar avisos pendientes', (ev) => pedir({ cancelar: true }, ev)) : null,
-      el('p', { class: 'nota', text: 'Los Chromebook se actualizan desde Google Play.' }));
+      el('p', { class: 'nota', text: 'Los Chromebook se actualizan desde Google Play.' }),
+      titulo('Descargar Placeta Junior IO', 'Para instalar el programa en un equipo nuevo.'),
+      el('p', { class: 'cp-descargas' }, [
+        ['PlacetaJuniorIO-Setup.exe', 'Windows (por usuario)'],
+        ['PlacetaJuniorIO-Setup-Equipo.exe', 'Windows (todo el equipo)'],
+        ['PlacetaJuniorIO.apk', 'Chromebook (APK)'],
+      ].map(([archivo, texto]) => el('a', { class: 'cp-descarga', href: `/descargas/${archivo}`, download: archivo, text: `⬇ ${texto}` }))));
     clearTimeout(estadoPanel.reloj);
     const enMarcha = actualizacion && Object.values(actualizacion.equipos).some((e) => !['instalada', 'sin_novedades', 'error'].includes(e.estado));
     // Mientras haya avisos en marcha se refresca solo si la pestaña está a la vista

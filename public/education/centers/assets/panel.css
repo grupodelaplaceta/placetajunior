@@ -121,3 +121,5 @@ body.pjs .cp-nav button:not(.activa),body.pjs .cp .cp-kpi,body.pjs .cp-btn:not(.
 #io-config summary{cursor:pointer;padding:6px 0}
 #io-config textarea{width:100%}
 #io-config .io-nuevo{display:flex;gap:8px}
+.cp-descargas { display: flex; flex-wrap: wrap; gap: .6rem; }
+.cp-descarga { display: inline-block; padding: .65rem 1rem; border-radius: 999px; background: #6d28d9; color: #fff; font-weight: 700; text-decoration: none; }

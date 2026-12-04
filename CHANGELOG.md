@@ -12,7 +12,8 @@ Formato Keep a Changelog; versionado semantico.
 - Al volver a vincular un equipo bloqueado se mantiene el bloqueo.
 - API de dispositivos: peticiones firmadas con el secreto del equipo y nueva ruta `/api/dispositivo/catalogo`.
 - Nueva sección `io` en la política de equipos: perfiles (usuario local, por grupo o por alumno), etapa de cada grupo, programas del escritorio, juegos y actividades visibles y páginas https permitidas. No requiere migración de base de datos.
-- `/descargas/PlacetaJuniorIO-Setup.exe` redirige a la última versión publicada en el repositorio `pjio`.
+- Instaladores de Windows (por usuario y por equipo) y APK publicados en `public/descargas/`.
+- Panel del centro: botones de descarga del programa; «Actualizar» solo en equipos Windows (Chromebook, por Google Play).
 
 ## Tipografía, traducciones de Code e Inicio
 
