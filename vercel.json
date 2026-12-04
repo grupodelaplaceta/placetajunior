@@ -355,10 +355,24 @@
       "dest": "/public/cookies.html"
     },
     {
+      "src": "/descargas/PlacetaJuniorIO-Setup-Equipo\\.exe",
+      "status": 302,
+      "headers": {
+        "Location": "https://github.com/grupodelaplaceta/placetajunior/releases/download/io-v3.0.0/PlacetaJuniorIO-Setup-Equipo.exe"
+      }
+    },
+    {
+      "src": "/descargas/PlacetaJuniorIO\\.apk",
+      "status": 302,
+      "headers": {
+        "Location": "https://github.com/grupodelaplaceta/placetajunior/releases/download/io-v3.0.0/PlacetaJuniorIO.apk"
+      }
+    },
+    {
       "src": "/descargas/PlacetaJuniorIO-Setup\\.exe",
       "status": 302,
       "headers": {
-        "Location": "https://github.com/grupodelaplaceta/pjio/releases/latest/download/PlacetaJuniorIO-Setup.exe"
+        "Location": "https://github.com/grupodelaplaceta/placetajunior/releases/download/io-v3.0.0/PlacetaJuniorIO-Setup.exe"
       }
     },
     {

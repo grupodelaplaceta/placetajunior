@@ -1,5 +1,8 @@
 # Instalador oficial de Placeta Junior IO
 
+Los archivos pesan más de 100 MB y se alojan como publicación `io-vX.Y.Z` de este repositorio; las rutas `/descargas/…` de `vercel.json` redirigen allí. Al publicar otra versión hay que cambiar esa etiqueta.
+El APK se actualiza desde Google Play gestionado.
+
 Para publicar una versión (los equipos la instalan cuando el centro pulsa «Actualizar»):
 
 1. En el repositorio `pjio`, crea una etiqueta `vX.Y.Z`: GitHub Actions compila el instalador y lo publica en Releases
