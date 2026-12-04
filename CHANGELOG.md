@@ -3,6 +3,8 @@ Formato Keep a Changelog; versionado semantico.
 
 ## Tipografía, traducciones de Code e Inicio
 
+- Code en móvil: la pista de la misión y los pasos 1-2-3 vuelven a verse mientras el programa está vacío (antes el CSS los ocultaba siempre en pantallas estrechas).
+
 - Texto de todo el sitio en Plus Jakarta Sans (antes Outfit en partes de la web). `fuentes.css` la declara para cualquier página.
 - Aviso de hora de dormir con las fuentes de marca.
 - Code: portada, información y reto traducidos al catalán, euskera e inglés, sin cambiar el idioma elegido.

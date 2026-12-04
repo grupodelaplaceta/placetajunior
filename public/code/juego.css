@@ -91,9 +91,8 @@ body.rt-juego .rt-paleta-card{max-height:26dvh}
 @media (max-width:559px){
   .jg-b-mis span,.jg-b-rei,.jg-b-pro span{display:none}
   .jg-b-mis,.jg-b-pro{padding:0;width:46px}
-  body.rt-juego .jg-m-p{display:none}
+  body.rt-juego:not(.jg-vacio) .jg-m-p{display:none}
   body.rt-juego .jg-mision{padding:8px 12px}
-  body.rt-juego .jg-como{display:none}
   body.rt-juego .rt-grupo .rt-paleta{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 /* Cuadrada o vertical, a partir de tablet pequeña: programa y página lado a lado, bloques abajo */
@@ -197,7 +196,7 @@ body.rt-juego .rt-pieza.jg-sug::after{content:"¡Este!";position:absolute;top:-1
   .jg-titulo{font-size:15px!important}
 }
 @media (max-height:700px) and (max-width:600px){
-  body.rt-juego .jg-m-p{display:none}
+  body.rt-juego:not(.jg-vacio) .jg-m-p{display:none}
   body.rt-juego .jg-mision{padding:6px 10px}
   body.rt-juego .jg-insignia{width:34px;height:34px}
 }
