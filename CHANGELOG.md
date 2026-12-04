@@ -4,7 +4,6 @@ Formato Keep a Changelog; versionado semantico.
 ## Placeta Junior IO 3.0.1
 - Interfaz adaptable (pantallas cuadradas, pequeñas o con zoom) y juegos de infantil más pequeños.
 - La web interior usa el idioma del programa sin preguntarlo; las actividades se abren directamente en el reproductor.
-- Corregido el nombre en valenciano de «Pensamiento computacional».
 
 ## Aprobación de centros desde Contenidos
 - `/edu/contenidos` incluye «Aprobar centros». Las cuentas de `ADMIN_USER` pasan a ser revisoras (se añaden a `PJ27_rsp_usuarios` al entrar).
