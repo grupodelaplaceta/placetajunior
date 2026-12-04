@@ -45,7 +45,7 @@
       var T = self.Translator;
       if (T && T.availability) {
         var estado = await T.availability({ sourceLanguage: 'es', targetLanguage: l });
-        if (estado !== 'unavailable') {
+        if (estado === 'available') { // si hay que descargar el modelo, se usa el servidor y no se queda esperando
           var nav = await T.create({ sourceLanguage: 'es', targetLanguage: l });
           traductores[l] = { lote: function (lista) { return Promise.all(lista.map(function (x) { return nav.translate(x).catch(function () { return null; }); })); } };
         }
