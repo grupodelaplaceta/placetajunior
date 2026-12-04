@@ -238,6 +238,18 @@
       "dest": "/api/centros.js?ruta=guardar-config-dispositivos&orgId=$1"
     },
     {
+      "src": "/api/centros/([^/]+)/dispositivos/([^/]+)/bloqueo",
+      "dest": "/api/centros.js?ruta=bloquear-dispositivo&orgId=$1&deviceId=$2"
+    },
+    {
+      "src": "/api/centros/([^/]+)/condiciones/aceptar",
+      "dest": "/api/centros.js?ruta=aceptar-condiciones&orgId=$1"
+    },
+    {
+      "src": "/api/centros/([^/]+)/dispositivos/([^/]+)/nombre",
+      "dest": "/api/centros.js?ruta=renombrar-dispositivo&orgId=$1&deviceId=$2"
+    },
+    {
       "src": "/api/centros/([^/]+)/dispositivos/([^/]+)/desvincular",
       "dest": "/api/centros.js?ruta=desvincular-dispositivo&orgId=$1&deviceId=$2"
     },
@@ -341,6 +353,13 @@
     {
       "src": "/cookies",
       "dest": "/public/cookies.html"
+    },
+    {
+      "src": "/descargas/PlacetaJuniorIO-Setup\\.exe",
+      "status": 302,
+      "headers": {
+        "Location": "https://github.com/grupodelaplaceta/pjio/releases/latest/download/PlacetaJuniorIO-Setup.exe"
+      }
     },
     {
       "src": "/studio/?$",

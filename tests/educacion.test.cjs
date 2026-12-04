@@ -84,7 +84,7 @@ const pin = require('../lib/education/core/pin.js');
 
 test('la organización tiene ventanas maximizadas, mayúsculas mixtas, español y sin PIN por defecto', () => {
   const d = pol.configDefecto();
-  assert.deepEqual(d.interfaz, { ventanas: 'maximizadas', mayusculas: 'mixtas', idioma: 'es', politicaContenido: 'disponible', excepcionesIdioma: [], nombreNavegador: 'Google' });
+  assert.deepEqual(d.interfaz, { ventanas: 'maximizadas', mayusculas: 'mixtas', idioma: 'es', politicaContenido: 'disponible', excepcionesIdioma: [], nombreNavegador: 'Internet' });
   assert.deepEqual(d.seguridad, { pinApagado: null });
 });
 

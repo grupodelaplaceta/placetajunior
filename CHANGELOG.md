@@ -1,6 +1,16 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## Panel de centros para Placeta Junior IO
+- Bloqueo automático de equipos cuyo programa no coincide con las huellas de `public/descargas/integridad.json` (vacío = desactivado).
+- Presentaciones del alumnado guardadas en el centro (opción desactivada por defecto), cifradas, en la tabla `pj_io_trabajos` (migración `0005`). Se borran al eliminar la cuenta.
+- Panel del centro: cambiar el nombre de cada equipo; el equipo lo recibe en su política. La versión instalada ya se veía en la lista.
+- El nombre por defecto del navegador pasa a ser «Internet».
+- El centro puede bloquear o desbloquear equipos (uno o todos) con motivo y fecha. Si se publican condiciones nuevas y el centro no las acepta en 15 días, sus equipos se bloquean.
+- API de dispositivos: peticiones firmadas con el secreto del equipo y nueva ruta `/api/dispositivo/catalogo`.
+- Nueva sección `io` en la política de equipos: perfiles (usuario local, por grupo o por alumno), etapa de cada grupo, programas del escritorio, juegos y actividades visibles y páginas https permitidas. No requiere migración de base de datos.
+- `/descargas/PlacetaJuniorIO-Setup.exe` redirige a la última versión publicada en el repositorio `pjio`.
+
 ## Tipografía, traducciones de Code e Inicio
 
 - Code en móvil: la pista de la misión y los pasos 1-2-3 vuelven a verse mientras el programa está vacío (antes el CSS los ocultaba siempre en pantallas estrechas).
