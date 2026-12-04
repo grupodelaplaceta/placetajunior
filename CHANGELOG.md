@@ -1,6 +1,16 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## Tipografía, traducciones de Code e Inicio
+
+- Texto de todo el sitio en Plus Jakarta Sans (antes Outfit en partes de la web). `fuentes.css` la declara para cualquier página.
+- Aviso de hora de dormir con las fuentes de marca.
+- Code: portada, información y reto traducidos al catalán, euskera e inglés, sin cambiar el idioma elegido.
+- Inicio: una fila por asignatura, «Lo más popular» y recientes. Quitadas la fila de Misiones de Candela y la campaña de Navidad del centro.
+- Barra inferior móvil más baja; Centros atenuado.
+- Actividades y Juegos: contenido más ancho y tarjetas de 240 px mínimo.
+- Centros y Education: barra inferior compartida más baja (44 px por botón) y menos espacio bajo el contenido, como en Inicio.
+
 ## Saltar y estrellas
 
 - Actividades de escribir: al pulsar «No lo sé», el botón tras la retroalimentación dice «Saltar» (no «Continuar»). Textos en es, ca, en y eu.
