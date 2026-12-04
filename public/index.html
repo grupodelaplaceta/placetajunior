@@ -900,7 +900,7 @@ function subRows(){return SJ.map(function(x){var l=A.filter(function(a){return a
 function home(){rid=0;var es=function(a){return /candela/i.test(a[3][0]+' '+a[3][li])},mis=A.filter(es),pop=A.filter(function(a){return !es(a)}).sort(function(a,b){return b[6]-a[6]});
 return '<section class="ini"><span class="ini-o o1"></span><span class="ini-o o2"></span><div class="wrap"><div class="ini-foto">'+slides()+'</div>'
 +'<div class="ini-op"><h1 class="ini-h"><small>'+t('soy')+'</small>'+t('ih1')+'</h1><div class="doors">'+door('#/actividades','play','#5B14C8',t('n2'),t('dA'),'')+door('#/juegos','joy','#FF8A00',t('n3'),t('dJ'),'',1)+door('/code','code','#12803A','Code',t('dC'),'')+'</div></div></div></section>'
-+'<section class="sec ini-filas"><div class="wrap">'+recientes()+subRows()+(pop.length?rowx(t('pop'),'flame','#C2560A',pop,'#/actividades'):(SJ.length?'':'<p class="sub" role="status">'+t(ST==='load'?'load':ST==='err'?'err':'nores')+'</p>'))+'</div></section>'
++'<section class="sec ini-filas"><div class="wrap">'+(pop.length?rowx(t('pop'),'flame','#C2560A',pop,'#/actividades'):(SJ.length?'':'<p class="sub" role="status">'+t(ST==='load'?'load':ST==='err'?'err':'nores')+'</p>'))+recientes()+subRows()+'</div></section>'
 +'<section class="sec" style="padding-top:0"><div class="wrap"><div class="aula"><span class="ib" style="--c:#5B14C8">'+ic('users')+'</span><span><b>'+t('aulah')+'</b><small>'+t('aulap')+'</small></span><span class="aula-b"><button type="button" class="btn b-ol" data-a="code">'+ic('key')+t('code')+'</button><a class="btn b-or" href="#/educacion">'+t('aulab')+ic('ar')+'</a></span></div></div></section>'
 +famSec()+infoSec()}
 function nrm(x){return String(x||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').trim()}
