@@ -114,3 +114,10 @@ body.pjs .cp-nav button:not(.activa),body.pjs .cp .cp-kpi,body.pjs .cp-btn:not(.
 .cp-avatares{border:0;padding:0;margin:0}
 .cp-avatares legend{font-weight:800;margin-bottom:8px}
 .cp-dialogo{max-height:92vh;overflow:auto}
+
+/* Placeta Junior IO */
+#io-config{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+#io-config .io-lista{max-height:260px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:4px;padding:8px 0}
+#io-config summary{cursor:pointer;padding:6px 0}
+#io-config textarea{width:100%}
+#io-config .io-nuevo{display:flex;gap:8px}

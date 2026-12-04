@@ -49,6 +49,8 @@ test('rutas de dispositivos del centro preceden a la ruta genérica y usan la fu
   assert.deepEqual(rutas.map((r) => r.src), [
     '/api/centros/([^/]+)/dispositivos/configuracion',
     '/api/centros/([^/]+)/dispositivos/configuracion/guardar',
+    '/api/centros/([^/]+)/dispositivos/([^/]+)/bloqueo',
+    '/api/centros/([^/]+)/dispositivos/([^/]+)/nombre',
     '/api/centros/([^/]+)/dispositivos/([^/]+)/desvincular',
     '/api/centros/([^/]+)/dispositivos'
   ]);

@@ -121,3 +121,7 @@ Contacto: junior@laplaceta.org (urgencias: junta@laplaceta.org).
 `/edu/contenidos` permite a la cuenta de `ADMIN_USER` (inicio de sesión con Google) editar las actividades ya publicadas: títulos y descripciones por idioma, asignatura, edad y miniatura (con el editor de miniaturas del estudio), y eliminarlas o recuperarlas. Los ajustes se guardan en `pj_contenido_ajustes` (migración `supabase/migrations/0004_pj_contenido_ajustes.sql`) y la web los aplica al cargar el catálogo (`public/js/pj-contenido.js`). Una actividad eliminada desaparece del catálogo; si se abre por enlace o desde el historial muestra «Actividad eliminada» con una portada gris.
 
 Para crear o actualizar la base de datos de una vez, sin borrar nada, ejecuta `supabase/actualizar_todo.sql` en el editor SQL de Supabase. Se puede repetir sin riesgo.
+
+## Placeta Junior IO (programa para escuelas)
+
+El programa instalable vive en el repositorio `grupodelaplaceta/pjio` y usa la API `/api/dispositivo/*`. Desde el panel del centro se configura (`config.io`), se renombran los equipos, se ordenan actualizaciones y se puede activar que las presentaciones del alumnado se guarden en el centro (requiere la migración `supabase/migrations/0005_pj_io_trabajos.sql`). Antes de publicar una versión del programa hay que añadir su huella a `public/descargas/integridad.json`.

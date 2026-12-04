@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "programas": [
+    {
+      "id": "taller",
+      "nombre": {
+        "es": "Taller de webs",
+        "ca": "Taller de webs",
+        "en": "Web workshop"
+      },
+      "ruta": "/code/taller",
+      "color": "#0E8C9B",
+      "icono": "navegador",
+      "app": "code"
+    }
+  ]
+}

@@ -67,9 +67,15 @@
   }
 
   const MENSAJES = {
+    enlaces_invalidos: 'Revisa las páginas permitidas: máximo 40, con nombre y dirección https.',
+    grupos_invalidos: 'Revisa los nombres de los grupos (máximo 30 caracteres).',
     campo_invalido: 'Revisa el campo indicado: parece incorrecto.',
     version_documentos_actualizada: 'Los documentos han cambiado. Recarga la página y vuelve a leerlos.',
     solicitud_pendiente: 'Ya tienes una solicitud pendiente de revisión.',
+    motivo_no_valido: 'Escribe un motivo de entre 3 y 200 caracteres.',
+    fecha_fin_no_valida: 'La fecha debe ser futura, con formato AAAA-MM-DD.',
+    version_obsoleta: 'Las condiciones han cambiado: recarga la página.',
+    nombre_no_valido: 'Escribe un nombre de entre 1 y 40 caracteres.',
     no_autenticado: 'Necesitas iniciar sesión con Google.',
     no_autorizado: 'No tienes permiso para esta página.',
     bd_error: 'No se ha podido conectar con la base de datos del centro. Revisa en Vercel las variables SUPABASE_URL y SUPABASE_SECRET_KEY, y confirma que la migración 0001_pj27_centros.sql se ejecutó en Supabase.',
@@ -481,15 +487,36 @@
   }
 
   function pintarEquipos() {
+    pintarControl();
     const { dispositivos } = estadoPanel.datos;
     poner($('#lista-dispositivos'), dispositivos.length ? el('div', { class: 'cp-equipos' }, dispositivos.map((d) => el('article', { class: 'cp-equipo' }, [
-      estadoPunto(d.estado === 'activo' ? 'verde' : 'rojo', d.estado === 'activo' ? 'Conectado' : 'Desvinculado'),
-      el('div', {}, [el('strong', { text: d.nombre }), el('small', { text: etiquetaPlataforma(d.plataforma) }), el('small', { text: `${d.appVersion ? `Versión ${d.appVersion}` : 'Versión no informada'} · ${formatFecha(d.ultimoContacto)}` })]),
+      estadoPunto(d.estado === 'activo' && !d.bloqueo ? 'verde' : 'rojo', d.bloqueo ? 'Bloqueado' : d.estado === 'activo' ? 'Conectado' : 'Desvinculado'),
+      el('div', {}, [el('strong', { text: d.nombre }), el('small', { text: etiquetaPlataforma(d.plataforma) }), d.bloqueo ? el('small', { text: `Motivo: ${d.bloqueo.motivo}${d.bloqueo.hasta ? ` · hasta ${formatFecha(d.bloqueo.hasta)}` : ''}` }) : null, el('small', { text: `${d.appVersion ? `Versión ${d.appVersion}` : 'Versión no informada'} · ${formatFecha(d.ultimoContacto)}` })]),
+      d.estado === 'activo' ? el('button', { type: 'button', class: 'cp-btn', 'data-bloqueo': d.id, 'data-quitar': d.bloqueo ? '1' : '', text: d.bloqueo ? 'Desbloquear' : 'Bloquear' }) : null,
+      d.estado === 'activo' ? el('button', { type: 'button', class: 'cp-btn', 'data-renombrar': d.id, 'data-nombre': d.nombre, 'aria-label': `Cambiar el nombre de ${d.nombre}`, text: 'Cambiar nombre' }) : null,
       d.estado === 'activo' ? el('button', { type: 'button', class: 'cp-btn', 'data-desvincular': d.id, 'aria-label': `Desvincular ${d.nombre}`, text: 'Desvincular' }) : null])))
       : vacio('Aún no hay equipos vinculados. Escribe el código del centro en cada equipo.'));
   }
 
   const ESTADOS_ORDEN = { pendiente: ['gris', 'Esperando a que se conecte'], recibida: ['ambar', 'Aviso recibido'], descargando: ['ambar', 'Descargando'], instalando: ['ambar', 'Instalando'], instalada: ['verde', 'Actualizado'], sin_novedades: ['verde', 'Ya estaba al día'], error: ['rojo', 'Ha fallado'] };
+  // Bloqueo de todos los equipos y condiciones pendientes, encima de la lista
+  function pintarControl() {
+    const { dispositivos, condiciones } = estadoPanel.datos;
+    let caja = $('#control-equipos');
+    if (!caja) { caja = el('div', { id: 'control-equipos', class: 'cp-caja' }); $('#lista-dispositivos').before(caja); }
+    const aceptar = async () => {
+      if (!window.confirm('¿Aceptas en nombre del centro las condiciones y la política de privacidad vigentes?')) return;
+      try { await cambiar('/condiciones/aceptar', { versiones: condiciones.vigentes }); } catch (e) { $('#aviso-dispositivos').textContent = mensaje(e); }
+    };
+    poner(caja, condiciones && condiciones.pendientes.length ? el('div', {}, [
+      el('p', { class: 'nota', text: `Hay condiciones nuevas sin aceptar. Si no se aceptan antes del ${formatFecha(condiciones.limite)}, los equipos se bloquearán.` }),
+      el('a', { href: '/education/centers/docs/condiciones.html', target: '_blank', rel: 'noopener', text: 'Leer las condiciones' }), ' ',
+      el('button', { type: 'button', class: 'cp-btn', onclick: aceptar, text: 'Aceptar condiciones' })]) : null,
+    dispositivos.some((d) => d.estado === 'activo') ? el('div', {}, [
+      el('button', { type: 'button', class: 'cp-btn', 'data-bloqueo': 'todos', text: 'Bloquear todos los equipos' }), ' ',
+      el('button', { type: 'button', class: 'cp-btn', 'data-bloqueo': 'todos', 'data-quitar': '1', text: 'Desbloquear todos' })]) : null);
+  }
+
   function pintarActualizaciones() {
     const { dispositivos, actualizacion, instalador } = estadoPanel.datos;
     const activos = dispositivos.filter((d) => d.estado === 'activo');
@@ -646,6 +673,28 @@
   }
 
   document.addEventListener('click', async (e) => {
+    const r = e.target.closest('[data-renombrar]');
+    if (r) {
+      const nombre = (window.prompt('Nombre del equipo (por ejemplo: Aula 3 · Portátil 2)', r.dataset.nombre) || '').trim().slice(0, 40);
+      if (!nombre || nombre === r.dataset.nombre) return;
+      try { await cambiar(`/dispositivos/${encodeURIComponent(r.dataset.renombrar)}/nombre`, { nombre }); }
+      catch (e2) { $('#aviso-dispositivos').textContent = mensaje(e2); }
+      return;
+    }
+    const q = e.target.closest('[data-bloqueo]');
+    if (q) {
+      const cuerpo = { quitar: q.dataset.quitar === '1' };
+      if (!cuerpo.quitar) {
+        cuerpo.motivo = (window.prompt('¿Por qué se bloquea? Se mostrará en la pantalla del equipo.') || '').trim();
+        if (!cuerpo.motivo) return;
+        const hasta = window.prompt('¿Hasta qué día? (AAAA-MM-DD). Déjalo vacío para un bloqueo sin fecha.', '');
+        if (hasta === null) return;
+        if (hasta.trim()) cuerpo.hasta = hasta.trim();
+      }
+      try { await cambiar(`/dispositivos/${encodeURIComponent(q.dataset.bloqueo)}/bloqueo`, cuerpo); }
+      catch (e2) { $('#aviso-dispositivos').textContent = mensaje(e2); }
+      return;
+    }
     const b = e.target.closest('[data-desvincular]');
     if (!b) return;
     if (!confirm('¿Desvincular este dispositivo? Dejará de recibir la configuración del centro.')) return;
@@ -683,6 +732,7 @@
         </fieldset>
         <button type="submit">Guardar configuración</button>
       </form>`;
+    window.PJIOConfig?.montar($('#form-config-centro'), c, estadoPanel.datos?.alumnos);
     $('#form-config-centro').addEventListener('submit', async (ev) => {
       ev.preventDefault();
       const f = ev.target;
@@ -702,6 +752,10 @@
         identificacion: f.identificacion.value,
         seguridad: { pinNuevo: f.pinNuevo.value, quitarPin: !!f.quitarPin?.checked }
       };
+      if (window.PJIOConfig) {
+        try { const io = window.PJIOConfig.leer(f); Object.assign(configNueva, io, { interfaz: { ...configNueva.interfaz, ...io.interfaz } }); }
+        catch (e) { aviso.textContent = e.message; return; }
+      }
       if (!configNueva.contenido.etapas.length) { aviso.textContent = 'Selecciona al menos una etapa.'; return; }
       try {
         const r = await api(`/api/centros/${encodeURIComponent(orgId)}/dispositivos/configuracion/guardar`, { metodo: 'PUT', cuerpo: { config: configNueva } });
