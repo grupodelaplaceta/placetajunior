@@ -18,6 +18,9 @@ y acceso a la Academia.
 - `GET /api/junior/puntos/canje` — Tabla de canje de Puntos Verdes
 - `POST /api/junior/academy/evaluar` — Evaluar respuestas (puntos verdes/rojos + placetas)
 
+## Actividades de Nadal y premios
+`public/nadal/` y `public/js/nadal/`; API en `lib/premios/`. Antes de publicar, ejecutar en Supabase `supabase/migrations/0006_pj_premios.sql`. El reparto empieza cerrado: se activa y se fijan las unidades en `/edu/contenidos` → «Premios Nadal». Al servidor solo se envía un identificador aleatorio del dispositivo, guardado como huella.
+
 ## Despliegue
 El proyecto está conectado al repo `grupodelaplaceta/placetajunior`. En Vercel:
 - Framework: `Other` / `Static`

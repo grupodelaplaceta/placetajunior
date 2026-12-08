@@ -234,13 +234,45 @@
       av.textContent = accion === 'aprobar' ? `«${nombre}» aprobado. Código del centro: ${r.codigoCentro}` : `«${nombre}» rechazado.`; av.className = 'ct-aviso ok';
     } catch (e) { av.textContent = mensaje(e.codigo); av.className = 'ct-aviso mal'; tarjeta.querySelectorAll('button').forEach((b) => { b.disabled = false; }); }
   }
+  // ── Premios de las actividades de Nadal ───────────────────────────
+  const PREMIOS = { floc: 'Floc de Neu', regal: 'Regal', galeta: 'Gingerbret' };
+  const NIVELES = { disponible: 'Disponible', pocas: 'Quedan pocas unidades', todo_reservado: 'Todo reservado ahora', agotado: 'Agotado', cerrado: 'Reparto cerrado' };
+  function avisoPremios(t, tipo) { const a = $('#ct-premios-aviso'); a.textContent = t; a.className = 'ct-aviso' + (tipo ? ' ' + tipo : ''); }
+  async function cargarPremios() {
+    try {
+      const d = await api('/api/admin/premios/estado');
+      $('#ct-premios-lista').innerHTML = d.premios.map((p) => `<form class="ct-tarjeta ct-premio" data-premio="${esc(p.premio)}">
+        <h3>${esc(PREMIOS[p.premio] || p.premio)} · ${esc(NIVELES[p.nivel] || p.nivel)}</h3>
+        <p>Libres: <b>${Number(p.libres)}</b> · Reservados jugando: ${Number(p.reservados)} · Vales sin recoger: ${Number(p.ganados)} · Entregados: ${Number(p.entregados)}</p>
+        <label>Unidades totales <input name="total" type="number" min="0" max="100000" step="1" value="${Number(p.total)}" required></label>
+        <label><input name="activo" type="checkbox" ${p.activo ? 'checked' : ''}> Repartiendo premios</label>
+        <button type="submit" class="ct-btn">Guardar</button></form>`).join('');
+    } catch (e) { avisoPremios(mensaje(e.codigo), 'mal'); }
+  }
+  document.addEventListener('submit', async (e) => {
+    const f = e.target.closest('.ct-premio, #ct-entregar'); if (!f) return;
+    e.preventDefault();
+    try {
+      if (f.id === 'ct-entregar') {
+        const r = await api('/api/admin/premios/entregar', { codigo: $('#ct-codigo').value });
+        if (r.estado === 'entregado') { avisoPremios('Entrega apuntada: dale el adorno «' + PREMIOS[r.premio] + '».', 'ok'); f.reset(); }
+        else avisoPremios(r.estado === 'ya_entregado' ? 'Este vale YA se había entregado. No des otro adorno.' : 'No existe ningún vale con ese código.', 'mal');
+      } else {
+        await api('/api/admin/premios/guardar', { premio: f.dataset.premio, total: Number(f.elements.total.value), activo: f.elements.activo.checked });
+        avisoPremios('Guardado.', 'ok');
+      }
+      cargarPremios();
+    } catch (err) { avisoPremios(mensaje(err.codigo), 'mal'); }
+  });
   function seccion(s) {
     document.querySelectorAll('.ct-secciones button').forEach((b) => b.classList.toggle('on', b.dataset.s === s));
-    $('#ct-centros').hidden = s !== 'centros'; $('#ct-actividades').hidden = s === 'centros';
+    $('#ct-centros').hidden = s !== 'centros'; $('#ct-actividades').hidden = s !== 'actividades'; $('#ct-premios').hidden = s !== 'premios';
+    if (s === 'premios') cargarPremios();
     if (s === 'centros') cargarCentros();
   }
 
   document.addEventListener('click', (e) => {
+    if (e.target.closest('#ct-premios-recargar')) return cargarPremios();
     const sec = e.target.closest('.ct-secciones button'); if (sec) return seccion(sec.dataset.s);
     const dec = e.target.closest('[data-decidir]'); if (dec) return decidir(dec);
     const it = e.target.closest('.ct-item'); if (it) return abrir(it.dataset.id);

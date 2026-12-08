@@ -66,3 +66,8 @@ body.ct-bloq #juniorAccBtn{display:none!important}
 .ct-centro{margin-bottom:12px}
 .ct-centro h3{margin:0 0 6px}
 .ct-centro p{margin:0 0 4px;overflow-wrap:anywhere}
+
+/* Premios de Nadal */
+#ct-premios .ct-tarjeta{display:grid;gap:8px;justify-items:start;margin-bottom:12px}
+#ct-premios input[type=number],#ct-codigo{font:inherit;padding:8px;width:10ch;margin-left:8px}
+#ct-codigo{text-transform:uppercase}
