@@ -1,6 +1,11 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## Placeta Junior IO 3.0.2
+- El código de centro se recuerda fuera de los datos del programa: si el vínculo se pierde (apagón, actualización, datos dañados) el equipo se vuelve a vincular solo. Solo se olvida al desvincularlo desde el panel.
+- Los ficheros se fuerzan a disco antes de renombrarse.
+- Emoticonos sustituidos por iconos; pantallas de carga con reintento, transiciones y nuevo aspecto de Code.
+
 ## Placeta Junior IO 3.0.1
 - Interfaz adaptable (pantallas cuadradas, pequeñas o con zoom) y juegos de infantil más pequeños.
 - La web interior usa el idioma del programa sin preguntarlo; las actividades se abren directamente en el reproductor.
