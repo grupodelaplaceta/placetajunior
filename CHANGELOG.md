@@ -1,6 +1,9 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## Placeta Junior IO 3.0.4 (Android)
+- Paquete `org.laplaceta.juniorio` (app nueva en Google Admin) y limitada a ChromeOS (`org.chromium.arc`). Se publica también el bundle `PlacetaJuniorIO.aab`.
+
 ## Placeta Junior IO 3.0.3
 - El código de centro también se guarda en los ficheros del programa.
 - Code con la misma marca que el resto; nuevo icono de inicio.
