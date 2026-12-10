@@ -61,10 +61,10 @@
         regalos.forEach(function (r) {
           g.drawImage(r.papel, r.x - 45, r.y - 45, 90, 90);
           g.fillStyle = '#fffaf5'; g.strokeStyle = '#1f0d06'; g.lineWidth = 3; g.beginPath(); g.arc(r.x, r.y + 12, 21, 0, 7); g.fill(); g.stroke();
-          g.fillStyle = '#1f0d06'; g.font = '30px Bagel, sans-serif'; g.fillText(String(r.v), r.x, r.y + 14);
+          g.fillStyle = '#1f0d06'; g.font = '28px Baruta, sans-serif'; g.fillText(String(r.v), r.x, r.y + 14);
         });
         g.drawImage(SACO, saco - 75, H - 134, 150, 130);
-        g.fillStyle = '#1f0d06'; g.font = '30px Bagel, sans-serif'; g.fillText(suma + '/' + metas[ronda], saco, H - 50);
+        g.fillStyle = '#1f0d06'; g.font = '28px Baruta, sans-serif'; g.fillText(suma + '/' + metas[ronda], saco, H - 50);
       });
       marcador();
     }

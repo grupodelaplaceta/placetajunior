@@ -10,7 +10,7 @@
   window.PJNadal = {
     todas: () => LISTA.map(([id, k, es, ca, descripcion, categoria]) => ({
       id, titulo: es, descripcion, categoria, edad_recomendada: '6-12', nombre_entidad: 'Placeta Junior', tipo_titular: 'interno',
-      miniatura_url: `img/nadal/mini-${k}.webp?v=6`, traducciones: { ca: { titulo: ca, miniatura_url: `img/nadal/mini-${k}-ca.webp?v=6` } }
+      miniatura_url: `img/nadal/mini-${k}.webp?v=7`, traducciones: { ca: { titulo: ca, miniatura_url: `img/nadal/mini-${k}-ca.webp?v=6` } }
     })),
     url: (id) => { const a = LISTA.find((x) => x[0] === id); return a ? '/nadal/actividad.html?a=' + a[1] : null; }
   };
