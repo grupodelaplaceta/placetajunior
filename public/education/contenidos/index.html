@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="/css/fuentes.css?v=2">
   <link rel="stylesheet" href="/css/pj-iconos.css?v=1">
   <link rel="stylesheet" href="/css/pj-miniaturas.css?v=3">
-  <link rel="stylesheet" href="/education/contenidos/contenidos.css?v=3">
+  <link rel="stylesheet" href="/education/contenidos/contenidos.css?v=4">
   <link rel="stylesheet" href="/css/accesibilidad.css?v=20261129r" />
   <script src="/js/accesibilidad.js?v=20261129" defer></script>
 <script src="/js/pj-rapido.js?v=1" defer></script>
@@ -38,10 +38,22 @@
       <div class="ct-filtros ct-secciones" role="group" aria-label="Sección">
         <button type="button" class="on" data-s="actividades">Actividades</button>
         <button type="button" data-s="centros">Aprobar centros</button>
+        <button type="button" data-s="premios">Premios Nadal</button>
       </div>
       <div id="ct-centros" hidden>
         <p id="ct-centros-aviso" class="ct-aviso" role="status"></p>
         <div id="ct-centros-lista"></div>
+      </div>
+      <div id="ct-premios" hidden>
+        <p id="ct-premios-aviso" class="ct-aviso" role="status"></p>
+        <form id="ct-entregar" class="ct-tarjeta">
+          <h3>Entregar un vale en el puesto</h3>
+          <label>Código del vale <input id="ct-codigo" maxlength="6" autocomplete="off" autocapitalize="characters" required></label>
+          <button type="submit" class="ct-btn verde">Marcar como entregado</button>
+        </form>
+        <div id="ct-premios-lista"></div>
+        <p id="ct-premios-hora" role="status"></p>
+        <button type="button" class="ct-btn ol" id="ct-premios-recargar">Actualizar cifras</button>
       </div>
       <div id="ct-actividades">
       <div class="ct-barra">
@@ -100,6 +112,6 @@
   <script src="/js/pj-portada.js?v=20261129v"></script>
   <script src="/js/pj-miniaturas.js?v=5"></script>
   <script src="/js/pj-contenido.js?v=4"></script>
-  <script src="/education/contenidos/contenidos.js?v=4"></script>
+  <script src="/education/contenidos/contenidos.js?v=5"></script>
 </body>
 </html>

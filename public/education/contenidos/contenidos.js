@@ -234,13 +234,68 @@
       av.textContent = accion === 'aprobar' ? `«${nombre}» aprobado. Código del centro: ${r.codigoCentro}` : `«${nombre}» rechazado.`; av.className = 'ct-aviso ok';
     } catch (e) { av.textContent = mensaje(e.codigo); av.className = 'ct-aviso mal'; tarjeta.querySelectorAll('button').forEach((b) => { b.disabled = false; }); }
   }
+  // ── Premios de las actividades de Nadal ───────────────────────────
+  const PREMIOS = { floc: 'Floc de Neu', regal: 'Regal', galeta: 'Gingerbret' };
+  const NIVELES = { disponible: 'Disponible', pocas: 'Quedan pocas unidades', todo_reservado: 'Todo reservado ahora', agotado: 'Agotado', cerrado: 'Reparto cerrado' };
+  function avisoPremios(t, tipo) { const a = $('#ct-premios-aviso'); a.textContent = t; a.className = 'ct-aviso' + (tipo ? ' ' + tipo : ''); }
+  const AVISOS_AJUSTE = { por_debajo: 'No se puede bajar de lo ya repartido o reservado. Mínimo ahora: ', demasiado: 'Cifra demasiado grande.', no_existe: 'Ese adorno no existe.' };
+  function tarjetaPremio(p) {
+    const q = Number(p.libres), cls = !p.activo ? 'cerrado' : q <= 0 ? 'agotado' : q < 5 ? 'pocas' : 'ok';
+    const botones = [-10, -5, -1, 1, 5, 10].map((n) => `<button type="button" class="ct-btn ol ct-mini" data-ajuste="${n}">${n > 0 ? '+' : '−'}${Math.abs(n)}</button>`).join('');
+    return `<section class="ct-tarjeta ct-premio ${cls}" data-premio="${esc(p.premio)}" data-libres="${q}">
+      <header><img class="ct-adorno" src="/img/nadal/${esc(p.premio)}.webp" alt="" width="56" height="56"><h3>${esc(PREMIOS[p.premio] || p.premio)}</h3><span class="ct-estado">${esc(NIVELES[p.nivel] || p.nivel)}</span></header>
+      <p class="ct-quedan"><b>${q}</b> quedan por repartir</p>
+      <p class="ct-detalle">Total puesto: ${Number(p.total)} · Entregados: <b>${Number(p.entregados)}</b> · Vales sin recoger: <b>${Number(p.ganados)}</b> · Jugando ahora (reservados): <b>${Number(p.reservados)}</b></p>
+      <div class="ct-ajustes" role="group" aria-label="Sumar o restar unidades">${botones}</div>
+      <label class="ct-fijar">Fijar lo que queda <input name="libres" type="number" inputmode="numeric" min="0" max="100000" step="1" value="${q}"> <button type="button" class="ct-btn" data-fijar>Fijar</button></label>
+      <label class="ct-activo"><input name="activo" type="checkbox" ${p.activo ? 'checked' : ''}> Repartiendo premios (si está apagado, nadie puede jugar por este adorno)</label>
+    </section>`;
+  }
+  async function cargarPremios(silencioso) {
+    const lista = $('#ct-premios-lista');
+    if (silencioso && lista.contains(document.activeElement)) return; // no pisar lo que se está escribiendo
+    try {
+      const d = await api('/api/admin/premios/estado');
+      lista.innerHTML = d.premios.map(tarjetaPremio).join('');
+      $('#ct-premios-hora').textContent = 'Actualizado a las ' + new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    } catch (e) { if (!silencioso) avisoPremios(mensaje(e.codigo), 'mal'); }
+  }
+  async function ajustarPremio(tarjeta, cuerpo) {
+    try {
+      const r = await api('/api/admin/premios/ajustar', { premio: tarjeta.dataset.premio, ...cuerpo });
+      if (r.estado === 'ok') avisoPremios((PREMIOS[tarjeta.dataset.premio] || '') + ': ahora quedan ' + r.libres + '.', 'ok');
+      else avisoPremios((AVISOS_AJUSTE[r.estado] || 'No se pudo cambiar.') + (r.minimo !== undefined ? r.minimo : ''), 'mal');
+    } catch (err) { avisoPremios(mensaje(err.codigo), 'mal'); }
+    cargarPremios();
+  }
+  setInterval(() => { if (!$('#ct-premios').hidden && !document.hidden) cargarPremios(true); }, 8000);
+  document.addEventListener('change', async (e) => {
+    const c = e.target.closest('.ct-premio input[name=activo]'); if (!c) return;
+    const t = c.closest('.ct-premio');
+    try { await api('/api/admin/premios/guardar', { premio: t.dataset.premio, activo: c.checked }); } catch (err) { avisoPremios(mensaje(err.codigo), 'mal'); }
+    cargarPremios();
+  });
+  document.addEventListener('submit', async (e) => {
+    const f = e.target.closest('#ct-entregar'); if (!f) return;
+    e.preventDefault();
+    try {
+      const r = await api('/api/admin/premios/entregar', { codigo: $('#ct-codigo').value });
+      if (r.estado === 'entregado') { avisoPremios('Entrega apuntada: dale el adorno «' + PREMIOS[r.premio] + '».', 'ok'); f.reset(); }
+      else avisoPremios(r.estado === 'ya_entregado' ? 'Este vale YA se había entregado. No des otro adorno.' : 'No existe ningún vale con ese código.', 'mal');
+      cargarPremios();
+    } catch (err) { avisoPremios(mensaje(err.codigo), 'mal'); }
+  });
   function seccion(s) {
     document.querySelectorAll('.ct-secciones button').forEach((b) => b.classList.toggle('on', b.dataset.s === s));
-    $('#ct-centros').hidden = s !== 'centros'; $('#ct-actividades').hidden = s === 'centros';
+    $('#ct-centros').hidden = s !== 'centros'; $('#ct-actividades').hidden = s !== 'actividades'; $('#ct-premios').hidden = s !== 'premios';
+    if (s === 'premios') cargarPremios();
     if (s === 'centros') cargarCentros();
   }
 
   document.addEventListener('click', (e) => {
+    if (e.target.closest('#ct-premios-recargar')) return cargarPremios();
+    const aj = e.target.closest('[data-ajuste]'); if (aj) return ajustarPremio(aj.closest('.ct-premio'), { delta: Number(aj.dataset.ajuste) });
+    const fj = e.target.closest('[data-fijar]'); if (fj) { const t = fj.closest('.ct-premio'), n = Number(t.querySelector('input[name=libres]').value); if (!Number.isInteger(n) || n < 0) return avisoPremios('Escribe un número entero, 0 o más.', 'mal'); return ajustarPremio(t, { libres: n }); }
     const sec = e.target.closest('.ct-secciones button'); if (sec) return seccion(sec.dataset.s);
     const dec = e.target.closest('[data-decidir]'); if (dec) return decidir(dec);
     const it = e.target.closest('.ct-item'); if (it) return abrir(it.dataset.id);

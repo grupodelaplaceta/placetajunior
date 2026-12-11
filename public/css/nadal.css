@@ -1,0 +1,171 @@
+/* Actividades de Nadal: mismo aire que el resto de Placeta Junior (morado, tarjetas blancas, Fredoka y Outfit). */
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;background:#5B14C8;color:#22134a;font:400 1.05rem/1.35 Bricolage,system-ui,sans-serif}
+.nd{max-width:640px;margin:0 auto;padding:max(8px,env(safe-area-inset-top)) 10px 16px}
+h1,.boton,.opcion,.codigo{font-family:"Fredoka One",Fredoka,Bricolage,sans-serif;font-weight:400}
+.ic{width:1.3em;height:1.3em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.25em}
+.ic.grande{width:2.8rem;height:2.8rem}.ic.enorme{width:3.4rem;height:3.4rem;stroke-width:1.6}
+.niveles{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
+.niveles button,.bote{font:800 1rem Bricolage,sans-serif;min-height:48px;padding:.5rem 1rem;border:3px solid #2d1266;border-radius:99px;background:#f3e9e4;color:#2d1266;cursor:pointer}
+.niveles button[aria-pressed=true]{background:#2d1266;color:#fff}
+.x-contador{text-align:center;font-weight:800;font-size:1.2rem}
+.final{background:#2f7d4a;color:#fff;border-radius:18px;padding:1rem;text-align:center;font-weight:800;font-size:1.3rem}
+.final[hidden]{display:none}
+.tarjetas{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:.8rem}
+.tarjeta{display:grid;justify-items:center;gap:.45rem;padding:1.2rem;background:#f3e9e4;border:5px solid #2d1266;border-radius:28px;font:inherit;color:inherit;cursor:pointer;box-shadow:0 6px 0 #0003}
+.tarjeta strong{text-transform:uppercase;font:400 1.3rem/1.08 Baruta,sans-serif;text-align:center}
+.tarjeta.hecha{background:#e5f2e4}
+.medalla{display:grid;place-items:center;width:92px;height:92px;border-radius:50%;background:#e6bd87}
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:52px;padding:.6rem 1.6rem;border:0;border-radius:99px;background:#2d1266;color:#fff;font:800 1.1rem Bricolage,sans-serif;cursor:pointer;box-shadow:0 4px 0 #0004}
+.boton.ancho{width:100%;margin-top:.8rem;font-size:1.3rem;min-height:60px}
+.estrellas{display:flex;justify-content:center;gap:.3rem;color:#8a5a14;margin:0}
+.estrellas .ic{width:3rem;height:3rem}.estrellas.mini .ic{width:1.4rem;height:1.4rem}
+.estrellas .ic.on{fill:#f3b61f}
+button:focus-visible,canvas:focus-visible,.punto:focus-visible{outline:4px solid #3a00e1;outline-offset:2px}
+
+.dice{display:flex;gap:.6rem;align-items:center;margin:.6rem 0}
+.dice img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:top;background:#bc9d94;flex:none}
+.dice p{margin:0;flex:1;background:#fff;border-radius:18px;padding:.6rem .9rem;font-weight:800;min-height:56px;display:flex;align-items:center}
+.como{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;list-style:none;margin:0;padding:0}
+.como li{display:grid;justify-items:center;gap:.4rem;text-align:center;background:#fff;border-radius:18px;padding:.7rem .3rem;font-weight:600;font-size:.95rem}
+.como b,.paso b{display:inline-grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;background:#6a2a9c;color:#fff}
+.lienzo{display:block;max-width:100%;max-height:calc(100dvh - 290px);min-height:200px;margin:0 auto;border-radius:18px;border:4px solid #2d1266;touch-action:none}
+.marcador{text-align:center;font-weight:800;font-size:1.15rem;margin-bottom:.4rem;white-space:pre-wrap}
+.puntos{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-bottom:.5rem}
+.puntos i{width:14px;height:14px;border-radius:50%;border:2px solid #2d1266}
+.puntos i.on{background:#2f7d4a}
+.opciones{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:.7rem}
+.opcion{font:400 2.2rem Baruta,sans-serif;min-height:72px;border:4px solid #2d1266;border-radius:20px;background:#fff;color:#2d1266;cursor:pointer}
+.opcion:disabled{opacity:.3}
+.pasos{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.paso{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;min-height:110px;padding:.6rem;border:4px solid #2d1266;border-radius:20px;background:#e6bd87;color:#2d1266;font:800 1.05rem Bricolage,sans-serif;cursor:pointer}
+.paso:disabled{background:#cfe8cc}
+.taller{display:grid;grid-template-columns:2fr 3fr;gap:.6rem;align-items:end}
+.taller figure{margin:0;text-align:center;font-weight:800;background:#fff;border-radius:18px;padding:.4rem}
+.taller .modelo{background:#ead7cc}
+.galleta{width:100%;height:auto;max-height:min(300px,42dvh)}
+.punto{cursor:pointer;stroke:#fff8;stroke-width:3}
+.botes{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-top:.7rem}
+.bote.c0{background:#c0392b;color:#fff}.bote.c1{background:#2f7d4a;color:#fff}.bote.c2{background:#fff}
+.bote[aria-pressed=true]{outline:4px solid #6a2a9c;outline-offset:3px;transform:scale(1.08)}
+.horno{background:#6b3a1f;border:8px solid #2d1266;border-radius:120px 120px 18px 18px;padding:.6rem;max-width:300px;margin:0 auto;box-shadow:inset 0 0 40px #ff8a1f}
+.horno .galleta{max-height:min(230px,32dvh)}
+.zonas{display:grid;grid-template-columns:50fr 32fr 18fr;margin-top:.7rem;border-radius:12px;overflow:hidden;font-weight:800;font-size:.85rem;text-align:center;color:#fff}
+.zonas span{padding:.45rem 0;background:#8a6038}.zonas span:nth-child(2){background:#2f7d4a}.zonas span:nth-child(3){background:#4a2510}
+progress{display:block;width:100%;height:18px;accent-color:#2d1266}
+.premio-grande{display:grid;justify-items:center;gap:.5rem;margin:.8rem auto;padding:1rem;width:200px;border-radius:50%;aspect-ratio:1;align-content:center;background:#e6bd87;border:6px solid #8a5a30;text-align:center}
+.dato{text-align:center;font-weight:600}
+.confeti{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.confeti i{position:absolute;top:-20px;width:10px;height:16px;background:#c0392b;animation:caer 2.6s linear forwards}
+.confeti i:nth-child(3n){background:#2f7d4a}.confeti i:nth-child(4n){background:#f3b61f}.confeti i:nth-child(5n){background:#6a2a9c}
+@keyframes caer{to{transform:translateY(105vh) rotate(700deg)}}
+.confeti i:nth-child(1){left:37%;animation-delay:0.13s}
+.confeti i:nth-child(2){left:74%;animation-delay:0.26s}
+.confeti i:nth-child(3){left:11%;animation-delay:0.39s}
+.confeti i:nth-child(4){left:48%;animation-delay:0.52s}
+.confeti i:nth-child(5){left:85%;animation-delay:0.65s}
+.confeti i:nth-child(6){left:22%;animation-delay:0.78s}
+.confeti i:nth-child(7){left:59%;animation-delay:0.00s}
+.confeti i:nth-child(8){left:96%;animation-delay:0.13s}
+.confeti i:nth-child(9){left:33%;animation-delay:0.26s}
+.confeti i:nth-child(10){left:70%;animation-delay:0.39s}
+.confeti i:nth-child(11){left:7%;animation-delay:0.52s}
+.confeti i:nth-child(12){left:44%;animation-delay:0.65s}
+.confeti i:nth-child(13){left:81%;animation-delay:0.78s}
+.confeti i:nth-child(14){left:18%;animation-delay:0.00s}
+.confeti i:nth-child(15){left:55%;animation-delay:0.13s}
+.confeti i:nth-child(16){left:92%;animation-delay:0.26s}
+.confeti i:nth-child(17){left:29%;animation-delay:0.39s}
+.confeti i:nth-child(18){left:66%;animation-delay:0.52s}
+.confeti i:nth-child(19){left:3%;animation-delay:0.65s}
+.confeti i:nth-child(20){left:40%;animation-delay:0.78s}
+.confeti i:nth-child(21){left:77%;animation-delay:0.00s}
+.confeti i:nth-child(22){left:14%;animation-delay:0.13s}
+.confeti i:nth-child(23){left:51%;animation-delay:0.26s}
+.confeti i:nth-child(24){left:88%;animation-delay:0.39s}
+.confeti i:nth-child(25){left:25%;animation-delay:0.52s}
+.confeti i:nth-child(26){left:62%;animation-delay:0.65s}
+.confeti i:nth-child(27){left:99%;animation-delay:0.78s}
+.confeti i:nth-child(28){left:36%;animation-delay:0.00s}
+@media(prefers-reduced-motion:reduce){.confeti{display:none}}
+@media(max-width:560px){.portada{grid-template-columns:1fr}.adorno{display:none}.como{grid-template-columns:1fr}.como li{grid-template-columns:auto auto 1fr;align-items:center;justify-items:start;text-align:left;padding:.5rem .8rem}}
+@media(orientation:landscape) and (max-height:520px){.dice img{width:40px;height:40px}.dice{margin:.3rem 0}.dice p{min-height:40px;padding:.3rem .8rem}.lienzo{max-height:calc(100dvh - 190px);min-height:140px}.pasos{grid-template-columns:repeat(4,1fr)}.galleta,.horno .galleta{max-height:36dvh}}
+.pc .niveles button{opacity:1;transition:none}
+@media(orientation:landscape) and (max-height:520px){.zona:has(.opciones) .lienzo{max-height:calc(100dvh - 270px);min-height:90px}.opcion{min-height:52px;font-size:1.6rem}.opciones{margin-top:.4rem}}
+.cab{display:flex;align-items:center;gap:8px;color:#fff}
+.cab h1{flex:1;margin:0;font-size:clamp(1.15rem,5vw,1.7rem);line-height:1.1}
+.cab .redondo{background:#fff;color:#5B14C8}
+.hoja{background:#f7f4ff;border-radius:24px;padding:12px;margin-top:10px;box-shadow:0 8px 0 #0002}
+.dice img{object-fit:cover;object-position:top;background:#ffd21f}
+.boton{background:#FF8A00;color:#22134a;box-shadow:0 5px 0 #b86300}
+.boton.claro{background:#fff;color:#5B14C8;box-shadow:0 4px 0 #0002;border:3px solid #5B14C8}
+.boton:disabled{opacity:.6}
+.premio-mira{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:10px;margin-bottom:10px}
+.premio-mira img{width:104px;height:auto;flex:none}
+.premio-info{flex:1}
+.estado{margin:0 0 8px;padding:10px 14px;border-radius:14px;font-weight:800;text-align:center;background:#ece7fb}
+.estado.ok{background:#d6f5df;color:#0f5c2b}.estado.poco{background:#ffeeb3;color:#6b4700}.estado.no{background:#ffd9de;color:#8c1027}
+.vale{display:grid;justify-items:center;gap:4px;text-align:center;background:#fff;border:5px dashed #FF8A00;border-radius:22px;padding:14px;margin-top:8px}
+.vale img{width:min(190px,50vw);height:auto}
+.vale p{margin:0}.vale-tit{font-weight:800;text-transform:uppercase}
+.vale strong{font-size:1.3rem}
+.codigo{font-size:2.6rem;letter-spacing:.14em;color:#5B14C8}
+.reloj{font-variant-numeric:tabular-nums;font-weight:800;color:#12803A}
+.vale.usado{filter:grayscale(1);border-color:#777}
+.lienzo{max-height:calc(100dvh - 250px)}
+.redondo{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;cursor:pointer}
+.niveles{justify-content:center}
+.niveles button,.bote,.paso,.paso b{font-family:Bricolage,system-ui,sans-serif}
+.niveles button{background:#fff}
+.niveles button[aria-pressed=true]{background:#2d1266}
+
+/* ── Estilo cartón ── */
+@font-face{font-family:Baruta;src:url(/fonts/rns-baruta-black.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Bricolage;src:url(/fonts/bricolage-grotesque-latin-400-normal.woff2) format("woff2");font-weight:400 600;font-display:swap}
+@font-face{font-family:Bricolage;src:url(/fonts/bricolage-grotesque-latin-800-normal.woff2) format("woff2");font-weight:700 900;font-display:swap}
+body{background:#c1a092 url(/img/nadal/carton.jpg);color:#1f0d06;font-size:1.15rem;font-weight:800}
+.cab{color:#1f0d06}.cab h1{font-size:clamp(1.35rem,6vw,2rem)}
+.cab .redondo,.redondo{background:#1f0d06;color:#fff6ee;box-shadow:0 4px 0 #0004;width:48px;height:48px}
+.hoja{background:#ead9cb url(/img/nadal/carton.jpg);background-blend-mode:screen;border:4px solid #1f0d06;box-shadow:0 7px 0 #1f0d0655}
+.dice img{background:#fff6ee;border:3px solid #1f0d06;width:62px;height:62px}
+.dice p{background:#fffaf5;border:3px solid #1f0d06;font-size:1.15rem}
+h2{margin:12px 0 8px;font:400 1.2rem Baruta,sans-serif;text-transform:uppercase;text-align:center}
+.boton,.opcion,.niveles button,.bote,.paso{border:3px solid #1f0d06;border-radius:18px;transition:transform .08s,box-shadow .08s}
+.boton{background:#1f0d06;color:#fff6ee;box-shadow:0 6px 0 #7a4a30;font-size:1.3rem;min-height:60px}
+.boton.ancho{font-size:1.55rem;min-height:68px}
+.boton.claro,.niveles button{background:#fffaf5;color:#1f0d06;box-shadow:0 5px 0 #1f0d06}
+.niveles button[aria-pressed=true]{background:#1f0d06;color:#fff6ee;box-shadow:0 5px 0 #7a4a30}
+.niveles button{font-size:1.1rem;min-height:54px;flex:1}
+.boton:active,.opcion:active,.paso:active,.bote:active{transform:translateY(4px);box-shadow:0 1px 0 #1f0d06}
+.como{grid-template-columns:repeat(3,1fr)!important}
+.como li{display:flex!important;flex-direction:column;align-items:center;text-align:center!important;background:#fffaf5;border:3px solid #1f0d06;padding:10px 4px!important;font-size:1.05rem;line-height:1.15;font-weight:800}
+.como b{background:#1f0d06}
+.premio-mira,.vale{background:#fffaf5;border-color:#1f0d06}
+.premio-mira{border:3px solid #1f0d06}.premio-mira img{width:128px}
+.vale{border:4px dashed #1f0d06}.codigo{color:#1f0d06}
+.estado{border:3px solid #1f0d06;background:#fffaf5}
+.lienzo{border-color:#1f0d06}
+.opcion{background:#fffaf5;color:#1f0d06;box-shadow:0 5px 0 #1f0d06;font-size:2.6rem;min-height:80px}
+.paso{background:#e8bd85;box-shadow:0 5px 0 #1f0d06;font-size:1.3rem;min-height:104px}
+.pasos{grid-template-columns:1fr}.paso{flex-direction:row;min-height:76px}
+.bote{min-height:58px;min-width:96px;font-size:1.15rem}
+@media(max-width:380px){.como li{font-size:.92rem}}
+@media(orientation:landscape) and (max-height:520px){.pasos{grid-template-columns:repeat(3,1fr)}.como .ic.grande{display:none}.premio-mira img{width:70px}}
+.boton.claro,.boton{border-color:#1f0d06}
+.nd{padding-bottom:88px}
+.galleta{overflow:visible}
+.paso img{width:92px;height:72px;object-fit:contain;flex:none}.paso{justify-content:flex-start;padding:6px 14px;gap:12px}
+.paso span{flex:1;text-align:left}.paso:disabled{background:#cfe8cc;color:#1f0d06}
+.horno{position:relative;background:#c9ced8;border:4px solid #1f0d06;border-radius:26px;padding:44px 16px 16px;box-shadow:0 6px 0 #1f0d0655;max-width:300px}
+.horno::before{content:"";position:absolute;top:9px;left:50%;width:150px;height:24px;margin-left:-75px;background:radial-gradient(circle at 12px 12px,#1f0d06 0 10px,transparent 11px) 0 0/63px 24px}
+.horno .galleta{display:block;background:radial-gradient(circle at 50% 90%,#ffb347,#7a2e0e 75%);border:6px solid #1f0d06;border-radius:18px;padding:10px;box-sizing:border-box}
+@media(orientation:landscape) and (max-height:520px){.paso{flex-direction:column;justify-content:center}.paso span{text-align:center;flex:none}.paso img{height:48px}.horno{padding:30px 10px 8px;max-width:220px}.horno::before{top:4px}}
+/* El horno, el termómetro y «Sacar» caben sin desplazar; margen para el botón de accesibilidad */
+.horno{padding:34px 12px 10px}
+.horno::before{top:6px}
+.horno .galleta{max-height:min(170px,24dvh)}
+body{padding-bottom:76px}
+/* Tipografía de los títulos: RNS Baruta Black, como el cartel (solo mayúsculas) */
+h1,.boton,.codigo,.opcion{font-family:Baruta,sans-serif;font-weight:400}
+h1{font-size:1.35rem;line-height:1.08;text-transform:uppercase}
+.boton{text-transform:uppercase;letter-spacing:.02em}
