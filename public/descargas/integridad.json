@@ -14,5 +14,23 @@
   "3.0.1": [
     "796dda6704c0c14d7e99def871bd3f6613d566f8b4d66bea0066c6ae57539ff9",
     "d62e549b86b954ff39ff27d5b6578de3b1b74ebde25a0e54d5a9957bad00985f"
+  ],
+  "3.0.2-apk": [
+    "c179bb724887572c1b92918aaeb1ccf90d9f424d2a4a5248b5d1ab0fba635b09"
+  ],
+  "3.0.2": [
+    "8e0347f7f0014411a6d0b41a793d9c3dbd0422f65e0fda909e2eced98376e68f"
+  ],
+  "3.0.3-apk": [
+    "fcdf4c3293546d9ad10caa2ac7b5b18061c88bd9d8bd7f80f914da9301a2e6c2"
+  ],
+  "3.0.3": [
+    "792dfd1d98877add01d460e50270df8eed2ea75f17593a50fd20dc06350fbfda"
+  ],
+  "3.0.4-apk": [
+    "204ee10572ba4d7b681b5bc6cfcbafd9d6524ebdc90c6d15041e44e913dffbf1"
+  ],
+  "3.0.5-apk": [
+    "b4254c806f5d111c99f164c7b5b6ec9a377a858ae1e42a8ed0300522c7f76437"
   ]
 }

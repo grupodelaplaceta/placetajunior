@@ -7,6 +7,22 @@ Formato Keep a Changelog; versionado semantico.
 - Premios con stock: la unidad se reserva al empezar, se convierte en vale al ganar y se marca como entregada en el puesto.
 - `/edu/contenidos` → «Premios Nadal»: contadores de stock restante con ±1/5/10 y «Fijar lo que queda» (función `pj_premio_ajustar`, con bloqueo de fila), activar el reparto y entregar vales. Requiere ejecutar `supabase/migrations/0006_pj_premios.sql`.
 
+## Placeta Junior IO 3.0.5 (Android)
+- targetSdk 36 (requisito de Google Play).
+
+## Placeta Junior IO 3.0.4 (Android)
+- Paquete `org.laplaceta.juniorio` (app nueva en Google Admin) y limitada a ChromeOS (`org.chromium.arc`). Se publica también el bundle `PlacetaJuniorIO.aab`.
+
+## Placeta Junior IO 3.0.3
+- El código de centro también se guarda en los ficheros del programa.
+- Code con la misma marca que el resto; nuevo icono de inicio.
+- Mis Diapos: botón «Página nueva» con diseños de página, textos sin emoticonos y transiciones.
+
+## Placeta Junior IO 3.0.2
+- El código de centro se recuerda fuera de los datos del programa: si el vínculo se pierde (apagón, actualización, datos dañados) el equipo se vuelve a vincular solo. Solo se olvida al desvincularlo desde el panel.
+- Los ficheros se fuerzan a disco antes de renombrarse.
+- Emoticonos sustituidos por iconos; pantallas de carga con reintento, transiciones y nuevo aspecto de Code.
+
 ## Placeta Junior IO 3.0.1
 - Interfaz adaptable (pantallas cuadradas, pequeñas o con zoom) y juegos de infantil más pequeños.
 - La web interior usa el idioma del programa sin preguntarlo; las actividades se abren directamente en el reproductor.
