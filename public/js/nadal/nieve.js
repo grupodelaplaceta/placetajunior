@@ -2,8 +2,8 @@
 (function () {
   'use strict';
   var COLORES = [['roja', 'rojas', 'roges'], ['verde', 'verdes', 'verdes'], ['azul', 'azules', 'blaves']];
-  var CASAS = COLORES.map(function (c) { return [0, 1].map(function (luz) { var i = new Image(); i.src = '/img/nadal/casa-' + c[0] + '-' + luz + '.svg'; return i; }); });
-  var CIELO = new Image(); CIELO.src = '/img/nadal/cielo.svg';
+  var CASAS = COLORES.map(function (c) { return [0, 1].map(function (luz) { var i = new Image(); i.src = '/img/nadal/casa-' + c[0] + '-' + luz + '.svg?v=2'; return i; }); });
+  var CIELO = new Image(); CIELO.src = '/img/nadal/cielo.svg?v=2';
   /* Un dibujo sin cargar (o roto) no debe parar el juego */
   function pintar(g, img, x, y, w, h) { if (img.complete && img.naturalWidth) g.drawImage(img, x, y, w, h); }
   function mezclar(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
