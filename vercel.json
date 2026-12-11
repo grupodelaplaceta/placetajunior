@@ -182,7 +182,7 @@
       "dest": "/api/centros.js?ruta=premios&accion=$1"
     },
     {
-      "src": "/api/admin/premios/(estado|guardar|entregar)",
+      "src": "/api/admin/premios/(estado|guardar|ajustar|entregar)",
       "dest": "/api/centros.js?ruta=admin-premios&accion=$1"
     },
     {

@@ -71,3 +71,26 @@ body.ct-bloq #juniorAccBtn{display:none!important}
 #ct-premios .ct-tarjeta{display:grid;gap:8px;justify-items:start;margin-bottom:12px}
 #ct-premios input[type=number],#ct-codigo{font:inherit;padding:8px;width:10ch;margin-left:8px}
 #ct-codigo{text-transform:uppercase}
+
+/* Premios Nadal: contadores grandes */
+#ct-premios-lista{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-bottom:12px}
+#ct-premios .ct-premio{display:grid;gap:10px;justify-items:stretch;border:3px solid #E7E2F4}
+#ct-premios .ct-premio header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#ct-premios .ct-premio h3{margin:0}
+.ct-estado{font-weight:700;font-size:.85rem;padding:4px 10px;border-radius:99px;background:#E7E2F4}
+.ct-quedan{font-size:1.1rem;margin:0}
+.ct-quedan b{display:block;font-size:3.4rem;line-height:1}
+.ct-detalle{font-size:.9rem;margin:0}
+.ct-ajustes{display:flex;flex-wrap:wrap;gap:6px}
+.ct-mini{min-width:52px;min-height:44px;padding:0 10px}
+.ct-fijar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ct-fijar input{width:9ch;margin:0}
+.ct-activo{font-size:.9rem}
+#ct-premios .ct-premio.pocas{border-color:#E0A100}
+#ct-premios .ct-premio.pocas .ct-quedan b{color:#9a6a00}
+#ct-premios .ct-premio.agotado{border-color:#C0392B}
+#ct-premios .ct-premio.agotado .ct-quedan b{color:#C0392B}
+#ct-premios .ct-premio.cerrado{opacity:.7}
+#ct-premios-hora{font-size:.85rem;margin:6px 0}
+.ct-adorno{width:56px;height:56px;object-fit:contain}
+#ct-premios .ct-premio h3{flex:1}

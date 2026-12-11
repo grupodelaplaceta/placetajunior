@@ -12,3 +12,14 @@ test('premios: estado público según el stock', () => {
   assert.equal(f(0, 1), 'todo_reservado');
   assert.equal(f(20, 0, false), 'cerrado');
 });
+
+test('premios: el SQL de ajuste de stock existe y no deja bajar de lo repartido', () => {
+  const sql = require('node:fs').readFileSync(require('node:path').join(__dirname, '../supabase/migrations/0006_pj_premios.sql'), 'utf8');
+  assert.match(sql, /function public\.pj_premio_ajustar/);
+  assert.match(sql, /por_debajo/);
+  assert.match(sql, /revoke execute on function[^;]*pj_premio_ajustar/i);
+});
+test('premios: la ruta admin de ajustar está enrutada', () => {
+  const v = require('node:fs').readFileSync(require('node:path').join(__dirname, '../vercel.json'), 'utf8');
+  assert.match(v, /premios\/\(estado\|guardar\|ajustar\|entregar\)/);
+});

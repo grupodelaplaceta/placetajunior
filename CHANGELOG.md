@@ -2,9 +2,10 @@
 Formato Keep a Changelog; versionado semantico.
 
 ## Actividades de Nadal con premio
+- Adornos con la foto real de cada premio en intro, vale, miniaturas y administración.
 - Tres actividades de Primaria (contar, sumar, receta) en la biblioteca, destacadas en la portada hasta el 6 de enero de 2027.
 - Premios con stock: la unidad se reserva al empezar, se convierte en vale al ganar y se marca como entregada en el puesto.
-- `/edu/contenidos` → «Premios Nadal»: unidades, activar el reparto y entregar vales. Requiere ejecutar `supabase/migrations/0006_pj_premios.sql`.
+- `/edu/contenidos` → «Premios Nadal»: contadores de stock restante con ±1/5/10 y «Fijar lo que queda» (función `pj_premio_ajustar`, con bloqueo de fila), activar el reparto y entregar vales. Requiere ejecutar `supabase/migrations/0006_pj_premios.sql`.
 
 ## Placeta Junior IO 3.0.1
 - Interfaz adaptable (pantallas cuadradas, pequeñas o con zoom) y juegos de infantil más pequeños.

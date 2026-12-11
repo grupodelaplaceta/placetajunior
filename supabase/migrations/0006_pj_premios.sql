@@ -41,6 +41,21 @@ create or replace function public.pj_premios_estado() returns json language sql 
   ) order by p.premio), '[]'::json) from public.pj_premios p
 $$;
 
+-- Ajuste de existencias desde administración, atómico (bloquea la fila): suma o resta unidades (p_delta)
+-- o fija cuántas quedan libres ahora (p_libres). Nunca baja de lo ya repartido, reservado o ganado.
+create or replace function public.pj_premio_ajustar(p_premio text, p_delta integer default 0, p_libres integer default null) returns json language plpgsql as $$
+declare p public.pj_premios; usados integer; nuevo integer;
+begin
+  select * into p from public.pj_premios where premio = p_premio for update;
+  if not found then return json_build_object('estado', 'no_existe'); end if;
+  usados := p.total - public.pj_premio_libres(p_premio);
+  nuevo := case when p_libres is not null then usados + p_libres else p.total + p_delta end;
+  if nuevo < usados then return json_build_object('estado', 'por_debajo', 'minimo', usados); end if;
+  if nuevo > 100000 then return json_build_object('estado', 'demasiado'); end if;
+  update public.pj_premios set total = nuevo where premio = p_premio;
+  return json_build_object('estado', 'ok', 'total', nuevo, 'libres', nuevo - usados);
+end $$;
+
 create or replace function public.pj_vale_reservar(p_premio text, p_disp text) returns json language plpgsql as $$
 declare p public.pj_premios; v public.pj_vales;
 begin
@@ -105,9 +120,9 @@ begin
   return json_build_object('estado', 'entregado', 'premio', v.premio);
 end $$;
 
-revoke execute on function public.pj_premio_libres(text), public.pj_premios_estado(), public.pj_vale_reservar(text, text),
+revoke execute on function public.pj_premio_libres(text), public.pj_premio_ajustar(text, integer, integer), public.pj_premios_estado(), public.pj_vale_reservar(text, text),
   public.pj_vale_latido(uuid, text), public.pj_vale_liberar(uuid, text), public.pj_vale_ganar(text, text, text),
   public.pj_vale_entregar(text) from public, anon, authenticated;
-grant execute on function public.pj_premio_libres(text), public.pj_premios_estado(), public.pj_vale_reservar(text, text),
+grant execute on function public.pj_premio_libres(text), public.pj_premio_ajustar(text, integer, integer), public.pj_premios_estado(), public.pj_vale_reservar(text, text),
   public.pj_vale_latido(uuid, text), public.pj_vale_liberar(uuid, text), public.pj_vale_ganar(text, text, text),
   public.pj_vale_entregar(text) to service_role;
