@@ -2,6 +2,7 @@
 Formato Keep a Changelog; versionado semantico.
 
 ## Actividades de Nadal con premio
+- Aviso en ventana al entrar, en mayúsculas y con 3 pasos sencillos (ES/CA), hasta el 6 de enero de 2027.
 - Adornos con la foto real de cada premio en intro, vale, miniaturas y administración.
 - Tres actividades de Primaria (contar, sumar, receta) en la biblioteca, destacadas en la portada hasta el 6 de enero de 2027.
 - Premios con stock: la unidad se reserva al empezar, se convierte en vale al ganar y se marca como entregada en el puesto.
