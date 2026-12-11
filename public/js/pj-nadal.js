@@ -16,7 +16,9 @@
   };
 
   /* Aviso en ventana al entrar: pasos muy sencillos, en mayúsculas, hasta el 6 de enero de 2027 */
+  const AVISO_ACTIVO = false; /* apagado tras el evento del 11/12/2026; poner true para volver a mostrarlo */
   function aviso() {
+    if (!AVISO_ACTIVO) return;
     try { if (sessionStorage.getItem('pj-nadal-aviso') || Date.now() > Date.UTC(2027, 0, 6, 23)) return; } catch (e) { /* sin almacenamiento: se muestra igualmente */ }
     const ca = (document.documentElement.lang || '').slice(0, 2) === 'ca', T = (a, b) => (ca ? b : a);
     const d = document.createElement('dialog'); d.className = 'pjn-aviso'; d.setAttribute('aria-labelledby', 'pjn-t');
