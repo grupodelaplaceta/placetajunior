@@ -2,6 +2,7 @@
 Formato Keep a Changelog; versionado semantico.
 
 ## Actividades de Nadal con premio
+- Actividades de Nadal ocultas temporalmente con `ACTIVO` en `js/pj-nadal.js`.
 - Aviso en ventana al entrar (apagado con `AVISO_ACTIVO` en `js/pj-nadal.js`), en mayúsculas y con 3 pasos sencillos (ES/CA), hasta el 6 de enero de 2027.
 - Adornos con la foto real de cada premio en intro, vale, miniaturas y administración.
 - Tres actividades de Primaria (contar, sumar, receta) en la biblioteca, destacadas en la portada hasta el 6 de enero de 2027.
