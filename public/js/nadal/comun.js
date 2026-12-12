@@ -226,7 +226,7 @@
       el('strong', { text: T(juego.premio[0], juego.premio[1]) }),
       el('p', { 'class': 'codigo', text: v.codigo }),
       reloj,
-      el('small', { text: T('Canjéalo en persona en el puesto de Placeta Junior · Centre Cívic Sant Salvador · 11 de diciembre', 'Bescanvia’l en persona a la parada de Placeta Junior · Centre Cívic Sant Salvador · 11 de desembre') })
+      el('small', { text: T('Canjéalo en persona en el puesto de Placeta Junior · Mercat de Nadal de Sant Salvador (plaza de la iglesia) · 12 y 13 de diciembre, de 10 a 13 h', 'Bescanvia’l en persona a la parada de Placeta Junior · Mercat de Nadal de Sant Salvador (plaça de l’església) · 12 i 13 de desembre, de 10 a 13 h') })
     ]), el('button', { type: 'button', 'class': 'boton ancho claro', text: T('Jugar otra vez', 'Tornar a jugar'), on: function () { arrancar(false); } }));
   }
 

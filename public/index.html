@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="/css/accesibilidad.css?v=20261129r">
 <script src="/code/retos-base.js?v=20261129n"></script>
 <script src="/js/pj-code-oficiales.js?v=1"></script>
-<script src="/js/pj-nadal.js?v=4"></script>
+<script src="/js/pj-nadal.js?v=5"></script>
 <script src="/js/pj-code-miniatura.js?v=11"></script>
 <script src="/js/pj-contenido.js?v=4"></script>
 <script src="/js/pj-portada.js?v=20261129v"></script>
@@ -907,7 +907,7 @@ if(!cs.length)return '';return '<section class="rowx" style="--c:#FF8A00" aria-l
 function recordar(k){try{var l=JSON.parse(localStorage.getItem('pj-recientes')||'[]').filter(function(x){return x!==k});l.unshift(k);localStorage.setItem('pj-recientes',JSON.stringify(l.slice(0,12)))}catch(e){}}
 // Un carrusel por asignatura (ruta #/s/<id>), como las filas de siempre
 function subRows(){return SJ.map(function(x){var l=A.filter(function(a){return a[1]===x[0]&&okA(a)});return l.length?rowx(x[3][li],x[1],x[2],l,'#/s/'+x[0]):''}).join('')}
-function nadalRow(){var l=A.filter(function(a){return /^pjn-/.test(a[0])});if(!l.length)return '';return '<section class="rowx" style="--c:#C0264A" aria-labelledby="hnad"><div class="sh"><span class="ib">'+ic('star')+'</span><h2 id="hnad" class="f1" style="font-size:20px;line-height:1.05;margin:0;flex:1;min-width:0">'+'Parc Familiar de Nadal · Sant Salvador'+'</h2></div><div class="track" tabindex="0" role="group" aria-labelledby="hnad">'+l.map(card).join('')+'</div></section>'}
+function nadalRow(){var l=A.filter(function(a){return /^pjn-/.test(a[0])});if(!l.length)return '';return '<section class="rowx" style="--c:#C0264A" aria-labelledby="hnad"><div class="sh"><span class="ib">'+ic('star')+'</span><h2 id="hnad" class="f1" style="font-size:20px;line-height:1.05;margin:0;flex:1;min-width:0">'+'Mercat de Nadal · Sant Salvador'+'</h2></div><div class="track" tabindex="0" role="group" aria-labelledby="hnad">'+l.map(card).join('')+'</div></section>'}
 function home(){rid=0;var es=function(a){return /candela/i.test(a[3][0]+' '+a[3][li])},mis=A.filter(es),pop=A.filter(function(a){return !es(a)}).sort(function(a,b){return b[6]-a[6]});
 return '<section class="ini"><span class="ini-o o1"></span><span class="ini-o o2"></span><div class="wrap"><div class="ini-foto">'+slides()+'</div>'
 +'<div class="ini-op"><h1 class="ini-h"><small>'+t('soy')+'</small>'+t('ih1')+'</h1><div class="doors">'+door('#/actividades','play','#5B14C8',t('n2'),t('dA'),'')+door('#/juegos','joy','#FF8A00',t('n3'),t('dJ'),'',1)+door('/code','code','#12803A','Code',t('dC'),'')+'</div></div></div></section>'
