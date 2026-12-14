@@ -7,7 +7,7 @@
     ['pjn-regal', 'regal', 'El saco de regalos', 'El sac de regals', 'Atrapa regalos y suma hasta el número exacto.', 'Matemáticas'],
     ['pjn-galeta', 'galeta', 'La galleta de jengibre', 'La galeta de gingebre', 'Ordena la receta, copia el modelo y hornea a tiempo.', 'Lógica']
   ];
-  const ACTIVO = true; /* poner false para ocultar las actividades de Nadal */
+  const ACTIVO = false; /* actividades ocultas tras el Mercat de Nadal (12-13/12/2026); poner true para mostrarlas */
   window.PJNadal = {
     todas: () => (!ACTIVO ? [] : LISTA).map(([id, k, es, ca, descripcion, categoria]) => ({
       id, titulo: es, descripcion, categoria, edad_recomendada: '6-12', nombre_entidad: 'Placeta Junior', tipo_titular: 'interno',

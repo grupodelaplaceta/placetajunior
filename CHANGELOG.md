@@ -2,6 +2,7 @@
 Formato Keep a Changelog; versionado semantico.
 
 ## Actividades de Nadal con premio
+- Actividades de Nadal ocultas tras el Mercat de Nadal (`ACTIVO` en `js/pj-nadal.js`).
 - Actividades de Nadal reactivadas para el Mercat de Nadal de Sant Salvador (12 y 13 de diciembre, 10-13 h); mismos adornos y mismo stock.
 - Aviso en ventana al entrar (apagado con `AVISO_ACTIVO` en `js/pj-nadal.js`), en mayúsculas y con 3 pasos sencillos (ES/CA), hasta el 6 de enero de 2027.
 - Adornos con la foto real de cada premio en intro, vale, miniaturas y administración.
