@@ -75,3 +75,31 @@ body.pj-home.mostrando-detalle .detail-page.pjd{display:block}
   .pjd .pjd-datos li{flex-direction:row;align-items:center;gap:9px;padding:8px 10px}
   .pjd .pjd-datos b{font-size:15px}
 }
+
+/* ---------- Selector de unidades: un camino de tarjetas ---------- */
+body.pj-home .pjd .detail-unidades{padding:0;background:none;border:0;box-shadow:none}
+body.pj-home .pjd .detail-units-heading{margin:0 0 14px;padding:0;border:0}
+body.pj-home .pjd .detail-units-heading h2{font:400 clamp(22px,3vw,30px)/1.15 'Fredoka One',sans-serif;color:#1D1744}
+.pjd .pjd-progreso{display:flex;align-items:center;gap:5px;margin-top:10px;max-width:420px}
+.pjd .pjd-progreso i{flex:1;height:10px;border-radius:9px;background:#E7E2F4}
+.pjd .pjd-progreso i.si{background:#2FCB3B}
+.pjd .pjd-progreso b{margin-left:6px;white-space:nowrap;font:400 15px 'Fredoka One',sans-serif;color:#1D1744}
+body.pj-home .pjd .detail-units-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px}
+body.pj-home .pjd .detail-units-list .detail-unit{display:flex;flex-direction:column;align-items:flex-start;gap:12px;width:100%;margin:0;padding:16px;border:3px solid var(--pjd-c,#5B14C8);border-radius:24px;background:#fff;box-shadow:0 6px 0 color-mix(in srgb,var(--pjd-c,#5B14C8) 55%,#000);text-align:left;transform:none;opacity:1}
+body.pj-home .pjd .detail-units-list .detail-unit .detail-unit-number{width:52px;height:52px;border-radius:0;background:var(--pjd-c,#5B14C8);color:#fff;font:400 22px 'Fredoka One',sans-serif;-webkit-mask:url(../img/roseta.png) center/contain no-repeat;mask:url(../img/roseta.png) center/contain no-repeat}
+body.pj-home .pjd .detail-units-list .detail-unit .detail-unit-copy{flex:1;gap:4px}
+body.pj-home .pjd .detail-units-list .detail-unit .detail-unit-copy>span{font:400 19px/1.2 'Fredoka One',sans-serif;color:#1D1744}
+body.pj-home .pjd .detail-units-list .detail-unit b{align-self:stretch;justify-self:auto;padding:12px;border-radius:14px;background:#FFD21F;color:#1D1744;text-align:center;font:400 17px 'Fredoka One',sans-serif;white-space:normal}
+body.pj-home .pjd .detail-units-list .detail-unit:not(:disabled):hover{transform:translateY(-3px)}
+body.pj-home .pjd .detail-units-list .detail-unit:not(:disabled):active{transform:translateY(4px);box-shadow:0 2px 0 color-mix(in srgb,var(--pjd-c,#5B14C8) 55%,#000)}
+body.pj-home .pjd .detail-units-list .detail-unit.is-complete{border-color:#1E9E4A;box-shadow:0 6px 0 #12632E}
+body.pj-home .pjd .detail-units-list .detail-unit.is-complete .detail-unit-number{background:#1E9E4A}
+body.pj-home .pjd .detail-units-list .detail-unit.is-complete b{background:#E3F7E9;color:#12632E}
+body.pj-home .pjd .detail-units-list .detail-unit.is-locked{border:3px dashed #C9C2E0;background:#F4F2F9;box-shadow:none;cursor:not-allowed}
+body.pj-home .pjd .detail-units-list .detail-unit.is-locked .detail-unit-number{background:#B7B0CC}
+body.pj-home .pjd .detail-units-list .detail-unit.is-locked b{background:#E7E4F0;color:#5F597A}
+@media(max-width:600px){
+  body.pj-home .pjd .detail-units-list .detail-unit{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;padding:12px;gap:10px}
+  body.pj-home .pjd .detail-units-list .detail-unit .detail-unit-number{width:48px;height:48px}
+  body.pj-home .pjd .detail-units-list .detail-unit b{grid-column:1/-1}
+}

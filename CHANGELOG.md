@@ -18,6 +18,7 @@ Formato Keep a Changelog; versionado semantico.
 ## Fichas de actividad y de juego
 
 - `/actividad/ID` y `/juego/N` son la ficha; `/actividad/ID/jugar` y `/juego/N/jugar` abren el juego. Las direcciones antiguas siguen funcionando.
+- Selector de unidades en tarjetas con progreso.
 - Ficha de actividad a color, con actividades relacionadas; ficha nueva para cada juego.
 
 ## Direcciones limpias

@@ -353,6 +353,10 @@ function cambiarPestanaDetalle(tab, nombre) {
   if (window.pjSonido) pjSonido.clic();
 }
 
+function pjProgresoUnidades(a, unidades) {
+  const hechas = unidades.filter((_, i) => window.PJPartidas && window.PJPartidas.estaCompletada(`${a.id}::unidad::${i}`)).length;
+  return `<div class="pjd-progreso" role="img" aria-label="${hechas} / ${unidades.length}">${unidades.map((_, i) => `<i class="${i < hechas ? 'si' : ''}"></i>`).join('')}<b>${hechas} / ${unidades.length}</b></div>`;
+}
 function pjTextoUnidades(key, values = {}) {
   const idiomaRaw = typeof pjNormalizarIdioma === 'function' ? pjNormalizarIdioma(pjIdiomaActivo()) : 'es';
   const idioma = idiomaRaw === 'val' ? 'ca' : idiomaRaw;
@@ -423,7 +427,7 @@ function verInfo(id) {
   const fecha = fechaRaw ? new Date(fechaRaw).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
   const dIco = (n) => (window.PJIco && PJIco.tiene(n) ? PJIco.svg(n) : '');
   const DIF = { facil: 'Fácil', fácil: 'Fácil', media: 'Media', dificil: 'Difícil', difícil: 'Difícil' };
-  const unidadesHtml = unidades.length ? `<div class="detail-panel detail-panel-slides is-active" data-detail-panel="slides" id="detalle-unidades"><div class="detail-card detail-unidades"><div class="detail-units-heading"><span class="detail-units-count">${pjTextoUnidades(unidades.length === 1 ? 'countOne' : 'countMany', { n: unidades.length })}</span><h2>${pjTextoUnidades('title')}</h2><p class="detail-units-lead">${pjTextoUnidades('lead')}</p></div><div class="detail-units-list">${unidades.map((n, i) => {
+  const unidadesHtml = unidades.length ? `<div class="detail-panel detail-panel-slides is-active" data-detail-panel="slides" id="detalle-unidades"><div class="detail-card detail-unidades"><div class="detail-units-heading"><span class="detail-units-count">${pjTextoUnidades(unidades.length === 1 ? 'countOne' : 'countMany', { n: unidades.length })}</span><h2>${pjTextoUnidades('title')}</h2><p class="detail-units-lead">${pjTextoUnidades('lead')}</p>${pjProgresoUnidades(a, unidades)}</div><div class="detail-units-list">${unidades.map((n, i) => {
     const recompensa = Number(n.recompensa || 0);
     const desc = typeof n.descripcion === 'string' ? n.descripcion : '';
     const disponible = i === 0 || (window.PJPartidas && window.PJPartidas.estaCompletada(`${a.id}::unidad::${i - 1}`));
