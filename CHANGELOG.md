@@ -8,6 +8,12 @@ Formato Keep a Changelog; versionado semantico.
 - Títulos del reproductor en Fredoka; la letra manuscrita queda para las actividades de escritura.
 - Caché del service worker `v42`.
 
+## Direcciones limpias
+
+- La web usa direcciones propias: `/actividades`, `/actividad/ID`, `/juegos`, `/juego/N`, `/familias`, `/info` y `/para-centros`. Los enlaces antiguos `#/…`, `?jugar=` y las entradas de las apps siguen funcionando.
+- El número de cada juego está fijado en `public/js/juegos-ids.js`: los juegos nuevos se añaden al final.
+- Enlace canónico por vista y sitemap con las secciones y los juegos.
+
 ## Juegos, responsive, marca y SEO
 
 - Juegos: paso fijo a 60 por segundo (antes iban al doble en pantallas de 120 Hz), lienzos limitados a densidad 2, sonido en pausa con la pestaña oculta, ligera variación en los clics y vibración corta al acertar.

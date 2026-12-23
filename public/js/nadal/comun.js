@@ -253,7 +253,7 @@
   }
   function salir() {
     limpiar(); soltar();
-    if (window.parent !== window) window.parent.postMessage({ pjClose: true }, location.origin); else location.href = '/#/actividades';
+    if (window.parent !== window) window.parent.postMessage({ pjClose: true }, location.origin); else location.href = '/actividades';
   }
   var juegos = [];
   window.Nadal = { registrar: function (j) { juegos.push(j); }, iniciar: iniciar };

@@ -13,7 +13,7 @@
   function tarjeta(a) {
     var web = !!a._web, hecho = web && LOGROS[a._web.codigo] && LOGROS[a._web.codigo].superado;
     var li = el('li', 'pjc2-card' + (hecho ? ' hecho' : ''));
-    var link = el('a', 'pjc2-link'); link.href = web ? a.url : '/#/a/' + encodeURIComponent(a.id);
+    var link = el('a', 'pjc2-link'); link.href = web ? a.url : '/actividad/' + encodeURIComponent(a.id);
     var img = el('div', 'pjc2-img'); var i = el('img'); i.alt = ''; i.loading = 'lazy'; img.appendChild(i);
     var por = a.portada_url || a.portadaUrl || a.miniatura_url || a.miniaturaUrl;
     if (por) i.src = por; else if (window.PJCodeMini) PJCodeMini.generar(a).then(function (u) { if (u) i.src = u; });

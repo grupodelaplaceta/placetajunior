@@ -72,7 +72,7 @@
   function pantalla(volver) {
     const t = TXT[idioma()] || TXT.es;
     return '<section class="pjc-elim" role="alert">' + portada() + '<h1>' + t[0] + '</h1><p>' + t[1] + '</p>' +
-      '<a class="pjc-btn" href="' + (volver || '/#/actividades') + '" target="_top">' + t[2] + '</a></section>';
+      '<a class="pjc-btn" href="' + (volver || '/actividades') + '" target="_top">' + t[2] + '</a></section>';
   }
   function estilos() {
     if (document.getElementById('pjc-css')) return;

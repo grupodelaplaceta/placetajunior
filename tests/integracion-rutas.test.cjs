@@ -31,7 +31,7 @@ test('el sitio incluye una página 404 estática y la ruta comodín queda al fin
   assert.equal(fallback.dest, '/public/404.html');
   assert.equal(fallback.status, 404);
   assert.match(page404, /<title>404 · Página no encontrada \| Placeta Junior<\/title>/);
-  assert.match(page404, /href="\/#\/actividades"/);
+  assert.match(page404, /href="\/actividades"/);
   assert.match(page404, /name="robots" content="noindex"/);
 });
 

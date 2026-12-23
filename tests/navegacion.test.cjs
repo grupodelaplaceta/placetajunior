@@ -12,7 +12,7 @@ const destinos = new Set(vercel.routes.map((r) => r.dest).filter(Boolean));
 test('la barra tiene "Centros" (antes "Para educación", unificado con la cabecera común) en lugar de "Para docentes" y "Altas y admin"', () => {
   const html = leer('public/index.html');
   const nav = html.slice(html.indexOf('function nav(r){'), html.indexOf('function header(r){'));
-  for (const ruta of ["'#/'", "'#/actividades'", "'#/juegos'", "['/edu','ednav','users']"]) assert.ok(nav.includes(ruta), ruta);
+  for (const ruta of ["'/'", "'/actividades'", "'/juegos'", "['/edu','ednav','users']"]) assert.ok(nav.includes(ruta), ruta);
   assert.ok(!nav.includes('docnav') && !nav.includes('altanav'));
   assert.ok(html.includes('ednav:["Centros"'));
 });

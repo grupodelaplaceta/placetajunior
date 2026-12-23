@@ -7,7 +7,7 @@ y acceso a la Academia.
 ## Stack
 - Web estática (HTML/CSS/JS) — sin framework
 - `public/index.html`: interfaz completa (inicio, actividades, juegos de Infantil, familias, info). Los juegos de Infantil viven dentro del propio HTML (sin servidor).
-- `public/jugar.html`: aloja el reproductor original de actividades del servidor (se abre en un iframe desde `#/a/<id>`).
+- `public/jugar.html`: aloja el reproductor original de actividades del servidor (se abre en un iframe desde `/actividad/<id>`).
 - Consume la **API oficial** de admin-placeta (RSP): `https://admin-placeta.vercel.app/api/junior/...`
 - Desplegada en Vercel → `junior.laplaceta.org`
 

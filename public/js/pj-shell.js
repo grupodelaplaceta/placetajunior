@@ -93,7 +93,7 @@
   try { sesion = !!sessionStorage.getItem('pj27-sesion'); } catch (e) { /* sin almacenamiento */ }
 
   /* Menú principal */
-  var items = [['inicio', '/', 'Inicio', 'inicio'], ['act', '/#/actividades', 'Actividades', 'actividades'], ['juegos', '/#/juegos', 'Juegos', 'juegos'], ['code', '/code', 'Code', 'code'], ['centros', '/edu', 'Centros', 'centros']];
+  var items = [['inicio', '/', 'Inicio', 'inicio'], ['act', '/actividades', 'Actividades', 'actividades'], ['juegos', '/juegos', 'Juegos', 'juegos'], ['code', '/code', 'Code', 'code'], ['centros', '/edu', 'Centros', 'centros']];
   var nav = el('nav', { class: 'pjs-nav', 'aria-label': 'Menú principal' }, items.map(function (i) {
     var a = el('a', { href: i[1], 'aria-current': activo === i[3] ? 'page' : false });
     a.appendChild(svg(i[0])); a.appendChild(el('span', { text: tr(i[2]) }));
@@ -168,7 +168,7 @@
 
   function montarPie() {
     if (document.querySelector('.pjs-pie')) return;
-    var links = [['/#/actividades', 'Actividades'], ['/#/juegos', 'Juegos'], ['/code', 'Code'], ['/edu', 'Centros'], ['/#/familias', 'Familias']];
+    var links = [['/actividades', 'Actividades'], ['/juegos', 'Juegos'], ['/code', 'Code'], ['/edu', 'Centros'], ['/familias', 'Familias']];
     var legal = el('p', {}, [document.createTextNode('© 2026 Placeta Junior · Grupo de La Placeta · '),
       enlace('/calidad', 'Calidad y seguridad'), document.createTextNode(' · '), enlace('/privacidad.html', 'Privacidad'), document.createTextNode(' · '), enlace('/aviso-legal.html', 'Aviso legal'), document.createTextNode(' · '), enlace('/terminos.html', 'Términos'), document.createTextNode(' · '), enlace('/cookies.html', 'Cookies'), document.createTextNode(' · '), el('a', { href: 'mailto:junior@laplaceta.org', text: 'junior@laplaceta.org' })]);
     b.appendChild(el('footer', { class: 'pjs-pie' }, [el('div', { class: 'pjs-wrap' }, [

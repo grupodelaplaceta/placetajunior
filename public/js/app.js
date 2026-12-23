@@ -1168,7 +1168,7 @@ async function descargarPdf(id, pref = null) {
   ws.style.setProperty('--ws-c', COLOR_FICHA[ws.dataset.color] || '#5B14C8');
   ws.classList.toggle('ws-tinta', !!opciones.tinta);
   // QR a la misma actividad en la web (en el idioma de la ficha)
-  const urlWeb = location.origin.replace(/^http:\/\/localhost(:\d+)?/, 'https://junior.laplaceta.org') + '/#/a/' + encodeURIComponent(a.id) + (pjIdiomaFicha !== 'es' ? '?lang=' + pjIdiomaFicha : '');
+  const urlWeb = location.origin.replace(/^http:\/\/localhost(:\d+)?/, 'https://junior.laplaceta.org') + '/actividad/' + encodeURIComponent(a.id) + (pjIdiomaFicha !== 'es' ? '?lang=' + pjIdiomaFicha : '');
   let qr = '';
   try { if (window.PJQR) qr = PJQR.svg(urlWeb, { tam: 90, etiqueta: textoPdf('Escanéame y juega en la web') }); } catch (e) { qr = ''; }
   const DIF_FICHA = { facil: 'Fácil', media: 'Media', dificil: 'Difícil' };

@@ -41,14 +41,14 @@
       "src": "/app/windows/actividades/?$",
       "status": 307,
       "headers": {
-        "Location": "/?app=windows#/actividades"
+        "Location": "/actividades?app=windows"
       }
     },
     {
       "src": "/app/windows/juegos/?$",
       "status": 307,
       "headers": {
-        "Location": "/?app=windows#/juegos"
+        "Location": "/juegos?app=windows"
       }
     },
     {
@@ -62,7 +62,7 @@
       "src": "/app/windows/actividades/([A-Za-z0-9_.-]{1,100})/?$",
       "status": 307,
       "headers": {
-        "Location": "/?app=windows&jugar=$1"
+        "Location": "/actividad/$1?app=windows"
       }
     },
     {
@@ -76,14 +76,14 @@
       "src": "/app/android/actividades/?$",
       "status": 307,
       "headers": {
-        "Location": "/?app=android#/actividades"
+        "Location": "/actividades?app=android"
       }
     },
     {
       "src": "/app/android/juegos/?$",
       "status": 307,
       "headers": {
-        "Location": "/?app=android#/juegos"
+        "Location": "/juegos?app=android"
       }
     },
     {
@@ -97,7 +97,7 @@
       "src": "/app/android/actividades/([A-Za-z0-9_.-]{1,100})/?$",
       "status": 307,
       "headers": {
-        "Location": "/?app=android&jugar=$1"
+        "Location": "/actividad/$1?app=android"
       }
     },
     {
@@ -314,28 +314,25 @@
       "dest": "/api/educacion.js?ruta=$1/$2"
     },
     {
-      "src": "/",
+      "src": "^/(actividades|juegos|familias|info|para-centros(/[a-z]+)?|actividad/[^/]+(/info)?|asignatura/[^/]+|juegos-de/[^/]+|juego/[0-9]+)/?$",
       "dest": "/public/index.html"
     },
     {
-      "src": "/info",
-      "status": 308,
-      "headers": {
-        "Location": "/#/info"
-      }
+      "src": "/",
+      "dest": "/public/index.html"
     },
     {
       "src": "/familias-docentes(?:/.*)?",
       "status": 308,
       "headers": {
-        "Location": "/#/familias"
+        "Location": "/familias"
       }
     },
     {
       "src": "/colecciones(?:/.*)?",
       "status": 308,
       "headers": {
-        "Location": "/#/actividades"
+        "Location": "/actividades"
       }
     },
     {
