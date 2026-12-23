@@ -12,6 +12,7 @@ Formato Keep a Changelog; versionado semantico.
 
 - Felices fiestas: primera hasta el 31 de diciembre; tercera del 1 al 10 de enero.
 - Feliz 2027: primera del 1 al 10 de enero.
+- El fondo de la cabecera y el botón Actividades toman el color de la diapositiva visible (campo `color`); la barra superior no cambia.
 - Desde el 11 de enero las dos se quitan solas (campo `calendario` en `carousel.json`).
 
 ## Direcciones limpias

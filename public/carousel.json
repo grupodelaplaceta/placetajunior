@@ -1,8 +1,8 @@
 {
   "slides": [
-    {"image": "https://junior.laplaceta.org/img/felices-fiestas.webp", "alt": "¡Felices fiestas! Placeta Junior", "link": "https://junior.laplaceta.org/", "calendario": [{"hasta": "2026-12-31", "puesto": 1}, {"desde": "2027-01-01", "hasta": "2027-01-10", "puesto": 3}]},
-    {"image": "https://junior.laplaceta.org/img/feliz-2027.webp", "alt": "¡Feliz 2027! Placeta Junior", "link": "https://junior.laplaceta.org/", "calendario": [{"desde": "2027-01-01", "hasta": "2027-01-10", "puesto": 1}]},
-    {"image": "https://junior.laplaceta.org/img/bannerpj-16x9.jpg", "alt": "Placeta Junior web", "link": "https://junior.laplaceta.org/"},
-    {"image": "https://junior.laplaceta.org/img/2.jpg", "alt": "¿Qué aprenderás hoy?", "link": "https://junior.laplaceta.org/"}
+    {"image": "https://junior.laplaceta.org/img/felices-fiestas.webp", "alt": "¡Felices fiestas! Placeta Junior", "link": "https://junior.laplaceta.org/", "calendario": [{"hasta": "2026-12-31", "puesto": 1}, {"desde": "2027-01-01", "hasta": "2027-01-10", "puesto": 3}], "color": "#8A3D28"},
+    {"image": "https://junior.laplaceta.org/img/feliz-2027.webp", "alt": "¡Feliz 2027! Placeta Junior", "link": "https://junior.laplaceta.org/", "calendario": [{"desde": "2027-01-01", "hasta": "2027-01-10", "puesto": 1}], "color": "#132F56"},
+    {"image": "https://junior.laplaceta.org/img/bannerpj-16x9.jpg", "alt": "Placeta Junior web", "link": "https://junior.laplaceta.org/", "color": "#4B3618"},
+    {"image": "https://junior.laplaceta.org/img/2.jpg", "alt": "¿Qué aprenderás hoy?", "link": "https://junior.laplaceta.org/", "color": "#682F94"}
   ]
 }
