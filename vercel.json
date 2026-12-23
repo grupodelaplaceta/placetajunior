@@ -7,7 +7,13 @@
     },
     {
       "src": "api/*.js",
-      "use": "@vercel/node"
+      "use": "@vercel/node",
+      "config": {
+        "includeFiles": [
+          "public/index.html",
+          "lib/seo/paginas.json"
+        ]
+      }
     }
   ],
   "routes": [
@@ -315,7 +321,7 @@
     },
     {
       "src": "^/(actividades|juegos|familias|info|para-centros(/[a-z]+)?|actividad/[^/]+(/info)?|asignatura/[^/]+|juegos-de/[^/]+|juego/[0-9]+)/?$",
-      "dest": "/public/index.html"
+      "dest": "/api/pagina.js?ruta=/$1"
     },
     {
       "src": "/",

@@ -20,7 +20,7 @@ test('la web aplica cabeceras de seguridad y no carga recursos de Google Fonts',
 });
 
 test('las direcciones limpias de la web sirven la portada y las antiguas siguen llevando a ella', () => {
-  for (const u of ['/actividades', '/actividad/4857', '/actividad/abc-1/info', '/juegos', '/juego/12', '/juegos-de/x', '/asignatura/mates', '/familias', '/info', '/para-centros/acceso']) assert.equal(buscar(u).dest, '/public/index.html', u);
+  for (const u of ['/actividades', '/actividad/4857', '/actividad/abc-1/info', '/juegos', '/juego/12', '/juegos-de/x', '/asignatura/mates', '/familias', '/info', '/para-centros/acceso']) assert.match(buscar(u).dest, /^\/api\/pagina\.js\?ruta=/, u);
   const html = fs.readFileSync('public/index.html', 'utf8');
   assert.ok(html.includes('<base href="/">'), 'los recursos relativos funcionan en cualquier profundidad');
   assert.ok(html.includes("location.hash.indexOf('#/')===0"), 'los enlaces antiguos se convierten');

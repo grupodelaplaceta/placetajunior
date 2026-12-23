@@ -5,7 +5,7 @@
 <base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Placeta Junior · Actividades y juegos educativos</title>
-<meta name="description" content="Placeta Junior · Grupo de La Placeta. Juegos para Educación Infantil y actividades educativas públicas para aprender jugando.">
+<meta name="description" data-base="Placeta Junior · Grupo de La Placeta. Juegos para Educación Infantil y actividades educativas públicas para aprender jugando." content="Placeta Junior · Grupo de La Placeta. Juegos para Educación Infantil y actividades educativas públicas para aprender jugando.">
 <link rel="canonical" href="https://junior.laplaceta.org/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Placeta Junior">
@@ -1056,7 +1056,8 @@ new MutationObserver(completarDocentes).observe(document.getElementById('root'),
 function cue(el){if(el.matches('.chip,.opt,.dots button,.arr button,.menu button'))return['tap',{r:1.1}];if(el.matches('.crumb'))return['close',{}];if(el.matches('summary'))return['tap',{r:.9}];return['click',{}]}
 document.addEventListener('click',function(e){var el=e.target.closest&&e.target.closest(SEL);if(!el)return;var c=cue(el);PJG.sfx(c[0],c[1])},true);
 document.addEventListener('mouseover',function(e){if(!matchMedia('(hover:hover)').matches||!wm)return;var el=e.target.closest&&e.target.closest('a.card,.tile,.age,.game,.pick,.btn,.chip,.mn a');if(!el||(e.relatedTarget&&el.contains(e.relatedTarget)))return;var n=Date.now();if(n-lh<90)return;lh=n;PJG.sfx('click',{v:.1,r:1.8})})})();
-(function(){var q=new URLSearchParams(location.search),j=q.get('jugar'),i=q.get('id');
+(function(){var q=new URLSearchParams(location.search),j=q.get('jugar'),i=q.get('id'),ru=q.get('ruta');
+if(ru&&esRuta(ru)){q.delete('ruta');history.replaceState(null,'',ru+(q.toString()?'?'+q:''));return}
 if(j||i)history.replaceState(null,'','/actividad/'+encodeURIComponent(j||i)+(j?'':'/info')+resto());
 else if(location.hash.indexOf('#/')===0)history.replaceState(null,'',limpia(location.hash)+resto())})();
 stack.push({h:location.pathname});

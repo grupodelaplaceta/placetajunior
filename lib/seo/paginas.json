@@ -1,0 +1,911 @@
+{
+ "juegos": [
+  {
+   "clave": "Pinta la casa",
+   "nombre": "Pinta la casa",
+   "imagen": [
+    "/img/og/juego-1.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Pinta el gat",
+   "nombre": "Pinta el gato",
+   "imagen": [
+    "/img/og/juego-2.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Pinta el gos",
+   "nombre": "Pinta el perro",
+   "imagen": [
+    "/img/og/juego-3.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Pinta el conill",
+   "nombre": "Pinta el conejo",
+   "imagen": [
+    "/img/og/juego-4.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Pinta el peix",
+   "nombre": "Pinta el pez",
+   "imagen": [
+    "/img/og/juego-5.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Pinta la papallona",
+   "nombre": "Pinta la mariposa",
+   "imagen": [
+    "/img/og/juego-6.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Pinta el mussol",
+   "nombre": "Pinta el búho",
+   "imagen": [
+    "/img/og/juego-7.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Pinta el coet",
+   "nombre": "Pinta el cohete",
+   "imagen": [
+    "/img/og/juego-8.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Pinta el monstre",
+   "nombre": "Pinta el monstruo",
+   "imagen": [
+    "/img/og/juego-9.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Pinzells màgics",
+   "nombre": "Pinceles mágicos",
+   "imagen": [
+    "/img/og/juego-10.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Esborra i descobreix",
+   "nombre": "Borra y descubre",
+   "imagen": [
+    "/img/og/juego-11.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Focs artificials",
+   "nombre": "Fuegos artificiales",
+   "imagen": [
+    "/img/og/juego-12.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Piano de colors",
+   "nombre": "Piano de colores",
+   "imagen": [
+    "/img/og/juego-13.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Xilòfon",
+   "nombre": "Xilófono",
+   "imagen": [
+    "/img/og/juego-14.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Bateria",
+   "nombre": "Batería",
+   "imagen": [
+    "/img/og/juego-15.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Llums musicals",
+   "nombre": "Luces musicales",
+   "imagen": [
+    "/img/og/juego-16.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Theremin màgic",
+   "nombre": "Theremin mágico",
+   "imagen": [
+    "/img/og/juego-17.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Bombolles de sabó",
+   "nombre": "Pompas de jabón",
+   "imagen": [
+    "/img/og/juego-18.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Globus numerats",
+   "nombre": "Globos con números",
+   "imagen": [
+    "/img/og/juego-19.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Caça el talp",
+   "nombre": "Caza al topo",
+   "imagen": [
+    "/img/og/juego-20.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Plàstic de bombolles",
+   "nombre": "Plástico de burbujas",
+   "imagen": [
+    "/img/og/juego-21.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Cuques de llum",
+   "nombre": "Luciérnagas",
+   "imagen": [
+    "/img/og/juego-22.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Pluja de caramels",
+   "nombre": "Lluvia de caramelos",
+   "imagen": [
+    "/img/og/juego-23.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Gelatina",
+   "nombre": "Gelatina",
+   "imagen": [
+    "/img/og/juego-24.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Tempesta de llamps",
+   "nombre": "Tormenta de rayos",
+   "imagen": [
+    "/img/og/juego-25.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Constel·lacions",
+   "nombre": "Constelaciones",
+   "imagen": [
+    "/img/og/juego-26.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Aquari",
+   "nombre": "Acuario",
+   "imagen": [
+    "/img/og/juego-27.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Imant de purpurina",
+   "nombre": "Imán de purpurina",
+   "imagen": [
+    "/img/og/juego-28.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Remolí de colors",
+   "nombre": "Remolino de colores",
+   "imagen": [
+    "/img/og/juego-29.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Cometa brillant",
+   "nombre": "Cometa brillante",
+   "imagen": [
+    "/img/og/juego-30.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Peixos amics",
+   "nombre": "Peces amigos",
+   "imagen": [
+    "/img/og/juego-31.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Serp golafre",
+   "nombre": "Serpiente glotona",
+   "imagen": [
+    "/img/og/juego-32.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Pilotes saltadores",
+   "nombre": "Pelotas saltarinas",
+   "imagen": [
+    "/img/og/juego-33.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Fes créixer la flor",
+   "nombre": "Haz crecer la flor",
+   "imagen": [
+    "/img/og/juego-34.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Llanterna màgica",
+   "nombre": "Linterna mágica",
+   "imagen": [
+    "/img/og/juego-35.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Cistelles de colors",
+   "nombre": "Cestas de colores",
+   "imagen": [
+    "/img/og/juego-36.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Formes amagades",
+   "nombre": "Formas escondidas",
+   "imagen": [
+    "/img/og/juego-37.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Monstre golafre",
+   "nombre": "Monstruo glotón",
+   "imagen": [
+    "/img/og/juego-38.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Torre de gelats",
+   "nombre": "Torre de helados",
+   "imagen": [
+    "/img/og/juego-39.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Píxel art",
+   "nombre": "Pixel art",
+   "imagen": [
+    "/img/og/juego-40.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Dia i nit",
+   "nombre": "Día y noche",
+   "imagen": [
+    "/img/og/juego-41.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Parelles",
+   "nombre": "Parejas",
+   "imagen": [
+    "/img/og/juego-42.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Simon dels colors",
+   "nombre": "Simón de colores",
+   "imagen": [
+    "/img/og/juego-43.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Troba l'intrús",
+   "nombre": "Troba l'intrús",
+   "imagen": [
+    "/img/og/juego-44.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Comptem junts",
+   "nombre": "Contemos juntos",
+   "imagen": [
+    "/img/og/juego-45.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Roda de la sort",
+   "nombre": "Rueda de la suerte",
+   "imagen": [
+    "/img/og/juego-46.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Llança coets",
+   "nombre": "Lanza cohetes",
+   "imagen": [
+    "/img/og/juego-47.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Bola de neu",
+   "nombre": "Bola de nieve",
+   "imagen": [
+    "/img/og/juego-48.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Cursa de cotxes",
+   "nombre": "Carrera de coches",
+   "imagen": [
+    "/img/og/juego-49.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Puzle: la casa",
+   "nombre": "Puzle: la casa",
+   "imagen": [
+    "/img/og/juego-50.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Puzle: el jardí",
+   "nombre": "Puzle: el jardín",
+   "imagen": [
+    "/img/og/juego-51.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Puzle: el mar",
+   "nombre": "Puzle: el mar",
+   "imagen": [
+    "/img/og/juego-52.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Puzle: l'espai",
+   "nombre": "Puzle: el espacio",
+   "imagen": [
+    "/img/og/juego-53.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Puzle: la granja",
+   "nombre": "Puzle: la granja",
+   "imagen": [
+    "/img/og/juego-54.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Puzle: la festa",
+   "nombre": "Puzle: la fiesta",
+   "imagen": [
+    "/img/og/juego-55.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Puzle: els amics",
+   "nombre": "Puzle: los amigos",
+   "imagen": [
+    "/img/og/juego-56.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Globus volador",
+   "nombre": "Globo volador",
+   "imagen": [
+    "/img/og/juego-57.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Trenca maons",
+   "nombre": "Rompe ladrillos",
+   "imagen": [
+    "/img/og/juego-58.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Salta el conill",
+   "nombre": "Salta el conejo",
+   "imagen": [
+    "/img/og/juego-59.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Pedra, paper, tisora",
+   "nombre": "Piedra, papel, tijera",
+   "imagen": [
+    "/img/og/juego-60.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Segueix el camí",
+   "nombre": "Sigue el camino",
+   "imagen": [
+    "/img/og/juego-61.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Ones i zigzags",
+   "nombre": "Ondas y zigzags",
+   "imagen": [
+    "/img/og/juego-62.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Traça les vocals",
+   "nombre": "Traza las vocales",
+   "imagen": [
+    "/img/og/juego-63.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Traça l'abecedari",
+   "nombre": "Traza el abecedario",
+   "imagen": [
+    "/img/og/juego-64.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Traça els números",
+   "nombre": "Traza los números",
+   "imagen": [
+    "/img/og/juego-65.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Traça les minúscules",
+   "nombre": "Traza las minúsculas",
+   "imagen": [
+    "/img/og/juego-66.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Uneix els punts",
+   "nombre": "Une los puntos",
+   "imagen": [
+    "/img/og/juego-67.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Laberint",
+   "nombre": "Laberinto",
+   "imagen": [
+    "/img/og/juego-68.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Talla la fruita",
+   "nombre": "Corta la fruta",
+   "imagen": [
+    "/img/og/juego-69.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Pesca peixos",
+   "nombre": "Pesca peces",
+   "imagen": [
+    "/img/og/juego-70.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Escombra les fulles",
+   "nombre": "Barre las hojas",
+   "imagen": [
+    "/img/og/juego-71.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Ovelles al corral",
+   "nombre": "Ovejas al corral",
+   "imagen": [
+    "/img/og/juego-72.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Dóna menjar",
+   "nombre": "Da de comer",
+   "imagen": [
+    "/img/og/juego-73.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Ombres",
+   "nombre": "Sombras",
+   "imagen": [
+    "/img/og/juego-74.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Ordena per mida",
+   "nombre": "Ordena por tamaño",
+   "imagen": [
+    "/img/og/juego-75.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Ordena els números",
+   "nombre": "Ordena los números",
+   "imagen": [
+    "/img/og/juego-76.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Uneix amb una línia",
+   "nombre": "Une con una línea",
+   "imagen": [
+    "/img/og/juego-77.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Puzle lliscant",
+   "nombre": "Puzle deslizante",
+   "imagen": [
+    "/img/og/juego-78.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Completa el tren",
+   "nombre": "Completa el tren",
+   "imagen": [
+    "/img/og/juego-79.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Quina lletra comença?",
+   "nombre": "¿Con qué letra empieza?",
+   "imagen": [
+    "/img/og/juego-80.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "El número que falta",
+   "nombre": "El número que falta",
+   "imagen": [
+    "/img/og/juego-81.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Més o menys",
+   "nombre": "Más o menos",
+   "imagen": [
+    "/img/og/juego-82.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Escolta i toca",
+   "nombre": "Escucha y toca",
+   "imagen": [
+    "/img/og/juego-83.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Quin és diferent?",
+   "nombre": "¿Cuál es diferente?",
+   "imagen": [
+    "/img/og/juego-84.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Munta el robot",
+   "nombre": "Monta el robot",
+   "imagen": [
+    "/img/og/juego-85.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Cuina la pizza",
+   "nombre": "Cocina la pizza",
+   "imagen": [
+    "/img/og/juego-86.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Suma de fruites",
+   "nombre": "Suma de frutas",
+   "imagen": [
+    "/img/og/juego-87.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Caça la lletra",
+   "nombre": "Caza la letra",
+   "imagen": [
+    "/img/og/juego-88.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Què falta?",
+   "nombre": "¿Qué falta?",
+   "imagen": [
+    "/img/og/juego-89.jpg",
+    640,
+    360
+   ]
+  }
+ ],
+ "actividades": {
+  "pjc-candela-1": {
+   "titulo": "Misión de Candela: primeros pasos",
+   "descripcion": "Mueve a Candela con bloques hasta la estrella: avanza, gira y esquiva rocas."
+  },
+  "pjc-candela-2": {
+   "titulo": "Misión de Candela: bucles",
+   "descripcion": "Aprende a repetir pasos con el bloque REPETIR y hazlo con menos bloques."
+  },
+  "pjc-candela-3": {
+   "titulo": "Misión de Candela: decisiones",
+   "descripcion": "Enseña a Candela a decidir con SI: si hay una roca delante, hace otra cosa."
+  },
+  "pjc-candela-4": {
+   "titulo": "Misión de Candela: retos finales",
+   "descripcion": "Retos para pensar: saltar, retroceder y resolver con pocos bloques."
+  },
+  "pjw-WEB-001": {
+   "titulo": "Crea tu primera página web",
+   "descripcion": "Construye una página sobre tu animal favorito."
+  },
+  "pjw-WEB-002": {
+   "titulo": "Mi página paso a paso",
+   "descripcion": "Sigue las instrucciones y tendrás una página con título, dibujo y mensaje."
+  },
+  "pjw-WEB-003": {
+   "titulo": "Tarjeta para alguien especial",
+   "descripcion": "Diseña una tarjeta como quieras. Solo tiene que cumplir los objetivos."
+  },
+  "pjw-WEB-004": {
+   "titulo": "Botón sorpresa",
+   "descripcion": "Haz un botón que, al pulsarlo, enseñe un mensaje y haga un sonido."
+  },
+  "pjw-WEB-005": {
+   "titulo": "Mi animal en movimiento",
+   "descripcion": "Pon un animal que se mueva y un botón que lo haga botar."
+  },
+  "pjw-WEB-006": {
+   "titulo": "Botones con iconos",
+   "descripcion": "Pon un icono grande y un botón con icono que cambie un dibujo."
+  },
+  "pjw-WEB-007": {
+   "titulo": "Cuento que cambia",
+   "descripcion": "Haz un cuento corto: al pulsar, cambia el texto, cambia el dibujo y aparece un final escondido."
+  },
+  "pjw-WEB-101": {
+   "titulo": "Un botón que responde",
+   "descripcion": "Haz que al pulsar un botón aparezca un mensaje."
+  },
+  "pjw-WEB-102": {
+   "titulo": "Mi ficha de personaje",
+   "descripcion": "Construye una ficha con imagen, lista de habilidades y botón de saludo."
+  },
+  "pjw-WEB-103": {
+   "titulo": "Evaluación: portada ordenada",
+   "descripcion": "Crea una portada con este orden: título, imagen, párrafo y botón."
+  },
+  "pjw-WEB-104": {
+   "titulo": "Contador de clics",
+   "descripcion": "Cuenta las veces que se pulsa un botón y celebra al llegar a 5."
+  },
+  "pjw-WEB-105": {
+   "titulo": "Saludador",
+   "descripcion": "Pregunta el nombre y saluda usándolo en un mensaje."
+  },
+  "pjw-WEB-106": {
+   "titulo": "Portada con estilo",
+   "descripcion": "Diseña una portada con columnas, tarjetas con borde, fondo de dos colores y una letra especial."
+  },
+  "pjw-WEB-107": {
+   "titulo": "Dado mágico",
+   "descripcion": "Un botón con icono de dado saca un número al azar del 1 al 6. Si sale 6, aparece un mensaje de premio."
+  },
+  "pjw-WEB-108": {
+   "titulo": "Semáforo automático",
+   "descripcion": "Cada 2 segundos el semáforo cambia de color: verde, amarillo y rojo, y vuelve a empezar."
+  },
+  "pjw-WEB-109": {
+   "titulo": "Evaluación: mini quiz",
+   "descripcion": "Haz una pregunta. Si la respuesta es correcta, suma un punto y felicita; si no, anima a probar otra vez."
+  },
+  "pjw-WEB-110": {
+   "titulo": "Calculadora de la compra",
+   "descripcion": "Escribe el precio y la cantidad, y al pulsar calcula el total y lo enseña en una frase."
+  },
+  "pjw-WEB-111": {
+   "titulo": "Adivina el número",
+   "descripcion": "La página piensa un número del 1 al 20. Escribes tu intento y te dice «más alto», «más bajo» o «¡acertaste!», y cuenta los intentos."
+  },
+  "pjw-WEB-112": {
+   "titulo": "Cuenta atrás",
+   "descripcion": "Un contador baja de 10 a 0, un segundo cada vez. Al llegar a 0, cambia el fondo y avisa."
+  },
+  "pjw-WEB-113": {
+   "titulo": "Piedra, papel o tijera",
+   "descripcion": "Pulsas tu jugada, la página elige otra al azar con su dibujo y dice quién gana."
+  },
+  "pjw-WEB-114": {
+   "titulo": "Tabla de multiplicar",
+   "descripcion": "Escribe un número. Al pulsar, la página enseña su tabla del 1 al 10."
+  },
+  "pjw-WEB-115": {
+   "titulo": "Evaluación: marcador del partido",
+   "descripcion": "Haz un marcador con dos equipos. Cada equipo tiene su botón para sumar. Hay un botón para reiniciar. Cuando un equipo llega a 10, sale un aviso."
+  }
+ }
+}

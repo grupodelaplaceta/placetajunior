@@ -12,6 +12,7 @@ Formato Keep a Changelog; versionado semantico.
 
 - La web usa direcciones propias: `/actividades`, `/actividad/ID`, `/juegos`, `/juego/N`, `/familias`, `/info` y `/para-centros`. Los enlaces antiguos `#/…`, `?jugar=` y las entradas de las apps siguen funcionando.
 - El número de cada juego está fijado en `public/js/juegos-ids.js`: los juegos nuevos se añaden al final.
+- Cada sección, actividad y juego entrega su propio título, descripción e imagen a buscadores y redes (`api/pagina.js`). Los datos de juegos y misiones están en `lib/seo/paginas.json`.
 - Enlace canónico por vista y sitemap con las secciones y los juegos.
 
 ## Juegos, responsive, marca y SEO

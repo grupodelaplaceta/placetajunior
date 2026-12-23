@@ -10,7 +10,7 @@ const vercel = JSON.parse(fs.readFileSync(path.join(raiz, 'vercel.json'), 'utf8'
 test('el proyecto tiene como mucho 12 funciones de Vercel', () => {
   const funciones = fs.readdirSync(path.join(raiz, 'api')).filter((f) => f.endsWith('.js'));
   assert.ok(funciones.length <= 12, `${funciones.length} funciones`);
-  assert.deepEqual(funciones.sort(), ['centros.js', 'educacion.js']);
+  assert.deepEqual(funciones.sort(), ['centros.js', 'educacion.js', 'pagina.js']);
 });
 
 test('cada destino de /api apunta a una función existente', () => {
