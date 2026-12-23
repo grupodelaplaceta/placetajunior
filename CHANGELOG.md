@@ -1,10 +1,9 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
-## Inicio renovado y títulos en Fredoka
+## Rosetas en el inicio y títulos en Fredoka
 
-- Candela aparece recortada con la forma de la roseta del Grupo de La Placeta, cuyo borde gira despacio (quieto con reducción de movimiento).
-- Portada: Candela recortada junto al título y las tres puertas; sustituye al carrusel de imágenes (`carousel.json` ya no se muestra).
+- La roseta del Grupo de La Placeta enmarca los iconos de las puertas y de las filas del inicio. El carrusel de la portada se mantiene.
 - Filas del inicio con títulos más grandes y tarjetas más amplias.
 - Títulos del reproductor en Fredoka; la letra manuscrita queda para las actividades de escritura.
 - Caché del service worker `v42`.
