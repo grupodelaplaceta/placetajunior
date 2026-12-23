@@ -15,6 +15,11 @@ Formato Keep a Changelog; versionado semantico.
 - El fondo de la cabecera y el botón Actividades toman el color de la diapositiva visible (campo `color`); la barra superior no cambia.
 - Desde el 11 de enero las dos se quitan solas (campo `calendario` en `carousel.json`).
 
+## Fichas de actividad y de juego
+
+- `/actividad/ID` y `/juego/N` son la ficha; `/actividad/ID/jugar` y `/juego/N/jugar` abren el juego. Las direcciones antiguas siguen funcionando.
+- Ficha de actividad a color, con actividades relacionadas; ficha nueva para cada juego.
+
 ## Direcciones limpias
 
 - La web usa direcciones propias: `/actividades`, `/actividad/ID`, `/juegos`, `/juego/N`, `/familias`, `/info` y `/para-centros`. Los enlaces antiguos `#/…`, `?jugar=` y las entradas de las apps siguen funcionando.

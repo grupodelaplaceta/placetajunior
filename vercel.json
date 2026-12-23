@@ -68,7 +68,7 @@
       "src": "/app/windows/actividades/([A-Za-z0-9_.-]{1,100})/?$",
       "status": 307,
       "headers": {
-        "Location": "/actividad/$1?app=windows"
+        "Location": "/actividad/$1/jugar?app=windows"
       }
     },
     {
@@ -103,7 +103,7 @@
       "src": "/app/android/actividades/([A-Za-z0-9_.-]{1,100})/?$",
       "status": 307,
       "headers": {
-        "Location": "/actividad/$1?app=android"
+        "Location": "/actividad/$1/jugar?app=android"
       }
     },
     {
@@ -320,7 +320,7 @@
       "dest": "/api/educacion.js?ruta=$1/$2"
     },
     {
-      "src": "^/(actividades|juegos|familias|info|para-centros(/[a-z]+)?|actividad/[^/]+(/info)?|asignatura/[^/]+|juegos-de/[^/]+|juego/[0-9]+)/?$",
+      "src": "^/(actividades|juegos|familias|info|para-centros(/[a-z]+)?|actividad/[^/]+(/(jugar|info))?|asignatura/[^/]+|juegos-de/[^/]+|juego/[0-9]+(/jugar)?)/?$",
       "dest": "/api/pagina.js?ruta=/$1"
     },
     {

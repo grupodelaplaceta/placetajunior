@@ -395,6 +395,16 @@ function pjTextoUnidades(key, values = {}) {
   return text;
 }
 
+function pjRelacionadas(a) {
+  const otras = TODAS.filter((x) => String(x.id) !== String(a.id) && x.categoria === a.categoria).slice(0, 6);
+  if (!otras.length) return '';
+  return `<section class="pjd-mas"><h2>${escapeHtml(traducirFicha('Más actividades como esta'))}</h2><div>${otras.map((x) => `<button type="button" onclick="pjVerOtra('${x.id}')"><b>${escapeHtml(x.titulo)}</b><small>${escapeHtml((x.edad_recomendada || '6-12') + ' ' + traducirFicha('años'))}</small></button>`).join('')}</div></section>`;
+}
+function pjVerOtra(id) {
+  if (window.parent !== window) window.parent.postMessage({ pjVer: id }, location.origin);
+  else verInfo(id);
+}
+
 // Página de DETALLE de la actividad (a pantalla completa, no popup)
 function verInfo(id) {
   if (window.PJContenido && PJContenido.eliminada(id)) { const pg = document.getElementById('detail-page'); if (pg) { PJContenido.mostrar(pg); document.body.classList.add('mostrando-detalle'); } else PJContenido.mostrar(); return; }
@@ -454,6 +464,7 @@ function verInfo(id) {
       </div>
     </section>
     ${unidades.length ? `<nav class="detail-tabs pjd-oculto" role="tablist"><button id="detalle-unidades-tab" class="is-active" type="button" role="tab" aria-selected="true" onclick="cambiarPestanaDetalle(this, 'slides')">${pjTextoUnidades('tab')}</button></nav>${unidadesHtml}` : ''}
+    ${pjRelacionadas(a)}
     <section class="pjd-profes">
       <div class="pjd-mini" aria-hidden="true"><i class="c"></i><i class="a"></i><i class="l"></i><i class="l"></i><i class="b"></i><i class="l"></i><i class="q"></i></div>
       <div>
@@ -1168,7 +1179,7 @@ async function descargarPdf(id, pref = null) {
   ws.style.setProperty('--ws-c', COLOR_FICHA[ws.dataset.color] || '#5B14C8');
   ws.classList.toggle('ws-tinta', !!opciones.tinta);
   // QR a la misma actividad en la web (en el idioma de la ficha)
-  const urlWeb = location.origin.replace(/^http:\/\/localhost(:\d+)?/, 'https://junior.laplaceta.org') + '/actividad/' + encodeURIComponent(a.id) + (pjIdiomaFicha !== 'es' ? '?lang=' + pjIdiomaFicha : '');
+  const urlWeb = location.origin.replace(/^http:\/\/localhost(:\d+)?/, 'https://junior.laplaceta.org') + '/actividad/' + encodeURIComponent(a.id) + '/jugar' + (pjIdiomaFicha !== 'es' ? '?lang=' + pjIdiomaFicha : '');
   let qr = '';
   try { if (window.PJQR) qr = PJQR.svg(urlWeb, { tam: 90, etiqueta: textoPdf('Escanéame y juega en la web') }); } catch (e) { qr = ''; }
   const DIF_FICHA = { facil: 'Fácil', media: 'Media', dificil: 'Difícil' };
@@ -1456,6 +1467,8 @@ function pjAplicarTraduccionActividad(actividad) {
 
 function ocultarCargaSiHay() { try { if (typeof ocultarCarga === 'function') ocultarCarga(); } catch (e) { /* nada */ } }
 async function abrirActividad(id, bloqueada) {
+  // Desde la ficha (/actividad/ID) se pasa a /actividad/ID/jugar en la página principal
+  if (!bloqueada && window.parent !== window && document.body.classList.contains('mostrando-detalle') && /[?&]id=/.test(location.search)) { window.parent.postMessage({ pjJugar: id }, location.origin); return; }
   if (bloqueada) {
     mostrarBloqueoPlacetas();
     return;

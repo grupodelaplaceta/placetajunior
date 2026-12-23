@@ -8,7 +8,7 @@ const buscar = (url) => rutas.filter((r) => !r.continue && r.src && new RegExp('
 test('Windows y Android tienen rutas para actividades, juegos y code', () => {
   for (const so of ['windows', 'android']) {
     for (const sec of ['actividades', 'juegos', 'code']) assert.match(buscar(`/app/${so}/${sec}`).headers.Location, new RegExp(`app=${so}`));
-    assert.match(buscar(`/app/${so}/actividades/abc-1`).headers.Location, /^\/actividad\/\$1\?app=/);
+    assert.match(buscar(`/app/${so}/actividades/abc-1`).headers.Location, /^\/actividad\/\$1\/jugar\?app=/);
     assert.equal(buscar(`/app/${so}/actividades/a"b`)?.status === 307, false);
   }
 });
@@ -20,7 +20,7 @@ test('la web aplica cabeceras de seguridad y no carga recursos de Google Fonts',
 });
 
 test('las direcciones limpias de la web sirven la portada y las antiguas siguen llevando a ella', () => {
-  for (const u of ['/actividades', '/actividad/4857', '/actividad/abc-1/info', '/juegos', '/juego/12', '/juegos-de/x', '/asignatura/mates', '/familias', '/info', '/para-centros/acceso']) assert.match(buscar(u).dest, /^\/api\/pagina\.js\?ruta=/, u);
+  for (const u of ['/actividades', '/actividad/4857', '/actividad/abc-1/info', '/actividad/abc-1/jugar', '/juego/12/jugar', '/juegos', '/juego/12', '/juegos-de/x', '/asignatura/mates', '/familias', '/info', '/para-centros/acceso']) assert.match(buscar(u).dest, /^\/api\/pagina\.js\?ruta=/, u);
   const html = fs.readFileSync('public/index.html', 'utf8');
   assert.ok(html.includes('<base href="/">'), 'los recursos relativos funcionan en cualquier profundidad');
   assert.ok(html.includes("location.hash.indexOf('#/')===0"), 'los enlaces antiguos se convierten');
