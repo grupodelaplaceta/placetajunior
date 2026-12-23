@@ -75,3 +75,32 @@ body.pjm-abierto{overflow:hidden}
 @keyframes pjm-pide{50%{box-shadow:0 0 0 5px #FFD21F}}
 
 @media(max-width:640px){.pjm-pie{flex-wrap:wrap}.pjm-estado{flex:1 1 100%;order:-1}.pjm-pie .pjm-btn{flex:1 1 auto}}
+
+/* Pasos, barra del dibujo y móvil */
+.pjm [hidden]{display:none!important}
+.pjm-pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;position:sticky;top:-14px;margin:-14px -14px 0;padding:14px 14px 8px;background:#fff;z-index:2}
+.pjm-pasos button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border:2px solid #E7E2F4;border-radius:14px;background:#fff;color:#4A4270;font:700 .76rem "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.pjm-pasos b{width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:#F1EEF8;font:400 .95rem 'Fredoka One',sans-serif}
+.pjm-pasos button.on{border-color:#5B14C8;background:#F3EEFF;color:#1D1744}
+.pjm-pasos button.on b{background:#5B14C8;color:#fff}
+.pjm-fila>*{min-width:0}
+.pjm input[type=range]{width:100%;accent-color:#5B14C8}
+.pjm-barra{display:flex;align-items:center;gap:10px}
+.pjm-barra .pjm-ayuda{flex:1}
+.pjm-barra .pjm-btn:disabled{opacity:.4;cursor:default}
+.pjm-sel{display:flex;flex-wrap:wrap;align-items:end;gap:12px;padding:10px 12px;border:2px solid #FFD21F;border-radius:16px;background:#fff}
+.pjm-sel>label{flex:1 1 140px}
+.pjm-sel .pjm-fila{flex:2 1 260px}
+@media (max-width:900px){
+  .pjm-cuerpo{display:flex;flex-direction:column;overflow:auto;min-width:0}
+  .pjm-lienzo{display:contents}
+  .pjm-lienzo>*{flex:none;margin:0 12px}
+  .pjm-lienzo>canvas{order:-3;position:sticky;top:0;z-index:3;margin:0;width:100%;max-height:34vh;object-fit:contain;border-radius:0;background:#1D1744}
+  .pjm-barra{order:-2;flex-wrap:wrap;justify-content:space-between;padding-top:8px}
+  .pjm-barra .pjm-ayuda{display:none}
+  .pjm-sel{order:-1;margin-top:8px!important}
+  .pjm-panel{flex:none;overflow:visible;border:0;margin-top:10px}
+  .pjm-pasos{position:static}
+  .pjm-idiomas{grid-template-columns:1fr 1fr;margin-bottom:12px!important}
+  .pjm-cab{padding:10px 12px}.pjm-cab-txt{display:none}.pjm-cab b{flex:1;font-size:1.05rem}
+}

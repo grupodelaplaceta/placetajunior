@@ -15,6 +15,10 @@ Formato Keep a Changelog; versionado semantico.
 - El fondo de la cabecera y el botón Actividades toman el color de la diapositiva visible (campo `color`); la barra superior no cambia.
 - Desde el 11 de enero las dos se quitan solas (campo `calendario` en `carousel.json`).
 
+## Editor de miniaturas
+
+- Tres pasos, miniatura siempre visible (también en móvil), deshacer, tamaño arrastrando, flechas del teclado y descarga PNG.
+
 ## Code sin corte y móvil
 
 - Code usa la misma cabecera de sección, fondo y ancho que Actividades, y el paso entre páginas es suave.

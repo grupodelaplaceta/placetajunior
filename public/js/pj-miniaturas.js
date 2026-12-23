@@ -145,7 +145,8 @@
       <header class="pjm-cab"><b>${ico('pincel')} Editor de miniaturas</b><span class="pjm-cab-txt">Diseña una vez y se crean todos los idiomas</span><button type="button" class="pjm-x" data-a="cerrar" aria-label="Cerrar">${ico('close')}</button></header>
       <div class="pjm-cuerpo">
         <aside class="pjm-panel">
-          <section><h3>1 · Textos</h3>
+          <nav class="pjm-pasos" aria-label="Pasos">${['Textos', 'Candela', 'Fondo y pegatinas'].map((n, i) => `<button type="button" data-a="paso" data-v="${i}" class="${i ? '' : 'on'}"><b>${i + 1}</b>${n}</button>`).join('')}</nav>
+          <section data-paso="0">
             <div class="pjm-tabs" role="tablist">${IDIOMAS.map(([k, n]) => `<button type="button" role="tab" data-a="idioma" data-v="${k}">${n}</button>`).join('')}</div>
             <label>Título <small>(una línea por renglón)</small><textarea data-c="titulo" rows="3" maxlength="80"></textarea></label>
             <label>Subtítulo<input data-c="subtitulo" maxlength="30"></label>
@@ -153,22 +154,22 @@
             <div class="pjm-fila"><label>Edad<input data-c="edad" maxlength="7" placeholder="6-8"></label><label>Tamaño del título<input type="range" data-c="tam" min="60" max="140"></label></div>
             <label>Color (normalmente el de la asignatura)</label><div class="pjm-colores">${COLORES.map(([c, n]) => `<button type="button" data-a="color" data-v="${c}" title="${esc(n)}" aria-label="${esc(n)}"></button>`).join('')}</div>
           </section>
-          <section><h3>2 · Candela</h3><div class="pjm-cands">${CANDELAS.map((u, i) => `<button type="button" data-a="candela" data-v="${i}" aria-label="Candela ${i + 1}"><img src="${u}" alt=""></button>`).join('')}<button type="button" class="pjm-ninguna" data-a="candela" data-v="-1">Ninguna</button></div></section>
-          <section><h3>3 · Fondo</h3>
+          <section data-paso="1" hidden><div class="pjm-cands">${CANDELAS.map((u, i) => `<button type="button" data-a="candela" data-v="${i}" aria-label="Candela ${i + 1}"><img src="${u}" alt=""></button>`).join('')}<button type="button" class="pjm-ninguna" data-a="candela" data-v="-1">Ninguna</button></div></section>
+          <section data-paso="2" hidden>
             <div class="pjm-fondos"><button type="button" class="pjm-fondo-img" data-a="fondoimg">${ico('download')} Imagen de fondo propia</button>${Object.keys(FONDOS).map((k) => `<button type="button" data-a="fondo" data-v="${k}">${esc(NOMBRE_FONDO[k])}</button>`).join('')}</div>
-            <h3>4 · Pegatinas e imágenes</h3><details class="pjm-peg" open><summary>Pegatinas de Placeta Junior</summary><div class="pjm-pegs">${PEGATINAS.filter((p) => !window.PJIco || PJIco.tiene(p)).map((p, i) => `<button type="button" data-a="pegatina" data-v="${p}" data-c2="${COLOR_PEG[i % COLOR_PEG.length]}" aria-label="${p}"><span class="pjm-peg-c" data-color="${COLOR_PEG[i % COLOR_PEG.length]}">${ico(p)}</span></button>`).join('')}</div></details>
+            <h3>Pegatinas e imágenes</h3><details class="pjm-peg" open><summary>Pegatinas de Placeta Junior</summary><div class="pjm-pegs">${PEGATINAS.filter((p) => !window.PJIco || PJIco.tiene(p)).map((p, i) => `<button type="button" data-a="pegatina" data-v="${p}" data-c2="${COLOR_PEG[i % COLOR_PEG.length]}" aria-label="${p}"><span class="pjm-peg-c" data-color="${COLOR_PEG[i % COLOR_PEG.length]}">${ico(p)}</span></button>`).join('')}</div></details>
             <div class="pjm-derechos"><label class="pjm-check"><input type="checkbox" data-c="derechos"> Confirmo que tengo derecho a usar las imágenes que subo: son mías, tienen una licencia libre que lo permite o tengo autorización. No aparecen menores reconocibles.</label>
               <label>Fuente o autoría de las imágenes<input data-c="fuente" maxlength="120" placeholder="Ej.: Foto de Ana López · Pixabay"></label>
               <div class="pjm-fila"><label class="pjm-btn pjm-subir" aria-disabled="true">${ico('download')} Subir fondo<input type="file" accept="image/png,image/jpeg,image/webp" data-f="fondo" disabled hidden></label><label class="pjm-btn pjm-subir" aria-disabled="true">${ico('mas')} Subir pegatina<input type="file" accept="image/png,image/jpeg,image/webp" data-f="pegatina" disabled hidden></label></div>
               <p class="pjm-libres">Recomendado: bancos de imágenes de uso libre: ${BIBLIOTECAS.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${n}</a>`).join(' · ')}. Comprueba siempre la licencia.</p></div>
           </section>
-          <section class="pjm-sel" hidden><h3>Elemento seleccionado</h3>
-            <label>Tamaño<input type="range" data-c="esc" min="10" max="300"></label><label>Giro<input type="range" data-c="rot" min="-180" max="180"></label><label>Sombra<input type="range" data-c="sh" min="0" max="40"></label>
-            <div class="pjm-fila"><button type="button" class="pjm-btn" data-a="subir">Delante</button><button type="button" class="pjm-btn" data-a="bajar">Detrás</button><button type="button" class="pjm-btn pjm-peligro" data-a="borrar">Quitar</button></div></section>
         </aside>
         <main class="pjm-lienzo">
           <canvas width="${W}" height="${H}" aria-label="Miniatura"></canvas>
-          <p class="pjm-ayuda">Arrastra a Candela y las pegatinas para colocarlas. Los textos siempre van en su sitio.</p>
+          <div class="pjm-barra"><button type="button" class="pjm-btn" data-a="deshacer" disabled>↶ Deshacer</button><p class="pjm-ayuda">Arrastra para mover; tira del círculo amarillo para cambiar el tamaño.</p><button type="button" class="pjm-btn" data-a="bajar_png">${ico('download')} Descargar PNG</button></div>
+          <section class="pjm-sel" hidden>
+            <label>Tamaño<input type="range" data-c="esc" min="10" max="300"></label><label>Giro<input type="range" data-c="rot" min="-180" max="180"></label><label>Sombra<input type="range" data-c="sh" min="0" max="40"></label>
+            <div class="pjm-fila"><button type="button" class="pjm-btn" data-a="subir">Delante</button><button type="button" class="pjm-btn" data-a="bajar">Detrás</button><button type="button" class="pjm-btn pjm-peligro" data-a="borrar">Quitar</button></div></section>
           <h3>Revisión de todos los idiomas</h3>
           <div class="pjm-idiomas">${IDIOMAS.map(([k, n]) => `<figure data-l="${k}"><canvas width="${W}" height="${H}"></canvas><figcaption><span>${n}</span><label class="pjm-check"><input type="checkbox" data-rev="${k}"> Revisada</label></figcaption><p class="pjm-alerta" hidden></p></figure>`).join('')}</div>
         </main>
@@ -181,6 +182,7 @@
     const $ = (q) => raiz.querySelector(q), cv = $('.pjm-lienzo > canvas'), g = cv.getContext('2d');
     const estado = (t, mal) => { const p = $('.pjm-estado'); p.textContent = t || ''; p.classList.toggle('mal', !!mal); };
 
+    const historia = []; let espera = 0;
     // reconstruye capas guardadas (Candela, pegatinas propias y subidas)
     for (const c of prev.capas || []) {
       const im = c.tipo === 'candela' ? await cargar(CANDELAS[c.ci] || CANDELAS[0]) : c.peg ? await pegatinaImg(c.peg, c.color) : c.src ? await cargar(c.src) : null;
@@ -215,8 +217,28 @@
       const c = actual(); $('.pjm-sel').hidden = !c;
       if (c) { $('[data-c=esc]').value = Math.round(c.w / c.im.width * 100 / (c.base || 1)); $('[data-c=rot]').value = c.rot; $('[data-c=sh]').value = c.sh; }
     }
+    function esquina(c) { const a = c.rot * Math.PI / 180, x = c.w / 2, y = c.h / 2; return [c.x + x * Math.cos(a) - y * Math.sin(a), c.y + x * Math.sin(a) + y * Math.cos(a)]; }
+    function lienzo(c) {
+      dibujar(g, D, idioma, c);
+      if (!c || c.tipo === 'fondo') return;
+      const [x, y] = esquina(c), r = 17; g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
+      g.beginPath(); g.arc(Math.min(W - r, Math.max(r, x)), Math.min(H - r, Math.max(r, y)), r, 0, 7); g.fillStyle = '#FFD21F'; g.fill(); g.lineWidth = 5; g.strokeStyle = '#1D1744'; g.stroke(); g.restore();
+    }
+    // Deshacer: se guarda una foto del diseño cuando deja de cambiar
+    const foto = () => ({ capas: D.capas.map((c) => Object.assign({}, c)), textos: JSON.parse(JSON.stringify(D.textos)), color: D.color, fondo: D.fondo, tamTitulo: D.tamTitulo, edad: D.edad });
+    const firma = (f) => JSON.stringify(Object.assign({}, f, { capas: f.capas.map((c) => Object.assign({}, c, { im: 0 })) }));
+    function apuntar() {
+      const f = foto(); if (!historia.length || firma(f) !== firma(historia[historia.length - 1])) { historia.push(f); if (historia.length > 40) historia.shift(); }
+      $('[data-a=deshacer]').disabled = historia.length < 2;
+    }
+    function deshacer() {
+      clearTimeout(espera); apuntar(); if (historia.length < 2) return;
+      historia.pop(); const f = historia[historia.length - 1];
+      Object.assign(D, { capas: f.capas.map((c) => Object.assign({}, c)), textos: JSON.parse(JSON.stringify(f.textos)), color: f.color, fondo: f.fondo, tamTitulo: f.tamTitulo, edad: f.edad });
+      sel = null; pintar();
+    }
     function pintar() {
-      dibujar(g, D, idioma, actual());
+      lienzo(actual()); clearTimeout(espera); espera = setTimeout(apuntar, 350);
       raiz.querySelectorAll('.pjm-idiomas figure').forEach((f) => {
         const l = f.dataset.l, ts = dibujar(f.querySelector('canvas').getContext('2d'), D, l), T = D.textos[l] || {}, al = f.querySelector('.pjm-alerta');
         const msg = !T.titulo ? 'Falta el título' : ts && ts < 62 ? 'Título muy largo: se ve pequeño' : '';
@@ -253,6 +275,9 @@
     raiz.addEventListener('click', async (e) => {
       const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a, v = b.dataset.v;
       if (a === 'cerrar') return cerrar();
+      if (a === 'paso') { raiz.querySelectorAll('[data-paso]').forEach((x) => { x.hidden = x.dataset.paso !== v; }); raiz.querySelectorAll('.pjm-pasos button').forEach((x) => x.classList.toggle('on', x === b)); return; }
+      if (a === 'deshacer') return deshacer();
+      if (a === 'bajar_png') { dibujar(g, D, idioma); const d = document.createElement('a'); d.href = cv.toDataURL('image/png'); d.download = 'miniatura-' + idioma + '.png'; d.click(); return lienzo(actual()); }
       if (a === 'idioma') { idioma = v; return pintar(); }
       if (a === 'color') { D.color = v; return pintar(); }
       if (a === 'fondo') { D.fondo = v; D.capas = D.capas.filter((c) => c.tipo !== 'fondo'); return pintar(); }
@@ -294,6 +319,9 @@
     const ajustarTactil = () => { cv.style.touchAction = sel ? 'none' : 'pan-y'; };
     cv.addEventListener('pointerdown', (e) => {
       const [px, py] = pos(e), tactil = e.pointerType !== 'mouse';
+      const s0 = actual();
+      if (s0 && s0.tipo !== 'fondo') { const [ex, ey] = esquina(s0), cx = Math.min(W - 17, Math.max(17, ex)), cy = Math.min(H - 17, Math.max(17, ey));
+        if (Math.hypot(px - cx, py - cy) < (tactil ? 60 : 30)) { arr = { c: s0, talla: Math.max(20, Math.hypot(px - s0.x, py - s0.y)), w: s0.w, h: s0.h, mov: true }; cv.setPointerCapture(e.pointerId); return; } }
       const c = [...D.capas].reverse().find((x) => x.tipo !== 'fondo' && toca(x, px, py)) || D.capas.find((x) => x.tipo === 'fondo' && toca(x, px, py));
       if (!c) { sel = null; ajustarTactil(); return pintar(); }
       if (tactil && sel !== c.id) { sel = c.id; ajustarTactil(); return pintar(); }
@@ -303,15 +331,24 @@
     cv.addEventListener('pointermove', (e) => {
       if (!arr) return;
       if (!arr.mov) { if (Math.hypot(e.clientX - arr.x0, e.clientY - arr.y0) < 8) return; arr.mov = true; }
-      const [px, py] = pos(e); arr.c.x = px + arr.dx; arr.c.y = py + arr.dy; dibujar(g, D, idioma, arr.c);
+      const [px, py] = pos(e);
+      if (arr.talla) { const k = Math.min(4, Math.max(.15, Math.hypot(px - arr.c.x, py - arr.c.y) / arr.talla)); arr.c.w = arr.w * k; arr.c.h = arr.h * k; }
+      else { arr.c.x = px + arr.dx; arr.c.y = py + arr.dy; }
+      lienzo(arr.c);
     });
     const soltar = () => { if (arr) { arr = null; pintar(); } };
     cv.addEventListener('pointerup', soltar); cv.addEventListener('pointercancel', soltar);
     ajustarTactil();
-    function teclas(e) { if (e.key === 'Escape') cerrar(); }
+    function teclas(e) {
+      if (e.key === 'Escape') return cerrar();
+      if (/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+      if ((e.ctrlKey || e.metaKey) && e.key === 'z') { e.preventDefault(); return deshacer(); }
+      const c = actual(), m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+      if (c && m) { e.preventDefault(); const k = e.shiftKey ? 20 : 4; c.x += m[0] * k; c.y += m[1] * k; pintar(); }
+    }
     document.addEventListener('keydown', teclas);
     function cerrar() { document.removeEventListener('keydown', teclas); raiz.remove(); document.body.classList.remove('pjm-abierto'); }
-    pintar(); $('[data-c=titulo]').focus();
+    pintar(); apuntar(); if (window.matchMedia('(pointer:fine)').matches) $('[data-c=titulo]').focus();
   }
 
   window.PJMiniaturas = { abrir, dibujar, colorDe };
