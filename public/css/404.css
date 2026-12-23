@@ -15,3 +15,6 @@ a:focus-visible,button:focus-visible{outline:4px solid #2E8BFF;outline-offset:3p
 @keyframes entra{from{opacity:0;transform:translateY(14px)}}
 @keyframes flota{50%{transform:translateY(-8px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body>.pjs-top,body>.pjs-pie{justify-self:stretch;width:auto;margin-inline:-16px}
+body>.pjs-top{align-self:start;margin-top:-16px}
+body>.pjs-pie{align-self:end;margin-bottom:-16px}

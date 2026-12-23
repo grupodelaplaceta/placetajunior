@@ -8,6 +8,13 @@ Formato Keep a Changelog; versionado semantico.
 - Títulos del reproductor en Fredoka; la letra manuscrita queda para las actividades de escritura.
 - Caché del service worker `v42`.
 
+## Juegos, responsive, marca y SEO
+
+- Juegos: paso fijo a 60 por segundo (antes iban al doble en pantallas de 120 Hz), lienzos limitados a densidad 2, sonido en pausa con la pestaña oculta, ligera variación en los clics y vibración corta al acertar.
+- Tarjetas y botones con la misma respuesta al pasar, pulsar y enfocar con teclado.
+- Cabecera sin saltos de línea, barra inferior sin textos cortados, 404 a todo el ancho, título de la Villa en móvil y acceso a la Villa reducido al icono en móvil.
+- SEO y marca: título de portada estable y descripción por vista, datos estructurados `WebSite`, Open Graph completo, `site.webmanifest`, iconos, `theme-color` y sitemap sin direcciones que redirigen.
+
 ## Actividades de Nadal con premio
 - Actividades de Nadal ocultas tras el Mercat de Nadal (`ACTIVO` en `js/pj-nadal.js`).
 - Actividades de Nadal reactivadas para el Mercat de Nadal de Sant Salvador (12 y 13 de diciembre, 10-13 h); mismos adornos y mismo stock.

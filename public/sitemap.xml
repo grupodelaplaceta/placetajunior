@@ -1,16 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://junior.laplaceta.org/</loc><lastmod>2026-09-21</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://junior.laplaceta.org/terminos.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
-  <url><loc>https://junior.laplaceta.org/aviso-legal.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
-  <url><loc>https://junior.laplaceta.org/calidad</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://junior.laplaceta.org/cookies.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
-  <url><loc>https://junior.laplaceta.org/privacidad.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
-<url><loc>https://junior.laplaceta.org/code</loc></url>
-<url><loc>https://junior.laplaceta.org/jugar</loc></url>
-<url><loc>https://junior.laplaceta.org/navidad</loc></url>
-<url><loc>https://junior.laplaceta.org/familias-docentes/</loc></url>
-<url><loc>https://junior.laplaceta.org/familias-docentes/como-funciona.html</loc></url>
-<url><loc>https://junior.laplaceta.org/familias-docentes/docentes.html</loc></url>
-<url><loc>https://junior.laplaceta.org/familias-docentes/seguridad.html</loc></url>
+  <url><loc>https://junior.laplaceta.org/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://junior.laplaceta.org/code</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://junior.laplaceta.org/navidad</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://junior.laplaceta.org/calidad</loc><lastmod>2026-12-23</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://junior.laplaceta.org/privacidad.html</loc><lastmod>2026-12-23</lastmod><changefreq>yearly</changefreq><priority>0.2</priority></url>
+  <url><loc>https://junior.laplaceta.org/terminos.html</loc><lastmod>2026-12-23</lastmod><changefreq>yearly</changefreq><priority>0.2</priority></url>
+  <url><loc>https://junior.laplaceta.org/aviso-legal.html</loc><lastmod>2026-12-23</lastmod><changefreq>yearly</changefreq><priority>0.2</priority></url>
+  <url><loc>https://junior.laplaceta.org/cookies.html</loc><lastmod>2026-12-23</lastmod><changefreq>yearly</changefreq><priority>0.2</priority></url>
 </urlset>

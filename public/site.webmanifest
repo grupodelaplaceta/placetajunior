@@ -1,0 +1,14 @@
+{
+  "name": "Placeta Junior",
+  "short_name": "Junior",
+  "description": "Actividades y juegos educativos",
+  "lang": "es",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#4D0DB3",
+  "theme_color": "#4D0DB3",
+  "icons": [
+    { "src": "/img/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/img/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

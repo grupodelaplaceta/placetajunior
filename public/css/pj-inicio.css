@@ -119,3 +119,12 @@
 @media (max-width:760px){.door-i{width:48px;height:48px}}
 .ini-filas .rowx .sh .ib{width:44px;height:44px;flex:none;display:grid;place-items:center;position:relative;isolation:isolate;background:none;border:0;border-radius:0;box-shadow:none;color:#fff}
 .ini-filas .rowx .sh .ib::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--c);-webkit-mask:url(../img/roseta.png) center/contain no-repeat;mask:url(../img/roseta.png) center/contain no-repeat}
+
+/* ---------- Tarjetas y botones: misma respuesta en Inicio, Actividades y Juegos ---------- */
+.card{transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s}
+@media (hover:hover){.grid>.card:hover,.track>.card:hover{transform:translateY(-5px);box-shadow:0 14px 28px rgba(59,10,140,.18)}}
+.card:active{transform:scale(.98)}
+.btn,.chip,.cchip,.gchip,.rb,.arr button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn:active,.chip:active,.cchip:active,.gchip:active,.rb:active,.arr button:active{transform:scale(.95)}
+:where(a,button,input,select,summary,[tabindex]):focus-visible{outline:3px solid #2E8BFF;outline-offset:3px}
+.arr button{min-width:40px;min-height:40px}

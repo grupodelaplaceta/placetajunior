@@ -14,6 +14,14 @@
 <meta property="og:url" content="https://junior.laplaceta.org/">
 <meta property="og:image" content="https://junior.laplaceta.org/img/bannerpj-16x9.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Placeta Junior · Actividades y juegos educativos">
+<meta name="twitter:image" content="https://junior.laplaceta.org/img/bannerpj-16x9.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="Placeta Junior, actividades y juegos educativos">
+<meta name="theme-color" content="#4D0DB3">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="apple-touch-icon" href="/img/icono-180.png">
 
 <link rel="icon" type="image/png" href="favijunior.png">
 <link rel="stylesheet" href="/css/accesibilidad.css?v=20261129r">
@@ -25,6 +33,7 @@
 <script src="/js/pj-portada.js?v=20261129v"></script>
 <script src="/js/accesibilidad.js?v=20261129" defer></script>
 <script src="/js/pj-rapido.js?v=1" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Placeta Junior","url":"https://junior.laplaceta.org/","inLanguage":["es","ca","eu","en"],"audience":{"@type":"EducationalAudience","educationalRole":"student","suggestedMinAge":3},"publisher":{"@type":"Organization","name":"Grupo de La Placeta","url":"https://laplaceta.org"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Placeta Junior","url":"https://junior.laplaceta.org/","parentOrganization":{"@type":"Organization","name":"Grupo de La Placeta","url":"https://laplaceta.org"}}</script>
 <style>
 :root{--bg:#F7F6FD;--card:#fff;--ink:#1D1744;--mute:#5A5680;--line:#E6E2F6;--purple:#5B14C8;--purple2:#7A2BE6;--orange:#FF8A00;--yellow:#FFD21F;--pink:#F7B9D2;
@@ -400,7 +409,8 @@ const S=(k,c=rnd(PAL))=>`<svg viewBox="0 0 100 100" style="pointer-events:none">
 const D=(s,h='',p=A)=>{const d=document.createElement('div');d.style.cssText=s;d.innerHTML=h;p.appendChild(d);return d};
 const sp=(k,c,z,x,y,p=A)=>D(`position:absolute;width:${z}px;height:${z}px;left:${x}px;top:${y}px`,S(k,c),p);
 const pt=e=>{const r=A.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
-const tick=f=>{let on=1;(function l(t){if(on){f(t);requestAnimationFrame(l)}})(0);CL.push(()=>on=0)};
+/* Paso fijo a 60 por segundo: los juegos van igual de rápido en pantallas de 60, 90 o 120 Hz */
+const tick=f=>{let on=1,last=0,acc=0;const P=1000/60;(function l(t){if(!on)return;requestAnimationFrame(l);if(!t){f(0);return}acc+=last?Math.min(t-last,100):P;last=t;for(let n=0;on&&acc>=P-1&&n<4;n++){acc-=P;f(t)}if(acc>P)acc=0})(0);CL.push(()=>on=0)};
 const every=(ms,f)=>{const i=setInterval(f,ms);CL.push(()=>clearInterval(i))};
 const to=(f,ms)=>{const t=setTimeout(f,ms);CL.push(()=>clearTimeout(t))};
 /* ===== Motor de sonido Placeta Junior =====
@@ -421,6 +431,7 @@ lose:'sounds/error.wav',
 jump:MX+'quick-jump-arcade-game-239.mp3',
 gong:TJ+'berklee/gong_1.mp3'};
 function tone0(f,d=.3,ty='sine',v=.15,f2){if(mute)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
+document.addEventListener('visibilitychange',()=>{try{if(ac)document.hidden?ac.suspend():ac.resume()}catch(e){}});
 function ctx(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}return ac}
 const FB={
 click:()=>tone0(900,.05,'triangle',.08,500),
@@ -435,7 +446,7 @@ gong:()=>tone0(90,.9,'sawtooth',.2,35),
 boom:()=>{try{const c=ctx(),t=c.currentTime,n=c.createBuffer(1,c.sampleRate*.5,c.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2.5);const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=n;f.type='lowpass';f.frequency.setValueAtTime(1800,t);f.frequency.exponentialRampToValueAtTime(120,t+.45);g.gain.value=.5;s.connect(f);f.connect(g);g.connect(c.destination);s.start(t)}catch(e){}}};
 const SB={};
 function sbuf(k){let s=SB[k];if(!s){s=SB[k]={bad:0,a:new Audio()};s.a.preload='auto';s.a.addEventListener('error',()=>{s.bad=1});s.a.src=SU[k]}return s}
-function sfx(k,o){o=o||{};if(mute)return;if(!SU[k]){FB[k]&&FB[k](o);return}const s=sbuf(k);if(s.bad){FB[k]&&FB[k](o);return}
+function sfx(k,o){o=o||{};if(mute)return;if(k==='click'||k==='tap')o=Object.assign({},o,{r:(o.r||1)*(.97+Math.random()*.06)});if(!SU[k]){FB[k]&&FB[k](o);return}const s=sbuf(k);if(s.bad){FB[k]&&FB[k](o);return}
 try{const a=s.a.cloneNode(true);a.volume=Math.min(1,o.v==null?.7:o.v);['preservesPitch','mozPreservesPitch','webkitPreservesPitch'].forEach(p=>{try{a[p]=false}catch(e){}});a.playbackRate=o.r||1;a.addEventListener('error',()=>{s.bad=1;FB[k]&&FB[k](o)});const p=a.play();p&&p.catch&&p.catch(()=>{})}catch(e){}}
 const BU={};
 function ld(u){return BU[u]||(BU[u]=fetch(u).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((ok,no)=>{const c=ctx();c.decodeAudioData(b,ok,no)})).catch(()=>null))}
@@ -454,8 +465,8 @@ function tone(f,d=.3,ty='sine',v=.15,f2){if(mute)return;if(!f2&&(ty=='triangle'|
 const pn=()=>note(rnd(N)*rnd([1,2]),.6);
 function conf(x,y,n=24){for(let i=0;i<n;i++){const d=document.createElement('i');d.className='cf';d.style.cssText=`left:${x}px;top:${y}px;background:${rnd(PAL)};--dx:${R(-170,170)}px;--dy:${R(-230,40)}px;--r:${R(-720,720)}deg;width:${R(6,12)}px;height:${R(6,12)}px;border-radius:${I(2)?'50%':'2px'}`;A.appendChild(d);setTimeout(()=>d.remove(),1700)}}
 function ok(){score++;$('n').textContent=score}
-function win(x,y){ok();pn();conf(x,y,16);if(score%10==0){sfx('win',{v:.6});for(let i=0;i<4;i++)to(()=>conf(R(40,W-40),R(40,H/2),30),i*150)}}
-function cv(){const c=document.createElement('canvas'),r=window.devicePixelRatio||1;c.width=W*r;c.height=H*r;c.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%';A.appendChild(c);const x=c.getContext('2d');x.scale(r,r);return x}
+function win(x,y){ok();pn();try{if(!mute&&navigator.vibrate&&navigator.userActivation&&navigator.userActivation.hasBeenActive)navigator.vibrate(18)}catch(e){}conf(x,y,16);if(score%10==0){sfx('win',{v:.6});for(let i=0;i<4;i++)to(()=>conf(R(40,W-40),R(40,H/2),30),i*150)}}
+function cv(){const c=document.createElement('canvas'),r=Math.min(window.devicePixelRatio||1,2);c.width=W*r;c.height=H*r;c.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%';A.appendChild(c);const x=c.getContext('2d');x.scale(r,r);return x}
 function dr(f,u,w=1){let d=0,px,py;A.onpointerdown=e=>{d=1;[px,py]=pt(e);f(px,py,px,py,1);if(w)win(px,py)};A.onpointermove=e=>{if(!d)return;const[x,y]=pt(e);f(x,y,px,py,0);px=x;py=y};A.onpointerup=A.onpointerleave=()=>{d=0;u&&u()}}
 function st(x,a,b,s){x.beginPath();for(let i=0;i<10;i++){const r=i%2?s*.45:s,t=i*Math.PI/5-Math.PI/2;x.lineTo(a+r*Math.cos(t),b+r*Math.sin(t))}x.fill()}
 function pal(cb){const z=Math.min(40,Math.floor((W-16)/9)-6),bsd='0 0 0 2px #0003,0 2px 0 #0004',d=D('position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;align-items:flex-end;gap:6px;z-index:60'),bs=[];function sel(b,c){bs.forEach(o=>{o.style.transform='';o.style.boxShadow=bsd});b.style.transform='scale(1.45) translateY(-6px)';b.style.boxShadow='0 0 0 4px #33334d,0 6px 0 #0004';cb(c)}PAL.concat(['#222','#fff']).forEach((c,i)=>{const b=D(`width:${z}px;height:${z}px;border-radius:50%;border:4px solid #fff;background:${c};box-shadow:${bsd};transition:transform .15s;cursor:pointer`,'',d);bs.push(b);b.onpointerdown=e=>{e.stopPropagation();sel(b,c);tone(400+i*70,.1)}});sel(bs[0],PAL[0])}
@@ -953,7 +964,8 @@ if(gi===null&&PJG.isOpen())PJG.close();if(ai===null)closeAct();musica(gi,ai);
 if(skip){}
 else if((name==='home'||name==='games'||name==='cat')&&cur===name){document.querySelectorAll('.mn a').forEach(function(a){if(a.getAttribute('href')===r)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 else{$('#root').innerHTML=header(r)+'<main id="main" tabindex="-1">'+(name==='home'?home():v)+'</main>'+footer();$('#sk').textContent=t('skip');cur=name;clearInterval(ht);if(name==='home')startHero()}
-var h1=$('main h1');document.title=(h1&&name!=='home'?h1.textContent+' · ':'')+'Placeta Junior';
+var h1=$('main h1');document.title=h1&&name!=='home'?h1.textContent+' · Placeta Junior':'Placeta Junior · Actividades y juegos educativos';
+var md=$('meta[name=description]');if(md){if(!md.dataset.base)md.dataset.base=md.content;var sb=$('main .sub');md.content=name!=='home'&&h1&&sb?(h1.textContent+'. '+sb.textContent).slice(0,155):md.dataset.base}
 if(ai!==null){openAct(ai,am);return}
 if(gi!==null){if(!PJG.isOpen()){PJG.open(gi);recordar('j:'+gi)}document.title=PJG.nm(PJG.list[gi].n)+' · Placeta Junior';return}
 if(rest){window.scrollTo({top:rest.y,behavior:'instant'});(rest.tr||[]).forEach(function(x){var el=document.getElementById(x[0]);if(el)el.scrollLeft=x[1]})}
