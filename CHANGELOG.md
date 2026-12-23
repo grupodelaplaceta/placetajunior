@@ -15,6 +15,12 @@ Formato Keep a Changelog; versionado semantico.
 - El fondo de la cabecera y el botón Actividades toman el color de la diapositiva visible (campo `color`); la barra superior no cambia.
 - Desde el 11 de enero las dos se quitan solas (campo `calendario` en `carousel.json`).
 
+## Code sin corte y móvil
+
+- Code usa la misma cabecera de sección, fondo y ancho que Actividades, y el paso entre páginas es suave.
+- Móvil (320–390 px): misión de los retos entera, DEVAI sin desbordes, buscador de código ajustado.
+- `/familias` e `/info` bajan a su sección.
+
 ## Fichas para imprimir rediseñadas
 
 - Cada ejercicio en una tarjeta que no se parte, con la roseta, Candela y sitio para responder.

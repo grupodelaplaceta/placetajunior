@@ -242,3 +242,6 @@ body.rt-juego .rt-explica li{margin:2px 0}
   body.rt-juego #rt-paleta .rt-apartado svg,body.rt-juego #rt-paleta .rt-apartado .ic{width:18px!important;height:18px!important;flex:none}
   body.rt-juego #rt-paleta .rt-apartado span{overflow:visible;text-overflow:clip;white-space:nowrap}
 }
+
+/* Móvil: la misión se lee entera; la guía de tres pasos sobra aquí y la recortaba */
+@media (max-width:600px){.jg-mision{flex-shrink:0;max-height:none}.jg-como{display:none}}

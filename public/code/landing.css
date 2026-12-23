@@ -50,3 +50,16 @@
 
 body.pjs .pjc2-codigo input{background:transparent!important;border:0!important;box-shadow:none!important;color:#fff!important}
 .pjc2-card .pjc2-meta span{white-space:nowrap}.pjc2-card .pjc2-meta{flex-wrap:wrap}
+
+/* Sin corte con el resto de la web: misma cabecera de sección, fondo y ancho que Actividades */
+.pjc2-hero{background:none;color:#1D1744;padding:18px 0 0}
+.pjc2-hero::after{display:none}
+.pjc2-hero h1{color:#1D1744;font-size:clamp(28px,3.6vw,38px)}
+.pjc2-hero h1 em{color:#12803A}
+.pjc2-hero p{color:#4A4270;opacity:1;font-size:15.5px}
+.pjc2-codigo{background:#fff;border:2px solid #E7E2F4}
+body.pjs .pjc2-codigo input{color:#1D1744!important}
+.pjc2-codigo input::placeholder{color:#6B6290}
+.pjc2-sec{padding-top:14px}
+.pjc2-hero .pjs-wrap,.pjc2-sec.pjs-wrap,.pjc2-sec .pjs-wrap,.pjc2-hero-in{max-width:1180px}
+@media (max-width:420px){.pjc2-codigo{min-width:0;flex-basis:100%}.pjc2-hero .pjc2-codigo input{font-size:13px;padding:8px 10px}}
