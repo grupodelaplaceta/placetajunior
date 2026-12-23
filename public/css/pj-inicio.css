@@ -5,13 +5,12 @@
 .ini .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(14px,3vw,40px);align-items:end}
 .ini-o{display:none}
 .ini-op{align-self:center;padding-bottom:clamp(22px,3vw,36px)}
-/* Candela recortada con la forma de la roseta del Grupo de La Placeta (laplaceta.org). La silueta y el aro giran; ella no (giro contrario). */
-.ini-candela{position:relative;align-self:center;justify-self:center;width:100%;max-width:440px;aspect-ratio:1;display:grid;place-items:center}
-.ini-candela::before,.ini-roseta{-webkit-mask:url(../img/roseta.png) center/contain no-repeat;mask:url(../img/roseta.png) center/contain no-repeat}
-.ini-candela::before{content:"";position:absolute;inset:0;background:#FFD21E;animation:ini-gira 40s linear infinite reverse}
-.ini-roseta{position:absolute;inset:4.5%;overflow:hidden;background:linear-gradient(#A877FF,#7B35E0);animation:ini-gira 40s linear infinite}
+/* Candela recortada con la forma de la roseta del Grupo de La Placeta (laplaceta.org). La silueta gira; ella no (giro contrario). */
+.ini-candela{position:relative;align-self:center;justify-self:center;width:100%;max-width:380px;aspect-ratio:1;margin:32px 0}
+.ini-roseta{-webkit-mask:url(../img/roseta.png) center/contain no-repeat;mask:url(../img/roseta.png) center/contain no-repeat}
+.ini-roseta{position:absolute;inset:0;overflow:hidden;background:linear-gradient(#A877FF,#7B35E0);animation:ini-gira 40s linear infinite}
 .ini-roseta>span{position:absolute;inset:0;animation:ini-gira 40s linear infinite reverse}
-.ini-roseta img{position:absolute;display:block;width:114%;max-width:none;height:auto;left:-7%;top:1%}
+.ini-roseta img{position:absolute;display:block;width:102%;max-width:none;height:auto;left:-1%;top:6%}
 @keyframes ini-gira{to{transform:rotate(360deg)}}
 .ini-op{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0}
 .ini-h{font-size:clamp(30px,4.2vw,52px);line-height:1.05;margin:0 0 8px;color:#fff}
@@ -75,7 +74,7 @@
   .ini .wrap{grid-template-columns:minmax(0,1fr) 42%;gap:0 4px;align-items:center}
   .ini-op{display:contents}
   .ini-h{grid-column:1;grid-row:1;font-size:clamp(25px,7.6vw,36px);margin:0;padding:8px 0 16px}
-  .ini-candela{grid-column:2;grid-row:1;align-self:center;max-width:180px}
+  .ini-candela{grid-column:2;grid-row:1;align-self:center;max-width:150px;margin:8px 4px}
   .doors{z-index:1;padding-top:10px}
   .doors{grid-column:1/-1;grid-row:2;position:relative;padding-bottom:18px}
   .doors{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
