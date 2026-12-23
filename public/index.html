@@ -841,8 +841,13 @@ l.forEach(function(o){if(!o.code)return;PJPortada.de(o.code).then(function(u){if
 SJ=[];SB.forEach(function(b){if(l.some(function(o){return o.id===b[0]})){SJ.push([b[0],b[1],b[2],SUBJECTS[b[0]]]);seen[b[0]]=1}});
 l.forEach(function(o){if(!seen[o.id]){seen[o.id]=1;SJ.push([o.id,o.icn,XC[xs++%XC.length],[o.cat,o.cat,o.cat]])}});
 ST='ok'}).catch(function(){A=[];ST='err'})}
+/* Diapositivas con fecha: «calendario» dice entre qué días (incluidos) sale y en qué puesto. Fuera de esos días no sale.
+   Las que no tienen calendario salen siempre. */
+function ordenarSlides(l,hoy){var d=hoy||new Date(),dia=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2),r=l.filter(function(x){return !x.calendario});
+l.map(function(x){var c=(x.calendario||[]).filter(function(c){return (!c.desde||dia>=c.desde)&&(!c.hasta||dia<=c.hasta)})[0];return c&&{x:x,p:c.puesto}}).filter(Boolean)
+.sort(function(a,b){return a.p-b.p}).forEach(function(o){r.splice(o.p-1,0,o.x)});return r}
 function loadHero(){fetch('carousel.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){var sl=j&&j.slides;if(!sl||!sl.length)return;
-var u=sl.map(function(x){return String(x.image||'').replace(/^https?:\/\/junior\.laplaceta\.org\//,'')}).filter(Boolean);if(!u.length||u.join()===HS.join())return;HS=u;HA=sl.map(function(x){return x.alt||''});hx=0;var p=document.querySelector('.photo');if(p){p.outerHTML=slides();startHero()}}).catch(function(){})}
+sl=ordenarSlides(sl);var u=sl.map(function(x){return String(x.image||'').replace(/^https?:\/\/junior\.laplaceta\.org\//,'')}).filter(Boolean);if(!u.length||u.join()===HS.join())return;HS=u;HA=sl.map(function(x){return x.alt||''});hx=0;var p=document.querySelector('.photo');if(p){p.outerHTML=slides();startHero()}}).catch(function(){})}
 function sj(id){return SJ.filter(function(s){return s[0]===id})[0]}
 function okA(a){if(FA==='all')return true;var r=FR[FA];return a[4]!==null&&a[4]>=r[0]&&a[4]<=r[1]}
 function thumb(img,gif,icn){return '<div class="cover" aria-hidden="true">'+(!img&&icn?'<span class="cfb">'+ic(icn)+'</span>':'')+(img?'<img class="th" src="'+img+'" alt="" loading="lazy">':'')+(gif?'<img class="gif" data-src="'+gif+'" alt="">':'')+'</div>'}
@@ -1061,6 +1066,9 @@ if(ru&&esRuta(ru)){q.delete('ruta');history.replaceState(null,'',ru+(q.toString(
 if(j||i)history.replaceState(null,'','/actividad/'+encodeURIComponent(j||i)+(j?'':'/info')+resto());
 else if(location.hash.indexOf('#/')===0)history.replaceState(null,'',limpia(location.hash)+resto())})();
 stack.push({h:location.pathname});
+(function(){var l=ordenarSlides([{image:'img/bannerpj-16x9.jpg',alt:'Placeta Junior'},{image:'img/2.jpg',alt:'¿Qué aprenderás hoy?'},
+{image:'img/felices-fiestas.webp',alt:'¡Felices fiestas! Placeta Junior',calendario:[{hasta:'2026-12-31',puesto:1},{desde:'2027-01-01',hasta:'2027-01-10',puesto:3}]},
+{image:'img/feliz-2027.webp',alt:'¡Feliz 2027! Placeta Junior',calendario:[{desde:'2027-01-01',hasta:'2027-01-10',puesto:1}]}]);HS=l.map(function(x){return x.image});HA=l.map(function(x){return x.alt})})();
 apply();if(first)$('#wd').showModal();
 loadHero();
 loadActs().then(function(){var s2=snap();cur='';route(false,s2)});

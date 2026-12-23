@@ -8,6 +8,12 @@ Formato Keep a Changelog; versionado semantico.
 - Títulos del reproductor en Fredoka; la letra manuscrita queda para las actividades de escritura.
 - Caché del service worker `v42`.
 
+## Felices fiestas y Feliz 2027 en la portada
+
+- Felices fiestas: primera hasta el 31 de diciembre; tercera del 1 al 10 de enero.
+- Feliz 2027: primera del 1 al 10 de enero.
+- Desde el 11 de enero las dos se quitan solas (campo `calendario` en `carousel.json`).
+
 ## Direcciones limpias
 
 - La web usa direcciones propias: `/actividades`, `/actividad/ID`, `/juegos`, `/juego/N`, `/familias`, `/info` y `/para-centros`. Los enlaces antiguos `#/…`, `?jugar=` y las entradas de las apps siguen funcionando.
