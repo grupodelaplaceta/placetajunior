@@ -345,7 +345,7 @@ main button:active{transform:scale(.97)}
 <link rel="stylesheet" href="/css/pj-tipografia.css?v=1">
   <link rel="stylesheet" href="/css/pj-pdf.css?v=1" />
 <link rel="stylesheet" href="/css/pj-tactil.css?v=1">
-<link rel="stylesheet" href="/css/pj-inicio.css?v=20">
+<link rel="stylesheet" href="/css/pj-inicio.css?v=21">
 </head>
 <body>
 <a class="skip" href="#main" id="sk"></a>
@@ -807,8 +807,8 @@ var EU={"soy":"Kaixo! Candela naiz","mis":"Candelaren misioak","mas":"Jarduera g
 function t(k){return S.l==='eu'?(EU[k]||T[k][0]):T[k][li]}
 var SJ=[];
 var A=[],ACT_META={},ST='load';
-var CAP=9,FA='all',FS='all',FR={'6-8':[6,8],'9-12':[9,12],'12+':[12,99]},rid=0,cur='',stack=[],CQ='',HS=['img/bannerpj-16x9.jpg','img/2.jpg'],HA=['Placeta Junior','¿Qué aprenderás hoy?'],hx=0,ht=null;try{var _e=localStorage.getItem('pj-edad');if(_e&&FR[_e])FA=_e}catch(e){}
-// Imágenes 16:9: actividades A[i][7]=miniatura, A[i][8]=GIF hover · juegos GIMG (ver más abajo) · HS=diapositivas del hero
+var CAP=9,FA='all',FS='all',FR={'6-8':[6,8],'9-12':[9,12],'12+':[12,99]},rid=0,cur='',stack=[],CQ='';try{var _e=localStorage.getItem('pj-edad');if(_e&&FR[_e])FA=_e}catch(e){}
+// Imágenes 16:9: actividades A[i][7]=miniatura, A[i][8]=GIF hover · juegos GIMG (ver más abajo)
 try{history.scrollRestoration='manual'}catch(e){}
 
 var API=(window.PJ_API_BASE||(location.hostname==='junior.laplaceta.org'?'/api/junior':'https://rsp.laplaceta.org/api/junior')).replace(/\/$/,'');
@@ -828,8 +828,6 @@ l.forEach(function(o){if(!o.code)return;PJPortada.de(o.code).then(function(u){if
 SJ=[];SB.forEach(function(b){if(l.some(function(o){return o.id===b[0]})){SJ.push([b[0],b[1],b[2],SUBJECTS[b[0]]]);seen[b[0]]=1}});
 l.forEach(function(o){if(!seen[o.id]){seen[o.id]=1;SJ.push([o.id,o.icn,XC[xs++%XC.length],[o.cat,o.cat,o.cat]])}});
 ST='ok'}).catch(function(){A=[];ST='err'})}
-function loadHero(){fetch('carousel.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){var sl=j&&j.slides;if(!sl||!sl.length)return;
-var u=sl.map(function(x){return String(x.image||'').replace(/^https?:\/\/junior\.laplaceta\.org\//,'')}).filter(Boolean);if(!u.length||u.join()===HS.join())return;HS=u;HA=sl.map(function(x){return x.alt||''});hx=0;var p=document.querySelector('.photo');if(p){p.outerHTML=slides();startHero()}}).catch(function(){})}
 function sj(id){return SJ.filter(function(s){return s[0]===id})[0]}
 function okA(a){if(FA==='all')return true;var r=FR[FA];return a[4]!==null&&a[4]>=r[0]&&a[4]<=r[1]}
 function thumb(img,gif,icn){return '<div class="cover" aria-hidden="true">'+(!img&&icn?'<span class="cfb">'+ic(icn)+'</span>':'')+(img?'<img class="th" src="'+img+'" alt="" loading="lazy">':'')+(gif?'<img class="gif" data-src="'+gif+'" alt="">':'')+'</div>'}
@@ -863,9 +861,6 @@ return '<header class="top"><div class="wrap bar"><a class="logo" href="#/" aria
 pjAvatarCab()+'<button class="rb sndb" data-a="snd" aria-pressed="'+sOn()+'" aria-label="'+t('snd')+'">'+ic(sOn()?'vol':'mutei')+'</button>'+
 '<button class="btn b-wh" data-a="code" aria-label="'+t('code')+'">'+ic('key')+'<span>'+t('code')+'</span></button></div></header>'}
 function footer(){return '<footer><div class="wrap"><img class="fl" src="'+LOGO+'" alt="Placeta Junior"><nav aria-label="Footer"><a href="#/actividades">'+t('n2')+'</a><a href="#/juegos">'+t('n3')+'</a><a href="/edu">'+t('ednav')+'</a><a href="#/familias">'+t('n4')+'</a><a href="#/info">'+t('n5')+'</a><a href="https://laplaceta.org">laplaceta.org</a></nav><nav class="lgl" aria-label="Legal"><a href="aviso-legal.html">'+t('lgA')+'</a><a href="privacidad.html">'+t('lgP')+'</a><a href="terminos.html">'+t('lgT')+'</a><a href="cookies.html">'+t('lgC')+'</a></nav><p>© 2026 Placeta Junior · Grupo de La Placeta · NIF G27566900 · <a href="mailto:junior@laplaceta.org">junior@laplaceta.org</a> · Urgencias: <a href="mailto:junta@laplaceta.org">junta@laplaceta.org</a></p></div></footer>'}
-function slides(){return '<div class="photo"><div class="slides" role="group" aria-roledescription="carousel" aria-label="Placeta Junior">'+HS.map(function(u,i){return '<div class="slide'+(i===hx?' on':'')+'" role="group" aria-roledescription="slide" aria-label="'+(i+1)+' / '+HS.length+'">'+(u?'<img src="'+u+'" alt="'+(HA[i]||'').replace(/"/g,'&quot;')+'"'+(i?' loading="lazy"':'')+'>':'')+'</div>'}).join('')+'</div><div class="dots">'+HS.map(function(u,i){return '<button data-a="slide" data-v="'+i+'" aria-label="'+t('slide')+' '+(i+1)+'" aria-current="'+(i===hx)+'"></button>'}).join('')+'</div></div>'}
-function setSlide(i){hx=i;document.querySelectorAll('.slide').forEach(function(s,k){s.classList.toggle('on',k===i)});document.querySelectorAll('.dots button').forEach(function(b,k){b.setAttribute('aria-current',k===i)})}
-function startHero(){clearInterval(ht);if(HS.length>1&&!matchMedia('(prefers-reduced-motion:reduce)').matches)ht=setInterval(function(){setSlide((hx+1)%HS.length)},5500)}
 function famSec(){var c=['#FFF3C4','#D6F7D9','#FCDDEA','#E5D9FF'],e=['clock','phone','heart','users'];
 return '<section class="sec" id="familias" style="padding-top:0"><div class="wrap"><h2 class="title">'+ic('users')+t('famh')+'</h2><div class="fam">'+[1,2,3,4].map(function(i){return '<div style="background:'+c[i-1]+'">'+ic(e[i-1])+'<h3>'+t('f'+i+'t')+'</h3><p>'+t('f'+i+'p')+'</p></div>'}).join('')+'</div></div></section>'}
 function infoSec(){return '<section class="sec" id="info" style="padding-top:0"><div class="wrap"><h2 class="title">'+ic('info')+t('infh')+'</h2>'+[1,2,3,4].map(function(i){return '<details'+(i===1?' open':'')+'><summary>'+t('q'+i)+'</summary><p>'+t('a'+i)+'</p></details>'}).join('')+'<div class="org"><p>'+t('org')+'</p><a class="btn b-ol" href="https://laplaceta.org">laplaceta.org</a></div></div></section>'}
@@ -909,8 +904,7 @@ function recordar(k){try{var l=JSON.parse(localStorage.getItem('pj-recientes')||
 function subRows(){return SJ.map(function(x){var l=A.filter(function(a){return a[1]===x[0]&&okA(a)});return l.length?rowx(x[3][li],x[1],x[2],l,'#/s/'+x[0]):''}).join('')}
 function nadalRow(){var l=A.filter(function(a){return /^pjn-/.test(a[0])});if(!l.length)return '';return '<section class="rowx" style="--c:#C0264A" aria-labelledby="hnad"><div class="sh"><span class="ib">'+ic('star')+'</span><h2 id="hnad" class="f1" style="font-size:20px;line-height:1.05;margin:0;flex:1;min-width:0">'+'Mercat de Nadal · Sant Salvador'+'</h2></div><div class="track" tabindex="0" role="group" aria-labelledby="hnad">'+l.map(card).join('')+'</div></section>'}
 function home(){rid=0;var es=function(a){return /candela/i.test(a[3][0]+' '+a[3][li])},mis=A.filter(es),pop=A.filter(function(a){return !es(a)}).sort(function(a,b){return b[6]-a[6]});
-return '<section class="ini"><span class="ini-o o1"></span><span class="ini-o o2"></span><div class="wrap"><div class="ini-foto">'+slides()+'</div>'
-+'<div class="ini-op"><h1 class="ini-h"><small>'+t('soy')+'</small>'+t('ih1')+'</h1><div class="doors">'+door('#/actividades','play','#5B14C8',t('n2'),t('dA'),'')+door('#/juegos','joy','#FF8A00',t('n3'),t('dJ'),'',1)+door('/code','code','#12803A','Code',t('dC'),'')+'</div></div></div></section>'
+return '<section class="ini"><div class="wrap"><div class="ini-op"><h1 class="ini-h"><small>'+t('soy')+'</small>'+t('ih1')+'</h1><div class="doors">'+door('#/actividades','play','#5B14C8',t('n2'),t('dA'),'')+door('#/juegos','joy','#FF8A00',t('n3'),t('dJ'),'',1)+door('/code','code','#12803A','Code',t('dC'),'')+'</div></div><div class="ini-candela"><img src="img/miniaturas/candela-1.webp" alt="Candela" width="800" height="800" fetchpriority="high"></div></div></section>'
 +'<section class="sec ini-filas"><div class="wrap">'+nadalRow()+(pop.length?rowx(t('pop'),'flame','#C2560A',pop,'#/actividades'):(SJ.length?'':'<p class="sub" role="status">'+t(ST==='load'?'load':ST==='err'?'err':'nores')+'</p>'))+recientes()+subRows()+'</div></section>'
 +'<section class="sec" style="padding-top:0"><div class="wrap"><div class="aula"><span class="ib" style="--c:#5B14C8">'+ic('users')+'</span><span><b>'+t('aulah')+'</b><small>'+t('aulap')+'</small></span><span class="aula-b"><button type="button" class="btn b-ol" data-a="code">'+ic('key')+t('code')+'</button><a class="btn b-or" href="#/educacion">'+t('aulab')+ic('ar')+'</a></span></div></div></section>'
 +famSec()+infoSec()}
@@ -952,7 +946,7 @@ else if((p[0]==='a'||p[0]==='i')&&p[1]){ai=decodeURIComponent(p[1]);am=p[0];r='#
 if(gi===null&&PJG.isOpen())PJG.close();if(ai===null)closeAct();musica(gi,ai);
 if(skip){}
 else if((name==='home'||name==='games'||name==='cat')&&cur===name){document.querySelectorAll('.mn a').forEach(function(a){if(a.getAttribute('href')===r)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
-else{$('#root').innerHTML=header(r)+'<main id="main" tabindex="-1">'+(name==='home'?home():v)+'</main>'+footer();$('#sk').textContent=t('skip');cur=name;clearInterval(ht);if(name==='home')startHero()}
+else{$('#root').innerHTML=header(r)+'<main id="main" tabindex="-1">'+(name==='home'?home():v)+'</main>'+footer();$('#sk').textContent=t('skip');cur=name}
 var h1=$('main h1');document.title=(h1&&name!=='home'?h1.textContent+' · ':'')+'Placeta Junior';
 if(ai!==null){openAct(ai,am);return}
 if(gi!==null){if(!PJG.isOpen()){PJG.open(gi);recordar('j:'+gi)}document.title=PJG.nm(PJG.list[gi].n)+' · Placeta Junior';return}
@@ -973,7 +967,7 @@ else if(a==='info'){e.preventDefault();e.stopPropagation();location.hash='#/i/'+
 else if(a==='snd'){S.s=sOn()?0:1;if(S.s!==0){try{localStorage.removeItem('pj-musica')}catch(e){}}apply(true);if(S.s!==0)PJG.sfx('good',{v:.5})}
 else if(a==='back'){if(stack.length>1){e.preventDefault();history.back()}}
 else if(a==='fa'){FA=v;try{localStorage.setItem('pj-edad',v)}catch(_){}document.querySelectorAll('[data-a=fa]').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.v===FA)});catUpd()}
-else if(a==='slide'){setSlide(+v);startHero()}
+
 else if(a==='cs'){FS=v;document.querySelectorAll('[data-a=cs]').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.v===FS)});catUpd()}
 else if(a==='clr'){FA='all';FS='all';CQ='';try{localStorage.removeItem('pj-edad')}catch(_){}var qi=$('#cq');if(qi)qi.value='';catUpd(1)}
 else if(a==='rnda'){var rl=catList();if(!rl.length)rl=A;if(rl.length)location.hash='#/a/'+encodeURIComponent(rl[Math.floor(Math.random()*rl.length)][0])}
@@ -993,8 +987,8 @@ else if(a==='start'){$('#wd').close();PJG.sfx('good',{v:.6})}});
 document.addEventListener('input',function(e){if(e.target.id==='cq'){CQ=e.target.value;catUpd()}});
 document.addEventListener('submit',function(e){if(e.target.id!=='doc-feedback')return;e.preventDefault();var f=e.target,m=$('#doc-feedback-msg'),d={actividad:f.actividad.value,valoracion:f.valoracion.value,comentario:f.comentario.value,contacto:f.contacto.value,origen:'web'};m.textContent='Enviando…';m.className='msg';fetch(API+'/docentes/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){if(!r.ok)throw 0;f.reset();m.textContent='Gracias por compartir tu experiencia.';m.className='msg ok'}).catch(function(){m.textContent='No se ha podido enviar ahora. Inténtalo de nuevo más tarde.';m.className='msg err'})});
 function gifOn(e,on){var c=e.target.closest&&e.target.closest('.card');if(!c||(!on&&c.contains(e.relatedTarget)))return;var g=c.querySelector('.gif');if(!g)return;if(on&&!g.src&&g.dataset.src)g.src=g.dataset.src;c.classList.toggle('hv',on)}
-['mouseover','focusin'].forEach(function(n){document.addEventListener(n,function(e){gifOn(e,1);if(e.target.closest&&e.target.closest('.photo'))clearInterval(ht)})});
-['mouseout','focusout'].forEach(function(n){document.addEventListener(n,function(e){gifOn(e,0);if(e.target.closest&&e.target.closest('.photo')&&!(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('.photo')))startHero()})});
+['mouseover','focusin'].forEach(function(n){document.addEventListener(n,function(e){gifOn(e,1)})});
+['mouseout','focusout'].forEach(function(n){document.addEventListener(n,function(e){gifOn(e,0)})});
 document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='ci')$('[data-a=send]').click();if(e.key==='Escape'){if(PJG.isOpen())$('#pjb').click();var m=$('#lm');if(m)m.classList.remove('open')}});
 $('#wd').addEventListener('cancel',function(e){e.preventDefault()});
 window.addEventListener('hashchange',function(){var nh=location.hash||'#/',top=stack[stack.length-1],rest=null;
@@ -1014,7 +1008,6 @@ document.addEventListener('mouseover',function(e){if(!matchMedia('(hover:hover)'
 stack.push({h:location.hash||'#/'});
 (function(){var q=new URLSearchParams(location.search),j=q.get('jugar'),i=q.get('id');if(j||i)history.replaceState(null,'',location.pathname+'#/'+(j?'a/'+encodeURIComponent(j):'i/'+encodeURIComponent(i)))})();
 apply();if(first)$('#wd').showModal();
-loadHero();
 loadActs().then(function(){var s2=snap();cur='';route(false,s2)});
 /* filtros de la página de juegos + «sorpréndeme» */
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.gchip');if(!b)return;var f=b.getAttribute('data-f');

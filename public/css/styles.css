@@ -391,7 +391,7 @@ body {
 
 /* Handly Casual: SIEMPRE en mayúsculas y en versión EXTRABOLD */
 h1, h2, h3 {
-  font-family: 'HandlyCasual', 'Plus Jakarta Sans', cursive, sans-serif;
+  font-family: 'Fredoka One','Fredoka',PJLetra,system-ui,sans-serif-serif;
   font-weight: 800;
   text-transform: uppercase;
 }
@@ -687,7 +687,7 @@ footer a { color: var(--pj-yellow); text-decoration: none; }
 #meta-modal .modal { border-top-color: var(--pj-orange); }
 @keyframes modalIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
 .modal h3 {
-  font-family: 'HandlyCasual', cursive;
+  font-family: 'Fredoka One','Fredoka',PJLetra,system-ui,sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.3px;
   font-size: 19px;
@@ -782,7 +782,7 @@ footer a { color: var(--pj-yellow); text-decoration: none; }
   font-size: 13px; margin-right: 8px; flex: 0 0 auto;
 }
 .kp-qt {
-  font-family: 'HandlyCasual', cursive; text-transform: uppercase;
+  font-family: 'Fredoka One','Fredoka',PJLetra,system-ui,sans-serif; text-transform: uppercase;
   color: var(--pj-orange); font-size: 16px; letter-spacing: 1px; margin-bottom: 12px;
 }
 .kp-q { font-size: 22px; font-weight: 700; color: var(--pj-gray-900); margin-bottom: 12px; }
@@ -1218,9 +1218,9 @@ body { background: var(--pj-white); }
 .kp-fb-ico .material-symbols-rounded { font-size: 48px; }
 .kp-fb-ok .kp-fb-ico { background: rgba(51, 110, 69, .14); color: #336E45; }
 .kp-fb-bad .kp-fb-ico { background: rgba(255, 51, 51, .14); color: #FF3333; }
-.kp-fb-title { font-family: 'HandlyCasual'; font-size: 34px; letter-spacing: 1px; text-transform: uppercase; color: #111827; margin: 0 0 6px; }
+.kp-fb-title { font-family: 'Fredoka One','Fredoka',PJLetra,system-ui,sans-serif; font-size: 34px; letter-spacing: 1px; text-transform: uppercase; color: #111827; margin: 0 0 6px; }
 .kp-fb-sub { font-family: 'Plus Jakarta Sans'; font-size: 15px; color: #6B7280; margin: 0 0 20px; }
-.kp-fb-next { width: 100%; padding: 14px; border-radius: 999px; font-family: 'HandlyCasual'; font-size: 17px; text-transform: uppercase; letter-spacing: .5px; border: none; cursor: pointer; transition: all .12s; }
+.kp-fb-next { width: 100%; padding: 14px; border-radius: 999px; font-family: 'Fredoka One','Fredoka',PJLetra,system-ui,sans-serif; font-size: 17px; text-transform: uppercase; letter-spacing: .5px; border: none; cursor: pointer; transition: all .12s; }
 .kp-fb-ok .kp-fb-next { background: #336E45; color: #fff; border-bottom: 4px solid #24502f; }
 .kp-fb-bad .kp-fb-next { background: #3F00D8; color: #fff; border-bottom: 4px solid #2f00a6; }
 .kp-fb-next:active { transform: translateY(3px); border-bottom-width: 1px; }
@@ -1231,7 +1231,7 @@ body { background: var(--pj-white); }
 @keyframes kp-option-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
 /* Portada y final con la tipografía de marca */
-.kp-title { font-family: 'HandlyCasual'; color: #3F00D8; font-size: clamp(24px, 4vw, 34px); text-transform: uppercase; letter-spacing: 1px; }
+.kp-title { font-family: 'Fredoka One','Fredoka',PJLetra,system-ui,sans-serif; color: #3F00D8; font-size: clamp(24px, 4vw, 34px); text-transform: uppercase; letter-spacing: 1px; }
 .kp-desc { font-family: 'Plus Jakarta Sans'; color: #6B7280; }
 .kp-cover { border-radius: 24px; }
 
@@ -1276,7 +1276,7 @@ footer p { color: rgba(255, 255, 255, .75); }
 .kp-map .leaflet-container { background: #a9d0f5; width: 100%; height: 100%; }
 .kp-map-q {
   text-align: center;
-  font-family: 'HandlyCasual', PJLetra,'Comic Sans MS', cursive;
+  font-family: 'Fredoka One','Fredoka',PJLetra,system-ui,sans-serif;
   font-weight: 800;
   font-size: clamp(17px, 2.6vw, 22px);
   color: var(--pj-purple, #3F00D8);
@@ -1463,15 +1463,15 @@ footer p { color: rgba(255, 255, 255, .75); }
   display: inline-flex; align-items: center; justify-content: center;
   min-width: 86px; height: 86px; padding: 0 18px; border-radius: 24px;
   background:var(--pj-blue, #2979FF); color: #fff;
-  font-family: 'HandlyCasual', PJLetra,'Comic Sans MS', cursive; font-weight: 800; font-size: 46px;
+  font-family: 'Fredoka One','Fredoka',PJLetra,system-ui,sans-serif; font-weight: 800; font-size: 46px;
   box-shadow: 0 10px 22px rgba(58, 0, 225, .28);
 }
-.kp-calc-op { font-family: 'HandlyCasual', PJLetra,'Comic Sans MS', cursive; font-size: 38px; font-weight: 800; color: var(--pj-purple, #3F00D8); }
+.kp-calc-op { font-family: 'Fredoka One','Fredoka',PJLetra,system-ui,sans-serif; font-size: 38px; font-weight: 800; color: var(--pj-purple, #3F00D8); }
 .kp-calc-q {
   display: inline-flex; align-items: center; justify-content: center;
   min-width: 76px; height: 86px; border-radius: 24px;
   border: 3px dashed var(--pj-purple, #3F00D8); color: var(--pj-purple, #3F00D8);
-  font-family: 'HandlyCasual', PJLetra,'Comic Sans MS', cursive; font-weight: 800; font-size: 46px;
+  font-family: 'Fredoka One','Fredoka',PJLetra,system-ui,sans-serif; font-weight: 800; font-size: 46px;
 }
 .kp-calc-timer { display: flex; align-items: center; gap: 10px; max-width: 360px; margin: 0 auto 4px; }
 .kp-calc-screen .kp-timer {

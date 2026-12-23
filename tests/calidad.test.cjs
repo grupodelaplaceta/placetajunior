@@ -57,7 +57,7 @@ test('el inicio tiene la cabecera con fotos de Candela y el catálogo es una pá
   const html = fs.readFileSync(path.join(raiz, 'public/index.html'), 'utf8');
   assert.match(html, /function catalog\(\)/);
   assert.match(html, /p\[0\]==='actividades'\)\{name='cat';v=catalog\(\)/);
-  assert.match(html, /class="ini-foto">'\+slides\(\)/);
+  assert.match(html, /class="ini-candela"><img src="img\/miniaturas\/candela-1\.webp"/);
   assert.match(html, /pj-inicio\.css/);
   assert.match(html, /recordar\('a:'\+id\)/);
 });

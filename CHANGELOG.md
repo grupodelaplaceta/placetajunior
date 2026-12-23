@@ -1,6 +1,12 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## Inicio renovado y títulos en Fredoka
+- Portada: Candela recortada junto al título y las tres puertas; sustituye al carrusel de imágenes (`carousel.json` ya no se muestra).
+- Filas del inicio con títulos más grandes y tarjetas más amplias.
+- Títulos del reproductor en Fredoka; la letra manuscrita queda para las actividades de escritura.
+- Caché del service worker `v42`.
+
 ## Actividades de Nadal con premio
 - Actividades de Nadal ocultas tras el Mercat de Nadal (`ACTIVO` en `js/pj-nadal.js`).
 - Actividades de Nadal reactivadas para el Mercat de Nadal de Sant Salvador (12 y 13 de diciembre, 10-13 h); mismos adornos y mismo stock.

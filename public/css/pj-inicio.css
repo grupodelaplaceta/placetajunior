@@ -1,19 +1,17 @@
 /* Placeta Junior · Inicio (puertas, edad, sigue jugando) y catálogo de actividades */
 
-/* ---------- Cabecera del inicio: foto de Candela + título + tres puertas ---------- */
-.ini{position:relative;overflow:hidden;color:#fff;background:linear-gradient(135deg,#6A1FD6 0,#5B14C8 50%,#4A0FAA 100%);padding:clamp(14px,2.2vw,24px) 0}
-.ini .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(14px,2.6vw,28px);align-items:center}
+/* ---------- Cabecera del inicio: título y tres puertas a la izquierda, Candela a la derecha ---------- */
+.ini{position:relative;overflow:hidden;color:#fff;background:#5B14C8;padding:clamp(16px,2.6vw,30px) 0 0}
+.ini .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(14px,3vw,40px);align-items:end}
 .ini-o{display:none}
-.ini-foto{min-width:0}
-.ini-foto .photo{transform:none;animation:none;max-width:none;width:100%;padding:0;border-radius:22px;background:none;box-shadow:0 6px 0 rgba(20,5,60,.35);position:relative;overflow:hidden}
-.ini-foto .slides{border-radius:22px}
-.ini-foto .dots{position:absolute;left:0;right:0;bottom:10px;padding:0}
-.ini-foto .dots button{background:rgba(255,255,255,.7);box-shadow:0 1px 3px rgba(0,0,0,.3)}
-.ini-foto .dots button[aria-current="true"]{background:#FFD21F}
+.ini-op{align-self:center;padding-bottom:clamp(22px,3vw,36px)}
+.ini-candela{position:relative;align-self:end;justify-self:center;width:100%;max-width:400px}
+.ini-candela::before{content:"";position:absolute;left:4%;right:4%;top:14%;bottom:-30%;border-radius:999px;background:#7B35E0}
+.ini-candela img{position:relative;display:block;width:100%;height:auto}
 .ini-op{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0}
-.ini-h{font-size:clamp(24px,2.8vw,34px);line-height:1.05;margin:0 0 2px;color:#fff}
-.ini-h small{display:block;font-size:.5em;color:#FFD21F;margin-bottom:4px;letter-spacing:.3px}
-.doors{display:grid;gap:10px}
+.ini-h{font-size:clamp(30px,4.2vw,52px);line-height:1.05;margin:0 0 8px;color:#fff}
+.ini-h small{display:block;font-size:max(.36em,15px);color:#FFD21F;margin-bottom:4px;letter-spacing:.3px}
+.doors{display:grid;gap:14px}
 .door{--c:#5B14C8;display:grid;border:2px solid rgba(255,255,255,.22);grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:9px 12px 9px 9px;border-radius:18px;background:var(--c);color:#fff;text-decoration:none;box-shadow:0 5px 0 color-mix(in srgb,var(--c) 62%,#000);transition:transform .14s ease,box-shadow .14s ease;outline-offset:4px}
 .door:hover{transform:translateY(-2px)}
 .door:active{transform:translateY(4px);box-shadow:0 1px 0 color-mix(in srgb,var(--c) 62%,#000)}
@@ -68,15 +66,19 @@
 
 /* ---------- Móvil ---------- */
 @media (max-width:760px){
-  .ini .wrap{grid-template-columns:1fr;gap:12px}
-  .ini-foto .photo,.ini-foto .slides{border-radius:18px}
-  .ini-h{font-size:25px}
+  .ini{padding-top:6px}
+  .ini .wrap{grid-template-columns:minmax(0,1fr) 42%;gap:0 4px;align-items:center}
+  .ini-op{display:contents}
+  .ini-h{grid-column:1;grid-row:1;font-size:clamp(25px,7.6vw,36px);margin:0;padding:8px 0 16px}
+  .ini-candela{grid-column:2;grid-row:1;align-self:end;max-width:200px}
+  .ini-candela::before{left:0;right:0;top:12%;bottom:0;border-radius:999px 999px 0 0}
+  .doors{z-index:1;padding-top:10px}
+  .doors{grid-column:1/-1;grid-row:2;position:relative;padding-bottom:18px}
   .doors{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
   .door{grid-template-columns:1fr;justify-items:center;text-align:center;gap:6px;padding:10px 4px 9px;border-radius:18px}
   .door-i{width:42px;height:42px}
   .door-t b{font-size:clamp(10px,3.4vw,17px);letter-spacing:0;overflow-wrap:anywhere}
   .uc .door-t b{font-size:clamp(10px,3.1vw,16px)}
-  .ini-filas .rowx .sh .f1{font-size:17px!important}
   .door-t small,.door-go{display:none}
   .aula{grid-template-columns:auto 1fr}
   .aula-b{grid-column:1/-1;justify-content:stretch}
@@ -98,9 +100,10 @@
 @media (max-width:560px){
   .cat-g,.games .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 }
-@media (max-width:560px){
-  .ini-filas .track>.card{flex-basis:min(56vw,200px)}
-}
-/* Puntos de la diapositiva: visibles pequeños; el área de toque se amplía con borde transparente */
-.ini-foto .dots button{width:12px!important;height:12px!important;min-width:0!important;min-height:0!important;max-width:none;border:9px solid transparent!important;background-clip:padding-box!important;box-sizing:content-box;padding:0!important;margin:0}
-.ini-foto .dots button[aria-current="true"]{width:24px!important;background-clip:padding-box!important}
+
+/* ---------- Filas del inicio: títulos sin caja y tarjetas más limpias ---------- */
+.ini-filas .rowx .sh{background:transparent;border:0;box-shadow:none;padding-left:0;padding-right:0}
+.ini-filas .rowx .sh::before{display:none}
+.ini-filas .rowx .sh .f1{font-size:clamp(20px,2.4vw,28px)!important}
+.ini-filas .track>.card{flex-basis:min(70vw,262px);border-color:transparent;box-shadow:0 6px 18px rgba(59,10,140,.1)}
+@media (max-width:560px){.ini-filas .track>.card{flex-basis:min(64vw,230px)}}
