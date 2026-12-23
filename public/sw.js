@@ -44,6 +44,7 @@ const ASSETS = [
   '/code/efectos.js',
   '/code/conceptos.js',
   '/js/pj-icons-ready.js',
+  '/img/roseta.png',
   '/img/flags/es.svg',
   '/img/flags/ca.svg',
   '/img/flags/eu.svg',
