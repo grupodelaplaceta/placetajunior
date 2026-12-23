@@ -15,6 +15,11 @@ Formato Keep a Changelog; versionado semantico.
 - El fondo de la cabecera y el botón Actividades toman el color de la diapositiva visible (campo `color`); la barra superior no cambia.
 - Desde el 11 de enero las dos se quitan solas (campo `calendario` en `carousel.json`).
 
+## Fichas para imprimir rediseñadas
+
+- Cada ejercicio en una tarjeta que no se parte, con la roseta, Candela y sitio para responder.
+- Arreglado: en minúsculas ya no se pierden las mayúsculas de los nombres propios; el cálculo mental vuelve a salir; el pie ya no cae en una hoja aparte.
+
 ## Fichas de actividad y de juego
 
 - `/actividad/ID` y `/juego/N` son la ficha; `/actividad/ID/jugar` y `/juego/N/jugar` abren el juego. Las direcciones antiguas siguen funcionando.

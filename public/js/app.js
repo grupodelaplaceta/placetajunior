@@ -69,14 +69,14 @@ function traducirFicha(texto) {
 }
 function normalizarTextoPdf(texto, mayusculas) {
   const s = traducirFicha(texto);
-  return mayusculas ? s.toUpperCase() : s.toLowerCase();
+  // En minúsculas se respeta el texto tal cual: los nombres propios llevan su mayúscula
+  return mayusculas ? s.toUpperCase() : s;
 }
 
+// Los ejercicios ya tienen su sitio para responder: solo lleva renglones lo que pide escribir libremente
 function cajaEscrituraPdf(pref, label = 'Respuesta') {
-  const linea = pref.modo === 'marcar'
-    ? '<span class="ws-check">☐</span> <span class="ws-check">☐</span> <span class="ws-check">☐</span> <span class="ws-check">☐</span>'
-    : '<span class="ws-line-fill">______________________________</span>';
-  return `<div class="ws-answer-box ${pref.modo === 'marcar' ? 'ws-answer-mark' : 'ws-answer-write'}"><strong>${esc(normalizarTextoPdf(label, pref.mayusculas))}</strong><br>${linea}</div>`;
+  if (label !== 'respuesta y explicación' || pref.modo === 'marcar') return '';
+  return `<div class="ws-answer-box ws-answer-write"><strong>${esc(normalizarTextoPdf('Escribe aquí', pref.mayusculas))}</strong></div>`;
 }
 
 function tieneTipoMatematicas(tipo = '') {
@@ -1074,7 +1074,7 @@ async function descargarPdf(id, pref = null) {
     } else if (b.tipo === 'test' && b.preguntas && b.preguntas.length) {
       cuerpo += '<div class="ws-sec ws-test"><h4>' + esc(textoPdf('Preguntas')) + '</h4>';
       b.preguntas.forEach((p, k) => {
-        const opts = (p.opciones || []).map((o, oi) => '<span class="ws-opt">' + ('ABCDEFGH'[oi] || '') + ') ' + esc(textoPdf(o)) + '</span>').join(' ');
+        const opts = (p.opciones || []).map((o, oi) => '<span class="ws-opt"><b>' + ('ABCDEFGH'[oi] || '') + '</b> ' + esc(textoPdf(o)) + '</span>').join(' ');
         cuerpo += '<div class="ws-q"><span class="ws-n">' + (k + 1) + '.</span> ' + esc(textoPdf(p.pregunta || '')) + wsImg(p.imagen_url || p.pictograma, p.fuente) + '<div class="ws-opts">' + opts + '</div></div>';
       });
       cuerpo += '</div>';
@@ -1109,20 +1109,20 @@ async function descargarPdf(id, pref = null) {
       cuerpo += '<div class="ws-sec ws-rel"><h4>' + esc(textoPdf('Relaciona cada pareja (dibuja una línea)')) + '</h4>' + wsImg(b.imagen_url, b.fuente) + '<div class="ws-cols"><div class="ws-col">' + izqHtml + '</div><div class="ws-col">' + der.map((t) => '<div class="ws-item">' + esc(textoPdf(t)) + '</div>').join('') + '</div></div>' + cajaEscrituraPdf(opciones, 'solución') + '</div>';
     } else if (b.tipo === 'ordenar' && b.items && b.items.length) {
       cuerpo += '<div class="ws-sec"><h4>' + esc(textoPdf('Ordena los pasos (numéralos del 1 al N)')) + '</h4>' + wsImg(b.imagen_url, b.fuente);
-      b.items.forEach((it, k) => { cuerpo += '<div class="ws-line"><span class="ws-n">' + (k + 1) + '.</span> ____ ' + esc(textoPdf(it)) + '</div>'; });
+      b.items.forEach((it, k) => { cuerpo += '<div class="ws-line ws-orden"><i class="ws-num"></i> ' + esc(textoPdf(it)) + '</div>'; });
       cuerpo += cajaEscrituraPdf(opciones, 'orden') + '</div>';
     } else if (b.tipo === 'completar' && b.frases && b.frases.length) {
       cuerpo += '<div class="ws-sec"><h4>' + esc(textoPdf('Completa las frases')) + '</h4>' + wsImg(b.imagen_url, b.fuente);
-      b.frases.forEach((f, k) => { cuerpo += '<div class="ws-line"><span class="ws-n">' + (k + 1) + '.</span> ' + esc(textoPdf((f.texto || '').replace(/___/g, '______'))) + '</div>'; });
+      b.frases.forEach((f, k) => { cuerpo += '<div class="ws-line"><span class="ws-n">' + (k + 1) + '.</span> ' + esc(textoPdf(f.texto || '')).replace(/_{3,}/g, '<i class="ws-hueco"></i>') + '</div>'; });
       cuerpo += cajaEscrituraPdf(opciones, 'respuesta') + '</div>';
-    } else if (tieneTipoMatematicas(b.tipo) || Array.isArray(b.operaciones) || Array.isArray(b.ejercicios) || Array.isArray(b.problemas) || (Array.isArray(b.items) && b.items.some(it => (typeof it === 'object') && ('a' in it || 'op' in it || 'valor' in it)))) {
+    } else if (!(b.tipo === 'calculo_mental' && b.sumas) && (tieneTipoMatematicas(b.tipo) || Array.isArray(b.operaciones) || Array.isArray(b.ejercicios) || Array.isArray(b.problemas) || (Array.isArray(b.items) && b.items.some(it => (typeof it === 'object') && ('a' in it || 'op' in it || 'valor' in it))))) {
       const operaciones = Array.isArray(b.operaciones) ? b.operaciones : (Array.isArray(b.ejercicios) ? b.ejercicios : (Array.isArray(b.problemas) ? b.problemas : (Array.isArray(b.items) ? b.items : [])));
       const renderMathExpr = (it) => {
         if (!it || typeof it !== 'object') return esc(textoPdf(String(it ?? '')));
         const a = it.a ?? it.izquierda ?? it.num1 ?? it.numero1 ?? it.valor1 ?? it.left ?? 0;
         const op = it.op ?? it.operador ?? it.signo ?? it.operator ?? '+';
         const bVal = it.b ?? it.derecha ?? it.num2 ?? it.numero2 ?? it.valor2 ?? it.right ?? 0;
-        return `${esc(textoPdf(String(a)))} ${esc(textoPdf(String(op)))} ${esc(textoPdf(String(bVal)))} = ______`;
+        return `${esc(textoPdf(String(a)))} ${esc(textoPdf(String(op)))} ${esc(textoPdf(String(bVal)))} = <i class="ws-res"></i>`;
       };
       cuerpo += '<div class="ws-sec"><h4>' + esc(textoPdf('Matemáticas')) + '</h4>' + wsImg(b.imagen_url, b.fuente);
       if (operaciones.length) {
@@ -1131,7 +1131,7 @@ async function descargarPdf(id, pref = null) {
       cuerpo += cajaEscrituraPdf(opciones, 'resultados') + '</div>';
     } else if (b.tipo === 'calculo_mental' && b.sumas && b.sumas.length) {
       cuerpo += '<div class="ws-sec"><h4>' + esc(textoPdf('Cálculo mental')) + '</h4>' + wsImg(b.imagen_url, b.fuente);
-      b.sumas.forEach((s2, k) => { cuerpo += '<div class="ws-line"><span class="ws-n">' + (k + 1) + '.</span> ' + (Number(s2.a) || 0) + ' + ' + (Number(s2.b) || 0) + ' = ______</div>'; });
+      cuerpo += '<div class="ws-math-ops">' + b.sumas.map((s2, k) => '<div class="ws-math-box"><span class="ws-n">' + (k + 1) + '</span> ' + (Number(s2.a) || 0) + ' + ' + (Number(s2.b) || 0) + ' = <i class="ws-res"></i></div>').join('') + '</div>';
       cuerpo += cajaEscrituraPdf(opciones, 'resultado') + '</div>';
     } else if (b.tipo === 'mapa_mundi' && b.paises && b.paises.length) {
       const recon = (b.paises || []).map(p => String(p).trim()).filter(Boolean).filter(p => window.MAPA_MUNDI && MAPA_MUNDI.paises[p]);
@@ -1191,6 +1191,7 @@ async function descargarPdf(id, pref = null) {
   ws.innerHTML = `
     <header class="ws-head">
       <img class="ws-logo" src="/img/miniaturas/logo.png" alt="Placeta Junior" />
+      <img class="ws-cara" src="/img/miniaturas/candela-1.webp" alt="" />
       <div>
         <span class="ws-cat">${esc(textoPdf(a.categoria || 'Ficha de trabajo'))}</span>
         <h1>${esc(opciones.mayusculas ? tituloFicha.toUpperCase() : tituloFicha)}</h1>
