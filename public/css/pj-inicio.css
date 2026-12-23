@@ -5,10 +5,13 @@
 .ini .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(14px,3vw,40px);align-items:end}
 .ini-o{display:none}
 .ini-op{align-self:center;padding-bottom:clamp(22px,3vw,36px)}
-/* Candela dentro de la roseta del Grupo de La Placeta (la de laplaceta.org), que gira despacio */
+/* Candela recortada con la forma de la roseta del Grupo de La Placeta (laplaceta.org). La silueta y el aro giran; ella no (giro contrario). */
 .ini-candela{position:relative;align-self:center;justify-self:center;width:100%;max-width:440px;aspect-ratio:1;display:grid;place-items:center}
-.ini-candela::before{content:"";position:absolute;inset:0;background:#EFE8FF;-webkit-mask:url(../img/roseta.png) center/contain no-repeat;mask:url(../img/roseta.png) center/contain no-repeat;animation:ini-gira 60s linear infinite}
-.ini-candela img{position:relative;display:block;width:74%;height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;background:#8B5CF6}
+.ini-candela::before,.ini-roseta{-webkit-mask:url(../img/roseta.png) center/contain no-repeat;mask:url(../img/roseta.png) center/contain no-repeat}
+.ini-candela::before{content:"";position:absolute;inset:0;background:#FFD21E;animation:ini-gira 40s linear infinite reverse}
+.ini-roseta{position:absolute;inset:4.5%;overflow:hidden;background:linear-gradient(#A877FF,#7B35E0);animation:ini-gira 40s linear infinite}
+.ini-roseta>span{position:absolute;inset:0;animation:ini-gira 40s linear infinite reverse}
+.ini-roseta img{position:absolute;display:block;width:114%;max-width:none;height:auto;left:-7%;top:1%}
 @keyframes ini-gira{to{transform:rotate(360deg)}}
 .ini-op{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0}
 .ini-h{font-size:clamp(30px,4.2vw,52px);line-height:1.05;margin:0 0 8px;color:#fff}
