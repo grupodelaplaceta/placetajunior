@@ -104,3 +104,18 @@ body.pjm-abierto{overflow:hidden}
   .pjm-idiomas{grid-template-columns:1fr 1fr;margin-bottom:12px!important}
   .pjm-cab{padding:10px 12px}.pjm-cab-txt{display:none}.pjm-cab b{flex:1;font-size:1.05rem}
 }
+
+/* edad de un toque y biblioteca de dibujos */
+.pjm-edad{display:flex;flex-direction:column;gap:6px;margin:8px 0;font-weight:700}
+.pjm-chips{display:flex;flex-wrap:wrap;gap:6px}
+.pjm-chips button{min-height:40px;min-width:52px;padding:0 10px;border:2px solid #ddd5f7;border-radius:999px;background:#fff;color:#2a1d5c;font:700 14px inherit;cursor:pointer}
+.pjm-chips button.on{background:#5b14c8;border-color:#5b14c8;color:#fff}
+.pjm-chips input{width:72px;min-height:40px;text-align:center}
+.pjm-buscar{width:100%;min-height:42px;box-sizing:border-box;margin-bottom:8px}
+.pjm-dibujos{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px;max-height:230px;overflow-y:auto;padding:2px}
+.pjm-dibujos button{aspect-ratio:1;border:2px solid #ece8fb;border-radius:14px;background:#fff;padding:4px;cursor:pointer}
+.pjm-dibujos button[hidden]{display:none}
+.pjm-dibujos button:hover,.pjm-dibujos button:focus-visible{border-color:#5b14c8}
+.pjm-dibujos img{width:100%;height:100%;object-fit:contain}
+.pjm-sel .pjm-fila{flex-wrap:wrap}
+.pjm-sel .pjm-fila{grid-column:1/-1;flex:1 1 100%;gap:8px}.pjm-sel .pjm-fila .pjm-btn{flex:1 1 90px;min-height:40px;padding:0 10px;justify-content:center}

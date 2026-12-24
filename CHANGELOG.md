@@ -1,6 +1,11 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-24 · Cargas y editor de miniaturas
+
+- Una sola pantalla de carga al abrir una actividad, sin salto entre la web y el juego; los dibujos se descargan antes de llegar a su pantalla.
+- Miniaturas: los dibujos propios son pegatinas con buscador; edad de un toque en una medalla con la unidad en cada idioma; duplicar, voltear, centrar y guía de centrado al arrastrar.
+
 ## 2026-12-24 · Acabado común del reproductor
 
 - Mismo fondo, enunciado, botones y respuestas en todos los tipos (`public/css/player-premium.css`).
