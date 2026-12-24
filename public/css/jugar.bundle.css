@@ -6358,6 +6358,7 @@ details[open]>*:not(summary){animation:pj-entra .25s var(--pj-curva) both}
 /* títulos largos en pantallas estrechas: se parten en vez de cortarse */
 a.card h3,.rowx h3,.gsec h3{overflow-wrap:break-word;hyphens:auto;min-width:0}
 .rowx .sh h3{flex:1 1 0}
+@media (max-width:360px){.sec .aula{min-width:0}.sec .aula .btn{white-space:normal;max-width:100%}.sec .aula>*{min-width:0;max-width:100%}}
 
 /* ==== css/fuentes.css ==== */
 /* Todas las tipografías, servidas desde esta web (sin conectar con terceros). Se carga la última. */
