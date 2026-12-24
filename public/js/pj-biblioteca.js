@@ -43,6 +43,23 @@
     descripcion: ['Del cuadernillo «Lógica y patrones» ({n} años) de Placeta Junior.', 'Del quadern «Lògica i patrons» ({n} anys) de Placeta Junior.', 'Placeta Junior-en «Logika eta patroiak» koadernotik ({n} urte).', 'From the Placeta Junior workbook “Logic and patterns” (age {n}).'],
     logica: ['Lógica', 'Lògica', 'Logika', 'Logic'],
     comprar: ['Comprar en Amazon', 'Compra’l a Amazon', 'Erosi Amazonen', 'Buy on Amazon'],
+    estanteria: ['Cada libro tiene sus juegos. Elige el tuyo.', 'Cada llibre té els seus jocs. Tria el teu.', 'Liburu bakoitzak bere jolasak ditu. Aukeratu zurea.', 'Every book has its own games. Pick yours.'],
+    lema: ['Lógica y patrones', 'Lògica i patrons', 'Logika eta patroiak', 'Logic and patterns'],
+    edad: ['{n} años', '{n} anys', '{n} urte', 'Age {n}'],
+    abrir: ['Abrir el libro', 'Obre el llibre', 'Ireki liburua', 'Open the book'],
+    juegos: ['{n} juegos', '{n} jocs', '{n} jolas', '{n} games'],
+    empezar: ['Empezar a jugar', 'Comença a jugar', 'Hasi jolasten', 'Start playing'],
+    tusjuegos: ['Juegos de este libro', 'Jocs d’aquest llibre', 'Liburu honetako jolasak', 'Games in this book'],
+    jugado: ['Ya lo has jugado', 'Ja l’has jugat', 'Jolastu duzu', 'Played'],
+    otros: ['Otros libros', 'Altres llibres', 'Beste liburu batzuk', 'More books'],
+    todos: ['Todos los libros', 'Tots els llibres', 'Liburu guztiak', 'All books'],
+    papel: ['{n} páginas de actividades en papel', '{n} pàgines d’activitats en paper', 'Paperezko {n} orrialde', '{n} activity pages on paper'],
+    d_patrones: ['¿Qué dibujo viene después?', 'Quin dibuix va després?', 'Zein marrazki dator gero?', 'Which picture comes next?'],
+    d_intruso: ['Encuentra el que no es igual', 'Troba el que no és igual', 'Aurkitu desberdina dena', 'Find the one that is different'],
+    d_parejas: ['Une los dibujos iguales', 'Uneix els dibuixos iguals', 'Lotu marrazki berdinak', 'Match the same pictures'],
+    d_cuadriculas: ['Completa cada casilla', 'Completa cada casella', 'Bete lauki bakoitza', 'Fill in every square'],
+    d_contar: ['Cuenta y elige el número', 'Compta i tria el número', 'Zenbatu eta aukeratu zenbakia', 'Count and pick the number'],
+    d_laberintos: ['Busca el camino de salida', 'Busca el camí de sortida', 'Bilatu irteerako bidea', 'Find the way out'],
     pronto: ['Próximamente en Amazon', 'Properament a Amazon', 'Laster Amazonen', 'Coming soon on Amazon']
   };
   const IDIOMAS = ['es', 'ca', 'eu', 'en'];

@@ -27,8 +27,8 @@
 <link rel="icon" type="image/png" href="favijunior.png">
 <link rel="stylesheet" href="/css/accesibilidad.css?v=20261129r">
 <script src="/code/retos-base.js?v=20261129n"></script>
-<script src="/js/pj-biblioteca.js?v=20261224b"></script>
-<link rel="stylesheet" href="/css/pj-biblioteca.css?v=5">
+<script src="/js/pj-biblioteca.js?v=20261224c"></script>
+<link rel="stylesheet" href="/css/pj-biblioteca.css?v=6">
 <script src="/js/pj-code-oficiales.js?v=1"></script>
 <script src="/js/pj-nadal.js?v=6"></script>
 <script src="/js/pj-code-miniatura.js?v=11"></script>
@@ -951,7 +951,20 @@ function nadalRow(){var l=A.filter(function(a){return /^pjn-/.test(a[0])});if(!l
 /* Biblioteca: una sola página, con la portada de cada cuadernillo y sus juegos debajo */
 function bibPortada(l){return '<img src="'+l.portada+'" alt="'+l.titulo+', '+l.edad+' '+t('yrs')+'" width="900" height="900">'}
 function bibDibujo(l,clave){return ['/img','biblioteca','t-'+l.edad+'-'+clave+'.webp'].join('/')}
-function biblioteca(){return '<section class="sec bib"><div class="wrap">'+crumb('/')+'<h1>Biblioteca</h1><div class="bib-libros">'+PJBiblioteca.libros.map(function(l){return '<article class="bib-libro" id="'+l.id+'">'+bibPortada(l)+'<div class="bib-juegos">'+l.actividades.map(function(a){return '<a href="/actividad/pjb-'+l.id+'-'+a[0]+'/jugar"><img src="'+bibDibujo(l,a[0])+'" alt="" width="560" height="360" loading="lazy"><b>'+PJBiblioteca.tx(a[0],L[li])+'</b><span>'+ic('play')+t('jug')+'</span></a>'}).join('')+'</div>'+(/^https:/.test(l.amazon)?'<a class="bib-comprar" href="'+l.amazon+'" target="_blank" rel="noopener noreferrer">'+PJBiblioteca.tx('comprar',L[li])+'</a>':'<p class="bib-comprar">'+PJBiblioteca.tx('pronto',L[li])+'</p>')+'</article>'}).join('')+'</div></div></section>'}
+function bibTx(k,n){return PJBiblioteca.tx(k,L[li],n)}
+function bibComprar(l){return /^https:/.test(l.amazon)?'<a class="bib-comprar" href="'+l.amazon+'" target="_blank" rel="noopener noreferrer">'+bibTx('comprar')+'</a>':'<p class="bib-comprar">'+bibTx('pronto')+'</p>'}
+function bibTema(l){return 'style="--libro:'+l.color+';--suave:'+l.tema.fondo+'"'}
+/* Estantería: un libro por tarjeta; cada uno abre su página */
+function estanteria(){return '<section class="sec bib"><div class="wrap">'+crumb('/')+'<h1>Biblioteca</h1><p class="bib-intro">'+bibTx('estanteria')+'</p><div class="bib-estante">'+PJBiblioteca.libros.map(function(l){return '<a class="bib-tomo" '+bibTema(l)+' href="/biblioteca/'+l.id+'"><span class="bib-cubierta">'+bibPortada(l)+'</span><span class="bib-ficha"><b>'+bibTx('lema')+'</b><span class="bib-chips"><i>'+bibTx('edad',l.edad)+'</i><i>'+bibTx('juegos',l.actividades.length)+'</i></span><span class="bib-abrir">'+bibTx('abrir')+ic('ar')+'</span></span></a>'}).join('')+'</div></div></section>'}
+/* Página de un libro, con sus colores */
+function libroPagina(l){var vistos=[];try{vistos=JSON.parse(localStorage.getItem('pj-recientes')||'[]')}catch(e){}
+var ruta=function(a){return '/actividad/pjb-'+l.id+'-'+a[0]+'/jugar'},sig=l.actividades.filter(function(a){return vistos.indexOf('a:pjb-'+l.id+'-'+a[0])<0})[0]||l.actividades[0];
+return '<section class="sec bib bib-pag" '+bibTema(l)+'><div class="wrap">'+crumb('/biblioteca')
++'<div class="bib-cabeza">'+bibPortada(l)+'<div><p class="bib-chips"><i>'+bibTx('edad',l.edad)+'</i><i>'+bibTx('juegos',l.actividades.length)+'</i></p><h1>'+bibTx('lema')+'</h1><p>'+bibTx('descripcion',l.edad)+'</p><a class="bib-jugar" href="'+ruta(sig)+'">'+ic('play')+bibTx('empezar')+'</a></div></div>'
++'<h2>'+bibTx('tusjuegos')+'</h2><ol class="bib-juegos">'+l.actividades.map(function(a,n){var ya=vistos.indexOf('a:pjb-'+l.id+'-'+a[0])>-1;return '<li><a href="'+ruta(a)+'"><em aria-hidden="true">'+(n+1)+'</em><img src="'+bibDibujo(l,a[0])+'" alt="" width="560" height="360"><b>'+bibTx(a[0])+'</b><small>'+bibTx('d_'+a[0])+'</small>'+(ya?'<u>'+bibTx('jugado')+'</u>':'')+'<span>'+ic('play')+t('jug')+'</span></a></li>'}).join('')+'</ol>'
++'<aside class="bib-papel">'+bibPortada(l)+'<div><b>'+bibTx('papel',l.paginas)+'</b>'+bibComprar(l)+'</div></aside>'
++'<h2>'+bibTx('otros')+'</h2><div class="bib-otros">'+PJBiblioteca.libros.filter(function(x){return x.id!==l.id}).map(function(x){return '<a href="/biblioteca/'+x.id+'">'+bibPortada(x)+'<span>'+bibTx('edad',x.edad)+'</span></a>'}).join('')+'</div><p class="bib-todos"><a href="/biblioteca">'+bibTx('todos')+'</a></p></div></section>'}
+function biblioteca(id){var l=id&&PJBiblioteca.libro(id);return l?libroPagina(l):estanteria()}
 function bibAviso(){return '<div class="wrap bib-inicio"><h2><a href="/biblioteca">Biblioteca</a></h2><div>'+PJBiblioteca.libros.map(function(l){return '<a href="/biblioteca/'+l.id+'">'+bibPortada(l)+'</a>'}).join('')+'</div></div>'}
 function home(){rid=0;var es=function(a){return /candela/i.test(a[3][0]+' '+a[3][li])},mis=A.filter(es),pop=A.filter(function(a){return !es(a)&&!/^pjb-/.test(a[0])}).sort(function(a,b){return b[6]-a[6]});
 return '<section class="ini" style="--hero:'+colorHero()+'"><span class="ini-o o1"></span><span class="ini-o o2"></span><div class="wrap"><div class="ini-foto">'+slides()+'</div>'
@@ -1016,7 +1029,7 @@ if(!p[0]){name='home';r='/'}else if(p[0]==='actividades'){name='cat';v=catalog()
 else if(['familias','families','info'].indexOf(p[0])>-1){name='home';r='/';anc=p[0]==='info'?'#info':'#familias'}
 else if(['educacion','docentes','alta'].indexOf(p[0])>-1){name='edu';v=educacionPage();r='/para-centros';anc=({prueba:'#prueba',acceso:'#acceso',como:'#como'})[p[1]]||(p[0]==='alta'?'#acceso':null)}
 else if(p[0]==='juegos'){name='games';v=jocs();r='/juegos'}
-else if(p[0]==='biblioteca'){name='bib'+(p[1]||'');v=biblioteca();r='/actividades';if(p[1]&&PJBiblioteca.libro(p[1]))anc='#'+p[1]}
+else if(p[0]==='biblioteca'){name='bib'+(p[1]||'');v=biblioteca(p[1]);r='/actividades'}
 else if(p[0]==='jp'){name='pick'+p[1];v=pick(p[1]);r='/juegos'}
 else if(p[0]==='gi'){name='jf'+p[1];v=jficha(+p[1]);r='/juegos'}
 else if(p[0]==='j'&&/^\d+$/.test(p[1]||'')){gi=+p[1];r='/juegos';if(cur==='games'||cur.indexOf('pick')===0){name=cur;skip=true}else{name='games';v=jocs()}}

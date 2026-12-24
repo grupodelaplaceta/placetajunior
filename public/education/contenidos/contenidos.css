@@ -112,3 +112,4 @@ body.ct-bloq #juniorAccBtn{display:none!important}
 .ct-copia input,.ct-copia textarea{flex:1 1 220px;min-width:0;font:600 .85rem ui-monospace,monospace;padding:10px;border:2px solid #E7E0F5;border-radius:12px;resize:vertical}
 .ct-mcp-nota{font-size:.85rem;opacity:.75}
 .ct-secciones{flex-wrap:wrap}
+.ct-pendientes-lista .ct-todas{grid-column:1/-1;justify-self:start}

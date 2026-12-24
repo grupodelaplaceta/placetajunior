@@ -109,7 +109,9 @@
   async function revisarPendientes() {
     const caja = $('#ct-pendientes-lista'), b = $('#ct-pendientes-ver'); caja.textContent = 'Preparando las miniaturas…'; b.disabled = true;
     const items = [];
-    for (const a of pendientes().slice(0, 12)) {
+    const lista = pendientes();
+    for (const [n, a] of lista.entries()) {
+      caja.textContent = 'Preparando miniaturas… ' + (n + 1) + ' de ' + lista.length;
       try { items.push([a, await generar(a, ajustes[a.id].miniaturaDiseno)]); } catch (e) { /* se deja pendiente */ }
     }
     caja.textContent = ''; b.disabled = false;
@@ -128,6 +130,17 @@
       });
       f.append(im, t, pub); caja.append(f);
     });
+    if (items.length > 1) {
+      const todas = document.createElement('button');
+      todas.type = 'button'; todas.className = 'ct-btn verde ct-todas'; todas.textContent = 'Publicar las ' + items.length;
+      todas.addEventListener('click', async () => {
+        if (!confirm('¿Publicar las ' + items.length + ' miniaturas? Revísalas antes: se ven al momento en la web.')) return;
+        todas.disabled = true;
+        for (const b of caja.querySelectorAll('figure button')) { if (b.textContent !== 'Publicada') { b.click(); await new Promise((r) => setTimeout(r, 700)); } }
+        todas.disabled = false;
+      });
+      caja.prepend(todas);
+    }
   }
 
   // ── Lista ─────────────────────────────────────────────────────────
