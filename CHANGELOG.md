@@ -1,6 +1,10 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-24 · Conexión del MCP en /edu/contenidos
+
+- Cada administrador crea y anula su clave del MCP desde el panel (30 días). Ya no hace falta configurar `MCP_TOKEN`.
+
 ## 2026-12-24 · Miniaturas: margen, letras y retoque
 
 - Más margen alrededor del contenido.

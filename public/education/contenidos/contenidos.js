@@ -336,9 +336,29 @@
       cargarPremios();
     } catch (err) { avisoPremios(mensaje(err.codigo), 'mal'); }
   });
+  // ── Conexión del asistente (MCP) ─────────────────────────────────
+  function olvidarClave() { $('#ct-mcp-clave').value = ''; $('#ct-mcp-comando').value = ''; $('#ct-mcp-nueva').hidden = true; }
+  function avisoMcp(t, tipo) { const a = $('#ct-mcp-aviso'); a.textContent = t; a.className = 'ct-aviso' + (tipo ? ' ' + tipo : ''); }
+  async function claveMcp(accion) {
+    if (accion === 'anular' && !confirm('¿Anular todas tus claves? Los asistentes conectados dejarán de funcionar.')) return;
+    avisoMcp('Un momento…');
+    try {
+      const r = await api('/api/admin/mcp', { accion });
+      if (accion === 'anular') { olvidarClave(); return avisoMcp('Claves anuladas.', 'ok'); }
+      $('#ct-mcp-clave').value = r.clave;
+      $('#ct-mcp-comando').value = 'claude mcp add --transport http placeta-junior ' + r.url + ' --header "Authorization: Bearer ' + r.clave + '"';
+      $('#ct-mcp-nueva').hidden = false;
+      avisoMcp('Clave creada. Vale hasta el ' + new Date(r.caduca).toLocaleDateString('es-ES') + '.', 'ok');
+    } catch (e) { avisoMcp(mensaje(e.codigo), 'mal'); }
+  }
+  async function copiar(boton) {
+    const campo = document.getElementById(boton.dataset.copiar);
+    try { await navigator.clipboard.writeText(campo.value); avisoMcp('Copiado.', 'ok'); } catch (e) { campo.select(); avisoMcp('Selecciónalo y cópialo a mano.'); }
+  }
   function seccion(s) {
     document.querySelectorAll('.ct-secciones button').forEach((b) => b.classList.toggle('on', b.dataset.s === s));
     $('#ct-centros').hidden = s !== 'centros'; $('#ct-actividades').hidden = s !== 'actividades'; $('#ct-premios').hidden = s !== 'premios';
+    $('#ct-mcp').hidden = s !== 'mcp'; if (s !== 'mcp') olvidarClave();
     if (s === 'premios') cargarPremios();
     if (s === 'centros') cargarCentros();
   }
@@ -346,6 +366,9 @@
   document.addEventListener('click', (e) => {
     if (e.target.closest('#ct-premios-recargar')) return cargarPremios();
     if (e.target.closest('#ct-pendientes-ver')) return revisarPendientes();
+    if (e.target.closest('#ct-mcp-crear')) return claveMcp('crear');
+    if (e.target.closest('#ct-mcp-anular')) return claveMcp('anular');
+    const cp = e.target.closest('[data-copiar]'); if (cp) return copiar(cp);
     const aj = e.target.closest('[data-ajuste]'); if (aj) return ajustarPremio(aj.closest('.ct-premio'), { delta: Number(aj.dataset.ajuste) });
     const fj = e.target.closest('[data-fijar]'); if (fj) { const t = fj.closest('.ct-premio'), n = Number(t.querySelector('input[name=libres]').value); if (!Number.isInteger(n) || n < 0) return avisoPremios('Escribe un número entero, 0 o más.', 'mal'); return ajustarPremio(t, { libres: n }); }
     const sec = e.target.closest('.ct-secciones button'); if (sec) return seccion(sec.dataset.s);

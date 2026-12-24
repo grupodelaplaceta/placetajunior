@@ -1,7 +1,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { handler, HERRAMIENTAS } = require('../lib/mcp.js');
+const { handler, crearClave, HERRAMIENTAS } = require('../lib/mcp.js');
 
 const CLAVE = 'c'.repeat(40);
 function respuesta() {
@@ -59,5 +59,25 @@ test('mcp: retirar es reversible y editar solo cambia lo enviado', async () => {
     assert.equal(guardado[1].miniaturas, undefined);
   } finally {
     global.fetch = fetchReal; process.env.SUPABASE_URL = env.u || ''; process.env.SUPABASE_SECRET_KEY = env.k || '';
+  }
+});
+
+test('mcp: la clave personal vale mientras seas admin y no la anules', async () => {
+  const fetchReal = global.fetch, antes = { ...process.env };
+  process.env.SUPABASE_URL = 'https://bd.invalid'; process.env.SUPABASE_SECRET_KEY = 'prueba'; process.env.ADMIN_USER = 'ana@example.org';
+  let anulada = null;
+  global.fetch = async () => ({ ok: true, text: async () => JSON.stringify(anulada ? [{ creada_en: anulada }] : []) });
+  try {
+    const { clave } = crearClave('Ana@example.org');
+    const probar = (c) => pedir(llamada('tools/list'), { clave: c, env: null });
+    assert.equal((await probar(clave)).codigo, 200);
+    assert.equal((await probar(clave.slice(0, -2) + 'AA')).codigo, 401);
+    assert.equal((await probar(crearClave('ana@example.org', Date.now() - 40 * 864e5).clave)).codigo, 401);
+    assert.equal((await probar(crearClave('otra@example.org').clave)).codigo, 401);
+    anulada = new Date(Date.now() + 1000).toISOString();
+    assert.equal((await probar(clave)).codigo, 401);
+  } finally {
+    global.fetch = fetchReal;
+    for (const k of ['SUPABASE_URL', 'SUPABASE_SECRET_KEY', 'ADMIN_USER']) { if (antes[k] === undefined) delete process.env[k]; else process.env[k] = antes[k]; }
   }
 });

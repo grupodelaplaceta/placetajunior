@@ -208,6 +208,10 @@
       "dest": "/public/education/contenidos/index.html"
     },
     {
+      "src": "/api/admin/mcp",
+      "dest": "/api/centros.js?ruta=mcp-clave"
+    },
+    {
       "src": "/api/mcp",
       "dest": "/api/centros.js?ruta=mcp"
     },

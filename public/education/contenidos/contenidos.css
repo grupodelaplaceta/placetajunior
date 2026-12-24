@@ -102,3 +102,13 @@ body.ct-bloq #juniorAccBtn{display:none!important}
 .ct-pendientes-lista:empty{display:none}
 .ct-pendientes-lista figure{margin:0;background:#fff;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px}
 .ct-pendientes-lista img{width:100%;border-radius:10px;display:block}
+
+.ct-mcp{background:#fff;border:2px solid #E7E0F5;border-radius:18px;padding:18px;display:grid;gap:12px;max-width:720px;min-width:0}
+.ct-mcp[hidden],.ct-mcp [hidden]{display:none}
+.ct-mcp h2,.ct-mcp p{margin:0}
+.ct-mcp label{display:grid;gap:6px;font-weight:800;min-width:0}
+.ct-mcp #ct-mcp-nueva{display:grid;gap:12px}
+.ct-copia{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
+.ct-copia input,.ct-copia textarea{flex:1 1 220px;min-width:0;font:600 .85rem ui-monospace,monospace;padding:10px;border:2px solid #E7E0F5;border-radius:12px;resize:vertical}
+.ct-mcp-nota{font-size:.85rem;opacity:.75}
+.ct-secciones{flex-wrap:wrap}
