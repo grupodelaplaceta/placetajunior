@@ -106,65 +106,99 @@
   function pildora(g, x, y, w, h, fill) { g.save(); g.shadowColor = 'rgba(80,60,0,.16)'; g.shadowOffsetY = 7 * g.canvas.width / W; g.fillStyle = fill; g.beginPath(); g.roundRect(x, y, w, h, h / 2); g.fill(); g.restore(); }
   // Tarjeta blanca con fondo pastel detrás de un dibujo, como en las portadas
   function tarjeta(g, c) {
-    const w = c.w * 1.3, h = c.h * 1.3, k = g.canvas.width / W;
+    const fija = !c.libre, w = fija ? LADO : c.w + 46, h = fija ? LADO : c.h + 46, k = g.canvas.width / W;
     g.save(); g.translate(c.x, c.y); g.rotate(c.rot * Math.PI / 180);
     g.shadowColor = 'rgba(80,60,0,.18)'; g.shadowOffsetY = 8 * k; g.fillStyle = '#fff'; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, 30); g.fill();
     g.shadowColor = 'transparent'; g.fillStyle = PASTEL[(c.id || 0) % PASTEL.length]; g.beginPath(); g.roundRect(-w / 2 + 12, -h / 2 + 12, w - 24, h - 24, 22); g.fill(); g.restore();
   }
   function izquierda(g, t, x, y, font, fill) { g.font = font; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = fill; g.fillText(t, x, y); }
 
+  /* Zonas fijas (para que nada se pise): logo y asignatura arriba, edad arriba a la derecha, título y subtítulo
+     a la izquierda, hasta tres tarjetas abajo y Candela o la foto a la derecha. */
+  const ZONA_TEXTO = { x: 52, y: 168, w: 650 };
+  const HUECOS = [[140, 604], [336, 604], [532, 604]], LADO = 180;
+  // Las tarjetas que nadie ha movido a mano se colocan solas en su hueco
+  function colocar(D) {
+    D.capas.filter((c) => c.tarjeta && !c.libre).slice(0, 3).forEach((c, i) => {
+      const k = (LADO - 46) / Math.max(c.im.width || 1, c.im.height || 1);
+      c.x = HUECOS[i][0]; c.y = HUECOS[i][1]; c.w = (c.im.width || 1) * k; c.h = (c.im.height || 1) * k; c.rot = 0;
+    });
+  }
+  function caja(c) { const a = c.rot * Math.PI / 180, w = Math.abs(c.w * Math.cos(a)) + Math.abs(c.h * Math.sin(a)), h = Math.abs(c.w * Math.sin(a)) + Math.abs(c.h * Math.cos(a)); return [c.x - w / 2, c.y - h / 2, c.x + w / 2, c.y + h / 2]; }
+  // Avisa si algo colocado a mano tapa el título, el logo o la edad
+  function colision(D) {
+    if (D.estilo === 'clasica') return '';
+    const zonas = [['el título', [56, 180, 660, 440]], ['el logo', [44, 22, 250, 140]], ['la edad', [1060, 40, 1240, 210]]];
+    for (const c of D.capas) {
+      if (c.tipo === 'fondo' || c.tipo === 'candela' || (c.tarjeta && !c.libre)) continue;
+      const [x0, y0, x1, y1] = caja(c), z = zonas.find(([, [a, b, d, e]]) => x0 < d && x1 > a && y0 < e && y1 > b);
+      if (z) return 'Una imagen tapa ' + z[0];
+    }
+    return '';
+  }
+  // Panel de color con borde ondulado: el texto nunca queda encima de la foto
+  function panel(g, fill, borde) {
+    const trazo = (dx) => { g.beginPath(); g.moveTo(0, 0); for (let y = 0; y <= H; y += 8) g.lineTo(728 + dx + 22 * Math.sin(y / H * Math.PI * 5), y); g.lineTo(0, H); g.closePath(); };
+    trazo(18); g.fillStyle = borde; g.fill(); trazo(0); g.fillStyle = fill; g.fill();
+  }
+
   function portada(g, D, l, marco) {
     const noche = D.estilo === 'noche', T = D.textos[l] || {}, k = g.canvas.width / W;
-    const TINTA = '#1E1845', FD = '"Fredoka One", sans-serif';
+    const TINTA = '#1E1845', FD = '"Fredoka One", sans-serif', FONDO = noche ? '#221B52' : '#FAEBC0';
     g.setTransform(k, 0, 0, k, 0, 0); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
-    g.fillStyle = noche ? '#221B52' : '#FAEBC0'; g.fillRect(0, 0, W, H);
-    const fondos = D.capas.filter((c) => c.tipo === 'fondo');
-    fondos.forEach((c) => capa(g, c));
-    if (fondos.length) { g.fillStyle = noche ? 'rgba(34,27,82,.72)' : 'rgba(250,235,192,.78)'; g.fillRect(0, 0, W, H); }
-    // mancha de la derecha, donde va Candela o el dibujo protagonista
-    if (noche) { flor(g, 1010, 450, 262, 0, '#FFD21F'); flor(g, 1010, 450, 232, 0, '#FFF3C4'); }
-    else { flor(g, 1255, 640, 150, 9, '#45C4EC'); flor(g, 1035, 470, 285, 11, '#FFC500'); flor(g, 1232, 318, 74, 10, '#F0506E'); }
-    estrella(g, 585, 64, 24, '#FF8A00', .3); estrella(g, 44, 270, 26, '#FFD21F', -.2); estrella(g, 742, 540, 24, '#12C894', .2);
+    g.fillStyle = FONDO; g.fillRect(0, 0, W, H);
+    colocar(D);
+    const fotos = D.capas.filter((c) => c.tipo === 'fondo');
+    if (fotos.length) {
+      fotos.forEach((c) => capa(g, c));
+      panel(g, FONDO, noche ? '#FFD21F' : '#FFC500');
+    } else if (noche) { flor(g, 1012, 476, 250, 0, '#FFD21F'); flor(g, 1012, 476, 222, 0, '#FFF3C4'); }
+    else { flor(g, 1250, 660, 130, 9, '#45C4EC'); flor(g, 1025, 490, 258, 11, '#FFC500'); flor(g, 1228, 322, 62, 10, '#F0506E'); }
+    estrella(g, 734, 190, 22, noche ? '#FFD21F' : '#7C3AED', -.2); estrella(g, 678, 602, 20, '#12C894', .2);
     const logo = noche ? LOGO_BLANCO : LOGO_COLOR;
-    if (logo) { const h = 128, w = h * logo.width / logo.height; g.drawImage(logo, 44, 22, w, h); }
+    if (logo) { const h = 124, w = h * logo.width / logo.height; g.drawImage(logo, 44, 22, w, h); }
     // asignatura, en la pastilla superior
     const asig = String(asignatura(D.categoria, l) || '').toUpperCase();
     if (asig) {
-      g.font = '700 34px ' + FD; const ka = Math.min(1, 250 / Math.max(1, g.measureText(asig).width)), an = g.measureText(asig).width * ka + 130;
-      pildora(g, 610, 36, an, 88, noche ? '#fff' : '#24569A');
-      g.fillStyle = noche ? '#FFD21F' : '#DCE6F5'; g.beginPath(); g.arc(656, 80, 31, 0, 7); g.fill(); estrella(g, 656, 81, 17, noche ? TINTA : '#24569A', 0);
-      izquierda(g, asig, 702, 82, '700 ' + 34 * ka + 'px ' + FD, noche ? TINTA : '#fff');
+      g.font = '700 32px ' + FD; const ka = Math.min(1, 240 / Math.max(1, g.measureText(asig).width)), an = g.measureText(asig).width * ka + 120;
+      pildora(g, 330, 44, an, 80, noche ? '#fff' : '#24569A');
+      g.fillStyle = noche ? '#FFD21F' : '#DCE6F5'; g.beginPath(); g.arc(371, 84, 28, 0, 7); g.fill(); estrella(g, 371, 85, 15, noche ? TINTA : '#24569A', 0);
+      izquierda(g, asig, 414, 86, '700 ' + 32 * ka + 'px ' + FD, noche ? TINTA : '#fff');
     }
-    // título a la izquierda: la primera línea, grande y de color
+    // título y subtítulo dentro de su zona, encima de las tarjetas
+    const hayTarjetas = D.capas.some((c) => c.tarjeta && !c.libre), abajo = hayTarjetas ? 494 : 696, altoSub = T.subtitulo ? 94 : 0;
     const ln = String(T.titulo || '').split('\n').map((t) => t.trim().toUpperCase()).filter(Boolean);
-    let ts = 0;
+    let ts = 0, fin = ZONA_TEXTO.y;
     if (ln.length) {
-      const peso = ln.map((t, i) => (i ? .74 : 1));
+      const peso = ln.map((t, i) => (i ? .76 : 1)), libre = abajo - ZONA_TEXTO.y - altoSub;
       g.font = '700 100px ' + FD;
       const ancho = Math.max(...ln.map((t, i) => g.measureText(t).width * peso[i])), alto = peso.reduce((s, p) => s + p * 1.04, 0);
-      ts = Math.min(D.tamTitulo * 1.5, 100 * 690 / Math.max(1, ancho), (T.subtitulo ? 370 : 460) / alto);
-      let y = 180 + Math.max(0, ((T.subtitulo ? 380 : 470) - ts * alto) / 2);
+      ts = Math.min(D.tamTitulo * 1.5, 100 * ZONA_TEXTO.w / Math.max(1, ancho), libre / alto);
+      let y = ZONA_TEXTO.y + Math.max(0, (libre - ts * alto) / 2);
       ln.forEach((t, i) => {
         const f = ts * peso[i];
-        izquierda(g, t, 56, y + f * .54, '700 ' + f + 'px ' + FD, i ? (noche ? '#FFD21F' : TINTA) : (noche ? '#fff' : D.color));
+        izquierda(g, t, ZONA_TEXTO.x, y + f * .54, '700 ' + f + 'px ' + FD, i ? (noche ? '#FFD21F' : TINTA) : (noche ? '#fff' : D.color));
         y += f * 1.04;
       });
+      fin = y;
     }
     if (T.subtitulo) {
-      const sub = T.subtitulo.toUpperCase(); g.font = '700 34px ' + FD; const ks = Math.min(1, 620 / Math.max(1, g.measureText(sub).width)), an = g.measureText(sub).width * ks + 90;
-      pildora(g, 52, 578, an, 76, noche ? '#C2560A' : '#fff');
-      izquierda(g, sub, 97, 618, '700 ' + 34 * ks + 'px ' + FD, noche ? '#fff' : '#24569A');
+      const sub = T.subtitulo.toUpperCase(); g.font = '700 30px ' + FD; const ks = Math.min(1, 560 / Math.max(1, g.measureText(sub).width)), an = g.measureText(sub).width * ks + 80, y = Math.min(fin + 18, abajo - 70);
+      pildora(g, ZONA_TEXTO.x - 4, y, an, 66, noche ? '#C2560A' : '#fff');
+      izquierda(g, sub, ZONA_TEXTO.x + 36, y + 35, '700 ' + 30 * ks + 'px ' + FD, noche ? '#fff' : '#24569A');
     }
     D.capas.filter((c) => c.tipo !== 'fondo').forEach((c) => { if (c.tarjeta) tarjeta(g, c); capa(g, c); });
     // edad, como en las portadas: flor amarilla con el número
     if (D.edad) {
-      const x = 1150, y = 126, unidad = { es: 'AÑOS', ca: 'ANYS', en: 'YEARS', eu: 'URTE' }[l] || 'AÑOS';
-      if (noche) { g.fillStyle = '#FFD21F'; g.beginPath(); g.moveTo(x - 82, 0); g.lineTo(x + 82, 0); g.lineTo(x + 82, 226); g.lineTo(x, 188); g.lineTo(x - 82, 226); g.closePath(); g.fill(); }
-      else flor(g, x, y, 108, 10, '#FFC500');
-      g.font = '700 100px ' + FD; const ke = Math.min(1, 150 / Math.max(1, g.measureText(D.edad).width));
-      txt(g, D.edad, x, noche ? 84 : y - 24, '700 ' + 100 * ke + 'px ' + FD, TINTA);
-      if (!noche) pildora(g, x - 64, y + 32, 128, 48, TINTA);
-      txt(g, unidad, x, noche ? 154 : y + 57, '700 30px ' + FD, noche ? TINTA : '#FFC500');
+      const x = 1150, y = 122, unidad = { es: 'AÑOS', ca: 'ANYS', en: 'YEARS', eu: 'URTE' }[l] || 'AÑOS';
+      g.save(); g.shadowColor = 'rgba(0,0,0,.22)'; g.shadowBlur = 16 * k; g.shadowOffsetY = 6 * k;
+      if (noche) { g.fillStyle = '#FFD21F'; g.beginPath(); g.moveTo(x - 80, 0); g.lineTo(x + 80, 0); g.lineTo(x + 80, 214); g.lineTo(x, 178); g.lineTo(x - 80, 214); g.closePath(); g.fill(); }
+      else flor(g, x, y, 100, 10, '#FFC500');
+      g.restore();
+      g.font = '700 94px ' + FD; const ke = Math.min(1, 140 / Math.max(1, g.measureText(D.edad).width));
+      txt(g, D.edad, x, noche ? 78 : y - 22, '700 ' + 94 * ke + 'px ' + FD, TINTA);
+      if (!noche) pildora(g, x - 62, y + 30, 124, 46, TINTA);
+      txt(g, unidad, x, noche ? 146 : y + 54, '700 29px ' + FD, noche ? TINTA : '#FFC500');
     }
     if (marco) { g.save(); g.translate(marco.x, marco.y); g.rotate(marco.rot * Math.PI / 180); g.strokeStyle = '#2E8BFF'; g.lineWidth = 4; g.setLineDash([12, 8]); g.strokeRect(-marco.w / 2, -marco.h / 2, marco.w, marco.h); g.restore(); }
     return ts;
@@ -254,7 +288,7 @@
       <div class="pjm-cuerpo">
         <aside class="pjm-panel">
           <div class="pjm-estilos" role="group" aria-label="Estilo">${Object.entries(ESTILOS).map(([k, n]) => `<button type="button" data-a="estilo" data-v="${k}"><i class="pjm-e-${k}" aria-hidden="true"></i>${n}</button>`).join('')}</div>
-          <nav class="pjm-pasos" aria-label="Pasos">${['Textos', 'Candela', 'Fondo y pegatinas'].map((n, i) => `<button type="button" data-a="paso" data-v="${i}" class="${i ? '' : 'on'}"><b>${i + 1}</b>${n}</button>`).join('')}</nav>
+          <nav class="pjm-pasos" aria-label="Pasos">${['Textos', 'Candela', 'Foto y dibujos'].map((n, i) => `<button type="button" data-a="paso" data-v="${i}" class="${i ? '' : 'on'}"><b>${i + 1}</b>${n}</button>`).join('')}</nav>
           <section data-paso="0">
             <div class="pjm-tabs" role="tablist">${IDIOMAS.map(([k, n]) => `<button type="button" role="tab" data-a="idioma" data-v="${k}">${n}</button>`).join('')}</div>
             <label>Título <small>(una línea por renglón)</small><textarea data-c="titulo" rows="3" maxlength="80"></textarea></label>
@@ -266,11 +300,13 @@
           </section>
           <section data-paso="1" hidden><div class="pjm-cands">${CANDELAS.map((u, i) => `<button type="button" data-a="candela" data-v="${i}" aria-label="Candela ${i + 1}"><img src="${u}" alt=""></button>`).join('')}<button type="button" class="pjm-ninguna" data-a="candela" data-v="-1">Ninguna</button></div></section>
           <section data-paso="2" hidden>
-            <h3>Buscar imágenes libres</h3>
-            <div class="pjm-fila pjm-libre"><input type="search" data-c="libre" maxlength="60" placeholder="Ej.: planeta, rana, bosque" aria-label="Buscar imágenes de dominio público"><button type="button" class="pjm-btn" data-a="buscarlibre">Buscar</button></div>
-            <label class="pjm-check"><input type="checkbox" data-c="comofondo"> Ponerla de fondo</label>
+            <h3>Foto de fondo real</h3>
+            <label class="pjm-check pjm-derechos-rapido"><input type="checkbox" data-c="derechos"> Usaré imágenes que puedo usar y sin menores reconocibles.</label>
+            <div class="pjm-temas">${[['Bosque', 'forest'], ['Espacio', 'planet space'], ['Mar', 'ocean underwater'], ['Animales', 'animals wildlife'], ['Libros', 'books library'], ['Ciudad', 'city street']].map(([n, q]) => `<button type="button" data-a="tema" data-v="${q}">${n}</button>`).join('')}</div>
+            <div class="pjm-fila pjm-libre"><input type="search" data-c="libre" maxlength="60" placeholder="O busca: rana, volcán…" aria-label="Buscar fotos de dominio público"><button type="button" class="pjm-btn" data-a="buscarlibre">Buscar</button></div>
             <div class="pjm-resultados" aria-live="polite"></div>
-            <p class="pjm-libres">Dominio público y CC0 de <a href="https://openverse.org/es" target="_blank" rel="noopener noreferrer">Openverse</a>. Revisa que no salgan personas reconocibles, sobre todo menores. Buscar en inglés da más resultados.</p>
+            <label class="pjm-check"><input type="checkbox" data-c="comotarjeta"> Ponerla en una tarjeta en vez de fondo</label>
+            <p class="pjm-libres">Dominio público y CC0 de <a href="https://openverse.org/es" target="_blank" rel="noopener noreferrer">Openverse</a>.</p>
             <div class="pjm-fondos"><button type="button" class="pjm-fondo-img" data-a="fondoimg">${ico('download')} Imagen de fondo propia</button>${Object.keys(FONDOS).map((k) => `<button type="button" data-a="fondo" data-v="${k}">${esc(NOMBRE_FONDO[k])}</button>`).join('')}</div>
             <h3>Dibujos</h3><input type="search" class="pjm-buscar" data-c="buscar" placeholder="Buscar dibujo (gato, casa, luna…)" aria-label="Buscar dibujo"><div class="pjm-dibujos">${(window.PJDibujos ? window.PJDibujos.nombres : []).map((n) => `<button type="button" data-a="pegatina" data-v="d:${n}" data-n="${esc(n)}" title="${esc(n.toLowerCase())}" aria-label="${esc(n.toLowerCase())}"><img src="${window.PJDibujos.src(n)}" alt="" loading="lazy"></button>`).join('')}</div>
             <h3>Pegatinas e imágenes</h3><details class="pjm-peg" open><summary>Pegatinas de Placeta Junior</summary><div class="pjm-pegs">${PEGATINAS.filter((p) => !window.PJIco || PJIco.tiene(p)).map((p, i) => `<button type="button" data-a="pegatina" data-v="${p}" data-c2="${COLOR_PEG[i % COLOR_PEG.length]}" aria-label="${p}"><span class="pjm-peg-c" data-color="${COLOR_PEG[i % COLOR_PEG.length]}">${ico(p)}</span></button>`).join('')}</div></details>
@@ -313,7 +349,7 @@
       const t = document.createElement('canvas'); t.width = im.width; t.height = im.height; const tg = t.getContext('2d'); tg.drawImage(im, 0, 0);
       const p = tg.getImageData(0, 0, t.width, t.height).data; let x0 = t.width, y0 = t.height, y1 = 0;
       for (let j = 0; j < t.height; j += 2) for (let k = 0; k < t.width; k += 2) if (p[(j * t.width + k) * 4 + 3] > 25) { if (k < x0) x0 = k; if (j < y0) y0 = j; if (j > y1) y1 = j; }
-      const nueva = D.estilo !== 'clasica', s = (nueva ? 500 : 440) / (y1 - y0 + 1), w = im.width * s, h = im.height * s, arbol = !nueva && x0 < 5;
+      const nueva = D.estilo !== 'clasica', s = (nueva ? 476 : 440) / (y1 - y0 + 1), w = im.width * s, h = im.height * s, arbol = !nueva && x0 < 5;
       const c = { id: ++uid, tipo: 'candela', ci: i, im, w, h, base: s, x: nueva ? 1020 : (arbol ? 0 : 84.5) - x0 * s + w / 2, y: nueva ? 722 - (y1 + 1) * s + h / 2 : 290 - y0 * s + h / 2, rot: 0, sh: 0, arbol };
       const k = D.capas[0] && D.capas[0].tipo === 'fondo' ? 1 : 0; D.capas.splice(k, 0, c); sel = c.id; pintar();
     }
@@ -324,7 +360,7 @@
       if (document.activeElement !== $('[data-c=titulo]')) $('[data-c=titulo]').value = T.titulo || '';
       if (document.activeElement !== $('[data-c=subtitulo]')) $('[data-c=subtitulo]').value = T.subtitulo || '';
       $('[data-c=edad]').value = D.edad;
-      raiz.querySelectorAll('.pjm-chips button').forEach((b) => b.classList.toggle('on', b.dataset.v === D.edad)); $('[data-c=tam]').value = D.tamTitulo; $('[data-c=derechos]').checked = D.derechos; $('[data-c=fuente]').value = D.fuente;
+      raiz.querySelectorAll('.pjm-chips button').forEach((b) => b.classList.toggle('on', b.dataset.v === D.edad)); $('[data-c=tam]').value = D.tamTitulo; raiz.querySelectorAll('[data-c=derechos]').forEach((x) => { x.checked = D.derechos; }); $('[data-c=fuente]').value = D.fuente;
       raiz.querySelectorAll('.pjm-colores button').forEach((b) => b.classList.toggle('on', b.dataset.v === D.color));
       raiz.querySelectorAll('.pjm-fondos button[data-v]').forEach((b) => b.classList.toggle('on', !D.capas.some((c) => c.tipo === 'fondo') && b.dataset.v === D.fondo));
       $('.pjm-fondo-img').classList.toggle('on', D.capas.some((c) => c.tipo === 'fondo'));
@@ -360,13 +396,22 @@
       lienzo(actual()); clearTimeout(espera); espera = setTimeout(apuntar, 350);
       raiz.querySelectorAll('.pjm-idiomas figure').forEach((f) => {
         const l = f.dataset.l, ts = dibujar(f.querySelector('canvas').getContext('2d'), D, l), T = D.textos[l] || {}, al = f.querySelector('.pjm-alerta');
-        const msg = !T.titulo ? 'Falta el título' : ts && ts < 62 ? 'Título muy largo: se ve pequeño' : '';
+        const msg = !T.titulo ? 'Falta el título' : ts && ts < 62 ? 'Título muy largo: se ve pequeño' : colision(D);
         al.hidden = !msg; al.textContent = msg; f.classList.toggle('mal', !!msg);
         f.querySelector('[data-rev]').checked = !!D.revisado[l];
       });
       pintarPanel();
     }
     function cambioTexto() { D.revisado = {}; }
+
+    // Foto de fondo: en los estilos de portada ocupa la derecha, donde se ve; en el clásico, todo el lienzo
+    function fondoDe(im, src, extra) {
+      const nueva = D.estilo !== 'clasica', an = nueva ? W - 690 : W, k = Math.max(an / im.width, H / im.height);
+      D.capas = D.capas.filter((c) => c.tipo !== 'fondo');
+      const c = Object.assign({ id: ++uid, tipo: 'fondo', im, src, x: nueva ? 690 + an / 2 : W / 2, y: H / 2, w: im.width * k, h: im.height * k, rot: 0, sh: 0, base: k }, extra);
+      D.capas.unshift(c); return c;
+    }
+    const numTarjetas = () => D.capas.filter((c) => c.tarjeta && !c.libre).length;
 
     // Imágenes de dominio público: se buscan y descargan a través de nuestro servidor
     async function buscarLibre() {
@@ -379,15 +424,16 @@
       } catch (e) { caja.textContent = 'Ahora no se puede buscar. Inténtalo en un momento o sube una imagen.'; }
     }
     async function ponerLibre(b) {
-      if (!D.derechos) { const c = $('.pjm-derechos'); c.scrollIntoView({ block: 'center' }); estado('Marca antes la casilla de derechos de las imágenes.', true); return; }
+      if (!D.derechos) { const c = $('.pjm-derechos-rapido'); c.classList.add('pide'); setTimeout(() => c.classList.remove('pide'), 1600); estado('Marca antes la casilla de derechos de las imágenes.', true); return; }
+      const enTarjeta = $('[data-c=comotarjeta]').checked;
+      if (enTarjeta && D.estilo !== 'clasica' && numTarjetas() >= 3) return estado('Caben tres tarjetas. Quita una para añadir otra.', true);
       estado('Descargando la imagen…'); b.disabled = true;
       let res = null;
-      try { const r = await fetch('/api/imagenes?id=' + encodeURIComponent(b.dataset.v)); if (r.ok) res = await leerArchivo(await r.blob(), $('[data-c=comofondo]').checked ? 1920 : 1000); } catch (e) { res = null; }
+      try { const r = await fetch('/api/imagenes?id=' + encodeURIComponent(b.dataset.v)); if (r.ok) res = await leerArchivo(await r.blob(), enTarjeta ? 800 : 1920); } catch (e) { res = null; }
       b.disabled = false; if (!res) return estado('No se pudo descargar esa imagen. Prueba con otra.', true);
-      const base = { id: ++uid, im: res.im, src: res.src, ov: b.dataset.v, rot: 0 };
-      if ($('[data-c=comofondo]').checked) { D.capas = D.capas.filter((c) => c.tipo !== 'fondo'); const k = Math.max(W / res.im.width, H / res.im.height); D.capas.unshift(Object.assign(base, { tipo: 'fondo', x: W / 2, y: H / 2, w: res.im.width * k, h: res.im.height * k, sh: 0, base: k })); }
-      else { const k = Math.min(1, 240 / Math.max(res.im.width, res.im.height)), h2 = [[760, 556], [760, 320], [560, 590]][D.capas.filter((c) => c.tarjeta).length % 3]; D.capas.push(Object.assign(base, { tipo: 'imagen', tarjeta: D.estilo !== 'clasica', x: D.estilo === 'clasica' ? 960 : h2[0], y: D.estilo === 'clasica' ? 420 : h2[1], w: res.im.width * k, h: res.im.height * k, sh: 0, base: k })); }
-      sel = base.id; D.fuente = [D.fuente, b.dataset.f2].filter(Boolean).join('; ').slice(0, 120); estado(''); pintar();
+      if (!enTarjeta) { fondoDe(res.im, res.src, { ov: b.dataset.v }); sel = null; }
+      else { const k = 160 / Math.max(res.im.width, res.im.height); D.capas.push({ id: ++uid, tipo: 'imagen', im: res.im, src: res.src, ov: b.dataset.v, tarjeta: D.estilo !== 'clasica', x: 640, y: 420, w: res.im.width * k, h: res.im.height * k, rot: 0, sh: 0, base: k }); sel = uid; }
+      D.fuente = [D.fuente, b.dataset.f2].filter(Boolean).join('; ').slice(0, 120); estado(''); pintar();
     }
     $('[data-c=libre]').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); buscarLibre(); } });
 
@@ -399,7 +445,7 @@
       else if (c === 'tam') D.tamTitulo = Number(v);
       else if (c === 'fuente') D.fuente = v;
       else if (c === 'buscar') { const q = v.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase(); raiz.querySelectorAll('.pjm-dibujos button').forEach((x) => { x.hidden = !x.dataset.n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(q); }); return; }
-      else { const s = actual(); if (!s) return; if (c === 'esc') { const k = Number(v) / 100 * (s.base || 1), r = s.h / s.w; s.w = s.im.width * k; s.h = s.w * r; } else s[c] = Number(v); }
+      else { const s = actual(); if (!s) return; if (s.tarjeta) s.libre = true; if (c === 'esc') { const k = Number(v) / 100 * (s.base || 1), r = s.h / s.w; s.w = s.im.width * k; s.h = s.w * r; } else s[c] = Number(v); }
       pintar();
     });
     raiz.addEventListener('change', async (e) => {
@@ -410,7 +456,7 @@
         if (!D.derechos) { estado('Marca primero la casilla de derechos de las imágenes.', true); return; }
         if (t.files[0].size > 8 * 1024 * 1024) { estado('La imagen es demasiado grande (máximo 8 MB).', true); return; }
         const r = await leerArchivo(t.files[0], t.dataset.f === 'fondo' ? 1920 : 1000); t.value = ''; if (!r) { estado('No se pudo leer la imagen.', true); return; }
-        if (t.dataset.f === 'fondo') { D.capas = D.capas.filter((c) => c.tipo !== 'fondo'); const k = Math.max(W / r.im.width, H / r.im.height); D.capas.unshift({ id: ++uid, tipo: 'fondo', im: r.im, src: r.src, x: W / 2, y: H / 2, w: r.im.width * k, h: r.im.height * k, rot: 0, sh: 0, base: k }); sel = uid; }
+        if (t.dataset.f === 'fondo') { fondoDe(r.im, r.src); sel = null; }
         else { const k = Math.min(1, 420 / r.im.width); D.capas.push({ id: ++uid, tipo: 'imagen', im: r.im, src: r.src, x: 360, y: 460, w: r.im.width * k, h: r.im.height * k, rot: 0, sh: 14, base: k }); sel = uid; }
         estado(''); pintar();
       }
@@ -433,18 +479,19 @@
         return pintar();
       }
       if (a === 'buscarlibre') return buscarLibre();
+      if (a === 'tema') { $('[data-c=libre]').value = v; return buscarLibre(); }
       if (a === 'libre') return ponerLibre(b);
       if (a === 'fondoimg') {
         const caja = $('.pjm-derechos'); caja.scrollIntoView({ behavior: 'smooth', block: 'center' });
         if (!D.derechos) { caja.classList.add('pide'); setTimeout(() => caja.classList.remove('pide'), 1600); $('[data-c=derechos]').focus(); estado('Para usar una imagen de fondo, marca antes que tienes derecho a usarla.', true); return; }
         return $('[data-f=fondo]').click();
       }
-      if (a === 'pegatina') { const im = await pegatina(v, b.dataset.c2); if (!im) return; const dib = v.startsWith('d:'), t = dib ? (D.estilo === 'clasica' ? 230 : 170) : 150, ancho = im.width || 100; const hueco = [[760, 556], [760, 320], [560, 590]][D.capas.filter((c) => c.tarjeta).length % 3]; D.capas.push({ id: ++uid, tipo: 'pegatina', peg: v, color: b.dataset.c2, im, x: dib && D.estilo !== 'clasica' ? hueco[0] : (dib ? 420 : 330) + (uid % 4) * 40, y: dib && D.estilo !== 'clasica' ? hueco[1] : 470, tarjeta: dib && D.estilo !== 'clasica', w: t, h: t * ((im.height || ancho) / ancho), rot: dib ? 0 : -8, sh: dib ? 14 : 10, base: t / ancho }); sel = uid; return pintar(); }
+      if (a === 'pegatina') { const im = await pegatina(v, b.dataset.c2); if (!im) return; const dib = v.startsWith('d:'), t = dib ? (D.estilo === 'clasica' ? 230 : 170) : 150, ancho = im.width || 100; if (dib && D.estilo !== 'clasica' && numTarjetas() >= 3) return estado('Caben tres tarjetas. Quita una para añadir otra.', true); D.capas.push({ id: ++uid, tipo: 'pegatina', peg: v, color: b.dataset.c2, im, x: (dib ? 420 : 640) + (uid % 4) * 40, y: 470, tarjeta: dib && D.estilo !== 'clasica', w: t, h: t * ((im.height || ancho) / ancho), rot: dib ? 0 : -8, sh: dib ? 14 : 10, base: t / ancho }); sel = uid; return pintar(); }
       const s = actual();
-      if (a === 'duplicar' && s) { const c = Object.assign({}, s, { id: ++uid, x: s.x + 40, y: s.y + 30 }); D.capas.push(c); sel = c.id; return pintar(); }
-      if (a === 'tarjeta' && s) { s.tarjeta = !s.tarjeta; return pintar(); }
+      if (a === 'duplicar' && s) { const c = Object.assign({}, s, { id: ++uid, x: s.x + 40, y: s.y + 30, libre: s.tarjeta ? numTarjetas() >= 3 : s.libre }); D.capas.push(c); sel = c.id; return pintar(); }
+      if (a === 'tarjeta' && s) { if (!s.tarjeta && numTarjetas() >= 3) return estado('Caben tres tarjetas.', true); s.tarjeta = !s.tarjeta; s.libre = false; return pintar(); }
       if (a === 'voltear' && s) { s.inv = !s.inv; return pintar(); }
-      if (a === 'centrar' && s) { s.x = W / 2; s.y = H / 2; return pintar(); }
+      if (a === 'centrar' && s) { s.libre = true; s.x = W / 2; s.y = H / 2; return pintar(); }
       if (a === 'borrar' && s) { D.capas = D.capas.filter((c) => c !== s); sel = null; return pintar(); }
       if ((a === 'subir' || a === 'bajar') && s) { const i = D.capas.indexOf(s), j = i + (a === 'subir' ? 1 : -1); if (j >= 0 && j < D.capas.length) { [D.capas[i], D.capas[j]] = [D.capas[j], D.capas[i]]; pintar(); } return; }
       if (a === 'traducir') {
@@ -462,7 +509,7 @@
         const out = {};
         for (const [l] of IDIOMAS) { dibujar(g, D, l); out[l] = codificar(cv); }
         const diseno = { estilo: D.estilo, categoria: D.categoria, color: D.color, edad: D.edad, fondo: D.fondo, tamTitulo: D.tamTitulo, textos: D.textos, derechos: D.derechos, fuente: D.fuente,
-          capas: D.capas.map((c) => ({ tipo: c.tipo, ci: c.ci, peg: c.peg, color: c.color, x: Math.round(c.x), y: Math.round(c.y), w: Math.round(c.w), h: Math.round(c.h), rot: c.rot, sh: c.sh, inv: c.inv, arbol: c.arbol, base: c.base, tarjeta: c.tarjeta, ov: c.ov, subida: !!c.src })) };
+          capas: D.capas.map((c) => ({ tipo: c.tipo, ci: c.ci, peg: c.peg, color: c.color, x: Math.round(c.x), y: Math.round(c.y), w: Math.round(c.w), h: Math.round(c.h), rot: c.rot, sh: c.sh, inv: c.inv, arbol: c.arbol, base: c.base, tarjeta: c.tarjeta, libre: c.libre, ov: c.ov, subida: !!c.src })) };
         cerrar(); if (op.onGuardar) op.onGuardar({ miniaturas: out, diseno }); return;
       }
     });
@@ -488,6 +535,7 @@
       if (!arr) return;
       if (!arr.mov) { if (Math.hypot(e.clientX - arr.x0, e.clientY - arr.y0) < 8) return; arr.mov = true; }
       const [px, py] = pos(e);
+      if (arr.c.tarjeta) arr.c.libre = true;
       if (arr.talla) { const k = Math.min(4, Math.max(.15, Math.hypot(px - arr.c.x, py - arr.c.y) / arr.talla)); arr.c.w = arr.w * k; arr.c.h = arr.h * k; }
       else {
         arr.c.x = px + arr.dx; arr.c.y = py + arr.dy;
@@ -508,7 +556,7 @@
       if (e.key === 'Escape') return cerrar();
       if (/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
       if ((e.ctrlKey || e.metaKey) && e.key === 'z') { e.preventDefault(); return deshacer(); }
-      const c = actual(), m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+      const c = actual(); if (c && /^Arrow/.test(e.key)) c.libre = true; const m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
       if (c && m) { e.preventDefault(); const k = e.shiftKey ? 20 : 4; c.x += m[0] * k; c.y += m[1] * k; pintar(); }
     }
     document.addEventListener('keydown', teclas);
