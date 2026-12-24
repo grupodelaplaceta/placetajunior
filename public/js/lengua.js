@@ -1,6 +1,7 @@
 /* Placeta Junior · Lengua interactiva: letras, sílabas, frases y lectura. Sin cuenta: las estrellas se guardan en el navegador. */
 (function () {
   'use strict';
+  const DIB = window.PJDibujos, dib = (p) => `<p class="lg-dibujo">${DIB.img(p)}</p>`;
   const D = window.PJLenguaDatos, M = window.PJLengua, app = document.getElementById('lg');
   const RONDAS = 6;
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -11,7 +12,7 @@
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(String(t).toLowerCase()); u.lang = 'es-ES'; u.rate = lento ? .7 : .9; speechSynthesis.speak(u);
   }
-  const altavoz = (t, etiqueta) => `<button type="button" class="lg-oir" data-decir="${esc(t)}"><span aria-hidden="true">🔊</span> ${etiqueta || 'Escuchar'}</button>`;
+  const altavoz = (t, etiqueta) => `<button type="button" class="lg-oir" data-decir="${esc(t)}">${window.PJIco ? PJIco.svg('sonido') : ''}${etiqueta || 'Escuchar'}</button>`;
   const otras = (lista, buena, n) => baraja(lista.filter((x) => x !== buena)).slice(0, n);
   const opciones = (ops, cls) => `<div class="lg-ops ${cls || ''}">` + ops.map((o) => `<button type="button" class="lg-op" data-op="${esc(o)}">${esc(o)}</button>`).join('') + '</div>';
 
@@ -21,21 +22,21 @@
   const MODOS = {
     letras: {
       explorar: { nom: 'Explora', libre: true, ayuda: 'Toca una letra para oírla.' },
-      vocales: { nom: 'Vocales', ayuda: 'Escucha y toca la vocal.', crear: () => baraja('AEIOU'.split('').concat(['A', 'E'])).slice(0, RONDAS).map((l) => { const f = D.abecedario.find((x) => x[0] === l); return elegir(`<p class="lg-dibujo" aria-hidden="true">${f[2]}</p><p class="lg-palabra">${f[1].replace(l, '<span class="lg-falta">&nbsp;</span>')}</p>${altavoz(f[1])}${opciones('AEIOU'.split(''), 'letras')}`, l, f[1]); }) },
-      empieza: { nom: '¿Con qué empieza?', ayuda: 'Toca la primera letra de la palabra.', crear: () => baraja(D.abecedario.filter((f) => !'KWXÑ'.includes(f[0]))).slice(0, RONDAS).map((f) => elegir(`<p class="lg-dibujo" aria-hidden="true">${f[2]}</p><p class="lg-palabra"><span class="lg-falta">&nbsp;</span>${f[1].slice(1)}</p>${altavoz(f[1])}${opciones(baraja([f[0], ...otras(D.abecedario.map((x) => x[0]), f[0], 3)]), 'letras')}`, f[0], f[1])) },
+      vocales: { nom: 'Vocales', ayuda: 'Escucha y toca la vocal.', crear: () => baraja('AEIOU'.split('').concat(['A', 'E'])).slice(0, RONDAS).map((l) => { const f = D.abecedario.find((x) => x[0] === l); return elegir(`${dib(f[1])}<p class="lg-palabra">${f[1].replace(l, '<span class="lg-falta">&nbsp;</span>')}</p>${altavoz(f[1])}${opciones('AEIOU'.split(''), 'letras')}`, l, f[1]); }) },
+      empieza: { nom: '¿Con qué empieza?', ayuda: 'Toca la primera letra de la palabra.', crear: () => baraja(D.abecedario.filter((f) => !'KWXÑ'.includes(f[0]))).slice(0, RONDAS).map((f) => elegir(`${dib(f[1])}<p class="lg-palabra"><span class="lg-falta">&nbsp;</span>${f[1].slice(1)}</p>${altavoz(f[1])}${opciones(baraja([f[0], ...otras(D.abecedario.map((x) => x[0]), f[0], 3)]), 'letras')}`, f[0], f[1])) },
       orden: { nom: 'Abecedario', ayuda: '¿Qué letra va en el hueco?', crear: () => { const abc = D.abecedario.map((x) => x[0]); return baraja(abc.slice(1, -1).map((_, i) => i + 1)).slice(0, RONDAS).map((i) => elegir(`<div class="lg-serie"><span>${abc[i - 1]}</span><span class="lg-falta">?</span><span>${abc[i + 1]}</span></div>${opciones(baraja([abc[i], ...otras(abc.filter((l) => l !== abc[i - 1] && l !== abc[i + 1]), abc[i], 3)]), 'letras')}`, abc[i])); } }
     },
     silabas: {
-      cuenta: { nom: 'Cuenta', ayuda: '¿Cuántas sílabas tiene? Da una palmada por cada una.', crear: () => baraja(D.palabras).slice(0, RONDAS).map((w) => elegir(`<p class="lg-dibujo" aria-hidden="true">${w.e}</p><p class="lg-palabra">${w.s.join('')}</p>${altavoz(w.s.join(''))}${opciones(['1', '2', '3', '4'], 'numeros')}`, w.s.length, w.s.join(''))) },
-      separa: { nom: 'Separa', ayuda: 'Toca entre las letras para cortar la palabra en sílabas.', crear: () => baraja(D.palabras.filter((w) => w.s.length > 1)).slice(0, RONDAS).map((w) => { const p = w.s.join(''); let n = 0; const cortes = w.s.slice(0, -1).map((s) => (n += s.length)); return { tipo: 'separa', buena: cortes.join(','), solucion: w.s.join(' - '), decir: p, html: `<p class="lg-dibujo" aria-hidden="true">${w.e}</p><div class="lg-cortar" style="--n:${p.length}">` + p.split('').map((c, i) => `<span>${c}</span>` + (i < p.length - 1 ? `<button type="button" class="lg-corte" data-corte="${i + 1}" aria-pressed="false" aria-label="Cortar después de ${p.slice(0, i + 1)}"></button>` : '')).join('') + `</div>${altavoz(p)}<button type="button" class="lg-hecho" data-comprobar>Comprobar</button>` }; }) },
-      ordena: { nom: 'Ordena', ayuda: 'Toca las sílabas en orden.', crear: () => baraja(D.palabras.filter((w) => w.s.length > 1)).slice(0, RONDAS).map((w) => fichas(w.s, '', `<p class="lg-dibujo" aria-hidden="true">${w.e}</p>${altavoz(w.s.join(''))}`, w.s.join(''))) }
+      cuenta: { nom: 'Cuenta', ayuda: '¿Cuántas sílabas tiene? Da una palmada por cada una.', crear: () => baraja(D.palabras).slice(0, RONDAS).map((w) => elegir(`${dib(w.s.join(''))}<p class="lg-palabra">${w.s.join('')}</p>${altavoz(w.s.join(''))}${opciones(['1', '2', '3', '4'], 'numeros')}`, w.s.length, w.s.join(''))) },
+      separa: { nom: 'Separa', ayuda: 'Toca entre las letras para cortar la palabra en sílabas.', crear: () => baraja(D.palabras.filter((w) => w.s.length > 1)).slice(0, RONDAS).map((w) => { const p = w.s.join(''); let n = 0; const cortes = w.s.slice(0, -1).map((s) => (n += s.length)); return { tipo: 'separa', buena: cortes.join(','), solucion: w.s.join(' - '), decir: p, html: `${dib(w.s.join(''))}<div class="lg-cortar" style="--n:${p.length}">` + p.split('').map((c, i) => `<span>${c}</span>` + (i < p.length - 1 ? `<button type="button" class="lg-corte" data-corte="${i + 1}" aria-pressed="false" aria-label="Cortar después de ${p.slice(0, i + 1)}"></button>` : '')).join('') + `</div>${altavoz(p)}<button type="button" class="lg-hecho" data-comprobar>Comprobar</button>` }; }) },
+      ordena: { nom: 'Ordena', ayuda: 'Toca las sílabas en orden.', crear: () => baraja(D.palabras.filter((w) => w.s.length > 1)).slice(0, RONDAS).map((w) => fichas(w.s, '', `${dib(w.s.join(''))}${altavoz(w.s.join(''))}`, w.s.join(''))) }
     },
     frases: {
-      ordena: { nom: 'Ordena', ayuda: 'Toca las palabras en orden para formar la frase.', crear: () => baraja(D.frases).slice(0, RONDAS).map(([f, e]) => fichas(f.replace('.', '').split(' '), ' ', `<p class="lg-dibujo" aria-hidden="true">${e}</p>${altavoz(f)}`, f)) },
-      copia: { nom: 'Copia', ayuda: 'Copia la frase en la línea.', crear: () => baraja(D.frases).slice(0, 4).map(([f, e]) => ({ tipo: 'copia', buena: f, solucion: f, decir: f, html: `<p class="lg-dibujo" aria-hidden="true">${e}</p><p class="lg-modelo">${f}</p>${altavoz(f)}<input class="lg-linea" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Escribe la frase"><button type="button" class="lg-hecho" data-comprobar>Comprobar</button>` })) },
-      escribe: { nom: 'Escribe', ayuda: 'Escribe tu propia frase con la palabra.', crear: () => baraja(D.escribir).slice(0, 4).map(([e, p]) => ({ tipo: 'escribe', buena: p, solucion: '', decir: p, html: `<p class="lg-dibujo" aria-hidden="true">${e}</p><p class="lg-palabra">${p}</p>${altavoz(p)}<input class="lg-linea" type="text" autocomplete="off" spellcheck="true" aria-label="Escribe una frase con la palabra ${p}"><button type="button" class="lg-hecho" data-comprobar>Ya está</button>` })) }
+      ordena: { nom: 'Ordena', ayuda: 'Toca las palabras en orden para formar la frase.', crear: () => baraja(D.frases).slice(0, RONDAS).map(([f, d]) => fichas(f.replace('.', '').split(' '), ' ', `${dib(d)}${altavoz(f)}`, f)) },
+      copia: { nom: 'Copia', ayuda: 'Copia la frase en la línea.', crear: () => baraja(D.frases).slice(0, 4).map(([f, d]) => ({ tipo: 'copia', buena: f, solucion: f, decir: f, html: `${dib(d)}<p class="lg-modelo">${f}</p>${altavoz(f)}<input class="lg-linea" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Escribe la frase"><button type="button" class="lg-hecho" data-comprobar>Comprobar</button>` })) },
+      escribe: { nom: 'Escribe', ayuda: 'Escribe tu propia frase con la palabra.', crear: () => baraja(D.escribir).slice(0, 4).map((p) => ({ tipo: 'escribe', buena: p, solucion: '', decir: p, html: `${dib(p)}<p class="lg-palabra">${p}</p>${altavoz(p)}<input class="lg-linea" type="text" autocomplete="off" spellcheck="true" aria-label="Escribe una frase con la palabra ${p}"><button type="button" class="lg-hecho" data-comprobar>Ya está</button>` })) }
     },
-    lectura: Object.fromEntries(D.cuentos.map((c, n) => [String(n + 1), { nom: c.t, icono: c.e, ayuda: 'Lee el cuento y responde.', crear: () => c.q.map(([q, ...ops]) => elegir(`<article class="lg-cuento"><h2><span aria-hidden="true">${c.e}</span> ${c.t}</h2>${c.x.map((l) => `<p>${l}</p>`).join('')}${altavoz(c.x.join(' '), 'Leer en voz alta')}</article><p class="lg-pregunta">${q}</p>${opciones(baraja(ops), 'largas')}`, ops[0])) }]))
+    lectura: Object.fromEntries(D.cuentos.map((c, n) => [String(n + 1), { nom: c.t, icono: c.d, ayuda: 'Lee el cuento y responde.', crear: () => c.q.map(([q, ...ops]) => elegir(`<article class="lg-cuento"><h2>${c.t}</h2>${c.x.map((l) => `<p>${l}</p>`).join('')}${altavoz(c.x.join(' '), 'Leer en voz alta')}</article><p class="lg-pregunta">${q}</p>${opciones(baraja(ops), 'largas')}`, ops[0])) }]))
   };
   function fichas(partes, union, cabecera, dicho) {
     let desorden = baraja(partes); if (partes.length > 1 && desorden.join('|') === partes.join('|')) desorden = desorden.slice(1).concat(desorden[0]);
@@ -61,7 +62,7 @@
     const modos = MODOS[sec], m = modos[modo] ? modo : (sec === 'lectura' ? null : Object.keys(modos)[0]);
     const guardado = leer();
     const cab = `<div class="lg-cab"><a class="lg-atras" href="${sec === 'lectura' && m ? '/lengua/lectura' : '/lengua'}" aria-label="Volver">←</a><h1>${t.nom}</h1></div>`;
-    if (!m) { E = null; app.innerHTML = cab + '<div class="lg-estante">' + Object.entries(modos).map(([k, x]) => `<a href="/lengua/lectura/${k}" class="lg-libro"><span aria-hidden="true">${x.icono}</span><b>${x.nom}</b><small>${guardado['lectura.' + k] ? '★'.repeat(guardado['lectura.' + k]) : '3 preguntas'}</small></a>`).join('') + '</div>'; return; }
+    if (!m) { E = null; app.innerHTML = cab + '<div class="lg-estante">' + Object.entries(modos).map(([k, x]) => `<a href="/lengua/lectura/${k}" class="lg-libro"><span>${DIB.img(x.icono)}</span><b>${x.nom}</b><small>${guardado['lectura.' + k] ? '★'.repeat(guardado['lectura.' + k]) : '3 preguntas'}</small></a>`).join('') + '</div>'; return; }
     const pest = sec === 'lectura' ? '' : '<nav class="lg-modos" aria-label="Juegos">' + Object.entries(modos).map(([k, x]) => `<a href="/lengua/${sec}/${k}"${k === m ? ' aria-current="page"' : ''}>${x.nom}</a>`).join('') + '</nav>';
     app.innerHTML = cab + pest + `<p class="lg-ayuda">${modos[m].ayuda}</p><section class="lg-panel" id="lg-panel"></section>`;
     const actual = app.querySelector('[aria-current]'); if (actual) actual.scrollIntoView({ block: 'nearest', inline: 'center' });
@@ -71,7 +72,7 @@
   }
   function explorar() {
     const p = document.getElementById('lg-panel');
-    p.innerHTML = '<div class="lg-ficha-letra" aria-live="polite"><span class="lg-grande">A a</span><span class="lg-dibujo" aria-hidden="true">✈️</span><span class="lg-palabra">AVIÓN</span></div><div class="lg-abc">' + D.abecedario.map(([l]) => `<button type="button" data-letra="${l}" class="${'AEIOU'.includes(l) ? 'vocal' : ''}" aria-pressed="${l === 'A'}">${l}</button>`).join('') + '</div>';
+    p.innerHTML = `<div class="lg-ficha-letra" aria-live="polite"><span class="lg-grande">A a</span><span class="lg-dibujo">${DIB.img('AVIÓN')}</span><span class="lg-palabra">AVIÓN</span></div><div class="lg-abc">` + D.abecedario.map(([l]) => `<button type="button" data-letra="${l}" class="${'AEIOU'.includes(l) ? 'vocal' : ''}" aria-pressed="${l === 'A'}">${l}</button>`).join('') + '</div>';
   }
   function ronda() {
     const p = document.getElementById('lg-panel'), r = E.rondas[E.i]; E.hecha = false; E.usado = [];
@@ -117,7 +118,7 @@
     if (b.dataset.letra) {
       const f = D.abecedario.find((x) => x[0] === b.dataset.letra), c = app.querySelector('.lg-ficha-letra');
       app.querySelectorAll('[data-letra]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      c.innerHTML = `<span class="lg-grande">${f[0]} ${f[0].toLowerCase()}</span><span class="lg-dibujo" aria-hidden="true">${f[2]}</span><span class="lg-palabra">${f[1]}</span>`;
+      c.innerHTML = `<span class="lg-grande">${f[0]} ${f[0].toLowerCase()}</span><span class="lg-dibujo">${DIB.img(f[1])}</span><span class="lg-palabra">${f[1]}</span>`;
       son('pop'); return decir(f[0] + '. ' + f[1]);
     }
     if (!E) return;

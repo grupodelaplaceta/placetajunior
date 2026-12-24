@@ -1,6 +1,11 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-24 · Tipos de Lengua y dibujos
+
+- Cuatro tipos de actividad nuevos o rehechos: `letras`, `silabas` (contar, separar, ordenar; sigue leyendo el formato antiguo), `frases` y `lectura`, disponibles en Studio y DEVAI.
+- 135 dibujos propios coloreados en `public/img/dibujos/`, usados en lugar de emojis en las actividades de Lengua.
+
 ## 2026-12-24 · Lengua para jugar
 
 - Nueva sección `/lengua` (sin cuenta), a partir del material físico: Letras (explorar, vocales, con qué empieza, abecedario), Sílabas (contar, separar, ordenar), Frases (ordenar, copiar, escribir) y Lectura (6 cuentos con preguntas).

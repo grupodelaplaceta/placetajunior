@@ -53,7 +53,7 @@ test('el editor incluye las plantillas básicas y editor visual para tipos comun
   assert.match(js, /function paintPalette\(\)[\s\S]*?palette-search/);
   assert.match(js, /data-category="\$\{esc\(category\)\}"/);
   assert.match(read('public/js/player.js'), /window\.PJPrimaria && PJPrimaria\.TIPOS\.has\(b\.tipo\)/);
-  assert.match(read('public/js/actividades/primaria-clasica.js'), /const TIPOS = new Set\(\['reloj', 'recta_numerica', 'grafico', 'balanza', 'ahorcado', 'anagrama', 'patrones', 'simetria', 'silabas', 'vf_rapido', 'ruleta_preguntas'\]\)/);
+  assert.match(read('public/js/actividades/primaria-clasica.js'), /const TIPOS = new Set\(\['reloj', 'recta_numerica', 'grafico', 'balanza', 'ahorcado', 'anagrama', 'patrones', 'simetria', 'vf_rapido', 'ruleta_preguntas'\]\)/);
   assert.match(html, /id="meta-title"/);
   assert.match(html, /id="preview-activity"/);
   // Listas repetibles: el editor por esquema añade filas a partir de la ruta de cada lista
@@ -83,7 +83,6 @@ test('los once tipos nuevos generan pantallas con el reproductor existente', () 
     anagrama: { palabras: [{ palabra: 'ESCUELA', pista: 'Aprendes' }] },
     patrones: { secuencias: [{ serie: ['2', '4', '6', '?'], opciones: ['7', '8', '9'], correcta: 1 }] },
     simetria: { ejercicios: [{ ancho: 3, alto: 4, celdas: [[0, 0], [1, 1]] }] },
-    silabas: { palabras: [{ palabra: 'MARIPOSA', silabas: ['MA', 'RI', 'PO', 'SA'] }] },
     vf_rapido: { afirmaciones: [{ texto: 'El Sol es una estrella.', verdadero: true }] },
     ruleta_preguntas: { preguntas: [{ categoria: 'Ciencias', pregunta: '¿Cuántos planetas?', opciones: ['7', '8', '9'], correcta: 1 }] }
   };

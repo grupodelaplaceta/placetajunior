@@ -5,7 +5,7 @@ const fs = require('fs'), path = require('path');
 const pub = path.join(__dirname, '..', 'public');
 const FUENTES = [
   'css/styles.css', 'css/home.css', 'css/redesign.css', 'css/accesibilidad.css', 'css/player-skin.css',
-  'css/actividades/primaria-nueva.css', 'css/actividades/creativas.css', 'css/actividades/inventivas.css',
+  'css/actividades/primaria-nueva.css', 'css/actividades/creativas.css', 'css/actividades/lengua.css', 'css/actividades/inventivas.css',
   'css/ui-polish.css', 'code/responsive.css', 'code/visual.css', 'code/tablero.css', 'css/player-compacto.css',
   'css/ficha.css', 'css/pj-system.css', 'css/pj-pulido.css', 'css/fuentes.css', 'css/pj-iconos.css',
   'css/pj-avatar.css', 'css/pj-tipografia.css', 'css/pj-pdf.css', 'css/pj-detalle.css', 'css/pj-tactil.css'

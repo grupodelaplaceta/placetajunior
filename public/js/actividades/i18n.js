@@ -5,6 +5,7 @@
   'use strict';
   const T = {
     es: {
+      'lg.letras': "Letras", 'lg.silabas': "Sílabas", 'lg.frases': "Frases", 'lg.lectura': "Lectura", 'lg.listen': "Escuchar", 'lg.read': "Leer en voz alta", 'lg.q.vocales': "Escucha y toca la vocal que falta.", 'lg.q.empieza': "¿Con qué letra empieza?", 'lg.q.abecedario': "¿Qué letra va en el hueco?", 'lg.q.cuenta': "¿Cuántas sílabas tiene? Da una palmada por cada una.", 'lg.q.separa': "Toca entre las letras para cortar la palabra en sílabas.", 'lg.q.ordena': "Toca las sílabas en orden.", 'lg.q.frase': "Toca las palabras en orden.", 'lg.q.copia': "Copia la frase.", 'lg.cutAfter': "Cortar después de {v}", 'lg.clap': "Casi. Di la palabra despacio y da palmadas.", 'lg.order': "Ese orden no es. Toca una ficha para quitarla.", 'lg.letters': "Mira la frase letra por letra.",
       'vert.blank': 'En esta columna no hace falta escribir nada.', 
       back: 'Volver', prev: 'Anterior', catalog: 'Actividades de Primaria', play: 'Jugar', start: 'Empezar', done: 'Actividad terminada', again: 'Repetir',
       check: 'Comprobar', clear: 'Borrar', hint: 'Pista', show: 'Ver la solución', tryagain: 'Inténtalo otra vez',
@@ -73,6 +74,7 @@
       'hint.symmetry': 'Pulsa una casilla para **dibujar su reflejo** al otro lado de la línea.'
     },
     ca: {
+      'lg.letras': "Lletres", 'lg.silabas': "Síl·labes", 'lg.frases': "Frases", 'lg.lectura': "Lectura", 'lg.listen': "Escoltar", 'lg.read': "Llegir en veu alta", 'lg.q.vocales': "Escolta i toca la vocal que falta.", 'lg.q.empieza': "Amb quina lletra comença?", 'lg.q.abecedario': "Quina lletra va al buit?", 'lg.q.cuenta': "Quantes síl·labes té? Pica de mans per cada una.", 'lg.q.separa': "Toca entre les lletres per tallar la paraula en síl·labes.", 'lg.q.ordena': "Toca les síl·labes en ordre.", 'lg.q.frase': "Toca les paraules en ordre.", 'lg.q.copia': "Copia la frase.", 'lg.cutAfter': "Tallar després de {v}", 'lg.clap': "Quasi. Digues la paraula a poc a poc i pica de mans.", 'lg.order': "Eixe orde no és. Toca una fitxa per a llevar-la.", 'lg.letters': "Mira la frase lletra per lletra.",
       'vert.blank': 'En aquesta columna no cal escriure res.', 
       back: 'Tornar', prev: 'Anterior', catalog: 'Activitats de Primària', play: 'Jugar', start: 'Començar', done: 'Activitat acabada', again: 'Repetir',
       check: 'Comprova', clear: 'Esborra', hint: 'Pista', show: 'Veure la solució', tryagain: 'Torna-ho a provar',
@@ -141,6 +143,7 @@
       'hint.symmetry': 'Prem una casella per **dibuixar-ne el reflex** a l’altre costat de la línia.'
     },
     en: {
+      'lg.letras': "Letters", 'lg.silabas': "Syllables", 'lg.frases': "Sentences", 'lg.lectura': "Reading", 'lg.listen': "Listen", 'lg.read': "Read aloud", 'lg.q.vocales': "Listen and tap the missing vowel.", 'lg.q.empieza': "Which letter does it start with?", 'lg.q.abecedario': "Which letter goes in the gap?", 'lg.q.cuenta': "How many syllables? Clap once for each.", 'lg.q.separa': "Tap between the letters to split the word into syllables.", 'lg.q.ordena': "Tap the syllables in order.", 'lg.q.frase': "Tap the words in order.", 'lg.q.copia': "Copy the sentence.", 'lg.cutAfter': "Cut after {v}", 'lg.clap': "Almost. Say the word slowly and clap.", 'lg.order': "That order is not right. Tap a tile to remove it.", 'lg.letters': "Check the sentence letter by letter.",
       'vert.blank': 'Nothing needs to be written in this column.', 
       back: 'Back', prev: 'Previous', catalog: 'Primary school activities', play: 'Play', start: 'Start', done: 'Activity finished', again: 'Play again',
       check: 'Check', clear: 'Clear', hint: 'Hint', show: 'Show answer', tryagain: 'Try again',

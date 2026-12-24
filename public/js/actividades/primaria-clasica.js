@@ -6,7 +6,7 @@
    Depende de player.js (kpEstado, kpScore, pantallaIdx, renderPantalla, pantallaNext, mostrarFeedback). */
 (function () {
   'use strict';
-  const TIPOS = new Set(['reloj', 'recta_numerica', 'grafico', 'balanza', 'ahorcado', 'anagrama', 'patrones', 'simetria', 'silabas', 'vf_rapido', 'ruleta_preguntas']);
+  const TIPOS = new Set(['reloj', 'recta_numerica', 'grafico', 'balanza', 'ahorcado', 'anagrama', 'patrones', 'simetria', 'vf_rapido', 'ruleta_preguntas']);
   const ICO = { reloj: 'schedule', recta_numerica: 'straighten', grafico: 'bar_chart', balanza: 'balance', ahorcado: 'abc', anagrama: 'shuffle', patrones: 'pattern', simetria: 'flip', silabas: 'content_cut', vf_rapido: 'bolt', ruleta_preguntas: 'casino' };
   const TIT = { reloj: 'El reloj', recta_numerica: 'La recta numérica', grafico: 'Lee el gráfico', balanza: 'Equilibra la balanza', ahorcado: 'Adivina la palabra', anagrama: 'Ordena las letras', patrones: 'Continúa la serie', simetria: 'Completa el reflejo', silabas: 'Separa en sílabas', vf_rapido: 'Verdadero o falso', ruleta_preguntas: 'Ruleta de preguntas' };
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

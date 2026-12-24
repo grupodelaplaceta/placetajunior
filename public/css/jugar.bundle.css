@@ -4470,6 +4470,39 @@ button.cal-dia:hover{transform:scale(1.08);background:#EDE6FF}
 .mu-piano{position:relative}
 .mu-negra{position:absolute;top:12px;left:calc(12px + (100% - 24px + 6px) / 8 * (var(--k) + 1) - 3px - (100% - 24px) / 8 * .3);width:calc((100% - 24px) / 8 * .6);height:calc(clamp(110px,22vh,170px) * .58);background:#1D1744;border-radius:0 0 8px 8px;pointer-events:none;box-shadow:0 3px 0 #000}
 
+/* ==== css/actividades/lengua.css ==== */
+/* Placeta Junior · tipos de Lengua dentro del reproductor */
+.pn-screen .lg-caja { display: flex; flex-direction: column; align-items: center; gap: 12px; background: #fff; border-radius: 26px; padding: 18px 14px; box-shadow: 0 6px 20px rgba(59,10,140,.1); margin-bottom: 14px; text-align: center; color: #1d1744; }
+.pn-screen .lg-marco { width: 132px; height: 132px; border-radius: 32px; background: radial-gradient(circle at 50% 40%, #fff 0 45%, #f0ecff 100%); display: flex; align-items: center; justify-content: center; flex: none; }
+.pn-screen .lg-dib { width: 108px; height: 108px; object-fit: contain; }
+.pn-screen .lg-palabra { font: 700 clamp(28px, 8vw, 40px)/1.15 var(--pn-font); letter-spacing: .05em; margin: 0; overflow-wrap: anywhere; }
+.pn-screen .lg-modelo { font: 700 clamp(20px, 5.6vw, 28px)/1.3 var(--pn-font); margin: 0; background: #dcf7ea; border-radius: 16px; padding: 10px 18px; }
+.pn-screen .lg-falta { display: inline-block; min-width: .9em; border-bottom: 5px solid #5b14c8; color: #5b14c8; }
+.pn-screen .lg-serie { display: flex; gap: 12px; padding: 10px 0; }
+.pn-screen .lg-serie span { width: 80px; height: 80px; border-radius: 22px; background: #ede4ff; display: flex; align-items: center; justify-content: center; font: 700 44px/1 var(--pn-font); }
+.pn-screen .lg-serie .hueco { background: #fff; border: 3px dashed #5b14c8; color: #5b14c8; }
+.pn-screen .lg-oir { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid #e2dcf8; background: #fff; color: #30205d; font: 700 15px var(--pn-font); cursor: pointer; }
+.pn-screen .lg-oir svg { width: 20px; height: 20px; }
+.pn-screen .lg-hueco { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: 100%; min-height: 66px; padding: 8px 4px; border-bottom: 3px dashed #c9c1ec; }
+.pn-screen .lg-fichas { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.pn-screen .lg-ficha, .pn-screen .lg-puesta { min-height: 54px; min-width: 54px; padding: 4px 18px; border: 0; border-radius: 16px; font: 700 24px var(--pn-font); cursor: pointer; }
+.pn-screen .lg-ficha { background: #f1eefc; color: #1d1744; box-shadow: 0 5px 0 #d3ccf0; }
+.pn-screen .lg-ficha:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 #d3ccf0; }
+.pn-screen .lg-ficha.usada { visibility: hidden; }
+.pn-screen .lg-puesta { background: #5b14c8; color: #fff; box-shadow: 0 5px 0 #33087a; }
+.pn-screen .lg-cortar { display: flex; align-items: center; justify-content: center; max-width: 100%; font: 700 clamp(22px, calc(62vw / var(--n)), 44px)/1 var(--pn-font); }
+.pn-screen .lg-corte { width: clamp(15px, calc(22vw / var(--n)), 30px); height: 66px; border: 0; background: transparent; padding: 0; position: relative; cursor: pointer; }
+.pn-screen .lg-corte::after { content: ''; position: absolute; left: 50%; top: 12px; bottom: 12px; border-left: 3px dashed #cfc7ee; transform: translateX(-50%); }
+.pn-screen .lg-corte[aria-pressed="true"]::after { border-left: 6px solid #ef4b6c; top: 2px; bottom: 2px; }
+.pn-screen .lg-linea { width: 100%; min-height: 58px; border: 0; border-bottom: 5px solid #0e8f6e; border-radius: 12px 12px 0 0; background: #f7f6fd; color: #1d1744; font: 700 21px var(--pn-font); text-align: center; text-transform: uppercase; padding: 6px 10px; }
+.pn-screen .lg-acc { display: flex; justify-content: center; }
+.pn-screen .lg-cuento { display: flex; gap: 14px; align-items: flex-start; background: #fff6d9; color: #1d1744; border-radius: 24px; padding: 16px; margin-bottom: 14px; }
+.pn-screen .lg-cuento h3 { margin: 0 0 6px; font: 700 19px var(--pn-font); }
+.pn-screen .lg-cuento p { margin: 4px 0; font: 600 18px/1.4 var(--pn-font); }
+.pn-screen .lg-cuento .lg-oir { margin-top: 8px; }
+.pn-screen .lg-largas .pn-opts { grid-template-columns: 1fr; }
+@media (max-width: 520px) { .pn-screen .lg-cuento { flex-direction: column; align-items: center; text-align: center; } .pn-screen .lg-marco { width: 112px; height: 112px; } .pn-screen .lg-dib { width: 92px; height: 92px; } }
+
 /* ==== css/actividades/inventivas.css ==== */
 /* Placeta Junior · Actividades inventivas: máquina de reglas, ciclo del agua, planetas, dictado y mensaje secreto.
    Colores planos de la marca; todo se adapta a pantallas estrechas. */
