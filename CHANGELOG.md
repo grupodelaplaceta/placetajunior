@@ -1,6 +1,12 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-24 · Miniaturas: margen, letras y retoque
+
+- Más margen alrededor del contenido.
+- Controles de tamaño para título, segundo renglón, subtítulo y asignatura.
+- Luz, sombras, contraste, color, calidez y tinte de la foto de Candela, con ajustes rápidos.
+
 ## 2026-12-24 · Placeta Junior MCP
 
 - Servidor MCP en `/api/mcp` (desactivado sin `MCP_TOKEN`) para consultar y editar el catálogo y preparar miniaturas. Ver `docs/MCP.md`.
