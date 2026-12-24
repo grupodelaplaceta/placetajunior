@@ -17,7 +17,7 @@ test('biblioteca: tres cuadernillos con sus actividades, miniaturas y colores', 
   assert.deepEqual(B.libros.map((l) => l.edad), [3, 4, 5]);
   assert.equal(new Set(B.todas().map((a) => a.id)).size, 12);
   B.todas().forEach((a) => {
-    assert.ok(fs.existsSync('public' + a.miniatura_url), a.miniatura_url);
+    assert.ok(fs.existsSync('public' + a.miniatura_url.split('?')[0]), a.miniatura_url);
     assert.ok(a.contenido.tema.fondo && a.cuadernillo);
     assert.equal(B.get(a.id).id, a.id);
   });

@@ -27,8 +27,8 @@
 <link rel="icon" type="image/png" href="favijunior.png">
 <link rel="stylesheet" href="/css/accesibilidad.css?v=20261129r">
 <script src="/code/retos-base.js?v=20261129n"></script>
-<script src="/js/pj-biblioteca.js?v=2"></script>
-<link rel="stylesheet" href="/css/pj-biblioteca.css?v=2">
+<script src="/js/pj-biblioteca.js?v=3"></script>
+<link rel="stylesheet" href="/css/pj-biblioteca.css?v=3">
 <script src="/js/pj-code-oficiales.js?v=1"></script>
 <script src="/js/pj-nadal.js?v=6"></script>
 <script src="/js/pj-code-miniatura.js?v=11"></script>
@@ -365,6 +365,9 @@ main button:active{transform:scale(.97)}
 <div id="intro" role="status" aria-label="Cargando Placeta Junior"><img src="/img/PJ-LOGO-COLOR.webp" alt="Placeta Junior" width="900" height="423"><span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
 <script>
 /* Solo al entrar por primera vez en la visita y nunca sobre una actividad o un juego */
+/* Los datos se piden ya, mientras corre la intro (y antes de que termine de leerse la página) */
+window.__pjDatos=fetch((window.PJ_API_BASE||(location.hostname==='junior.laplaceta.org'?'/api/junior':'https://rsp.laplaceta.org/api/junior')).replace(/\/$/,'')+'/actividades?solo_publicas=1',{cache:'no-store',headers:{Accept:'application/json'}});
+window.__pjDatos.catch(function(){});
 (function(){var e=document.getElementById('intro'),ya=false;try{ya=!!sessionStorage.getItem('pj-intro')}catch(_){}
 if(ya||/^\/(actividad|juego)\//.test(location.pathname)){e.remove();window.PJIntro={fin:function(f){f&&f()}};return}
 var t0=Date.now(),hecho=false,cola=[];
@@ -848,7 +851,7 @@ var st=x.estadisticas||{},v=Number(x.visitas!=null?x.visitas:x.visitas_count!=nu
 var portadaTraducida=[tx.miniaturaUrl,tx.miniatura_url,tx.portadaUrl,tx.portada_url,tx.imagenUrl,tx.imagen_url].find(function(url){return typeof url==='string'&&url.trim()});
 var pr=portadaTraducida||(window.PJPortada&&PJPortada.guardada(x,loc))||x.miniatura_url||x.miniaturaUrl||x.portada_url||x.portadaUrl||(x.contenido&&(x.contenido.__rspPortadaUrl||x.contenido.__rsp_portada_url))||'';
 var ti=String(tx.titulo||x.titulo||'');return {code:!pr&&window.PJPortada?Object.assign({},x,{titulo:ti}):null,a:[String(x.id),id,icn,[ti,ti,ti],mn,mx,v,pr||'',''],cat:cat,id:id,icn:icn,col:col,traducida:!!clave&&loc!=='es',idioma:clave&&loc!=='es'?loc:''}}
-function loadActs(){return fetch(API+'/actividades?solo_publicas=1',{cache:'no-store',headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(e){if(window.PJCodeOficiales||window.PJBiblioteca)return {actividades:[]};throw e}).then(function(d){return (window.PJContenido?PJContenido.listo:Promise.resolve()).then(function(){return d})}).then(function(d){
+function loadActs(){var pedida=window.__pjDatos;window.__pjDatos=null;return (pedida||fetch(API+'/actividades?solo_publicas=1',{cache:'no-store',headers:{Accept:'application/json'}})).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(e){if(window.PJCodeOficiales||window.PJBiblioteca)return {actividades:[]};throw e}).then(function(d){return (window.PJContenido?PJContenido.listo:Promise.resolve()).then(function(){return d})}).then(function(d){
 var ofi=(window.PJBiblioteca?PJBiblioteca.todas():[]).concat(window.PJCodeOficiales?PJCodeOficiales.todas():[],window.PJNadal&&new Date()<new Date(2027,0,7)?PJNadal.todas():[]),ids={};(d.actividades||[]).forEach(function(x){ids[x.id]=1});var l=(d.actividades||[]).concat(ofi.filter(function(x){return !ids[x.id]})).map(function(x){return window.PJContenido?PJContenido.aplicar(x):x}).filter(Boolean).map(mapAct),seen={},xs=0;ACT_META={};l.forEach(function(o){ACT_META[String(o.a[0])]=o});A=l.map(function(o){return o.a});
 // Actividades de Code sin portada: miniatura de marca con la vista previa del reto
 l.forEach(function(o){if(!o.code)return;PJPortada.de(o.code).then(function(u){if(!u)return;o.a[7]=u;document.querySelectorAll('a.card[href="/actividad/'+o.a[0]+'"] .cover').forEach(function(c){var f=c.querySelector('.cfb');if(f)f.remove();if(!c.querySelector('img.th')){var i=document.createElement('img');i.className='th';i.alt='';i.src=u;c.insertBefore(i,c.firstChild)}})})});
@@ -860,7 +863,7 @@ ST='ok'}).catch(function(){A=[];ST='err'})}
 function ordenarSlides(l,hoy){var d=hoy||new Date(),dia=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2),r=l.filter(function(x){return !x.calendario});
 l.map(function(x){var c=(x.calendario||[]).filter(function(c){return (!c.desde||dia>=c.desde)&&(!c.hasta||dia<=c.hasta)})[0];return c&&{x:x,p:c.puesto}}).filter(Boolean)
 .sort(function(a,b){return a.p-b.p}).forEach(function(o){r.splice(o.p-1,0,o.x)});return r}
-function loadHero(){fetch('carousel.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){var sl=j&&j.slides;if(!sl||!sl.length)return;
+function loadHero(){return fetch('carousel.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){var sl=j&&j.slides;if(!sl||!sl.length)return;
 sl=ordenarSlides(sl);var u=sl.map(function(x){return String(x.image||'').replace(/^https?:\/\/junior\.laplaceta\.org\//,'')}).filter(Boolean);var c=sl.filter(function(x){return x.image}).map(function(x){return x.color||''});if(!u.length||u.join()+c.join()===HS.join()+HC.join())return;HS=u;HC=c;HA=sl.map(function(x){return x.alt||''});hx=0;var i=document.querySelector('.ini');if(i)i.style.setProperty('--hero',colorHero());var p=document.querySelector('.photo');if(p){p.outerHTML=slides();startHero()}}).catch(function(){})}
 function sj(id){return SJ.filter(function(s){return s[0]===id})[0]}
 function okA(a){if(FA==='all')return true;var r=FR[FA];return a[4]!==null&&a[4]>=r[0]&&a[4]<=r[1]}
@@ -945,12 +948,13 @@ function recordar(k){try{var l=JSON.parse(localStorage.getItem('pj-recientes')||
 // Un carrusel por asignatura (ruta #/s/<id>), como las filas de siempre
 function subRows(){return SJ.map(function(x){var l=A.filter(function(a){return a[1]===x[0]&&okA(a)&&!/^pjb-/.test(a[0])});return l.length?rowx(x[3][li],x[1],x[2],l,'/asignatura/'+x[0]):''}).join('')}
 function nadalRow(){var l=A.filter(function(a){return /^pjn-/.test(a[0])});if(!l.length)return '';return '<section class="rowx" style="--c:#C0264A" aria-labelledby="hnad"><div class="sh"><span class="ib">'+ic('star')+'</span><h2 id="hnad" class="f1" style="font-size:20px;line-height:1.05;margin:0;flex:1;min-width:0">'+'Mercat de Nadal · Sant Salvador'+'</h2></div><div class="track" tabindex="0" role="group" aria-labelledby="hnad">'+l.map(card).join('')+'</div></section>'}
-/* Biblioteca: actividades que amplían los cuadernillos en papel. Pocas piezas y grandes. */
-function bibEdades(act){return '<nav class="bib-edades" aria-label="'+t('fa')+'">'+PJBiblioteca.libros.map(function(l){return '<a href="/biblioteca/'+l.id+'" style="--c:'+l.tema.acento+'"'+(act===l.id?' aria-current="page"':'')+'><b>'+l.edad+'</b><span>'+t('yrs')+'</span></a>'}).join('')+'</nav>'}
+/* Biblioteca: una estantería con los cuadernillos; dentro, sus juegos como el índice del libro */
+var BIB_DIBUJO={'logica-3':'/img/dibujos/gato.svg','logica-4':'/img/dibujos/zorro.svg','logica-5':'/img/dibujos/pez.svg'};
+function bibEstante(act){return '<div class="estante">'+PJBiblioteca.libros.map(function(l){return '<a class="libro" href="/biblioteca/'+l.id+'" style="--c:'+l.tema.acento+'"'+(act===l.id?' aria-current="page"':'')+' aria-label="'+l.titulo+', '+l.edad+' '+t('yrs')+'"><b>'+l.edad+'</b><small>'+t('yrs')+'</small><img src="'+BIB_DIBUJO[l.id]+'" alt="" width="64" height="64"><span>'+l.titulo+'</span></a>'}).join('')+'</div>'}
 function biblioteca(id){var l=id&&PJBiblioteca.libro(id);
-if(!l)return '<section class="sec bib"><div class="wrap">'+crumb('/')+'<h1 class="title">Biblioteca</h1><div class="bib-coleccion"><h2>'+PJBiblioteca.libros[0].titulo+'</h2><p>Elige la edad de tu cuadernillo.</p>'+bibEdades()+'</div></div></section>';
-return '<section class="sec bib bib-tema" style="--pjb-fondo:'+l.tema.fondo+';--pjb-principal:'+l.tema.principal+';--pjb-tinta:'+l.tema.tinta+'"><div class="wrap">'+crumb('/biblioteca')+'<h1>'+l.titulo+'</h1>'+bibEdades(l.id)+'<div class="bib-juegos">'+PJBiblioteca.de(l.id).map(function(x,k){return '<a href="/actividad/'+x.id+'/jugar"><img src="'+x.miniatura_url+'" alt="" width="960" height="540" loading="lazy"><b>'+l.actividades[k][1]+'</b></a>'}).join('')+'</div>'+PJBiblioteca.promo(l.id)+'</div></section>'}
-function bibAviso(){return '<div class="wrap"><a class="bib-aviso" href="/biblioteca"><span class="ib" style="--c:#7C3AED">'+ic('pen')+'</span><span><b>Biblioteca</b><small>Juegos de tus cuadernillos</small></span>'+ic('ar')+'</a></div>'}
+if(!l)return '<section class="sec bib"><div class="wrap">'+crumb('/')+'<h1>Biblioteca</h1><p class="bib-lema">Coge tu cuadernillo y sigue jugando.</p>'+bibEstante()+'</div></section>';
+return '<section class="sec bib bib-tema" style="--pjb-fondo:'+l.tema.fondo+';--pjb-principal:'+l.tema.principal+';--pjb-tinta:'+l.tema.tinta+';--c:'+l.tema.acento+'"><div class="wrap">'+crumb('/biblioteca')+bibEstante(l.id)+'<div class="hoja"><h1>'+l.titulo+' · '+l.edad+' '+t('yrs')+'</h1><ol>'+PJBiblioteca.de(l.id).map(function(x,k){return '<li><a href="/actividad/'+x.id+'/jugar"><img src="'+x.miniatura_url+'" alt="" width="960" height="540"><b>'+l.actividades[k][1]+'</b>'+ic('ar')+'</a></li>'}).join('')+'</ol></div>'+PJBiblioteca.promo(l.id)+'</div></section>'}
+function bibAviso(){return '<div class="wrap bib bib-inicio"><h2><a href="/biblioteca">Biblioteca</a></h2>'+bibEstante()+'</div>'}
 function home(){rid=0;var es=function(a){return /candela/i.test(a[3][0]+' '+a[3][li])},mis=A.filter(es),pop=A.filter(function(a){return !es(a)&&!/^pjb-/.test(a[0])}).sort(function(a,b){return b[6]-a[6]});
 return '<section class="ini" style="--hero:'+colorHero()+'"><span class="ini-o o1"></span><span class="ini-o o2"></span><div class="wrap"><div class="ini-foto">'+slides()+'</div>'
 +'<div class="ini-op"><h1 class="ini-h"><small>'+t('soy')+'</small>'+t('ih1')+'</h1><div class="doors">'+door('/actividades','play','var(--hero,#5B14C8)',t('n2'),t('dA'),'')+door('/juegos','joy','#FF8A00',t('n3'),t('dJ'),'',1)+door('/code','code','#12803A','Code',t('dC'),'')+'</div></div></div></section>'
@@ -1100,8 +1104,11 @@ stack.push({h:location.pathname});
 {image:'img/felices-fiestas.webp',color:'#8A3D28',alt:'¡Felices fiestas! Placeta Junior',calendario:[{hasta:'2026-12-31',puesto:1},{desde:'2027-01-01',hasta:'2027-01-10',puesto:3}]},
 {image:'img/feliz-2027.webp',color:'#132F56',alt:'¡Feliz 2027! Placeta Junior',calendario:[{desde:'2027-01-01',hasta:'2027-01-10',puesto:1}]}]);HS=l.map(function(x){return x.image});HA=l.map(function(x){return x.alt});HC=l.map(function(x){return x.color})})();
 apply();
-loadHero();
-loadActs().then(function(){var s2=snap();cur='';route(false,s2)}).then(abrirBienvenida,abrirBienvenida);
+var portadaLista=loadHero();
+/* La intro se quita cuando ya están los datos, el carrusel, las letras y las imágenes a la vista */
+Promise.all([loadActs().then(function(){var s2=snap();cur='';route(false,s2)}),portadaLista]).then(imagenesVisibles).then(abrirBienvenida,abrirBienvenida);
+function imagenesVisibles(){var v=[].filter.call(document.querySelectorAll('#root img'),function(i){var r=i.getBoundingClientRect();return r.width&&r.top<innerHeight&&r.left<innerWidth});
+return Promise.all(v.map(function(i){return i.decode?i.decode().catch(function(){}):0}).concat(document.fonts?document.fonts.ready:0))}
 function abrirBienvenida(){PJIntro.fin(function(){if(first&&!$('#wd').open)$('#wd').showModal()})}
 /* filtros de la página de juegos + «sorpréndeme» */
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.gchip');if(!b)return;var f=b.getAttribute('data-f');

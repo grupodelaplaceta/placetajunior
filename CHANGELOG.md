@@ -1,6 +1,12 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-24 · Biblioteca en estantería
+
+- Los cuadernillos se muestran como libros en una estantería y sus juegos como el índice del libro.
+- Las miniaturas de las actividades siguen el estilo de las portadas y nombran su cuadernillo.
+- Los datos se piden mientras corre la intro, que se quita cuando la portada ya está lista.
+
 ## 2026-12-24 · Biblioteca de cuadernillos y entrada con el logo
 
 - Nueva sección `/biblioteca` con «Lógica y patrones» de 3, 4 y 5 años: 12 actividades del catálogo, con los colores del cuadernillo, miniaturas sin texto y aviso de compra (próximamente) en lugar de PDF.

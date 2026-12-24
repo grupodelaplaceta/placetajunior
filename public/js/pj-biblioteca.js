@@ -33,9 +33,9 @@
   });
   const origen = g.location && g.location.origin && g.location.origin !== 'null' ? g.location.origin : '';
   function actividad(l, [clave, nombre, tipo, datos]) {
-    const img = origen + '/img/biblioteca/' + l.id + '-' + clave + '.webp';
+    const img = origen + '/img/biblioteca/' + l.id + '-' + clave + '.webp?v=2';
     return {
-      id: 'pjb-' + l.id + '-' + clave, titulo: nombre + ' · ' + l.edad + ' años', descripcion: 'Ampliación del cuadernillo «' + l.titulo + '» (' + l.edad + ' años).',
+      id: 'pjb-' + l.id + '-' + clave, titulo: nombre + ' · Cuadernillo ' + l.edad + ' años', descripcion: 'Del cuadernillo «' + l.titulo + '» (' + l.edad + ' años) de Placeta Junior.',
       categoria: 'Lógica', tipo, edad_recomendada: String(l.edad), dificultad: 'facil', nombre_entidad: 'Placeta Junior', miniatura_url: img,
       cuadernillo: l.id, contenido: { tema: l.tema, cuadernillo: l.id, bloques: [{ tipo, datos }] }
     };
