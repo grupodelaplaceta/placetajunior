@@ -119,3 +119,19 @@ body.pjm-abierto{overflow:hidden}
 .pjm-dibujos img{width:100%;height:100%;object-fit:contain}
 .pjm-sel .pjm-fila{flex-wrap:wrap}
 .pjm-sel .pjm-fila{grid-column:1/-1;flex:1 1 100%;gap:8px}.pjm-sel .pjm-fila .pjm-btn{flex:1 1 90px;min-height:40px;padding:0 10px;justify-content:center}
+
+/* Estilos como las portadas e imágenes libres */
+.pjm-estilos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pjm-estilos button{display:flex;flex-direction:column;align-items:center;gap:6px;border:3px solid #E7E2F4;border-radius:16px;background:#fff;padding:8px;font:700 .85rem "Plus Jakarta Sans",sans-serif;color:#1D1744;cursor:pointer}
+.pjm-estilos button.on{border-color:#5B14C8;background:#F1EAFF}
+.pjm-estilos i{display:block;width:100%;aspect-ratio:16/9;border-radius:9px}
+.pjm-e-portada{background:radial-gradient(circle at 78% 68%,#FFC500 0 34%,transparent 35%),linear-gradient(#7C3AED,#7C3AED) 12% 36%/40% 12% no-repeat,linear-gradient(#1E1845,#1E1845) 12% 62%/48% 12% no-repeat,#FAEBC0}
+.pjm-e-noche{background:radial-gradient(circle at 78% 68%,#FFF3C4 0 27%,#FFD21F 28% 34%,transparent 35%),linear-gradient(#fff,#fff) 12% 36%/40% 12% no-repeat,linear-gradient(#FFD21F,#FFD21F) 12% 62%/48% 12% no-repeat,#221B52}
+.pjm-e-clasica{background:radial-gradient(ellipse at 0 0,#7C3AED 0 55%,transparent 56%),#2A1668}
+.pjm-libre input{flex:2}.pjm-libre button{flex:0 0 auto}
+.pjm-resultados{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:.85rem;color:#4A4270}
+.pjm-resultados:not(:has(button)){display:block}
+.pjm-resultados button{border:2px solid #E7E2F4;border-radius:12px;background:#F7F5FC;padding:0;overflow:hidden;aspect-ratio:1;cursor:pointer}
+.pjm-resultados button:hover{border-color:#5B14C8}
+.pjm-resultados img{width:100%;height:100%;object-fit:cover;display:block}
+.pjm-fondos button[hidden]{display:none}

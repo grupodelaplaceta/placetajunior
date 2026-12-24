@@ -208,6 +208,10 @@
       "dest": "/public/education/contenidos/index.html"
     },
     {
+      "src": "/api/imagenes",
+      "dest": "/api/centros.js?ruta=imagenes"
+    },
+    {
       "src": "/api/traducir",
       "dest": "/api/centros.js?ruta=traducir"
     },

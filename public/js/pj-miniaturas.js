@@ -1,5 +1,5 @@
 /* Placeta Junior · Editor de miniaturas (Studio y DEVAI)
-   Plantilla fija de marca: mancha del color de la asignatura con el logo, asignatura y subtítulo,
+   Estilos «portada» y «noche» como los cuadernillos en papel; el «clásico» es la plantilla de marca: mancha del color de la asignatura con el logo, asignatura y subtítulo,
    título grande a la derecha y la edad en un bocadillo. Candela, fondo y pegatinas se colocan libremente.
    Los textos van en su sitio fijo y se generan las miniaturas de todos los idiomas a la vez.
    Uso: PJMiniaturas.abrir({ titulo, subtitulo, categoria, edad, diseno, onGuardar(res) })
@@ -31,6 +31,11 @@
   const PEGATINAS = ['estrella', 'cohete', 'globe', 'mates', 'libro', 'ciencia', 'musica', 'pincel', 'corazon', 'diana', 'bulb', 'calendario', 'clock', 'dado', 'planet', 'paw', 'fruta', 'pizza', 'mapa', 'code', 'trofeo', 'fiesta', 'chispa', 'bandera'];
   const COLOR_PEG = ['#FF4B4B', '#FF8A00', '#FFD21F', '#2FCB3B', '#2EC4B6', '#2E8BFF', '#7C4DD8', '#D6336C'];
   const BIBLIOTECAS = [['Openverse', 'https://openverse.org/es'], ['Wikimedia Commons', 'https://commons.wikimedia.org'], ['Pixabay', 'https://pixabay.com/es/'], ['Unsplash', 'https://unsplash.com/es'], ['Pexels', 'https://www.pexels.com/es-es/']];
+
+  // Estilos como los cuadernillos en papel: «portada» (crema) y «noche» (azul); «clasica» es el diseño anterior
+  const ESTILOS = { portada: 'Portada', noche: 'Noche', clasica: 'Clásico' };
+  const PASTEL = ['#FFF3C4', '#DCE6FF', '#DDF4FC', '#E3FBE6', '#FFE3EF', '#EFE7FF'];
+  let LOGO_COLOR = null, LOGO_BLANCO = null;
 
   function mezclar(a, b, t) { const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); const x = p(a), y = p(b); return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join(''); }
   function circulos(g, c) { g.fillStyle = c; [[1100, 120, 180], [980, 640, 120], [300, 650, 90], [1240, 420, 70]].forEach(([x, y, r]) => { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }); }
@@ -88,8 +93,86 @@
     if (l.inv) g.scale(-1, 1);
     if (l.im) g.drawImage(l.im, -l.w / 2, -l.h / 2, l.w, l.h); g.restore();
   }
+  function flor(g, x, y, r, puntas, fill) {
+    g.beginPath();
+    for (let i = 0; i <= 120; i++) { const a = i / 120 * Math.PI * 2, rr = r * (1 + .07 * Math.cos(a * puntas)); g.lineTo(x + rr * Math.cos(a), y + rr * Math.sin(a)); }
+    g.fillStyle = fill; g.fill();
+  }
+  function estrella(g, x, y, r, fill, giro) {
+    g.save(); g.translate(x, y); g.rotate(giro || 0); g.beginPath();
+    for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .48 : r; g.lineTo(rr * Math.cos(a), rr * Math.sin(a)); }
+    g.closePath(); g.fillStyle = fill; g.lineJoin = 'round'; g.lineWidth = r * .3; g.strokeStyle = fill; g.stroke(); g.fill(); g.restore();
+  }
+  function pildora(g, x, y, w, h, fill) { g.save(); g.shadowColor = 'rgba(80,60,0,.16)'; g.shadowOffsetY = 7 * g.canvas.width / W; g.fillStyle = fill; g.beginPath(); g.roundRect(x, y, w, h, h / 2); g.fill(); g.restore(); }
+  // Tarjeta blanca con fondo pastel detrás de un dibujo, como en las portadas
+  function tarjeta(g, c) {
+    const w = c.w * 1.3, h = c.h * 1.3, k = g.canvas.width / W;
+    g.save(); g.translate(c.x, c.y); g.rotate(c.rot * Math.PI / 180);
+    g.shadowColor = 'rgba(80,60,0,.18)'; g.shadowOffsetY = 8 * k; g.fillStyle = '#fff'; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, 30); g.fill();
+    g.shadowColor = 'transparent'; g.fillStyle = PASTEL[(c.id || 0) % PASTEL.length]; g.beginPath(); g.roundRect(-w / 2 + 12, -h / 2 + 12, w - 24, h - 24, 22); g.fill(); g.restore();
+  }
+  function izquierda(g, t, x, y, font, fill) { g.font = font; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = fill; g.fillText(t, x, y); }
+
+  function portada(g, D, l, marco) {
+    const noche = D.estilo === 'noche', T = D.textos[l] || {}, k = g.canvas.width / W;
+    const TINTA = '#1E1845', FD = '"Fredoka One", sans-serif';
+    g.setTransform(k, 0, 0, k, 0, 0); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+    g.fillStyle = noche ? '#221B52' : '#FAEBC0'; g.fillRect(0, 0, W, H);
+    const fondos = D.capas.filter((c) => c.tipo === 'fondo');
+    fondos.forEach((c) => capa(g, c));
+    if (fondos.length) { g.fillStyle = noche ? 'rgba(34,27,82,.72)' : 'rgba(250,235,192,.78)'; g.fillRect(0, 0, W, H); }
+    // mancha de la derecha, donde va Candela o el dibujo protagonista
+    if (noche) { flor(g, 1010, 450, 262, 0, '#FFD21F'); flor(g, 1010, 450, 232, 0, '#FFF3C4'); }
+    else { flor(g, 1255, 640, 150, 9, '#45C4EC'); flor(g, 1035, 470, 285, 11, '#FFC500'); flor(g, 1232, 318, 74, 10, '#F0506E'); }
+    estrella(g, 585, 64, 24, '#FF8A00', .3); estrella(g, 44, 270, 26, '#FFD21F', -.2); estrella(g, 742, 540, 24, '#12C894', .2);
+    const logo = noche ? LOGO_BLANCO : LOGO_COLOR;
+    if (logo) { const h = 128, w = h * logo.width / logo.height; g.drawImage(logo, 44, 22, w, h); }
+    // asignatura, en la pastilla superior
+    const asig = String(asignatura(D.categoria, l) || '').toUpperCase();
+    if (asig) {
+      g.font = '700 34px ' + FD; const ka = Math.min(1, 250 / Math.max(1, g.measureText(asig).width)), an = g.measureText(asig).width * ka + 130;
+      pildora(g, 610, 36, an, 88, noche ? '#fff' : '#24569A');
+      g.fillStyle = noche ? '#FFD21F' : '#DCE6F5'; g.beginPath(); g.arc(656, 80, 31, 0, 7); g.fill(); estrella(g, 656, 81, 17, noche ? TINTA : '#24569A', 0);
+      izquierda(g, asig, 702, 82, '700 ' + 34 * ka + 'px ' + FD, noche ? TINTA : '#fff');
+    }
+    // título a la izquierda: la primera línea, grande y de color
+    const ln = String(T.titulo || '').split('\n').map((t) => t.trim().toUpperCase()).filter(Boolean);
+    let ts = 0;
+    if (ln.length) {
+      const peso = ln.map((t, i) => (i ? .74 : 1));
+      g.font = '700 100px ' + FD;
+      const ancho = Math.max(...ln.map((t, i) => g.measureText(t).width * peso[i])), alto = peso.reduce((s, p) => s + p * 1.04, 0);
+      ts = Math.min(D.tamTitulo * 1.5, 100 * 690 / Math.max(1, ancho), (T.subtitulo ? 370 : 460) / alto);
+      let y = 180 + Math.max(0, ((T.subtitulo ? 380 : 470) - ts * alto) / 2);
+      ln.forEach((t, i) => {
+        const f = ts * peso[i];
+        izquierda(g, t, 56, y + f * .54, '700 ' + f + 'px ' + FD, i ? (noche ? '#FFD21F' : TINTA) : (noche ? '#fff' : D.color));
+        y += f * 1.04;
+      });
+    }
+    if (T.subtitulo) {
+      const sub = T.subtitulo.toUpperCase(); g.font = '700 34px ' + FD; const ks = Math.min(1, 620 / Math.max(1, g.measureText(sub).width)), an = g.measureText(sub).width * ks + 90;
+      pildora(g, 52, 578, an, 76, noche ? '#C2560A' : '#fff');
+      izquierda(g, sub, 97, 618, '700 ' + 34 * ks + 'px ' + FD, noche ? '#fff' : '#24569A');
+    }
+    D.capas.filter((c) => c.tipo !== 'fondo').forEach((c) => { if (c.tarjeta) tarjeta(g, c); capa(g, c); });
+    // edad, como en las portadas: flor amarilla con el número
+    if (D.edad) {
+      const x = 1150, y = 126, unidad = { es: 'AÑOS', ca: 'ANYS', en: 'YEARS', eu: 'URTE' }[l] || 'AÑOS';
+      if (noche) { g.fillStyle = '#FFD21F'; g.beginPath(); g.moveTo(x - 82, 0); g.lineTo(x + 82, 0); g.lineTo(x + 82, 226); g.lineTo(x, 188); g.lineTo(x - 82, 226); g.closePath(); g.fill(); }
+      else flor(g, x, y, 108, 10, '#FFC500');
+      g.font = '700 100px ' + FD; const ke = Math.min(1, 150 / Math.max(1, g.measureText(D.edad).width));
+      txt(g, D.edad, x, noche ? 84 : y - 24, '700 ' + 100 * ke + 'px ' + FD, TINTA);
+      if (!noche) pildora(g, x - 64, y + 32, 128, 48, TINTA);
+      txt(g, unidad, x, noche ? 154 : y + 57, '700 30px ' + FD, noche ? TINTA : '#FFC500');
+    }
+    if (marco) { g.save(); g.translate(marco.x, marco.y); g.rotate(marco.rot * Math.PI / 180); g.strokeStyle = '#2E8BFF'; g.lineWidth = 4; g.setLineDash([12, 8]); g.strokeRect(-marco.w / 2, -marco.h / 2, marco.w, marco.h); g.restore(); }
+    return ts;
+  }
+
   // Devuelve el tamaño final del título (para avisar si un idioma queda demasiado pequeño)
   function dibujar(g, D, l, marco) {
+    if (D.estilo === 'portada' || D.estilo === 'noche') return portada(g, D, l, marco);
     const col = D.color, T = D.textos[l] || {}, k = g.canvas.width / W;
     g.setTransform(k, 0, 0, k, 0, 0); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
     g.clearRect(0, 0, W, H);
@@ -154,9 +237,12 @@
     if (!window.PJTranslateSubject) await new Promise((r) => { const s = document.createElement('script'); s.src = '/js/subjects-i18n.js'; s.onload = s.onerror = r; document.head.appendChild(s); });
     await Promise.all([document.fonts.load('400 40px "Fredoka One"'), document.fonts.load('800 20px "Plus Jakarta Sans"')]).catch(() => {});
     if (!LOGO) LOGO = await cargar(BASE + 'logo.png');
+    if (!LOGO_COLOR) LOGO_COLOR = await cargar('/img/PJ-LOGO-COLOR.webp');
+    if (!LOGO_BLANCO) LOGO_BLANCO = await cargar('/img/PJ-BLANCO-LOGO.png');
     if (!window.PJDibujos) await new Promise((r) => { const s = document.createElement('script'); s.src = '/js/pj-dibujos.js?v=1'; s.onload = s.onerror = r; document.head.appendChild(s); });
     const prev = op.diseno || {};
     const D = {
+      estilo: prev.estilo || (prev.capas ? 'clasica' : 'portada'),
       categoria: op.categoria || prev.categoria || 'General', color: prev.color || colorDe(op.categoria), edad: String(op.edad || prev.edad || '6-12').replace(/\s/g, ''),
       fondo: prev.fondo || 'asignatura', tamTitulo: prev.tamTitulo || 110, capas: [], derechos: !!prev.derechos, fuente: prev.fuente || '',
       textos: Object.assign({ es: { titulo: partirTitulo(op.titulo || ''), subtitulo: op.subtitulo || '' } }, prev.textos || {}, Object.fromEntries(Object.entries(op.titulos || {}).filter(([l, t]) => l !== 'es' && t).map(([l, t]) => [l, { titulo: partirTitulo(t), subtitulo: ((prev.textos || {})[l] || {}).subtitulo || '' }]))), revisado: {}
@@ -167,6 +253,7 @@
       <header class="pjm-cab"><b>${ico('pincel')} Editor de miniaturas</b><span class="pjm-cab-txt">Diseña una vez y se crean todos los idiomas</span><button type="button" class="pjm-x" data-a="cerrar" aria-label="Cerrar">${ico('close')}</button></header>
       <div class="pjm-cuerpo">
         <aside class="pjm-panel">
+          <div class="pjm-estilos" role="group" aria-label="Estilo">${Object.entries(ESTILOS).map(([k, n]) => `<button type="button" data-a="estilo" data-v="${k}"><i class="pjm-e-${k}" aria-hidden="true"></i>${n}</button>`).join('')}</div>
           <nav class="pjm-pasos" aria-label="Pasos">${['Textos', 'Candela', 'Fondo y pegatinas'].map((n, i) => `<button type="button" data-a="paso" data-v="${i}" class="${i ? '' : 'on'}"><b>${i + 1}</b>${n}</button>`).join('')}</nav>
           <section data-paso="0">
             <div class="pjm-tabs" role="tablist">${IDIOMAS.map(([k, n]) => `<button type="button" role="tab" data-a="idioma" data-v="${k}">${n}</button>`).join('')}</div>
@@ -179,6 +266,11 @@
           </section>
           <section data-paso="1" hidden><div class="pjm-cands">${CANDELAS.map((u, i) => `<button type="button" data-a="candela" data-v="${i}" aria-label="Candela ${i + 1}"><img src="${u}" alt=""></button>`).join('')}<button type="button" class="pjm-ninguna" data-a="candela" data-v="-1">Ninguna</button></div></section>
           <section data-paso="2" hidden>
+            <h3>Buscar imágenes libres</h3>
+            <div class="pjm-fila pjm-libre"><input type="search" data-c="libre" maxlength="60" placeholder="Ej.: planeta, rana, bosque" aria-label="Buscar imágenes de dominio público"><button type="button" class="pjm-btn" data-a="buscarlibre">Buscar</button></div>
+            <label class="pjm-check"><input type="checkbox" data-c="comofondo"> Ponerla de fondo</label>
+            <div class="pjm-resultados" aria-live="polite"></div>
+            <p class="pjm-libres">Dominio público y CC0 de <a href="https://openverse.org/es" target="_blank" rel="noopener noreferrer">Openverse</a>. Revisa que no salgan personas reconocibles, sobre todo menores. Buscar en inglés da más resultados.</p>
             <div class="pjm-fondos"><button type="button" class="pjm-fondo-img" data-a="fondoimg">${ico('download')} Imagen de fondo propia</button>${Object.keys(FONDOS).map((k) => `<button type="button" data-a="fondo" data-v="${k}">${esc(NOMBRE_FONDO[k])}</button>`).join('')}</div>
             <h3>Dibujos</h3><input type="search" class="pjm-buscar" data-c="buscar" placeholder="Buscar dibujo (gato, casa, luna…)" aria-label="Buscar dibujo"><div class="pjm-dibujos">${(window.PJDibujos ? window.PJDibujos.nombres : []).map((n) => `<button type="button" data-a="pegatina" data-v="d:${n}" data-n="${esc(n)}" title="${esc(n.toLowerCase())}" aria-label="${esc(n.toLowerCase())}"><img src="${window.PJDibujos.src(n)}" alt="" loading="lazy"></button>`).join('')}</div>
             <h3>Pegatinas e imágenes</h3><details class="pjm-peg" open><summary>Pegatinas de Placeta Junior</summary><div class="pjm-pegs">${PEGATINAS.filter((p) => !window.PJIco || PJIco.tiene(p)).map((p, i) => `<button type="button" data-a="pegatina" data-v="${p}" data-c2="${COLOR_PEG[i % COLOR_PEG.length]}" aria-label="${p}"><span class="pjm-peg-c" data-color="${COLOR_PEG[i % COLOR_PEG.length]}">${ico(p)}</span></button>`).join('')}</div></details>
@@ -193,7 +285,7 @@
           <div class="pjm-barra"><button type="button" class="pjm-btn" data-a="deshacer" disabled>↶ Deshacer</button><p class="pjm-ayuda">Arrastra para mover; tira del círculo amarillo para cambiar el tamaño.</p><button type="button" class="pjm-btn" data-a="bajar_png">${ico('download')} Descargar PNG</button></div>
           <section class="pjm-sel" hidden>
             <label>Tamaño<input type="range" data-c="esc" min="10" max="300"></label><label>Giro<input type="range" data-c="rot" min="-180" max="180"></label><label>Sombra<input type="range" data-c="sh" min="0" max="40"></label>
-            <div class="pjm-fila"><button type="button" class="pjm-btn" data-a="duplicar">Duplicar</button><button type="button" class="pjm-btn" data-a="voltear">Voltear</button><button type="button" class="pjm-btn" data-a="centrar">Centrar</button><button type="button" class="pjm-btn" data-a="subir">Delante</button><button type="button" class="pjm-btn" data-a="bajar">Detrás</button><button type="button" class="pjm-btn pjm-peligro" data-a="borrar">Quitar</button></div></section>
+            <div class="pjm-fila"><button type="button" class="pjm-btn" data-a="duplicar">Duplicar</button><button type="button" class="pjm-btn" data-a="voltear">Voltear</button><button type="button" class="pjm-btn" data-a="centrar">Centrar</button><button type="button" class="pjm-btn" data-a="tarjeta">Tarjeta</button><button type="button" class="pjm-btn" data-a="subir">Delante</button><button type="button" class="pjm-btn" data-a="bajar">Detrás</button><button type="button" class="pjm-btn pjm-peligro" data-a="borrar">Quitar</button></div></section>
           <h3>Revisión de todos los idiomas</h3>
           <div class="pjm-idiomas">${IDIOMAS.map(([k, n]) => `<figure data-l="${k}"><canvas width="${W}" height="${H}"></canvas><figcaption><span>${n}</span><label class="pjm-check"><input type="checkbox" data-rev="${k}"> Revisada</label></figcaption><p class="pjm-alerta" hidden></p></figure>`).join('')}</div>
         </main>
@@ -209,7 +301,7 @@
     const historia = []; let espera = 0;
     // reconstruye capas guardadas (Candela, pegatinas propias y subidas)
     for (const c of prev.capas || []) {
-      const im = c.tipo === 'candela' ? await cargar(CANDELAS[c.ci] || CANDELAS[0]) : c.peg ? await pegatina(c.peg, c.color) : c.src ? await cargar(c.src) : null;
+      const im = c.tipo === 'candela' ? await cargar(CANDELAS[c.ci] || CANDELAS[0]) : c.peg ? await pegatina(c.peg, c.color) : c.ov ? await cargar('/api/imagenes?id=' + encodeURIComponent(c.ov)) : c.src ? await cargar(c.src) : null;
       if (im) D.capas.push(Object.assign({}, c, { id: ++uid, im }));
     }
     if (!prev.capas) await ponerCandela(0);
@@ -221,8 +313,8 @@
       const t = document.createElement('canvas'); t.width = im.width; t.height = im.height; const tg = t.getContext('2d'); tg.drawImage(im, 0, 0);
       const p = tg.getImageData(0, 0, t.width, t.height).data; let x0 = t.width, y0 = t.height, y1 = 0;
       for (let j = 0; j < t.height; j += 2) for (let k = 0; k < t.width; k += 2) if (p[(j * t.width + k) * 4 + 3] > 25) { if (k < x0) x0 = k; if (j < y0) y0 = j; if (j > y1) y1 = j; }
-      const s = 440 / (y1 - y0 + 1), w = im.width * s, h = im.height * s, arbol = x0 < 5;
-      const c = { id: ++uid, tipo: 'candela', ci: i, im, w, h, base: s, x: (arbol ? 0 : 84.5) - x0 * s + w / 2, y: 290 - y0 * s + h / 2, rot: 0, sh: 0, arbol };
+      const nueva = D.estilo !== 'clasica', s = (nueva ? 500 : 440) / (y1 - y0 + 1), w = im.width * s, h = im.height * s, arbol = !nueva && x0 < 5;
+      const c = { id: ++uid, tipo: 'candela', ci: i, im, w, h, base: s, x: nueva ? 1020 : (arbol ? 0 : 84.5) - x0 * s + w / 2, y: nueva ? 722 - (y1 + 1) * s + h / 2 : 290 - y0 * s + h / 2, rot: 0, sh: 0, arbol };
       const k = D.capas[0] && D.capas[0].tipo === 'fondo' ? 1 : 0; D.capas.splice(k, 0, c); sel = c.id; pintar();
     }
     function actual() { return D.capas.find((c) => c.id === sel); }
@@ -236,6 +328,8 @@
       raiz.querySelectorAll('.pjm-colores button').forEach((b) => b.classList.toggle('on', b.dataset.v === D.color));
       raiz.querySelectorAll('.pjm-fondos button[data-v]').forEach((b) => b.classList.toggle('on', !D.capas.some((c) => c.tipo === 'fondo') && b.dataset.v === D.fondo));
       $('.pjm-fondo-img').classList.toggle('on', D.capas.some((c) => c.tipo === 'fondo'));
+      raiz.querySelectorAll('.pjm-estilos button').forEach((b) => { b.classList.toggle('on', b.dataset.v === D.estilo); b.setAttribute('aria-pressed', b.dataset.v === D.estilo); });
+      $('.pjm-fondos').querySelectorAll('button[data-v]').forEach((b) => { b.hidden = D.estilo !== 'clasica'; });
       const cand = D.capas.find((c) => c.tipo === 'candela');
       raiz.querySelectorAll('.pjm-cands button').forEach((b) => b.classList.toggle('on', Number(b.dataset.v) === (cand ? cand.ci : -1)));
       raiz.querySelectorAll('[data-f]').forEach((i) => { i.disabled = !D.derechos; i.parentElement.setAttribute('aria-disabled', String(!D.derechos)); });
@@ -250,7 +344,7 @@
       g.beginPath(); g.arc(Math.min(W - r, Math.max(r, x)), Math.min(H - r, Math.max(r, y)), r, 0, 7); g.fillStyle = '#FFD21F'; g.fill(); g.lineWidth = 5; g.strokeStyle = '#1D1744'; g.stroke(); g.restore();
     }
     // Deshacer: se guarda una foto del diseño cuando deja de cambiar
-    const foto = () => ({ capas: D.capas.map((c) => Object.assign({}, c)), textos: JSON.parse(JSON.stringify(D.textos)), color: D.color, fondo: D.fondo, tamTitulo: D.tamTitulo, edad: D.edad });
+    const foto = () => ({ capas: D.capas.map((c) => Object.assign({}, c)), textos: JSON.parse(JSON.stringify(D.textos)), color: D.color, fondo: D.fondo, tamTitulo: D.tamTitulo, edad: D.edad, estilo: D.estilo });
     const firma = (f) => JSON.stringify(Object.assign({}, f, { capas: f.capas.map((c) => Object.assign({}, c, { im: 0 })) }));
     function apuntar() {
       const f = foto(); if (!historia.length || firma(f) !== firma(historia[historia.length - 1])) { historia.push(f); if (historia.length > 40) historia.shift(); }
@@ -259,7 +353,7 @@
     function deshacer() {
       clearTimeout(espera); apuntar(); if (historia.length < 2) return;
       historia.pop(); const f = historia[historia.length - 1];
-      Object.assign(D, { capas: f.capas.map((c) => Object.assign({}, c)), textos: JSON.parse(JSON.stringify(f.textos)), color: f.color, fondo: f.fondo, tamTitulo: f.tamTitulo, edad: f.edad });
+      Object.assign(D, { capas: f.capas.map((c) => Object.assign({}, c)), textos: JSON.parse(JSON.stringify(f.textos)), color: f.color, fondo: f.fondo, tamTitulo: f.tamTitulo, edad: f.edad, estilo: f.estilo });
       sel = null; pintar();
     }
     function pintar() {
@@ -274,8 +368,31 @@
     }
     function cambioTexto() { D.revisado = {}; }
 
+    // Imágenes de dominio público: se buscan y descargan a través de nuestro servidor
+    async function buscarLibre() {
+      const q = $('[data-c=libre]').value.trim(), caja = $('.pjm-resultados'); if (q.length < 2) { caja.textContent = 'Escribe qué quieres buscar.'; return; }
+      caja.textContent = 'Buscando…';
+      try {
+        const r = await fetch('/api/imagenes?q=' + encodeURIComponent(q)), j = await r.json();
+        if (!r.ok) throw new Error(j.error);
+        caja.innerHTML = j.resultados.length ? j.resultados.map((x) => `<button type="button" data-a="libre" data-v="${esc(x.id)}" data-f2="${esc([x.titulo, x.autor, x.licencia, 'Openverse'].filter(Boolean).join(' · '))}" title="${esc(x.titulo)}"><img src="/api/imagenes?mini=1&id=${esc(x.id)}" alt="${esc(x.titulo)}" loading="lazy"></button>`).join('') : 'No hay resultados. Prueba otra palabra.';
+      } catch (e) { caja.textContent = 'Ahora no se puede buscar. Inténtalo en un momento o sube una imagen.'; }
+    }
+    async function ponerLibre(b) {
+      if (!D.derechos) { const c = $('.pjm-derechos'); c.scrollIntoView({ block: 'center' }); estado('Marca antes la casilla de derechos de las imágenes.', true); return; }
+      estado('Descargando la imagen…'); b.disabled = true;
+      let res = null;
+      try { const r = await fetch('/api/imagenes?id=' + encodeURIComponent(b.dataset.v)); if (r.ok) res = await leerArchivo(await r.blob(), $('[data-c=comofondo]').checked ? 1920 : 1000); } catch (e) { res = null; }
+      b.disabled = false; if (!res) return estado('No se pudo descargar esa imagen. Prueba con otra.', true);
+      const base = { id: ++uid, im: res.im, src: res.src, ov: b.dataset.v, rot: 0 };
+      if ($('[data-c=comofondo]').checked) { D.capas = D.capas.filter((c) => c.tipo !== 'fondo'); const k = Math.max(W / res.im.width, H / res.im.height); D.capas.unshift(Object.assign(base, { tipo: 'fondo', x: W / 2, y: H / 2, w: res.im.width * k, h: res.im.height * k, sh: 0, base: k })); }
+      else { const k = Math.min(1, 240 / Math.max(res.im.width, res.im.height)), h2 = [[760, 556], [760, 320], [560, 590]][D.capas.filter((c) => c.tarjeta).length % 3]; D.capas.push(Object.assign(base, { tipo: 'imagen', tarjeta: D.estilo !== 'clasica', x: D.estilo === 'clasica' ? 960 : h2[0], y: D.estilo === 'clasica' ? 420 : h2[1], w: res.im.width * k, h: res.im.height * k, sh: 0, base: k })); }
+      sel = base.id; D.fuente = [D.fuente, b.dataset.f2].filter(Boolean).join('; ').slice(0, 120); estado(''); pintar();
+    }
+    $('[data-c=libre]').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); buscarLibre(); } });
+
     raiz.addEventListener('input', (e) => {
-      const c = e.target.dataset.c; if (!c || e.target.type === 'checkbox' || e.target.type === 'file') return; const v = e.target.value, T = D.textos[idioma];
+      const c = e.target.dataset.c; if (!c || c === 'libre' || e.target.type === 'checkbox' || e.target.type === 'file') return; const v = e.target.value, T = D.textos[idioma];
       if (c === 'titulo') { T.titulo = v; D.revisado[idioma] = false; }
       else if (c === 'subtitulo') { T.subtitulo = v; D.revisado[idioma] = false; }
       else if (c === 'edad') { D.edad = v.replace(/[^\d+-]/g, ''); cambioTexto(); }
@@ -309,14 +426,23 @@
       if (a === 'color') { D.color = v; return pintar(); }
       if (a === 'fondo') { D.fondo = v; D.capas = D.capas.filter((c) => c.tipo !== 'fondo'); return pintar(); }
       if (a === 'candela') return ponerCandela(Number(v));
+      if (a === 'estilo') {
+        if (D.estilo === v) return;
+        D.estilo = v; const c = D.capas.find((x) => x.tipo === 'candela'); // Candela cambia de sitio según el estilo
+        if (c) { await ponerCandela(c.ci); sel = null; }
+        return pintar();
+      }
+      if (a === 'buscarlibre') return buscarLibre();
+      if (a === 'libre') return ponerLibre(b);
       if (a === 'fondoimg') {
         const caja = $('.pjm-derechos'); caja.scrollIntoView({ behavior: 'smooth', block: 'center' });
         if (!D.derechos) { caja.classList.add('pide'); setTimeout(() => caja.classList.remove('pide'), 1600); $('[data-c=derechos]').focus(); estado('Para usar una imagen de fondo, marca antes que tienes derecho a usarla.', true); return; }
         return $('[data-f=fondo]').click();
       }
-      if (a === 'pegatina') { const im = await pegatina(v, b.dataset.c2); if (!im) return; const dib = v.startsWith('d:'), t = dib ? 230 : 150, ancho = im.width || 100; D.capas.push({ id: ++uid, tipo: 'pegatina', peg: v, color: b.dataset.c2, im, x: (dib ? 420 : 330) + (uid % 4) * 40, y: 470, w: t, h: t * ((im.height || ancho) / ancho), rot: dib ? 0 : -8, sh: dib ? 14 : 10, base: t / ancho }); sel = uid; return pintar(); }
+      if (a === 'pegatina') { const im = await pegatina(v, b.dataset.c2); if (!im) return; const dib = v.startsWith('d:'), t = dib ? (D.estilo === 'clasica' ? 230 : 170) : 150, ancho = im.width || 100; const hueco = [[760, 556], [760, 320], [560, 590]][D.capas.filter((c) => c.tarjeta).length % 3]; D.capas.push({ id: ++uid, tipo: 'pegatina', peg: v, color: b.dataset.c2, im, x: dib && D.estilo !== 'clasica' ? hueco[0] : (dib ? 420 : 330) + (uid % 4) * 40, y: dib && D.estilo !== 'clasica' ? hueco[1] : 470, tarjeta: dib && D.estilo !== 'clasica', w: t, h: t * ((im.height || ancho) / ancho), rot: dib ? 0 : -8, sh: dib ? 14 : 10, base: t / ancho }); sel = uid; return pintar(); }
       const s = actual();
       if (a === 'duplicar' && s) { const c = Object.assign({}, s, { id: ++uid, x: s.x + 40, y: s.y + 30 }); D.capas.push(c); sel = c.id; return pintar(); }
+      if (a === 'tarjeta' && s) { s.tarjeta = !s.tarjeta; return pintar(); }
       if (a === 'voltear' && s) { s.inv = !s.inv; return pintar(); }
       if (a === 'centrar' && s) { s.x = W / 2; s.y = H / 2; return pintar(); }
       if (a === 'borrar' && s) { D.capas = D.capas.filter((c) => c !== s); sel = null; return pintar(); }
@@ -335,8 +461,8 @@
         if (D.capas.some((c) => c.src) && !D.derechos) { estado('Confirma los derechos de las imágenes subidas.', true); return; }
         const out = {};
         for (const [l] of IDIOMAS) { dibujar(g, D, l); out[l] = codificar(cv); }
-        const diseno = { categoria: D.categoria, color: D.color, edad: D.edad, fondo: D.fondo, tamTitulo: D.tamTitulo, textos: D.textos, derechos: D.derechos, fuente: D.fuente,
-          capas: D.capas.map((c) => ({ tipo: c.tipo, ci: c.ci, peg: c.peg, color: c.color, x: Math.round(c.x), y: Math.round(c.y), w: Math.round(c.w), h: Math.round(c.h), rot: c.rot, sh: c.sh, inv: c.inv, arbol: c.arbol, base: c.base, subida: !!c.src })) };
+        const diseno = { estilo: D.estilo, categoria: D.categoria, color: D.color, edad: D.edad, fondo: D.fondo, tamTitulo: D.tamTitulo, textos: D.textos, derechos: D.derechos, fuente: D.fuente,
+          capas: D.capas.map((c) => ({ tipo: c.tipo, ci: c.ci, peg: c.peg, color: c.color, x: Math.round(c.x), y: Math.round(c.y), w: Math.round(c.w), h: Math.round(c.h), rot: c.rot, sh: c.sh, inv: c.inv, arbol: c.arbol, base: c.base, tarjeta: c.tarjeta, ov: c.ov, subida: !!c.src })) };
         cerrar(); if (op.onGuardar) op.onGuardar({ miniaturas: out, diseno }); return;
       }
     });
