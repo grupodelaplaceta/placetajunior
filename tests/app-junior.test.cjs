@@ -47,16 +47,18 @@ test('el alta exige tutor, edad Junior y aceptaciones, y va a Control Parental d
   const cabecera = (r) => ({ authorization: `Bearer ${app.sellar(c, 'sesion', { r, n: 'Marta', d: '87654321A' })}` });
   const enviado = [];
   const plid = async (url, o) => { enviado.push([url, JSON.parse(o.body)]); return { ok: true, json: async () => ({ ok: true }) }; };
-  const ok = { nombre: 'Laia', apellidos: 'Puig Vidal', nacimiento: `${new Date().getUTCFullYear() - 8}-01-01`, aceptaTerminos: true, aceptaPrivacidad: true, declaraTutela: true };
+  const ok = { nombre: 'Laia', apellidos: 'Puig Vidal', nacimiento: `${new Date().getUTCFullYear() - 8}-01-01`, aceptaTerminos: true, aceptaPrivacidad: true, declaraTutela: true, claveCifrada: 'A'.repeat(344) };
   const pedir = (body, rol = 'tutor', f = plid) => app.alta({ method: 'POST', headers: cabecera(rol), body }, res(), f);
   await assert.rejects(pedir(ok, 'junior'), /sin_permiso/);
   await assert.rejects(pedir({ ...ok, declaraTutela: false }), /faltan_aceptaciones/);
   await assert.rejects(pedir({ ...ok, nacimiento: '2000-01-01' }), /ya_no_es_junior/);
   await assert.rejects(pedir({ ...ok, apellidos: '<b>' }), /nombre_no_valido/);
+  await assert.rejects(pedir({ ...ok, claveCifrada: 'Patito2026' }), /clave_no_valida/);
   assert.equal(enviado.length, 0);
   await pedir(ok);
   assert.match(enviado[0][0], /\/api\/public\/parental\/requests$/);
   assert.equal(enviado[0][1].tutor_dip, '87654321A');
+  assert.equal(enviado[0][1].encrypted_password, ok.claveCifrada);
   await assert.rejects(pedir(ok, 'tutor', async () => ({ ok: false, json: async () => ({ error: 'ALREADY_REQUESTED' }) })), /ya_solicitada/);
 });
 

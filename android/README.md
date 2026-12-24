@@ -3,8 +3,9 @@
 Primera versión en desarrollo. Kotlin y Jetpack Compose; solo dependencias AndroidX (Apache 2.0).
 
 ## Qué hace
-- **Entrar**: solo por la pasarela de PlacetaID, en el navegador. La app no ve contraseñas.
-- **Crear cuenta**: datos del menor → ¿la persona tutora tiene PlacetaID? (si no, la crea en laplaceta.org) → entra → confirma la vinculación.
+- **Entrar**: solo por la pasarela de PlacetaID, en el navegador. El servidor de Junior no puede leer contraseñas.
+- **Crear cuenta**: nombre, apellidos y fecha de nacimiento (sin DNI hasta los 16) → ¿la persona tutora tiene PlacetaID? (si no, la crea en laplaceta.org) → entra → pone la contraseña del menor y confirma. La contraseña viaja cifrada con la clave pública de PlacetaID.
+- **Mis solicitudes**: el tutor ve el estado y el DIP.
 - **Inicio**: actividades por asignatura; se juegan en la web.
 
 ## Qué falta para que funcione de verdad

@@ -6,10 +6,17 @@ import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
+import java.security.KeyFactory
 import java.security.MessageDigest
 import java.security.SecureRandom
+import java.security.spec.MGF1ParameterSpec
+import java.security.spec.X509EncodedKeySpec
+import javax.crypto.Cipher
+import javax.crypto.spec.OAEPParameterSpec
+import javax.crypto.spec.PSource
 
 const val WEB = "https://junior.laplaceta.org"
+const val PLACETAID = "https://placetaid-web-plan2027.vercel.app"
 const val ALTA_PLACETAID = "https://www.laplaceta.org/placetaid.html#alta"
 
 class ErrorApi(val estado: Int, val codigo: String) : Exception(codigo)
@@ -23,9 +30,9 @@ fun nuevoSecreto(): String = Base64.encodeToString(ByteArray(32).also { SecureRa
 fun retoDe(secreto: String): String =
     Base64.encodeToString(MessageDigest.getInstance("SHA-256").digest(secreto.toByteArray()), BASE64)
 
-suspend fun pedir(ruta: String, cuerpo: JSONObject? = null, sesion: String? = null): JSONObject =
+suspend fun pedir(ruta: String, cuerpo: JSONObject? = null, sesion: String? = null, origen: String = WEB): JSONObject =
     withContext(Dispatchers.IO) {
-        val conexion = URL(WEB + ruta).openConnection() as HttpURLConnection
+        val conexion = URL(origen + ruta).openConnection() as HttpURLConnection
         try {
             conexion.connectTimeout = 15000
             conexion.readTimeout = 15000
@@ -48,6 +55,21 @@ suspend fun pedir(ruta: String, cuerpo: JSONObject? = null, sesion: String? = nu
         }
     }
 
+/** Misma regla que PlacetaID: 8 o más, letras y números, sin símbolos. */
+fun claveValida(clave: String) =
+    clave.length in 8..64 && clave.all { it in 'a'..'z' || it in 'A'..'Z' || it in '0'..'9' } &&
+        clave.any { it.isDigit() } && clave.any { it.isLetter() }
+
+/** Cifra la contraseña para que solo PlacetaID pueda leerla. La clave pública se pide directamente a PlacetaID. */
+suspend fun cifrarParaPlacetaID(clave: String): String {
+    val publica = pedir("/api/public/register/key", origen = PLACETAID).getString("publicKey")
+    val llave = KeyFactory.getInstance("RSA").generatePublic(X509EncodedKeySpec(Base64.decode(publica, Base64.DEFAULT)))
+    val cifrador = Cipher.getInstance("RSA/ECB/OAEPWithSHA-256AndMGF1Padding")
+    // MGF1 también con SHA-256: el valor por defecto de Android (SHA-1) no coincide con el servidor
+    cifrador.init(Cipher.ENCRYPT_MODE, llave, OAEPParameterSpec("SHA-256", "MGF1", MGF1ParameterSpec.SHA256, PSource.PSpecified.DEFAULT))
+    return Base64.encodeToString(cifrador.doFinal(clave.toByteArray()), Base64.NO_WRAP)
+}
+
 suspend fun actividades(): List<Actividad> {
     val lista = pedir("/api/junior/actividades?solo_publicas=1").optJSONArray("actividades") ?: return emptyList()
     return (0 until lista.length()).mapNotNull { i ->
@@ -65,7 +87,8 @@ fun mensaje(codigo: String): String = when (codigo) {
     "sin_identidad" -> "PlacetaID no ha enviado la identidad. Prueba otra vez."
     "vale_no_valido", "sesion_no_valida" -> "El acceso ha caducado. Vuelve a entrar."
     "app_no_configurada" -> "El acceso todavía no está abierto."
-    "nombre_no_valido" -> "Revisa el nombre."
+    "nombre_no_valido" -> "Revisa el nombre y los apellidos."
+    "clave_no_valida" -> "La contraseña necesita 8 caracteres o más, con letras y números, sin símbolos."
     "fecha_no_valida" -> "Revisa la fecha de nacimiento."
     "ya_no_es_junior" -> "Con 16 años o más ya no es una cuenta Junior."
     "ya_solicitada" -> "Esta vinculación ya se había pedido."

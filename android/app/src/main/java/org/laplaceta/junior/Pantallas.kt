@@ -45,6 +45,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -71,6 +73,7 @@ fun App(app: MainActivity) {
                     Pantalla.TUTOR -> Tutor(app)
                     Pantalla.CONFIRMAR -> Confirmar(app)
                     Pantalla.ENVIADA -> Enviada(app)
+                    Pantalla.SOLICITUDES -> Solicitudes(app)
                     Pantalla.INICIO -> Inicio(app)
                 }
             }
@@ -128,6 +131,7 @@ private fun Bienvenida(app: MainActivity) = Hoja {
     Boton("Entrar con PlacetaID", activo = !app.ocupado) { app.entrar(false) }
     Boton("Crear cuenta", activo = !app.ocupado, color = Naranja) { app.aviso = null; app.pantalla = Pantalla.MENOR }
     TextButton(onClick = { app.abrirWeb("$WEB/app/android/actividades") }, Modifier.fillMaxWidth()) { Text("Jugar sin cuenta") }
+    TextButton(onClick = { app.entrar(true, verSolicitudes = true) }, Modifier.fillMaxWidth()) { Text("Soy tutor: ver mis solicitudes") }
 }
 
 @Composable
@@ -181,6 +185,12 @@ private fun Confirmar(app: MainActivity) = Hoja {
     var terminos by rememberSaveable { mutableStateOf(false) }
     var privacidad by rememberSaveable { mutableStateOf(false) }
     var tutela by rememberSaveable { mutableStateOf(false) }
+    var clave by remember { mutableStateOf("") }
+    var repetida by remember { mutableStateOf("") }
+    var ver by remember { mutableStateOf(false) }
+    val tapado = if (ver) VisualTransformation.None else PasswordVisualTransformation()
+    val teclado = KeyboardOptions(keyboardType = KeyboardType.Password)
+    val claveLista = claveValida(clave) && clave == repetida
     val fecha = remember(app.nacimiento) { app.nacimiento.split("-").reversed().joinToString("/") }
     Titulo("Confirma la vinculación")
     Card(colors = CardDefaults.cardColors(containerColor = Color.White), modifier = Modifier.fillMaxWidth()) {
@@ -190,20 +200,47 @@ private fun Confirmar(app: MainActivity) = Hoja {
             Text("Nacimiento: $fecha")
         }
     }
+    Text("Pon una contraseña para ${app.menor}", fontSize = 20.sp, fontWeight = FontWeight.Bold)
+    OutlinedTextField(
+        clave, { clave = it.take(64) }, Modifier.fillMaxWidth(), label = { Text("Contraseña") }, singleLine = true,
+        visualTransformation = tapado, keyboardOptions = teclado,
+        supportingText = { Text("8 o más, con letras y números, sin símbolos") }
+    )
+    OutlinedTextField(
+        repetida, { repetida = it.take(64) }, Modifier.fillMaxWidth(), label = { Text("Repite la contraseña") }, singleLine = true,
+        visualTransformation = tapado, keyboardOptions = teclado, isError = repetida.isNotEmpty() && clave != repetida
+    )
+    Aceptar("Mostrar la contraseña", ver) { ver = it }
     TextButton(onClick = { app.abrirWeb("$WEB/terminos") }) { Text("Leer los términos") }
     Aceptar("Acepto los términos de Placeta Junior", terminos) { terminos = it }
     TextButton(onClick = { app.abrirWeb("$WEB/privacidad") }) { Text("Leer la política de privacidad") }
     Aceptar("Acepto la política de privacidad y el tratamiento de los datos del menor", privacidad) { privacidad = it }
     Aceptar("Declaro que soy su madre, padre o tutor legal", tutela) { tutela = it }
-    Boton("Confirmar vinculación", activo = terminos && privacidad && tutela && !app.ocupado) { app.vincular() }
+    Boton("Confirmar vinculación", activo = claveLista && terminos && privacidad && tutela && !app.ocupado) { app.vincular(clave) }
     TextButton(onClick = { app.pantalla = Pantalla.MENOR }) { Text("Cambiar los datos del menor") }
 }
 
 @Composable
 private fun Enviada(app: MainActivity) = Hoja {
     Titulo("Solicitud enviada")
-    Text("Administración la revisará. Cuando la apruebe, recibirás el DIP del menor y un enlace para ponerle contraseña.")
+    Text("Administración la revisará. Cuando la apruebe, tendrá su DIP y entrará con él y con la contraseña que has puesto. El DIP lo verás en «Ver mis solicitudes».")
     Boton("Volver al inicio") { app.pantalla = Pantalla.BIENVENIDA }
+}
+
+@Composable
+private fun Solicitudes(app: MainActivity) = Hoja {
+    Titulo("Mis solicitudes")
+    if (app.solicitudes.isEmpty() && !app.ocupado) Text("No hay solicitudes.")
+    app.solicitudes.forEach { solicitud ->
+        Card(colors = CardDefaults.cardColors(containerColor = Color.White), modifier = Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(solicitud.nombre.ifBlank { "Solicitud rechazada" }, fontWeight = FontWeight.Bold)
+                Text(when (solicitud.estado) { "approved" -> "Aprobada"; "rejected" -> "Rechazada"; else -> "Pendiente de revisión" })
+                if (solicitud.dip.isNotBlank()) Text("DIP: ${solicitud.dip}", fontSize = 20.sp, fontWeight = FontWeight.ExtraBold)
+            }
+        }
+    }
+    Boton("Salir") { app.cerrarSesion() }
 }
 
 @Composable

@@ -16,7 +16,9 @@ import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
 import org.json.JSONObject
 
-enum class Pantalla { BIENVENIDA, MENOR, TUTOR, CONFIRMAR, ENVIADA, INICIO }
+enum class Pantalla { BIENVENIDA, MENOR, TUTOR, CONFIRMAR, ENVIADA, SOLICITUDES, INICIO }
+
+data class Solicitud(val nombre: String, val estado: String, val dip: String)
 
 data class Sesion(val vale: String, val rol: String, val nombre: String)
 
@@ -31,6 +33,7 @@ class MainActivity : ComponentActivity() {
     var aviso by mutableStateOf<String?>(null)
     var ocupado by mutableStateOf(false)
     var catalogo by mutableStateOf<List<Actividad>>(emptyList())
+    var solicitudes by mutableStateOf<List<Solicitud>>(emptyList())
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -78,7 +81,10 @@ class MainActivity : ComponentActivity() {
 
     private fun abrirSesion(nueva: Sesion) {
         sesion = nueva
-        if (nueva.rol == "tutor") {
+        if (nueva.rol == "tutor" && caja.leer("destino") == "solicitudes") {
+            pantalla = Pantalla.SOLICITUDES
+            cargarSolicitudes()
+        } else if (nueva.rol == "tutor") {
             pantalla = if (menor.isBlank() || apellidos.isBlank()) Pantalla.MENOR else Pantalla.CONFIRMAR
         } else {
             pantalla = Pantalla.INICIO
@@ -106,7 +112,8 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    fun entrar(comoTutor: Boolean) {
+    fun entrar(comoTutor: Boolean, verSolicitudes: Boolean = false) {
+        caja.guardar("destino", if (verSolicitudes) "solicitudes" else null)
         val secreto = nuevoSecreto()
         caja.guardar("secreto", secreto)
         val modo = if (comoTutor) "tutor" else "entrar"
@@ -137,12 +144,23 @@ class MainActivity : ComponentActivity() {
         pantalla = if (sesion?.rol == "tutor") Pantalla.CONFIRMAR else Pantalla.TUTOR
     }
 
-    fun vincular() {
+    fun cargarSolicitudes() {
         val actual = sesion ?: return
         lanzar {
+            val lista = pedir("/api/app/alta", sesion = actual.vale).optJSONArray("altas")
+            solicitudes = (0 until (lista?.length() ?: 0)).mapNotNull { lista?.optJSONObject(it) }
+                .map { Solicitud(it.optString("name"), it.optString("status"), it.optString("dip")) }
+        }
+    }
+
+    fun vincular(clave: String) {
+        val actual = sesion ?: return
+        lanzar {
+            val cifrada = cifrarParaPlacetaID(clave)
             val cuerpo = JSONObject()
                 .put("nombre", menor)
                 .put("apellidos", apellidos)
+                .put("claveCifrada", cifrada)
                 .put("nacimiento", nacimiento)
                 .put("aceptaTerminos", true)
                 .put("aceptaPrivacidad", true)
@@ -166,6 +184,7 @@ class MainActivity : ComponentActivity() {
     fun cerrarSesion() {
         sesion = null
         catalogo = emptyList()
+        solicitudes = emptyList()
         caja.guardar("sesion", null)
         pantalla = Pantalla.BIENVENIDA
     }
