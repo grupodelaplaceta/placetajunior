@@ -3,11 +3,13 @@
    título grande a la derecha y la edad en un bocadillo. Candela, fondo y pegatinas se colocan libremente.
    Los textos van en su sitio fijo y se generan las miniaturas de todos los idiomas a la vez.
    Uso: PJMiniaturas.abrir({ titulo, subtitulo, categoria, edad, diseno, onGuardar(res) })
-        res = { miniaturas: { es, ca, en, eu } (data URL WebP 960×540), diseno } */
+        res = { miniaturas: { es, ca, en, eu } (data URL WebP 1920×1080; JPEG donde el navegador no sabe crear WebP), diseno } */
 (function () {
   'use strict';
   if (window.PJMiniaturas) return;
-  const W = 1280, H = 720, S = 2.56;
+  const W = 1280, H = 720, S = 2.56, SALIDA = 1920;
+  // El servidor admite 400 KB por miniatura y 2 MB por envío (cuatro idiomas)
+  const PESO_MAX = 330 * 1024;
   const IDIOMAS = [['es', 'Castellano'], ['ca', 'Valencià'], ['en', 'English'], ['eu', 'Euskara']];
   const BASE = '/img/miniaturas/';
   const CANDELAS = [1, 2, 3, 4, 5].map((n) => BASE + 'candela-' + n + '.webp');
@@ -64,7 +66,7 @@
         const k = Math.min(1, max / Math.max(im.width, im.height)); if (k === 1) return r({ im, src: fr.result });
         const c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
         c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
-        const src = c.toDataURL(f.type === 'image/png' ? 'image/png' : 'image/jpeg', .88); r({ im: await cargar(src), src });
+        const src = c.toDataURL(f.type === 'image/png' ? 'image/png' : 'image/jpeg', .93); r({ im: await cargar(src), src });
       };
       fr.readAsDataURL(f);
     });
@@ -74,17 +76,19 @@
   let LOGO = null;
   function txt(g, t, x, y, font, fill, sombra) {
     g.font = font; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = fill;
-    if (sombra) { g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 14; g.shadowOffsetY = 5; }
+    const k = g.canvas.width / W; // las sombras no siguen la escala del lienzo
+    if (sombra) { g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 14 * k; g.shadowOffsetY = 5 * k; }
     g.fillText(t, x, y); g.shadowColor = 'transparent'; g.shadowBlur = 0; g.shadowOffsetY = 0;
   }
   function capa(g, l) {
     g.save(); g.translate(l.x, l.y); g.rotate(l.rot * Math.PI / 180);
-    if (l.sh) { g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = l.sh * 1.6; g.shadowOffsetY = l.sh * .4; }
+    if (l.sh) { g.shadowColor = 'rgba(0,0,0,.45)'; const k = g.canvas.width / W; g.shadowBlur = l.sh * 1.6 * k; g.shadowOffsetY = l.sh * .4 * k; }
     if (l.im) g.drawImage(l.im, -l.w / 2, -l.h / 2, l.w, l.h); g.restore();
   }
   // Devuelve el tamaño final del título (para avisar si un idioma queda demasiado pequeño)
   function dibujar(g, D, l, marco) {
-    const col = D.color, T = D.textos[l] || {};
+    const col = D.color, T = D.textos[l] || {}, k = g.canvas.width / W;
+    g.setTransform(k, 0, 0, k, 0, 0); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
     g.clearRect(0, 0, W, H);
     (FONDOS[D.fondo] || FONDOS.asignatura)(g, col);
     D.capas.filter((c) => c.tipo === 'fondo').forEach((c) => capa(g, c));
@@ -127,6 +131,18 @@
     return ts;
   }
 
+  // La mejor calidad que cabe: primero baja la compresión y solo después el tamaño
+  function codificar(origen) {
+    const peq = document.createElement('canvas'), pg = peq.getContext('2d'); let url = '';
+    for (const [ancho, q] of [[1920, .93], [1920, .86], [1600, .86], [1280, .86], [960, .8]]) {
+      peq.width = ancho; peq.height = ancho * H / W; pg.imageSmoothingQuality = 'high'; pg.drawImage(origen, 0, 0, peq.width, peq.height);
+      url = peq.toDataURL('image/webp', q);
+      if (!url.startsWith('data:image/webp')) url = peq.toDataURL('image/jpeg', q); // Safari devolvería un PNG enorme
+      if (url.length <= PESO_MAX) break;
+    }
+    return url;
+  }
+
   /* ---------- editor ---------- */
   async function abrir(op) {
     op = op || {};
@@ -165,7 +181,7 @@
           </section>
         </aside>
         <main class="pjm-lienzo">
-          <canvas width="${W}" height="${H}" aria-label="Miniatura"></canvas>
+          <canvas width="${SALIDA}" height="${SALIDA * H / W}" aria-label="Miniatura"></canvas>
           <div class="pjm-barra"><button type="button" class="pjm-btn" data-a="deshacer" disabled>↶ Deshacer</button><p class="pjm-ayuda">Arrastra para mover; tira del círculo amarillo para cambiar el tamaño.</p><button type="button" class="pjm-btn" data-a="bajar_png">${ico('download')} Descargar PNG</button></div>
           <section class="pjm-sel" hidden>
             <label>Tamaño<input type="range" data-c="esc" min="10" max="300"></label><label>Giro<input type="range" data-c="rot" min="-180" max="180"></label><label>Sombra<input type="range" data-c="sh" min="0" max="40"></label>
@@ -221,7 +237,7 @@
     function lienzo(c) {
       dibujar(g, D, idioma, c);
       if (!c || c.tipo === 'fondo') return;
-      const [x, y] = esquina(c), r = 17; g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
+      const [x, y] = esquina(c), r = 17; g.save();
       g.beginPath(); g.arc(Math.min(W - r, Math.max(r, x)), Math.min(H - r, Math.max(r, y)), r, 0, 7); g.fillStyle = '#FFD21F'; g.fill(); g.lineWidth = 5; g.strokeStyle = '#1D1744'; g.stroke(); g.restore();
     }
     // Deshacer: se guarda una foto del diseño cuando deja de cambiar
@@ -266,7 +282,7 @@
       if (t.dataset.f && t.files[0]) {
         if (!D.derechos) { estado('Marca primero la casilla de derechos de las imágenes.', true); return; }
         if (t.files[0].size > 8 * 1024 * 1024) { estado('La imagen es demasiado grande (máximo 8 MB).', true); return; }
-        const r = await leerArchivo(t.files[0], t.dataset.f === 'fondo' ? 1280 : 700); t.value = ''; if (!r) { estado('No se pudo leer la imagen.', true); return; }
+        const r = await leerArchivo(t.files[0], t.dataset.f === 'fondo' ? 1920 : 1000); t.value = ''; if (!r) { estado('No se pudo leer la imagen.', true); return; }
         if (t.dataset.f === 'fondo') { D.capas = D.capas.filter((c) => c.tipo !== 'fondo'); const k = Math.max(W / r.im.width, H / r.im.height); D.capas.unshift({ id: ++uid, tipo: 'fondo', im: r.im, src: r.src, x: W / 2, y: H / 2, w: r.im.width * k, h: r.im.height * k, rot: 0, sh: 0, base: k }); sel = uid; }
         else { const k = Math.min(1, 420 / r.im.width); D.capas.push({ id: ++uid, tipo: 'imagen', im: r.im, src: r.src, x: 360, y: 460, w: r.im.width * k, h: r.im.height * k, rot: 0, sh: 14, base: k }); sel = uid; }
         estado(''); pintar();
@@ -303,8 +319,8 @@
         const sinRev = IDIOMAS.filter(([l]) => l !== 'es' && !D.revisado[l]);
         if (sinRev.length) { estado('Revisa y marca como «Revisada» la miniatura de: ' + sinRev.map((x) => x[1]).join(', ') + '.', true); return; }
         if (D.capas.some((c) => c.src) && !D.derechos) { estado('Confirma los derechos de las imágenes subidas.', true); return; }
-        const out = {}, peq = document.createElement('canvas'); peq.width = 960; peq.height = 540; const pg = peq.getContext('2d');
-        for (const [l] of IDIOMAS) { dibujar(g, D, l); pg.clearRect(0, 0, 960, 540); pg.drawImage(cv, 0, 0, 960, 540); out[l] = peq.toDataURL('image/webp', .8); }
+        const out = {};
+        for (const [l] of IDIOMAS) { dibujar(g, D, l); out[l] = codificar(cv); }
         const diseno = { categoria: D.categoria, color: D.color, edad: D.edad, fondo: D.fondo, tamTitulo: D.tamTitulo, textos: D.textos, derechos: D.derechos, fuente: D.fuente,
           capas: D.capas.map((c) => ({ tipo: c.tipo, ci: c.ci, peg: c.peg, color: c.color, x: Math.round(c.x), y: Math.round(c.y), w: Math.round(c.w), h: Math.round(c.h), rot: c.rot, sh: c.sh, arbol: c.arbol, base: c.base, subida: !!c.src })) };
         cerrar(); if (op.onGuardar) op.onGuardar({ miniaturas: out, diseno }); return;
