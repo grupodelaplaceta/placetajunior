@@ -147,8 +147,8 @@
 
   // Traduce TODA la actividad (su JSON) antes de empezar, durante la pantalla de carga.
   // No se tocan claves técnicas ni bloques donde las letras son la respuesta (sílabas, trazo, teclado, código).
-  var CLAVES_FIJAS = /^(tipo|modo|id|uuid|codigo|url|imagen|imagen_url|fuente|portada|portadaUrl|miniaturaUrl|portada_url|color|colores|estilo|eje|reloj|medida|tipo_grafico|operacion|operaciones|escenario|instrumento|hora|letra|icono|emoji|lang|idioma|_.*)$/i;
-  var BLOQUES_FIJOS = /^(code_blocks|silabas|silabas_conectar|trazo|mecanografia|numero_bloques|ahorcado|anagrama)$/;
+  var CLAVES_FIJAS = /^(tipo|modo|id|uuid|codigo|url|imagen|imagen_url|fuente|portada|portadaUrl|miniaturaUrl|portada_url|color|colores|estilo|eje|reloj|medida|tipo_grafico|operacion|operaciones|escenario|instrumento|hora|letra|icono|emoji|dibujo|tema|lang|idioma|_.*)$/i;
+  var BLOQUES_FIJOS = /^(code_blocks|silabas|silabas_conectar|trazo|mecanografia|numero_bloques|ahorcado|anagrama|series_dibujos|intruso|parejas|cuadricula|laberinto)$/;
   function recogerTextos(v, clave, lista) {
     if (typeof v === 'string') { var t = v.trim(); if (t.length >= 2 && t.length <= 400 && /[a-záéíóúñ]{2}/i.test(t) && !/^https?:|^data:|^\//.test(t) && !(clave && CLAVES_FIJAS.test(clave))) lista.push(t); return; }
     if (Array.isArray(v)) { v.forEach(function (x) { recogerTextos(x, clave, lista); }); return; }

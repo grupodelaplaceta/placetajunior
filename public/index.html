@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="/css/accesibilidad.css?v=20261129r">
 <script src="/code/retos-base.js?v=20261129n"></script>
 <script src="/js/pj-biblioteca.js?v=3"></script>
-<link rel="stylesheet" href="/css/pj-biblioteca.css?v=4">
+<link rel="stylesheet" href="/css/pj-biblioteca.css?v=5">
 <script src="/js/pj-code-oficiales.js?v=1"></script>
 <script src="/js/pj-nadal.js?v=6"></script>
 <script src="/js/pj-code-miniatura.js?v=11"></script>
@@ -950,7 +950,8 @@ function subRows(){return SJ.map(function(x){var l=A.filter(function(a){return a
 function nadalRow(){var l=A.filter(function(a){return /^pjn-/.test(a[0])});if(!l.length)return '';return '<section class="rowx" style="--c:#C0264A" aria-labelledby="hnad"><div class="sh"><span class="ib">'+ic('star')+'</span><h2 id="hnad" class="f1" style="font-size:20px;line-height:1.05;margin:0;flex:1;min-width:0">'+'Mercat de Nadal · Sant Salvador'+'</h2></div><div class="track" tabindex="0" role="group" aria-labelledby="hnad">'+l.map(card).join('')+'</div></section>'}
 /* Biblioteca: una sola página, con la portada de cada cuadernillo y sus juegos debajo */
 function bibPortada(l){return '<img src="'+l.portada+'" alt="'+l.titulo+', '+l.edad+' '+t('yrs')+'" width="900" height="900">'}
-function biblioteca(){return '<section class="sec bib"><div class="wrap">'+crumb('/')+'<h1>Biblioteca</h1><div class="bib-libros">'+PJBiblioteca.libros.map(function(l){return '<article class="bib-libro" id="'+l.id+'">'+bibPortada(l)+'<div class="bib-juegos">'+l.actividades.map(function(a){return '<a href="/actividad/pjb-'+l.id+'-'+a[0]+'/jugar">'+ic('play')+a[1]+'</a>'}).join('')+'</div>'+(/^https:/.test(l.amazon)?'<a class="bib-comprar" href="'+l.amazon+'" target="_blank" rel="noopener noreferrer">Comprar en Amazon</a>':'<p class="bib-comprar">Próximamente en Amazon</p>')+'</article>'}).join('')+'</div></div></section>'}
+function bibDibujo(l,clave){return ['/img','biblioteca','t-'+l.edad+'-'+clave+'.webp'].join('/')}
+function biblioteca(){return '<section class="sec bib"><div class="wrap">'+crumb('/')+'<h1>Biblioteca</h1><div class="bib-libros">'+PJBiblioteca.libros.map(function(l){return '<article class="bib-libro" id="'+l.id+'">'+bibPortada(l)+'<div class="bib-juegos">'+l.actividades.map(function(a){return '<a href="/actividad/pjb-'+l.id+'-'+a[0]+'/jugar"><img src="'+bibDibujo(l,a[0])+'" alt="" width="560" height="360" loading="lazy"><b>'+a[1]+'</b><span>'+ic('play')+t('jug')+'</span></a>'}).join('')+'</div>'+(/^https:/.test(l.amazon)?'<a class="bib-comprar" href="'+l.amazon+'" target="_blank" rel="noopener noreferrer">Comprar en Amazon</a>':'<p class="bib-comprar">Próximamente en Amazon</p>')+'</article>'}).join('')+'</div></div></section>'}
 function bibAviso(){return '<div class="wrap bib-inicio"><h2><a href="/biblioteca">Biblioteca</a></h2><div>'+PJBiblioteca.libros.map(function(l){return '<a href="/biblioteca/'+l.id+'">'+bibPortada(l)+'</a>'}).join('')+'</div></div>'}
 function home(){rid=0;var es=function(a){return /candela/i.test(a[3][0]+' '+a[3][li])},mis=A.filter(es),pop=A.filter(function(a){return !es(a)&&!/^pjb-/.test(a[0])}).sort(function(a,b){return b[6]-a[6]});
 return '<section class="ini" style="--hero:'+colorHero()+'"><span class="ini-o o1"></span><span class="ini-o o2"></span><div class="wrap"><div class="ini-foto">'+slides()+'</div>'
@@ -1115,7 +1116,7 @@ root.querySelectorAll('.gsec').forEach(function(sec){sec.style.display=(f==='all
 var h=root.querySelector('.hw-inf');if(h)h.style.display=f==='all'?'':'none'});
 </script>
 <script src="/js/pj-traducciones.js?v=20261129u"></script>
-<script src="/js/pj-autotraduccion.js?v=6"></script>
+<script src="/js/pj-autotraduccion.js?v=7"></script>
 <script src="/js/navidad-acceso.js?v=1" defer></script>
 <script src="/js/pj-horario.js?v=1" defer></script>
 <script src="/js/pj-rapido.js?v=1" defer></script>

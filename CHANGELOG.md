@@ -1,8 +1,13 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-24 · Traducción automática y dibujos
+
+- Al jugar en otro idioma ya no se traducen los nombres internos de los dibujos, que dejaban los patrones con palabras en lugar de imágenes, ni los colores del cuadernillo.
+
 ## 2026-12-24 · Biblioteca en una sola página
 
+- Cada cuadernillo es una tarjeta con su portada y sus juegos con un dibujo grande y un botón «Jugar», pensadas para Infantil.
 - Sin estantería ni páginas por cuadernillo: portadas reales y sus juegos en `/biblioteca`.
 
 ## 2026-12-24 · Biblioteca en estantería

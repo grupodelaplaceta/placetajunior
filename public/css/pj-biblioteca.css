@@ -1,12 +1,18 @@
 /* Biblioteca: portadas de los cuadernillos */
 .bib h1{clear:both;margin:4px 0 18px;text-align:center;font-size:clamp(28px,8vw,44px);color:#1D1744}
 .bib .crumb{float:left}
-.bib-libros{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:36px;max-width:1040px;margin:0 auto}
-.bib-libro{max-width:420px;width:100%;margin:0 auto;scroll-margin-top:80px;text-align:center}
-.bib-libro>img{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 10px 26px rgba(29,23,68,.16)}
-.bib-juegos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
-.bib-juegos a{min-height:52px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 10px;border-radius:16px;background:#fff;border:2px solid #e5e0f6;box-shadow:0 4px 0 #e5e0f6;color:#1D1744;font-weight:700;text-decoration:none}
-.bib-juegos svg{width:18px;height:18px;color:#7C3AED;flex:none}
+.bib-libros{display:flex;flex-direction:column;gap:40px;max-width:980px;margin:0 auto}
+.bib-libro{box-sizing:border-box;width:100%;scroll-margin-top:80px;text-align:center}
+.bib-libro>img{display:block;width:100%;max-width:420px;height:auto;margin:0 auto;border-radius:24px;box-shadow:0 10px 26px rgba(29,23,68,.16)}
+.bib-juegos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+@media (min-width:760px){.bib-juegos{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.bib-juegos a{display:flex;flex-direction:column;padding:8px 8px 10px;border-radius:24px;background:#fff;box-shadow:0 6px 18px rgba(29,23,68,.12);color:#1D1744;text-decoration:none;transition:transform .15s}
+.bib-juegos a:hover,.bib-juegos a:focus-visible{transform:translateY(-3px)}
+.bib-juegos a:active{transform:scale(.97)}
+.bib-juegos img{display:block;width:100%;height:auto;border-radius:18px}
+.bib-juegos b{margin:10px 0;font:400 18px/1.15 "Fredoka One",sans-serif}
+.bib-juegos span{margin-top:auto;min-height:52px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;background:#6D28D9;color:#fff;font-weight:800;font-size:18px}
+.bib-juegos svg{width:22px;height:22px;flex:none}
 p.bib-comprar{margin:14px 0 0;color:#5d5785;font-weight:700}
 a.bib-comprar{display:inline-flex;align-items:center;min-height:48px;margin-top:14px;padding:0 24px;border-radius:999px;background:#7C3AED;color:#fff;font-weight:700;text-decoration:none}
 .bib-inicio{margin-bottom:24px}
@@ -23,3 +29,5 @@ a.bib-comprar{display:inline-flex;align-items:center;min-height:48px;margin-top:
 .pj-promo img{width:150px;height:150px;object-fit:cover;border-radius:16px}
 .pj-promo p{margin:0;font-weight:700}
 .pj-promo :is(a,button){min-height:48px;padding:0 22px;border:0;border-radius:999px;background:var(--pjb-principal,#7c3aed);color:#fff;font:700 16px inherit;display:inline-flex;align-items:center;text-decoration:none}
+
+@media (prefers-reduced-motion:reduce){.bib-juegos a{transition:none}}

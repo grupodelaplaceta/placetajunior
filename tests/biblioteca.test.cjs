@@ -8,7 +8,7 @@ const dib = require('../public/js/pj-dibujos.js');
 function motor() {
   const window = { PJDibujos: dib, addEventListener() {} };
   window.window = window;
-  const context = { window, document: { addEventListener() {} }, console, Math, Set, Array, Object, String, Number, JSON, setTimeout, clearTimeout };
+  const context = { window, document: { addEventListener() {}, querySelector: () => null, querySelectorAll: () => [], getElementById: () => null, documentElement: {} }, MutationObserver: class { observe() {} }, console, Math, Set, Array, Object, String, Number, JSON, setTimeout, clearTimeout };
   for (const f of ['i18n.js', 'core.js', 'logica.js']) vm.runInNewContext(fs.readFileSync('public/js/actividades/' + f, 'utf8'), Object.assign(context, { PJPNI: window.PJPNI }));
   return window.PJPNueva;
 }
@@ -55,4 +55,15 @@ test('biblioteca: los laberintos siempre tienen salida', () => {
 test('biblioteca: la ruta /biblioteca la sirve la web', () => {
   const r = JSON.parse(fs.readFileSync('vercel.json', 'utf8')).routes.find((x) => x.src.startsWith('^/(actividades'));
   ['/biblioteca', '/biblioteca/logica-4'].forEach((u) => assert.ok(new RegExp(r.src).test(u), u));
+});
+
+test('biblioteca: la traducción automática no toca los nombres de los dibujos', async () => {
+  const window = {};
+  const almacen = { getItem: () => JSON.stringify({ GATO: 'TAE', PATO: 'ÀNEC', MANZANA: 'POMA', ZAPATO: 'SABATA' }), setItem() {} };
+  window.window = window;
+  vm.runInNewContext(fs.readFileSync('public/js/pj-autotraduccion.js', 'utf8'), { window, self: window, document: { addEventListener() {}, querySelector: () => null, querySelectorAll: () => [], getElementById: () => null, documentElement: {} }, MutationObserver: class { observe() {} }, localStorage: almacen, setTimeout, clearTimeout, console, fetch: async (u, o) => ({ ok: true, json: async () => ({ traducciones: JSON.parse(o.body).textos.map((x) => "TR " + x) }) }), Promise });
+  for (const a of B.todas()) {
+    const t = await window.PJAutoTraduccion.actividad(Object.assign({}, a, { _autoTrad: 'ca' }), 50);
+    assert.equal(JSON.stringify([t.contenido.bloques, t.contenido.tema]), JSON.stringify([a.contenido.bloques, a.contenido.tema]), a.id);
+  }
 });
