@@ -3,7 +3,7 @@ Formato Keep a Changelog; versionado semantico.
 
 ## 2026-12-24 · Miniaturas como las portadas
 
-- El editor de miniaturas tiene los estilos «Portada» y «Noche», como los cuadernillos en papel, y «Clásico».
+- El editor de miniaturas tiene las composiciones «Portada», «Lupa», «Diagonal», «Marco» y «Clásico», con paletas por asignatura sacadas de los colores del logo.
 - La composición usa zonas fijas (título, subtítulo, tres tarjetas, Candela y edad) para que nada se pise; la foto de fondo ocupa la parte derecha.
 - Buscador de imágenes CC0 y de dominio público (Openverse) a través de `/api/imagenes`; el navegador no contacta con terceros.
 

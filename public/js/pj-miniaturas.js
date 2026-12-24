@@ -33,7 +33,26 @@
   const BIBLIOTECAS = [['Openverse', 'https://openverse.org/es'], ['Wikimedia Commons', 'https://commons.wikimedia.org'], ['Pixabay', 'https://pixabay.com/es/'], ['Unsplash', 'https://unsplash.com/es'], ['Pexels', 'https://www.pexels.com/es-es/']];
 
   // Estilos como los cuadernillos en papel: «portada» (crema) y «noche» (azul); «clasica» es el diseño anterior
-  const ESTILOS = { portada: 'Portada', noche: 'Noche', clasica: 'Clásico' };
+  const ESTILOS = { portada: 'Portada', lupa: 'Lupa', diagonal: 'Diagonal', marco: 'Marco', clasica: 'Clásico' };
+  // Paletas con los colores del logo, una por asignatura: fondo, título, subtítulo, pastilla y formas
+  const NAVY = '#1D1744', ROSA = '#F0506E', NARANJA = '#FF8A00', AMARILLO = '#FFC400', VERDE = '#12C994', AZUL = '#2E8BFF', MORADO = '#7C3AED';
+  const clara = (n, f, t1, color, pt, b2, b3, edad) => Object.assign({ n, f, t1, t2: NAVY, sf: '#fff', st: NAVY, p: color, pt, b: color, b2, b3 }, edad);
+  const PALETAS = {
+    logica: clara('Lógica', '#FAEBC0', MORADO, MORADO, '#fff', '#45C4EC', ROSA, { b: AMARILLO }),
+    mates: clara('Matemáticas', '#E2F0FF', '#1668D8', AZUL, '#fff', AMARILLO, VERDE),
+    ciencias: clara('Ciencias', '#DEF8EE', '#08855F', VERDE, NAVY, AMARILLO, AZUL),
+    lengua: clara('Lengua', '#FFEFD9', '#C25E00', NARANJA, NAVY, AZUL, MORADO),
+    historia: clara('Geografía e historia', '#FFE6EB', '#D2294B', ROSA, '#fff', '#45C4EC', AMARILLO),
+    arte: clara('Arte y música', '#FFF5CC', '#8A6A00', AMARILLO, NAVY, MORADO, AZUL, { e: ROSA, en: '#fff', ep: NAVY, et: '#fff' }),
+    tecno: { n: 'Tecnología', oscura: true, f: NAVY, t1: '#fff', t2: AMARILLO, sf: NARANJA, st: NAVY, p: '#fff', pt: NAVY, b: AZUL, b2: MORADO, b3: ROSA },
+    uva: { n: 'Morado', oscura: true, f: '#4B17B8', t1: AMARILLO, t2: '#fff', sf: AMARILLO, st: NAVY, p: '#fff', pt: '#4B17B8', b: NARANJA, b2: '#45C4EC', b3: ROSA }
+  };
+  const paletaDe = (cat) => {
+    const c = String(cat || '');
+    return /tecn|code|program|inform|computacional/i.test(c) ? 'tecno' : /l[oó]gic/i.test(c) ? 'logica' : /mate|calc|aritm/i.test(c) ? 'mates' : /cien|natur|medio|bio/i.test(c) ? 'ciencias'
+      : /leng|lect|idiom|ingl|catal|valenc/i.test(c) ? 'lengua' : /geo|hist|social|mundo|cultur/i.test(c) ? 'historia' : /arte|pl[aá]st|m[uú]sic|dibuj/i.test(c) ? 'arte' : 'logica';
+  };
+
   const PASTEL = ['#FFF3C4', '#DCE6FF', '#DDF4FC', '#E3FBE6', '#FFE3EF', '#EFE7FF'];
   let LOGO_COLOR = null, LOGO_BLANCO = null;
 
@@ -136,34 +155,51 @@
     }
     return '';
   }
-  // Panel de color con borde ondulado: el texto nunca queda encima de la foto
-  function panel(g, fill, borde) {
-    const trazo = (dx) => { g.beginPath(); g.moveTo(0, 0); for (let y = 0; y <= H; y += 8) g.lineTo(728 + dx + 22 * Math.sin(y / H * Math.PI * 5), y); g.lineTo(0, H); g.closePath(); };
+  // Panel de color: el texto nunca queda encima de la foto. Cada composición tiene su borde.
+  function panel(g, estilo, fill, borde) {
+    const trazo = (dx) => {
+      g.beginPath(); g.moveTo(0, 0);
+      if (estilo === 'lupa') { g.lineTo(690 + dx, 0); g.bezierCurveTo(790 + dx, 200, 790 + dx, 520, 690 + dx, H); }
+      else if (estilo === 'diagonal') { g.lineTo(790 + dx, 0); g.lineTo(690 + dx, H); }
+      else for (let y = 0; y <= H; y += 8) g.lineTo(728 + dx + 22 * Math.sin(y / H * Math.PI * 5), y);
+      g.lineTo(0, H); g.closePath();
+    };
     trazo(18); g.fillStyle = borde; g.fill(); trazo(0); g.fillStyle = fill; g.fill();
+  }
+  function fondoComposicion(g, D, P) {
+    const fotos = D.capas.filter((c) => c.tipo === 'fondo'), e = D.estilo;
+    if (e === 'marco') { // marco de color; la foto va en una ventana redondeada a la derecha
+      g.fillStyle = P.b; g.fillRect(0, 0, W, H);
+      g.fillStyle = P.f; g.beginPath(); g.roundRect(20, 20, W - 40, H - 40, 34); g.fill();
+      g.save(); g.beginPath(); g.roundRect(742, 40, 498, 640, 28); g.fillStyle = mezclar(P.b, '#ffffff', .25); g.fill(); g.clip(); fotos.forEach((c) => capa(g, c)); g.restore();
+      return;
+    }
+    g.fillStyle = P.f; g.fillRect(0, 0, W, H);
+    if (fotos.length) { fotos.forEach((c) => capa(g, c)); panel(g, e, P.f, P.b); return; }
+    if (e === 'lupa') { flor(g, 1012, 476, 250, 0, P.b); flor(g, 1012, 476, 222, 0, mezclar(P.b, '#ffffff', .75)); }
+    else if (e === 'diagonal') {
+      g.fillStyle = P.b; g.beginPath(); g.moveTo(880, 0); g.lineTo(W, 0); g.lineTo(W, H); g.lineTo(730, H); g.closePath(); g.fill();
+      g.fillStyle = mezclar(P.b, '#ffffff', .35); g.beginPath(); g.moveTo(1180, 0); g.lineTo(W, 0); g.lineTo(W, H); g.lineTo(1030, H); g.closePath(); g.fill();
+      flor(g, 772, 92, 34, 8, P.b3);
+    } else { flor(g, 1250, 660, 130, 9, P.b2); flor(g, 1025, 490, 258, 11, P.b); flor(g, 1228, 322, 62, 10, P.b3); }
   }
 
   function portada(g, D, l, marco) {
-    const noche = D.estilo === 'noche', T = D.textos[l] || {}, k = g.canvas.width / W;
-    const TINTA = '#1E1845', FD = '"Fredoka One", sans-serif', FONDO = noche ? '#221B52' : '#FAEBC0';
+    const P = PALETAS[D.paleta] || PALETAS.logica, noche = !!P.oscura, lupa = D.estilo === 'lupa', T = D.textos[l] || {}, k = g.canvas.width / W;
+    const TINTA = '#1E1845', FD = '"Fredoka One", sans-serif';
     g.setTransform(k, 0, 0, k, 0, 0); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
-    g.fillStyle = FONDO; g.fillRect(0, 0, W, H);
     colocar(D);
-    const fotos = D.capas.filter((c) => c.tipo === 'fondo');
-    if (fotos.length) {
-      fotos.forEach((c) => capa(g, c));
-      panel(g, FONDO, noche ? '#FFD21F' : '#FFC500');
-    } else if (noche) { flor(g, 1012, 476, 250, 0, '#FFD21F'); flor(g, 1012, 476, 222, 0, '#FFF3C4'); }
-    else { flor(g, 1250, 660, 130, 9, '#45C4EC'); flor(g, 1025, 490, 258, 11, '#FFC500'); flor(g, 1228, 322, 62, 10, '#F0506E'); }
-    estrella(g, 734, 190, 22, noche ? '#FFD21F' : '#7C3AED', -.2); estrella(g, 678, 602, 20, '#12C894', .2);
+    fondoComposicion(g, D, P);
+    estrella(g, 734, 190, 22, P.t1 === '#fff' ? P.t2 : P.t1, -.2); estrella(g, 678, 602, 20, P.b2, .2);
     const logo = noche ? LOGO_BLANCO : LOGO_COLOR;
     if (logo) { const h = 124, w = h * logo.width / logo.height; g.drawImage(logo, 44, 22, w, h); }
     // asignatura, en la pastilla superior
     const asig = String(asignatura(D.categoria, l) || '').toUpperCase();
     if (asig) {
       g.font = '700 32px ' + FD; const ka = Math.min(1, 240 / Math.max(1, g.measureText(asig).width)), an = g.measureText(asig).width * ka + 120;
-      pildora(g, 330, 44, an, 80, noche ? '#fff' : '#24569A');
-      g.fillStyle = noche ? '#FFD21F' : '#DCE6F5'; g.beginPath(); g.arc(371, 84, 28, 0, 7); g.fill(); estrella(g, 371, 85, 15, noche ? TINTA : '#24569A', 0);
-      izquierda(g, asig, 414, 86, '700 ' + 32 * ka + 'px ' + FD, noche ? TINTA : '#fff');
+      pildora(g, 330, 44, an, 80, P.p);
+      g.fillStyle = mezclar(P.p, P.pt, .82); g.beginPath(); g.arc(371, 84, 28, 0, 7); g.fill(); estrella(g, 371, 85, 15, P.p, 0);
+      izquierda(g, asig, 414, 86, '700 ' + 32 * ka + 'px ' + FD, P.pt);
     }
     // título y subtítulo dentro de su zona, encima de las tarjetas
     const hayTarjetas = D.capas.some((c) => c.tarjeta && !c.libre), abajo = hayTarjetas ? 494 : 696, altoSub = T.subtitulo ? 94 : 0;
@@ -177,28 +213,30 @@
       let y = ZONA_TEXTO.y + Math.max(0, (libre - ts * alto) / 2);
       ln.forEach((t, i) => {
         const f = ts * peso[i];
-        izquierda(g, t, ZONA_TEXTO.x, y + f * .54, '700 ' + f + 'px ' + FD, i ? (noche ? '#FFD21F' : TINTA) : (noche ? '#fff' : D.color));
+        izquierda(g, t, ZONA_TEXTO.x, y + f * .54, '700 ' + f + 'px ' + FD, i ? P.t2 : P.t1);
         y += f * 1.04;
       });
       fin = y;
     }
     if (T.subtitulo) {
       const sub = T.subtitulo.toUpperCase(); g.font = '700 30px ' + FD; const ks = Math.min(1, 560 / Math.max(1, g.measureText(sub).width)), an = g.measureText(sub).width * ks + 80, y = Math.min(fin + 18, abajo - 70);
-      pildora(g, ZONA_TEXTO.x - 4, y, an, 66, noche ? '#C2560A' : '#fff');
-      izquierda(g, sub, ZONA_TEXTO.x + 36, y + 35, '700 ' + 30 * ks + 'px ' + FD, noche ? '#fff' : '#24569A');
+      pildora(g, ZONA_TEXTO.x - 4, y, an, 66, P.sf);
+      izquierda(g, sub, ZONA_TEXTO.x + 36, y + 35, '700 ' + 30 * ks + 'px ' + FD, P.st);
     }
     D.capas.filter((c) => c.tipo !== 'fondo').forEach((c) => { if (c.tarjeta) tarjeta(g, c); capa(g, c); });
     // edad, como en las portadas: flor amarilla con el número
     if (D.edad) {
       const x = 1150, y = 122, unidad = { es: 'AÑOS', ca: 'ANYS', en: 'YEARS', eu: 'URTE' }[l] || 'AÑOS';
       g.save(); g.shadowColor = 'rgba(0,0,0,.22)'; g.shadowBlur = 16 * k; g.shadowOffsetY = 6 * k;
-      if (noche) { g.fillStyle = '#FFD21F'; g.beginPath(); g.moveTo(x - 80, 0); g.lineTo(x + 80, 0); g.lineTo(x + 80, 214); g.lineTo(x, 178); g.lineTo(x - 80, 214); g.closePath(); g.fill(); }
-      else flor(g, x, y, 100, 10, '#FFC500');
+      const redonda = D.estilo === 'diagonal' || D.estilo === 'marco';
+      if (lupa) { g.fillStyle = AMARILLO; g.beginPath(); g.moveTo(x - 80, 0); g.lineTo(x + 80, 0); g.lineTo(x + 80, 214); g.lineTo(x, 178); g.lineTo(x - 80, 214); g.closePath(); g.fill(); }
+      else if (redonda) { flor(g, x, y, 104, 0, '#fff'); flor(g, x, y, 92, 0, P.e || AMARILLO); }
+      else flor(g, x, y, 100, 10, P.e || AMARILLO);
       g.restore();
       g.font = '700 94px ' + FD; const ke = Math.min(1, 140 / Math.max(1, g.measureText(D.edad).width));
-      txt(g, D.edad, x, noche ? 78 : y - 22, '700 ' + 94 * ke + 'px ' + FD, TINTA);
-      if (!noche) pildora(g, x - 62, y + 30, 124, 46, TINTA);
-      txt(g, unidad, x, noche ? 146 : y + 54, '700 29px ' + FD, noche ? TINTA : '#FFC500');
+      txt(g, D.edad, x, lupa ? 78 : y - 22, '700 ' + 94 * ke + 'px ' + FD, lupa ? TINTA : P.en || TINTA);
+      if (!lupa) pildora(g, x - 62, y + 30, 124, 46, P.ep || TINTA);
+      txt(g, unidad, x, lupa ? 146 : y + 54, '700 29px ' + FD, lupa ? TINTA : P.et || AMARILLO);
     }
     if (marco) { g.save(); g.translate(marco.x, marco.y); g.rotate(marco.rot * Math.PI / 180); g.strokeStyle = '#2E8BFF'; g.lineWidth = 4; g.setLineDash([12, 8]); g.strokeRect(-marco.w / 2, -marco.h / 2, marco.w, marco.h); g.restore(); }
     return ts;
@@ -206,7 +244,7 @@
 
   // Devuelve el tamaño final del título (para avisar si un idioma queda demasiado pequeño)
   function dibujar(g, D, l, marco) {
-    if (D.estilo === 'portada' || D.estilo === 'noche') return portada(g, D, l, marco);
+    if (D.estilo !== 'clasica') return portada(g, D, l, marco);
     const col = D.color, T = D.textos[l] || {}, k = g.canvas.width / W;
     g.setTransform(k, 0, 0, k, 0, 0); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
     g.clearRect(0, 0, W, H);
@@ -276,7 +314,8 @@
     if (!window.PJDibujos) await new Promise((r) => { const s = document.createElement('script'); s.src = '/js/pj-dibujos.js?v=1'; s.onload = s.onerror = r; document.head.appendChild(s); });
     const prev = op.diseno || {};
     const D = {
-      estilo: prev.estilo || (prev.capas ? 'clasica' : 'portada'),
+      estilo: prev.estilo === 'noche' ? 'lupa' : prev.estilo || (prev.capas ? 'clasica' : 'portada'),
+      paleta: prev.paleta || (prev.estilo === 'noche' ? 'tecno' : paletaDe(op.categoria || prev.categoria)),
       categoria: op.categoria || prev.categoria || 'General', color: prev.color || colorDe(op.categoria), edad: String(op.edad || prev.edad || '6-12').replace(/\s/g, ''),
       fondo: prev.fondo || 'asignatura', tamTitulo: prev.tamTitulo || 110, capas: [], derechos: !!prev.derechos, fuente: prev.fuente || '',
       textos: Object.assign({ es: { titulo: partirTitulo(op.titulo || ''), subtitulo: op.subtitulo || '' } }, prev.textos || {}, Object.fromEntries(Object.entries(op.titulos || {}).filter(([l, t]) => l !== 'es' && t).map(([l, t]) => [l, { titulo: partirTitulo(t), subtitulo: ((prev.textos || {})[l] || {}).subtitulo || '' }]))), revisado: {}
@@ -288,6 +327,7 @@
       <div class="pjm-cuerpo">
         <aside class="pjm-panel">
           <div class="pjm-estilos" role="group" aria-label="Estilo">${Object.entries(ESTILOS).map(([k, n]) => `<button type="button" data-a="estilo" data-v="${k}"><i class="pjm-e-${k}" aria-hidden="true"></i>${n}</button>`).join('')}</div>
+          <div class="pjm-paletas" role="group" aria-label="Colores">${Object.entries(PALETAS).map(([k, p]) => `<button type="button" data-a="paleta" data-v="${k}" title="${p.n}" aria-label="Colores de ${p.n}"><i></i><i></i><i></i></button>`).join('')}</div>
           <nav class="pjm-pasos" aria-label="Pasos">${['Textos', 'Candela', 'Foto y dibujos'].map((n, i) => `<button type="button" data-a="paso" data-v="${i}" class="${i ? '' : 'on'}"><b>${i + 1}</b>${n}</button>`).join('')}</nav>
           <section data-paso="0">
             <div class="pjm-tabs" role="tablist">${IDIOMAS.map(([k, n]) => `<button type="button" role="tab" data-a="idioma" data-v="${k}">${n}</button>`).join('')}</div>
@@ -296,7 +336,7 @@
             <button type="button" class="pjm-btn" data-a="traducir">${ico('idioma')} Traducir a los demás idiomas</button>
             <div class="pjm-edad"><span>Edad</span><div class="pjm-chips">${['3-5', '6-8', '8-10', '10-12', '6-12', '12+'].map((e) => `<button type="button" data-a="edad" data-v="${e}">${e}</button>`).join('')}<input data-c="edad" maxlength="7" placeholder="Otra" aria-label="Otra edad"></div></div>
             <div class="pjm-fila"><label>Tamaño del título<input type="range" data-c="tam" min="60" max="140"></label></div>
-            <label>Color (normalmente el de la asignatura)</label><div class="pjm-colores">${COLORES.map(([c, n]) => `<button type="button" data-a="color" data-v="${c}" title="${esc(n)}" aria-label="${esc(n)}"></button>`).join('')}</div>
+            <label class="pjm-solo-clasico">Color (normalmente el de la asignatura)</label><div class="pjm-colores pjm-solo-clasico">${COLORES.map(([c, n]) => `<button type="button" data-a="color" data-v="${c}" title="${esc(n)}" aria-label="${esc(n)}"></button>`).join('')}</div>
           </section>
           <section data-paso="1" hidden><div class="pjm-cands">${CANDELAS.map((u, i) => `<button type="button" data-a="candela" data-v="${i}" aria-label="Candela ${i + 1}"><img src="${u}" alt=""></button>`).join('')}<button type="button" class="pjm-ninguna" data-a="candela" data-v="-1">Ninguna</button></div></section>
           <section data-paso="2" hidden>
@@ -331,6 +371,7 @@
     document.body.appendChild(raiz); document.body.classList.add('pjm-abierto');
     raiz.querySelectorAll('[data-color]').forEach((n) => { n.style.background = n.dataset.color; });
     raiz.querySelectorAll('.pjm-colores button').forEach((b) => { b.style.background = b.dataset.v; });
+    raiz.querySelectorAll('.pjm-paletas button').forEach((b) => { const p = PALETAS[b.dataset.v]; [p.f, p.t1 === '#fff' ? p.t2 : p.t1, p.b].forEach((c, i) => { b.children[i].style.background = c; }); });
     const $ = (q) => raiz.querySelector(q), cv = $('.pjm-lienzo > canvas'), g = cv.getContext('2d');
     const estado = (t, mal) => { const p = $('.pjm-estado'); p.textContent = t || ''; p.classList.toggle('mal', !!mal); };
 
@@ -365,6 +406,9 @@
       raiz.querySelectorAll('.pjm-fondos button[data-v]').forEach((b) => b.classList.toggle('on', !D.capas.some((c) => c.tipo === 'fondo') && b.dataset.v === D.fondo));
       $('.pjm-fondo-img').classList.toggle('on', D.capas.some((c) => c.tipo === 'fondo'));
       raiz.querySelectorAll('.pjm-estilos button').forEach((b) => { b.classList.toggle('on', b.dataset.v === D.estilo); b.setAttribute('aria-pressed', b.dataset.v === D.estilo); });
+      raiz.querySelectorAll('.pjm-paletas button').forEach((b) => { b.classList.toggle('on', b.dataset.v === D.paleta); b.setAttribute('aria-pressed', b.dataset.v === D.paleta); });
+      $('.pjm-paletas').hidden = D.estilo === 'clasica';
+      raiz.querySelectorAll('.pjm-solo-clasico').forEach((x) => { x.hidden = D.estilo !== 'clasica'; });
       $('.pjm-fondos').querySelectorAll('button[data-v]').forEach((b) => { b.hidden = D.estilo !== 'clasica'; });
       const cand = D.capas.find((c) => c.tipo === 'candela');
       raiz.querySelectorAll('.pjm-cands button').forEach((b) => b.classList.toggle('on', Number(b.dataset.v) === (cand ? cand.ci : -1)));
@@ -380,7 +424,7 @@
       g.beginPath(); g.arc(Math.min(W - r, Math.max(r, x)), Math.min(H - r, Math.max(r, y)), r, 0, 7); g.fillStyle = '#FFD21F'; g.fill(); g.lineWidth = 5; g.strokeStyle = '#1D1744'; g.stroke(); g.restore();
     }
     // Deshacer: se guarda una foto del diseño cuando deja de cambiar
-    const foto = () => ({ capas: D.capas.map((c) => Object.assign({}, c)), textos: JSON.parse(JSON.stringify(D.textos)), color: D.color, fondo: D.fondo, tamTitulo: D.tamTitulo, edad: D.edad, estilo: D.estilo });
+    const foto = () => ({ capas: D.capas.map((c) => Object.assign({}, c)), textos: JSON.parse(JSON.stringify(D.textos)), color: D.color, fondo: D.fondo, tamTitulo: D.tamTitulo, edad: D.edad, estilo: D.estilo, paleta: D.paleta });
     const firma = (f) => JSON.stringify(Object.assign({}, f, { capas: f.capas.map((c) => Object.assign({}, c, { im: 0 })) }));
     function apuntar() {
       const f = foto(); if (!historia.length || firma(f) !== firma(historia[historia.length - 1])) { historia.push(f); if (historia.length > 40) historia.shift(); }
@@ -389,7 +433,7 @@
     function deshacer() {
       clearTimeout(espera); apuntar(); if (historia.length < 2) return;
       historia.pop(); const f = historia[historia.length - 1];
-      Object.assign(D, { capas: f.capas.map((c) => Object.assign({}, c)), textos: JSON.parse(JSON.stringify(f.textos)), color: f.color, fondo: f.fondo, tamTitulo: f.tamTitulo, edad: f.edad, estilo: f.estilo });
+      Object.assign(D, { capas: f.capas.map((c) => Object.assign({}, c)), textos: JSON.parse(JSON.stringify(f.textos)), color: f.color, fondo: f.fondo, tamTitulo: f.tamTitulo, edad: f.edad, estilo: f.estilo, paleta: f.paleta });
       sel = null; pintar();
     }
     function pintar() {
@@ -472,6 +516,7 @@
       if (a === 'color') { D.color = v; return pintar(); }
       if (a === 'fondo') { D.fondo = v; D.capas = D.capas.filter((c) => c.tipo !== 'fondo'); return pintar(); }
       if (a === 'candela') return ponerCandela(Number(v));
+      if (a === 'paleta') { D.paleta = v; return pintar(); }
       if (a === 'estilo') {
         if (D.estilo === v) return;
         D.estilo = v; const c = D.capas.find((x) => x.tipo === 'candela'); // Candela cambia de sitio según el estilo
@@ -508,7 +553,7 @@
         if (D.capas.some((c) => c.src) && !D.derechos) { estado('Confirma los derechos de las imágenes subidas.', true); return; }
         const out = {};
         for (const [l] of IDIOMAS) { dibujar(g, D, l); out[l] = codificar(cv); }
-        const diseno = { estilo: D.estilo, categoria: D.categoria, color: D.color, edad: D.edad, fondo: D.fondo, tamTitulo: D.tamTitulo, textos: D.textos, derechos: D.derechos, fuente: D.fuente,
+        const diseno = { estilo: D.estilo, paleta: D.paleta, categoria: D.categoria, color: D.color, edad: D.edad, fondo: D.fondo, tamTitulo: D.tamTitulo, textos: D.textos, derechos: D.derechos, fuente: D.fuente,
           capas: D.capas.map((c) => ({ tipo: c.tipo, ci: c.ci, peg: c.peg, color: c.color, x: Math.round(c.x), y: Math.round(c.y), w: Math.round(c.w), h: Math.round(c.h), rot: c.rot, sh: c.sh, inv: c.inv, arbol: c.arbol, base: c.base, tarjeta: c.tarjeta, libre: c.libre, ov: c.ov, subida: !!c.src })) };
         cerrar(); if (op.onGuardar) op.onGuardar({ miniaturas: out, diseno }); return;
       }
