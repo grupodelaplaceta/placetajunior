@@ -5,25 +5,25 @@
 .mr-zona{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;align-items:center;margin:8px 0}
 .mr-maquina{width:100%;height:auto}
 .mr-maquina .mr-num{font:400 26px "Fredoka One",PJLetra,sans-serif;fill:#1D1744}
-.mr-maquina .mr-ojo{font:400 30px "Fredoka One",PJLetra,sans-serif;fill:#FFD21F}
+.mr-maquina .mr-ojo{font:400 30px "Fredoka One",PJLetra,sans-serif;fill:#FFC400}
 .mr-maquina.anima .mr-engr{transform-box:fill-box;transform-origin:center;animation:mr-gira .8s ease-out}
 .mr-maquina.anima .mr-engr.inv{animation-direction:reverse}
 @keyframes mr-gira{to{transform:rotate(360deg)}}
 .mr-tabla{width:100%;border-collapse:separate;border-spacing:0;border:3px solid #E7E2F4;border-radius:14px;overflow:hidden;font:700 18px "Plus Jakarta Sans",PJLetra,sans-serif;text-align:center}
-.mr-tabla th{background:#5B14C8;color:#fff;padding:6px;font-size:14px}
+.mr-tabla th{background:#6D28D9;color:#fff;padding:6px;font-size:14px}
 .mr-tabla td{padding:5px;border-top:2px solid #F1EDFA;color:#1D1744}
 .mr-tabla td+td{background:#FFF7D1}
 .mr-vacia,.mr-pista{margin:0;color:#4A4270;font:600 15px "Plus Jakarta Sans",PJLetra,sans-serif;text-align:center}
 .mr-teclas{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin:10px 0}
 .mr-tecla{min-height:46px;border:3px solid #E7E2F4;border-radius:12px;background:#fff;color:#1D1744;font:400 22px "Fredoka One",PJLetra,sans-serif;cursor:pointer}
 .mr-tecla.usado{background:#F3EEFF;border-color:#C9B6F2}
-.mr-tecla:focus-visible,.mr-op:focus-visible,.ag-op:focus-visible,.ss-pl:focus-visible,.dc-hueco:focus-visible{outline:3px solid #FFD21F;outline-offset:2px}
+.mr-tecla:focus-visible,.mr-op:focus-visible,.ag-op:focus-visible,.ss-pl:focus-visible,.dc-hueco:focus-visible{outline:3px solid #FFC400;outline-offset:2px}
 .mr-pregunta{background:#F3EEFF;border-radius:16px;padding:10px 12px;text-align:center}
 .mr-pregunta p{margin:0 0 8px;font:700 19px "Plus Jakarta Sans",PJLetra,sans-serif;color:#1D1744}
 .mr-ops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.mr-op{min-height:52px;border:3px solid #5B14C8;border-radius:14px;background:#fff;color:#5B14C8;font:400 24px "Fredoka One",PJLetra,sans-serif;cursor:pointer}
-.mr-op.ok{background:#2FCB3B;border-color:#2FCB3B;color:#fff}
-.mr-op.bad{background:#FFE3E3;border-color:#FF4B4B;color:#B3261E}
+.mr-op{min-height:52px;border:3px solid #6D28D9;border-radius:14px;background:#fff;color:#6D28D9;font:400 24px "Fredoka One",PJLetra,sans-serif;cursor:pointer}
+.mr-op.ok{background:#12C994;border-color:#12C994;color:#fff}
+.mr-op.bad{background:#FFE3E3;border-color:#F0506E;color:#B3261E}
 .mr-regla{margin:10px 0 0;text-align:center;font:600 17px "Plus Jakarta Sans",PJLetra,sans-serif}
 @media(max-width:640px){.mr-zona{grid-template-columns:1fr}.mr-teclas{grid-template-columns:repeat(5,minmax(0,1fr))}.mr-ops{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
@@ -34,14 +34,14 @@
 .ms-papel{display:flex;flex-direction:column;gap:4px;background:#FFF7D1;border:3px dashed #E0B400;border-radius:18px;padding:14px;text-align:center}
 .ms-papel small{font:700 13px "Plus Jakarta Sans",PJLetra,sans-serif;color:#6B5A00;text-transform:uppercase;letter-spacing:.04em}
 .ms-cifra{font:400 clamp(26px,6vw,40px) "Fredoka One",PJLetra,sans-serif;color:#1D1744;letter-spacing:.12em;word-break:break-word;text-transform:none}
-.ms-leido{color:#5B14C8}
+.ms-leido{color:#6D28D9}
 .ms-pista{margin:6px 0 0;font:600 14px "Plus Jakarta Sans",PJLetra,sans-serif;color:#4A4270}
 .ms-pista svg{width:18px;height:18px;vertical-align:-3px;color:#FF8A00}
 .ms-mandos{display:flex;flex-direction:column;align-items:center;gap:10px}
 .ms-rueda{width:min(100%,260px);height:auto}
 .ms-rueda .ms-fuera{font:400 15px "Fredoka One",PJLetra,sans-serif;fill:#fff}
 .ms-rueda .ms-dentro{font:400 14px "Fredoka One",PJLetra,sans-serif;fill:#1D1744}
-.ms-rueda .ms-giro{font:400 32px "Fredoka One",PJLetra,sans-serif;fill:#5B14C8}
+.ms-rueda .ms-giro{font:400 32px "Fredoka One",PJLetra,sans-serif;fill:#6D28D9}
 .ms-botones{display:flex;gap:10px}
 .ms-gira{min-width:64px;display:grid;place-items:center}
 .ms-gira svg,.ms-listo svg{width:24px;height:24px}
@@ -54,7 +54,7 @@
 .ag-ops,.ss-ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
 .ag-op,.ss-pl{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:56px;padding:10px 12px;border:3px solid #E7E2F4;border-radius:16px;background:#fff;color:#1D1744;font:400 19px "Fredoka One",PJLetra,sans-serif;cursor:pointer}
 .ag-op small{font:600 13px/1.35 "Plus Jakarta Sans",PJLetra,sans-serif;color:#6B6290}
-.ag-op.ok,.ss-pl.ok{border-color:#2FCB3B;background:#E9FBEA}.ag-op.bad,.ss-pl.bad{border-color:#FF4B4B;background:#FFECEC}
+.ag-op.ok,.ss-pl.ok{border-color:#12C994;background:#E9FBEA}.ag-op.bad,.ss-pl.bad{border-color:#F0506E;background:#FFECEC}
 .ag-op:disabled,.ss-pl:disabled{cursor:default}
 .ss-pl svg{width:64px;height:64px}.ss-pl span{font-size:17px}
 .ag-orden{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px 0;padding:0;list-style:none;counter-reset:o}
@@ -63,8 +63,8 @@
 .dc-zona{display:flex;flex-direction:column;align-items:center;gap:12px;margin:10px 0}
 .dc-botones{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .dc-botones .kp-btn,.dc-ok{display:inline-flex;align-items:center;gap:8px}.dc-botones svg,.dc-ok svg{width:22px;height:22px}
-.dc-oir{background:#5B14C8;color:#fff}
+.dc-oir{background:#6D28D9;color:#fff}
 .dc-frase{font:600 clamp(19px,3.4vw,26px)/2 "Plus Jakarta Sans",PJLetra,sans-serif;color:#1D1744;text-align:center;max-width:720px;margin:0}
-.dc-hueco{font:inherit;line-height:1.2;padding:2px 6px;border:0;border-bottom:4px solid #5B14C8;background:#F3EEFF;border-radius:8px 8px 0 0;color:#1D1744;text-align:center;max-width:100%}
-.dc-hueco.ok{border-color:#2FCB3B;background:#E9FBEA}.dc-hueco.bad{border-color:#FF4B4B;background:#FFECEC}
+.dc-hueco{font:inherit;line-height:1.2;padding:2px 6px;border:0;border-bottom:4px solid #6D28D9;background:#F3EEFF;border-radius:8px 8px 0 0;color:#1D1744;text-align:center;max-width:100%}
+.dc-hueco.ok{border-color:#12C994;background:#E9FBEA}.dc-hueco.bad{border-color:#F0506E;background:#FFECEC}
 .dc-aviso{font:600 14px "Plus Jakarta Sans",PJLetra,sans-serif;color:#B23;margin:0}

@@ -138,16 +138,16 @@
   /* ── Biblioteca de dibujos: iconos de la web sobre ficha de color (sin emojis ni direcciones externas) ── */
   var IMAGENES = {
     gato: ['gato', 'Un gato', '#FF8A00'], perro: ['perro', 'Un perro', '#B5651D'], pez: ['pez', 'Un pez', '#2E7BE6'], pajaro: ['pajaro', 'Un pájaro', '#1FA535'],
-    flor: ['flor', 'Una flor', '#E0388A'], arbol: ['arbol', 'Un árbol', '#1FA535'], sol: ['sol', 'El sol', '#F2A900'], luna: ['luna', 'La luna', '#5B14C8'],
+    flor: ['flor', 'Una flor', '#E0388A'], arbol: ['arbol', 'Un árbol', '#1FA535'], sol: ['sol', 'El sol', '#F2A900'], luna: ['luna', 'La luna', '#6D28D9'],
     nube: ['nube', 'Una nube', '#2E7BE6'], estrella: ['estrella', 'Una estrella', '#F2A900'], corazon: ['corazon', 'Un corazón', '#D4263D'],
-    casa: ['inicio', 'Una casa', '#E8590C'], coche: ['coche', 'Un coche', '#D4263D'], cohete: ['cohete', 'Un cohete', '#5B14C8'],
-    robot: ['robot', 'Un robot', '#2E7BE6'], alien: ['alien', 'Un extraterrestre', '#1FA535'], mago: ['mago', 'Un mago', '#5B14C8'],
+    casa: ['inicio', 'Una casa', '#E8590C'], coche: ['coche', 'Un coche', '#D4263D'], cohete: ['cohete', 'Un cohete', '#6D28D9'],
+    robot: ['robot', 'Un robot', '#2E7BE6'], alien: ['alien', 'Un extraterrestre', '#1FA535'], mago: ['mago', 'Un mago', '#6D28D9'],
     monstruo: ['monstruo', 'Un monstruo', '#E0388A'], pizza: ['pizza', 'Una pizza', '#E8590C'], manzana: ['fruta', 'Una fruta', '#D4263D'],
     caramelo: ['caramelo', 'Un caramelo', '#E0388A'], pan: ['pan', 'Pan', '#B5651D'], regalo: ['regalo', 'Un regalo', '#D4263D'],
-    trofeo: ['trofeo', 'Un trofeo', '#F2A900'], balon: ['punto', 'Una pelota', '#2E7BE6'], dado: ['dado', 'Un dado', '#5B14C8'],
+    trofeo: ['trofeo', 'Un trofeo', '#F2A900'], balon: ['punto', 'Una pelota', '#2E7BE6'], dado: ['dado', 'Un dado', '#6D28D9'],
     juguete: ['juguete', 'Un juguete', '#FF8A00'], libro: ['libro', 'Un libro', '#2E7BE6'], musica: ['musica', 'Música', '#E0388A'],
     mundo: ['mundo', 'El mundo', '#1FA535'], mapa: ['mapa', 'Un mapa', '#E8590C'], fuego: ['fuego', 'Fuego', '#E8590C'],
-    ciencia: ['ciencia', 'Ciencia', '#1FA535'], pincel: ['pincel', 'Un pincel', '#E0388A'], fiesta: ['fiesta', 'Una fiesta', '#5B14C8'],
+    ciencia: ['ciencia', 'Ciencia', '#1FA535'], pincel: ['pincel', 'Un pincel', '#E0388A'], fiesta: ['fiesta', 'Una fiesta', '#6D28D9'],
     reloj: ['reloj', 'Un reloj', '#2E7BE6'], moneda: ['moneda', 'Una moneda', '#F2A900'], bandera: ['bandera', 'Una bandera', '#D4263D']
   };
   /* Dibujos que existían antes con emoji: se cambian por el más parecido */
@@ -183,7 +183,7 @@
   var FUENTES_ANTIGUAS = { sistema: 'jakarta', serif: 'jakarta', mono: 'jakarta', redondeada: 'fredoka', manuscrita: 'patrick' };
   var COLORES = [
     ['#FFFFFF', 'Blanco'], ['#FFE9A8', 'Amarillo'], ['#FFD0B0', 'Naranja claro'], ['#FFC2D1', 'Rosa'], ['#D7C2FF', 'Lila'], ['#BFE3FF', 'Azul claro'],
-    ['#C9F2C7', 'Verde claro'], ['#FFF3C4', 'Crema'], ['#1D1744', 'Noche'], ['#5B14C8', 'Morado'], ['#FF8A00', 'Naranja'], ['#E0388A', 'Fucsia'],
+    ['#C9F2C7', 'Verde claro'], ['#FFF3C4', 'Crema'], ['#1D1744', 'Noche'], ['#6D28D9', 'Morado'], ['#FF8A00', 'Naranja'], ['#E0388A', 'Fucsia'],
     ['#1FA535', 'Verde'], ['#2E7BE6', 'Azul'], ['#D4263D', 'Rojo'], ['#111111', 'Negro']
   ];
 
@@ -249,7 +249,7 @@
       S('tamano', 'Tamaño', 'tam', 'normal'), S('alineacion', 'Alineación', 'alin', 'izquierda'), S('forma', 'Marco', 'forma', 'cuadrada', true),
       T('alt', 'Descripción (para quien no la ve)', '', { av: true }), S('animacion', 'Animación', 'anim', 'ninguna', true), NOMBRE] },
     boton: { cat: 'accion', etiqueta: 'Botón', ayuda: 'Un botón. Añade «Al pulsar» para que haga cosas.', etapas: KP, hijos: ['al_pulsar'], params: [
-      req(T('texto', 'Texto del botón', 'Púlsame')), ICO('icono', 'Icono del botón'), K('color', 'Color', '#5B14C8'), S('tamano', 'Tamaño', 'tam', 'normal'),
+      req(T('texto', 'Texto del botón', 'Púlsame')), ICO('icono', 'Icono del botón'), K('color', 'Color', '#6D28D9'), S('tamano', 'Tamaño', 'tam', 'normal'),
       S('forma', 'Forma', 'formaBoton', 'pildora', true), S('animacion', 'Animación', 'anim', 'ninguna', true), NOMBRE] },
     fondo: { cat: 'estilo', etiqueta: 'Fondo de la página', ayuda: 'Color liso, dos colores, puntos o rayas.', etapas: KP, params: [
       req(K('color', 'Color', '#FFE9A8')), S('tipo', 'Tipo', 'fondoTipo', 'liso'), K('color2', 'Segundo color', '#FFFFFF', { opc: true })] },
@@ -284,7 +284,7 @@
       req(N('cada', 'Cada cuántos segundos (1 a 60)', 5, 1, 60))] },
 
     icono: { cat: 'media', etiqueta: 'Icono', ayuda: 'Un icono de la biblioteca de Placeta Junior.', etapas: KP, params: [
-      req(ICO('icono', 'Icono', 'estrella')), K('color', 'Color', '#5B14C8'), S('tamano', 'Tamaño', 'tam', 'grande'), S('alineacion', 'Alineación', 'alin', 'izquierda'),
+      req(ICO('icono', 'Icono', 'estrella')), K('color', 'Color', '#6D28D9'), S('tamano', 'Tamaño', 'tam', 'grande'), S('alineacion', 'Alineación', 'alin', 'izquierda'),
       S('animacion', 'Animación', 'anim', 'ninguna', true), NOMBRE] },
 
     al_pulsar: { cat: 'evento', etiqueta: 'Al pulsar', ayuda: 'Lo que ocurre al pulsar el botón.', etapas: KP, soloEn: ['boton'], hijos: ACC_SI, params: [] },
@@ -592,7 +592,7 @@
     'h1,h2,h3,p,ul,ol{margin:0}h1,h2,h3{font-weight:800;letter-spacing:-.01em;text-wrap:balance}h1{font-size:clamp(1.7em,8vw,2.4em);line-height:1.15}h2{font-size:1.7em;line-height:1.2}h3{font-size:1.3em}' +
     '.pv-img{width:140px;height:140px;border-radius:24px;display:block;box-shadow:0 8px 20px rgba(29,23,68,.16)}.pv-forma-sin_marco.pv-img{box-shadow:none}.pv-img.pv-t-peque{width:70px;height:70px}.pv-img.pv-t-grande{width:200px;height:200px}.pv-img.pv-t-enorme{width:320px;height:320px;max-width:100%}' +
     '.pv-forma-redonda{border-radius:50%}.pv-forma-sin_marco{border-radius:0}.pv-img.pv-a-centro{margin-inline:auto}.pv-img.pv-a-derecha{margin-left:auto}' +
-    '.pv-boton{font:inherit;font-weight:700;color:#fff;border:0;border-radius:99px;padding:12px 26px;min-height:48px;cursor:pointer;align-self:flex-start;box-shadow:0 5px 0 rgba(0,0,0,.25);transition:transform .12s,filter .12s,box-shadow .12s}.pv-boton:hover{filter:brightness(1.08);transform:translateY(-2px)}.pv-boton:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.25)}.pv-boton:focus-visible{outline:4px solid #FFD21F;outline-offset:3px}.pv-a-centro>.pv-boton,.pv-boton.pv-a-centro{align-self:center}.pv-a-derecha>.pv-boton,.pv-boton.pv-a-derecha{align-self:flex-end}' +
+    '.pv-boton{font:inherit;font-weight:700;color:#fff;border:0;border-radius:99px;padding:12px 26px;min-height:48px;cursor:pointer;align-self:flex-start;box-shadow:none;transition:transform .12s,filter .12s,box-shadow .12s}.pv-boton:hover{filter:brightness(1.08);transform:translateY(-2px)}.pv-boton:active{transform:translateY(4px);box-shadow:none}.pv-boton:focus-visible{outline:4px solid #FFC400;outline-offset:3px}.pv-a-centro>.pv-boton,.pv-boton.pv-a-centro{align-self:center}.pv-a-derecha>.pv-boton,.pv-boton.pv-a-derecha{align-self:flex-end}' +
     '.pv-boton.pv-forma-cuadrado{border-radius:8px}.pv-boton.pv-t-peque{padding:6px 14px}.pv-boton.pv-t-grande{padding:14px 30px}.pv-boton.pv-t-enorme{padding:20px 40px}' +
     '.pv-caja{padding:18px;border-radius:22px;display:flex;flex-direction:column;gap:10px}.pv-r-no{border-radius:0}.pv-r-mucho{border-radius:30px}' +
     '.pv-b-fino{border:2px solid rgba(0,0,0,.35)}.pv-b-grueso{border:6px solid rgba(0,0,0,.35)}.pv-b-punteado{border:3px dotted rgba(0,0,0,.5)}' +
@@ -602,7 +602,7 @@
     '.pv-lista{padding-left:1.4em}.pv-lista li{margin:4px 0}.pv-lista li::marker{color:#7A2BE6;font-weight:800}.pv-lista-sin{list-style:none;padding-left:0}hr.pv-sep{border:0;border-top:3px solid currentColor;opacity:.4;width:100%}' +
     '.pv-campo{display:flex;flex-direction:column;gap:4px}.pv-campo input[type=text]{font:inherit;padding:8px 12px;border-radius:10px;border:2px solid rgba(0,0,0,.3);max-width:360px}' +
     '.pv-check{display:flex;gap:8px;align-items:center}.pv-check input{width:22px;height:22px}' +
-    '.pv-var{font-weight:800;align-self:flex-start;padding:8px 18px;border-radius:99px;background:rgba(255,255,255,.85);color:#1D1744;box-shadow:0 4px 14px rgba(29,23,68,.14)}.pv-a-centro>.pv-var,.pv-var.pv-a-centro{align-self:center}#pj-msg{margin-top:8px;padding:14px 18px;border-radius:20px;background:#fff;color:#1D1744;font-weight:800;border:3px solid #FFD21F;box-shadow:0 10px 26px rgba(29,23,68,.18);animation:pv-aparecer .4s both}.pv-vacio{margin:max(6px,3vh) auto 0;max-width:320px;text-align:center;padding:12px 16px;border:3px dashed #B9A8F0;border-radius:24px;color:#5B14C8;font:400 clamp(15px,3.2vh,20px)/1.25 "Fredoka One","Fredoka",system-ui,sans-serif}a{color:inherit}' +
+    '.pv-var{font-weight:800;align-self:flex-start;padding:8px 18px;border-radius:99px;background:rgba(255,255,255,.85);color:#1D1744;box-shadow:0 4px 14px rgba(29,23,68,.14)}.pv-a-centro>.pv-var,.pv-var.pv-a-centro{align-self:center}#pj-msg{margin-top:8px;padding:14px 18px;border-radius:20px;background:#fff;color:#1D1744;font-weight:800;border:3px solid #FFC400;box-shadow:0 10px 26px rgba(29,23,68,.18);animation:pv-aparecer .4s both}.pv-vacio{margin:max(6px,3vh) auto 0;max-width:320px;text-align:center;padding:12px 16px;border:3px dashed #B9A8F0;border-radius:24px;color:#6D28D9;font:400 clamp(15px,3.2vh,20px)/1.25 "Fredoka One","Fredoka",system-ui,sans-serif}a{color:inherit}' +
     '[hidden]{display:none!important}' +
     '@keyframes pv-aparecer{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@keyframes pv-rebotar{0%,100%{transform:none}40%{transform:translateY(-22px)}60%{transform:translateY(-8px)}}' +
     '@keyframes pv-girar{to{transform:rotate(360deg)}}@keyframes pv-latir{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}@keyframes pv-temblar{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}' +
@@ -611,7 +611,7 @@
 
   function icoSVG(nombre, color, ancho) {
     var d = ICONOS[nombre]; if (!d) return '';
-    var c = HEX.test(color || '') ? color : '#5B14C8';
+    var c = HEX.test(color || '') ? color : '#6D28D9';
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="' + c + '" stroke-width="' + (ancho || 2.2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '" fill="' + c + '" fill-opacity=".18"/></svg>';
   }
   function imgSrc(clave) {

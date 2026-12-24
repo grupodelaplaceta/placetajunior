@@ -214,7 +214,7 @@ const TEMPLATES = [
   // ── Estado ────────────────────────────────────────────────────────
   const CATEGORIAS = ['General', 'Matemáticas', 'Lengua', 'Ciencias', 'Geografía', 'Tecnología', 'Lógica', 'Pensamiento computacional', 'Arte y música', 'Cultura'];
   const COLOR_CATEGORIA = {
-    'Básicos': '#5b14c8',
+    'Básicos': '#6D28D9',
     'Matemáticas': '#1d6fe0',
     'Lengua': '#c2410c',
     'Lógica y atención': '#be185d',
@@ -293,7 +293,7 @@ const TEMPLATES = [
     return t && t[2].length === 1 ? t[2] : (nombreTipo(tipo) || '?').charAt(0).toUpperCase();
   };
   const categoriaTipo = (tipo) => (TYPES.find(([id]) => id === tipo) || [])[3];
-  const colorTipo = (tipo) => COLOR_CATEGORIA[(TYPES.find(([id]) => id === tipo) || [, , , 'Básicos'])[3]] || '#5b14c8';
+  const colorTipo = (tipo) => COLOR_CATEGORIA[(TYPES.find(([id]) => id === tipo) || [, , , 'Básicos'])[3]] || '#6D28D9';
   const clonar = (valor) => JSON.parse(JSON.stringify(valor));
 
   function notice(texto, tipo) {
@@ -539,7 +539,7 @@ const TEMPLATES = [
   /* ── Plantillas ────────────────────────────────────────────────── */
 
   let filtroPlantillas = { cat: '', q: '' };
-  const COLOR_PLANTILLA = { 'Matemáticas': '#2E7BEF', 'Lengua': '#E8590C', 'Ciencias': '#2B9348', 'Geografía': '#E03131', 'Inglés': '#D6336C', 'Lógica': '#BE4BDB', 'Pensamiento computacional': '#5B14C8' };
+  const COLOR_PLANTILLA = { 'Matemáticas': '#2E7BEF', 'Lengua': '#E8590C', 'Ciencias': '#2B9348', 'Geografía': '#E03131', 'Inglés': '#D6336C', 'Lógica': '#BE4BDB', 'Pensamiento computacional': '#6D28D9' };
   function paintTemplates() {
     const cats = [...new Set(TEMPLATES.map((t) => t.cat))];
     const q = filtroPlantillas.q.toLowerCase();
@@ -550,7 +550,7 @@ const TEMPLATES = [
       </div>
       <div class="sg-galeria">
         <button type="button" class="sg-tarjeta sg-blanco" data-sg-blanco><span class="sg-mini"><span class="sg-ico">＋</span></span><strong>En blanco</strong><small>Empieza desde cero</small></button>
-        ${lista.map((t) => `<article class="sg-tarjeta template-art" style="--c:${COLOR_PLANTILLA[t.cat] || '#5B14C8'}">
+        ${lista.map((t) => `<article class="sg-tarjeta template-art" style="--c:${COLOR_PLANTILLA[t.cat] || '#6D28D9'}">
           <button type="button" class="sg-usar" data-template="${esc(t.id)}" aria-label="Usar la plantilla ${esc(t.title)}">
             <span class="sg-mini"><span class="sg-ico" aria-hidden="true">${t.icon}</span><span class="sg-edad">${esc(t.age)} años</span></span>
             <strong>${esc(t.title)}</strong><small>${esc(t.description)}</small>

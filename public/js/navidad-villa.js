@@ -6,7 +6,7 @@ window.PJVilla = (function () {
   // ---------- personajes al estilo de Candela (caja -50..50, pies en y=40) ----------
   // o: { piel, pelo, peinado, abrigo, bufanda, gorro, pose, lleva, lazo, gafas, barba }
   function personaje(o) {
-    const P = o.piel || '#F6C6A0', H = o.pelo || '#6B3F22', A = o.abrigo || '#5B14C8', B = o.bufanda || '#FF4B4B', pose = o.pose || 'quieto';
+    const P = o.piel || '#F6C6A0', H = o.pelo || '#6B3F22', A = o.abrigo || '#6D28D9', B = o.bufanda || '#F0506E', pose = o.pose || 'quieto';
     const oscuro = (c, f) => { const n = parseInt(c.slice(1), 16); return '#' + [16, 8, 0].map((k) => Math.round(((n >> k) & 255) * f).toString(16).padStart(2, '0')).join(''); };
     const ojo = (x) => o.dormido ? `<path d="M${x - 4}-13q4 3 8 0" fill="none" stroke="${TINTA}" stroke-width="2.4" stroke-linecap="round"/>` : `<ellipse cx="${x}" cy="-13" rx="3.6" ry="4.6" fill="${TINTA}"/><circle cx="${x + 1.2}" cy="-14.8" r="1.4" fill="#fff"/>`;
     const salto = pose === 'salta' ? -10 : 0;
@@ -36,7 +36,7 @@ window.PJVilla = (function () {
       corona: `<path d="M-18-34l6-14 6 8 6-12 6 12 6-8 6 14z" fill="#FFC107" stroke="#E0A000" stroke-width="2"/>`,
       ninguno: ''
     }[o.gorro || 'ninguno'];
-    const lazo = o.lazo ? `<path d="M14-39l9-6v13zM14-39l-5-9 12 1z" fill="${o.lazo}"/><circle cx="14" cy="-39" r="3.4" fill="#FFD21F"/>` : '';
+    const lazo = o.lazo ? `<path d="M14-39l9-6v13zM14-39l-5-9 12 1z" fill="${o.lazo}"/><circle cx="14" cy="-39" r="3.4" fill="#FFC400"/>` : '';
     const boca = pose === 'canta' ? `<ellipse cy="-2" rx="4" ry="5" fill="${TINTA}"/>` : o.dormido ? `<path d="M-3-2h6" stroke="${TINTA}" stroke-width="2.4" stroke-linecap="round"/>` : `<path d="M-6-3q6 7 12 0" fill="none" stroke="${TINTA}" stroke-width="2.6" stroke-linecap="round"/>`;
     const gafas = o.gafas ? `<g fill="none" stroke="${TINTA}" stroke-width="2"><circle cx="-9" cy="-13" r="6.5"/><circle cx="9" cy="-13" r="6.5"/><path d="M-2.5-13h5"/></g>` : '';
     const barba = o.barba ? `<path d="M-18-6q0 22 18 22t18-22q-6 6-18 6t-18-6z" fill="${o.barba}"/>` : '';
@@ -53,7 +53,7 @@ window.PJVilla = (function () {
       <circle cy="-15" r="23" fill="${P}"/>${barba}${flequillo}${ojo(-9)}${ojo(9)}${gafas}<circle cx="-15" cy="-5" r="3.6" fill="#FF9E9E"/><circle cx="15" cy="-5" r="3.6" fill="#FF9E9E"/>${boca}${gorro}${lazo}${objeto}</g>`;
   }
   // Candela con ropa de invierno (sus colores: pelo castaño, lazo naranja, morado)
-  const CANDELA = { piel: '#F6C6A0', pelo: '#6B3F22', peinado: 'largo', abrigo: '#5B14C8', bufanda: '#FF8A00', lazo: '#FF8A00' };
+  const CANDELA = { piel: '#F6C6A0', pelo: '#6B3F22', peinado: 'largo', abrigo: '#6D28D9', bufanda: '#FF8A00', lazo: '#FF8A00' };
   const VECINOS = [
     { nombre: 'Mateo', piel: '#8D5A3B', pelo: '#1D1744', peinado: 'rizado', abrigo: '#1E88E5', bufanda: '#FFC107', gorro: 'lana' },
     { nombre: 'Lucía', piel: '#F6D3B3', pelo: '#E0A84A', peinado: 'coletas', abrigo: '#E53935', bufanda: '#fff', gorro: 'orejeras' },
@@ -65,7 +65,7 @@ window.PJVilla = (function () {
 
   // ---------- momento del día ----------
   function momento(h) { return h >= 7 && h < 12 ? 'manana' : h >= 12 && h < 18 ? 'tarde' : h >= 18 && h < 21 ? 'atardecer' : 'noche'; }
-  const CIELOS = { manana: ['#7EC8F8', '#D8F0FF'], tarde: ['#4FA8F0', '#BFE6FF'], atardecer: ['#4D0DB3', '#FF8A65'], noche: ['#120E33', '#3B1A8F'] };
+  const CIELOS = { manana: ['#7EC8F8', '#D8F0FF'], tarde: ['#4FA8F0', '#BFE6FF'], atardecer: ['#5B21B6', '#FF8A65'], noche: ['#120E33', '#3B1A8F'] };
   const NOMBRE_MOMENTO = { manana: 'por la mañana', tarde: 'por la tarde', atardecer: 'al atardecer', noche: 'por la noche' };
 
   // ---------- eventos del mes ----------

@@ -23,7 +23,7 @@
 .kp-code .cute-chip .blk-icono{width:20px;height:20px;flex:none}
 .kp-code .cute-chip.nuevo{animation:cd-encaja .4s cubic-bezier(.2,1.5,.4,1)}
 @keyframes cd-encaja{from{transform:translateY(-14px) scale(.93);opacity:0}}
-.kp-code .cute-chip.ejecutando{outline:5px solid #ffd21f;outline-offset:2px}
+.kp-code .cute-chip.ejecutando{outline:5px solid #FFC400;outline-offset:2px}
 .kp-code .cute-chip.fallo{outline:5px solid #e0383e;outline-offset:2px;animation:cd-choca .45s}
 
 .kp-code .code-narra{margin:0 0 10px;padding:9px 14px;border-radius:12px;background:#1f2237;color:#fff;font-weight:800;text-align:center}
@@ -49,7 +49,7 @@
 .kp-code .code-apartados{display:flex;gap:6px;margin:8px 0}
 .kp-code .code-apartados button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:4px 8px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-size:13px;font-weight:800;line-height:1.1;cursor:pointer}
 .kp-code .code-apartados button svg{width:20px;height:20px;flex:none}
-.kp-code .code-apartados button[aria-pressed="true"]{background:var(--violet);border-color:var(--violet);color:#fff;box-shadow:0 3px 0 #35097d}
+.kp-code .code-apartados button[aria-pressed="true"]{background:var(--violet);border-color:var(--violet);color:#fff;box-shadow:none}
 .kp-code .code-palette{margin:0 0 10px}
 .kp-code .code-palette-group[hidden]{display:none!important}
 .kp-code .code-palette-group h4,.kp-code .code-section-help{display:none}
@@ -76,7 +76,7 @@
 /* ══ Primaria: piezas conectadas en horizontal ══ */
 .kp-code .code-programa.en-cadena{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;align-content:flex-start;gap:8px 12px}
 .kp-code .en-cadena .cute-chip{position:relative;flex:0 0 auto;width:auto;max-width:100%;border-radius:12px}
-.kp-code .en-cadena .cute-chip:not(:last-child)::after{content:"";position:absolute;left:100%;top:50%;width:12px;height:16px;margin-top:-8px;background:var(--blk,#5B14C8);border-radius:0 8px 8px 0;z-index:1}
+.kp-code .en-cadena .cute-chip:not(:last-child)::after{content:"";position:absolute;left:100%;top:50%;width:12px;height:16px;margin-top:-8px;background:var(--blk,#6D28D9);border-radius:0 8px 8px 0;z-index:1}
 .kp-code .en-cadena .cute-chip+.cute-chip{border-top-left-radius:5px;border-bottom-left-radius:5px}
 .kp-code .en-cadena .cute-chip.contenedor{flex-basis:auto}
 .kp-code .en-cadena .cute-sub{display:inline-flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 12px;min-width:44px;min-height:34px;margin:0;padding:5px 8px;border-radius:10px;background:rgba(255,255,255,.22)}

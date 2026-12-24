@@ -36,14 +36,14 @@
   }
   function maquinaSVG(entra, sale, anima) {
     return `<svg class="mr-maquina${anima ? ' anima' : ''}" viewBox="0 0 320 170" role="img" aria-label="Máquina de reglas">
-      <rect x="92" y="34" width="136" height="104" rx="18" fill="#5B14C8"/><rect x="108" y="50" width="104" height="44" rx="10" fill="#2A0A6E"/>
+      <rect x="92" y="34" width="136" height="104" rx="18" fill="#6D28D9"/><rect x="108" y="50" width="104" height="44" rx="10" fill="#2A0A6E"/>
       <text x="160" y="80" text-anchor="middle" class="mr-ojo">?</text>
-      <g class="mr-engr"><circle cx="134" cy="116" r="11" fill="#FFD21F"/><circle cx="134" cy="116" r="4" fill="#5B14C8"/></g>
-      <g class="mr-engr inv"><circle cx="186" cy="116" r="11" fill="#2EC4B6"/><circle cx="186" cy="116" r="4" fill="#5B14C8"/></g>
+      <g class="mr-engr"><circle cx="134" cy="116" r="11" fill="#FFC400"/><circle cx="134" cy="116" r="4" fill="#6D28D9"/></g>
+      <g class="mr-engr inv"><circle cx="186" cy="116" r="11" fill="#2EC4B6"/><circle cx="186" cy="116" r="4" fill="#6D28D9"/></g>
       <path d="M20 70h72M228 70h72" stroke="#C9C2E0" stroke-width="10" stroke-linecap="round"/>
       <rect x="6" y="46" width="56" height="48" rx="14" fill="#fff" stroke="#E7E2F4" stroke-width="3"/><text x="34" y="78" text-anchor="middle" class="mr-num">${entra == null ? '' : esc(entra)}</text>
-      <rect x="258" y="46" width="56" height="48" rx="14" fill="#FFD21F"/><text x="286" y="78" text-anchor="middle" class="mr-num">${sale == null ? '' : esc(sale)}</text>
-      <path d="M118 34v-12h84v12" fill="none" stroke="#5B14C8" stroke-width="6" stroke-linejoin="round"/></svg>`;
+      <rect x="258" y="46" width="56" height="48" rx="14" fill="#FFC400"/><text x="286" y="78" text-anchor="middle" class="mr-num">${sale == null ? '' : esc(sale)}</text>
+      <path d="M118 34v-12h84v12" fill="none" stroke="#6D28D9" stroke-width="6" stroke-linejoin="round"/></svg>`;
   }
   function rMaquina(s, e, idx) {
     const u = e.ultimo, puede = e.log.length >= 2;
@@ -93,12 +93,12 @@
     const flecha = (k) => ['<path d="M108 168 C100 130 110 100 118 80" />', '<path d="M140 50 C170 36 190 36 214 44" />', '<path d="M330 92 L322 128 M346 92 L338 128 M314 92 L306 128" />', '<path d="M360 150 C330 170 300 176 250 180" />'][k];
     return `<svg class="ag-escena" viewBox="0 0 440 220" role="img" aria-label="El ciclo del agua">
       <rect width="440" height="220" rx="22" fill="#BFE3FF"/>
-      <circle cx="58" cy="46" r="26" fill="#FFD21F"/><g stroke="#FFD21F" stroke-width="5" stroke-linecap="round"><path d="M58 8v-6M96 46h6M85 19l5-5M85 73l5 5M31 19l-5-5"/></g>
+      <circle cx="58" cy="46" r="26" fill="#FFC400"/><g stroke="#FFC400" stroke-width="5" stroke-linecap="round"><path d="M58 8v-6M96 46h6M85 19l5-5M85 73l5 5M31 19l-5-5"/></g>
       <path d="M0 178q40-14 80 0t80 0 80 0V220H0z" fill="#2E8BFF"/><path d="M0 190q40-12 80 0t80 0 80 0" fill="none" stroke="#fff" stroke-width="3" opacity=".6"/>
       <path d="M230 220 330 70 440 220z" fill="#6FA968"/><path d="M330 70 352 102 338 98 326 108 312 98z" fill="#fff"/>
       <path d="M268 220q30-30 40-70" fill="none" stroke="#2E8BFF" stroke-width="7" stroke-linecap="round"/>
       <g fill="#fff"><circle cx="300" cy="62" r="20"/><circle cx="326" cy="52" r="26"/><circle cx="354" cy="64" r="18"/><rect x="282" y="62" width="90" height="20" rx="10"/></g>
-      <g class="ag-flechas" fill="none" stroke-width="4" stroke-linecap="round">${[0, 1, 2, 3].map((k) => `<g stroke="${k === marca ? '#FF4B4B' : 'rgba(29,23,68,.18)'}" ${k === marca ? 'class="ag-on"' : ''}>${flecha(k)}</g>`).join('')}</g>
+      <g class="ag-flechas" fill="none" stroke-width="4" stroke-linecap="round">${[0, 1, 2, 3].map((k) => `<g stroke="${k === marca ? '#F0506E' : 'rgba(29,23,68,.18)'}" ${k === marca ? 'class="ag-on"' : ''}>${flecha(k)}</g>`).join('')}</g>
       ${recorrido >= 0 ? `<path class="ag-gota" transform="translate(${GOTA[recorrido][0]} ${GOTA[recorrido][1]})" d="M0-14C6-6 10-1 10 4a10 10 0 0 1-20 0c0-5 4-10 10-18z" fill="#2E8BFF" stroke="#fff" stroke-width="2.5"/>` : ''}
     </svg>`;
   }
@@ -160,7 +160,7 @@
     const p = PLANETAS[k], r = tam || p.r;
     let g = `<circle r="${r}" fill="${p.c}"/>`;
     if (p.bandas) g += `<path d="M${-r * .92} ${-r * .3}h${r * 1.84}M${-r} ${r * .1}h${r * 2}M${-r * .85} ${r * .5}h${r * 1.7}" stroke="#B8763E" stroke-width="${r * .12}" stroke-linecap="round"/><ellipse cx="${r * .35}" cy="${r * .3}" rx="${r * .2}" ry="${r * .12}" fill="#C0582E"/>`;
-    if (p.tierra) g += `<path d="M${-r * .5} ${-r * .5}q${r * .4} ${-r * .2} ${r * .5} ${r * .3}t${-r * .1} ${r * .6}q${-r * .4} ${r * .1} ${-r * .6} ${-r * .3}zM${r * .3} ${r * .1}q${r * .4} 0 ${r * .4} ${r * .4}t${-r * .5} ${r * .2}z" fill="#2FCB3B"/>`;
+    if (p.tierra) g += `<path d="M${-r * .5} ${-r * .5}q${r * .4} ${-r * .2} ${r * .5} ${r * .3}t${-r * .1} ${r * .6}q${-r * .4} ${r * .1} ${-r * .6} ${-r * .3}zM${r * .3} ${r * .1}q${r * .4} 0 ${r * .4} ${r * .4}t${-r * .5} ${r * .2}z" fill="#12C994"/>`;
     if (p.anillos) g = `<ellipse rx="${r * 1.9}" ry="${r * .5}" fill="none" stroke="#C9A85A" stroke-width="${r * .22}" transform="rotate(-18)"/>${g}<path d="M${-r * 1.8} ${r * .55}a${r * 1.9} ${r * .5} 0 0 0 ${r * 3.6} ${-r * 1.1}" fill="none" stroke="#C9A85A" stroke-width="${r * .22}" transform="rotate(-18)"/>`;
     return g;
   }
@@ -184,7 +184,7 @@
     PLANETAS.forEach((p, k) => { const r = Math.max(5, p.r * .55); x += r + 12; if (k < hasta) g += `<g transform="translate(${x} 60)">${planeta(k, r)}</g>`; else g += `<circle cx="${x}" cy="60" r="${r}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-dasharray="3 3"/>`; x += r; });
     return `<svg class="ss-sistema" viewBox="0 0 ${x + 14} 120" role="img" aria-label="El Sol y los planetas"><rect width="${x + 14}" height="120" rx="18" fill="#1D1744"/>
       <g fill="#fff" opacity=".7"><circle cx="30" cy="16" r="1.5"/><circle cx="150" cy="104" r="1.5"/><circle cx="260" cy="14" r="1.5"/><circle cx="380" cy="108" r="1.5"/><circle cx="470" cy="20" r="1.5"/></g>
-      <circle cx="0" cy="60" r="56" fill="#FFB300"/><circle cx="0" cy="60" r="46" fill="#FFD21F"/>${g}</svg>`;
+      <circle cx="0" cy="60" r="56" fill="#FFB300"/><circle cx="0" cy="60" r="46" fill="#FFC400"/>${g}</svg>`;
   }
   function rPlanetas(s, e, idx) {
     if (s.modo === 'cual') {
@@ -310,9 +310,9 @@
       return `<text x="${(130 + r * Math.cos(a)).toFixed(1)}" y="${(134 + r * Math.sin(a)).toFixed(1)}" text-anchor="middle" class="${clase}">${ch}</text>`;
     }).join('');
     return `<svg class="ms-rueda" viewBox="0 0 260 260" role="img" aria-label="Rueda de cifrado, giro ${giro}">
-      <circle cx="130" cy="130" r="128" fill="#5B14C8"/><circle cx="130" cy="130" r="102" fill="#FFD21F"/><circle cx="130" cy="130" r="70" fill="#fff"/>
+      <circle cx="130" cy="130" r="128" fill="#6D28D9"/><circle cx="130" cy="130" r="102" fill="#FFC400"/><circle cx="130" cy="130" r="70" fill="#fff"/>
       ${letras(R1 - 2, 0, 'ms-fuera')}<g>${letras(R2 - 2, -giro, 'ms-dentro')}</g>
-      <path d="M130 2l-9 16h18z" fill="#FF4B4B"/><text x="130" y="140" text-anchor="middle" class="ms-giro">${giro}</text></svg>`;
+      <path d="M130 2l-9 16h18z" fill="#F0506E"/><text x="130" y="140" text-anchor="middle" class="ms-giro">${giro}</text></svg>`;
   }
   function rSecreto(s, e, idx) {
     const leido = correr(s.cifrado, -e.giro);

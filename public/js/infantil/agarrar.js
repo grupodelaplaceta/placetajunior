@@ -101,7 +101,7 @@
   add(CAT, 'Ovelles al corral', 'sheep', e => {
     const { A, W, H } = e, z = Math.min(100, Math.max(62, W / 9)), P = H > W * 1.1, pw = P ? W - 20 : W * .42, ph = P ? H * .36 : H * .5, px = P ? 10 : W - pw - 10, py = H - ph - 10, fw = P ? W : W - pw, fh = P ? py - 8 : H; let lvl = 0, inside = 0, S2 = [], total = 0;
     const pen = D(`position:absolute;left:${px}px;top:${py}px;width:${pw}px;height:${ph}px;border:8px solid #8b5a2b;border-radius:18px;background:#d3f0b0;box-sizing:border-box;z-index:1`);
-    const cnt = D(`position:absolute;left:${px + pw - 78}px;top:${py - 34}px;min-width:70px;height:56px;border-radius:28px;background:#fff;box-shadow:0 4px 0 #0003;display:grid;place-items:center;font:900 30px PJLetra,system-ui;color:#33334d;z-index:5`, '0');
+    const cnt = D(`position:absolute;left:${px + pw - 78}px;top:${py - 34}px;min-width:70px;height:56px;border-radius:28px;background:#fff;box-shadow:none;display:grid;place-items:center;font:900 30px PJLetra,system-ui;color:#33334d;z-index:5`, '0');
     function round() {
       S2.forEach(s => s.el.remove()); S2 = []; inside = 0; total = Math.min(9, 3 + lvl); cnt.textContent = '0/' + total;
       for (let i = 0; i < total; i++) {
@@ -130,7 +130,7 @@
       A.innerHTML = '';
       let an; do { an = rnd(Object.keys(FOOD)); } while (an === last); last = an; const fd = FOOD[an], az = Math.min(H * .46, W * (H > W * 1.1 ? .6 : .34), 260), z = Math.min(100, Math.max(64, W / 8));
       const a = sp(an, undefined, az, W / 2 - az / 2, H * .06); a.style.transformOrigin = '50% 100%'; a.animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(1.04)' }], { duration: 900, iterations: Infinity, direction: 'alternate' });
-      const bub = D(`position:absolute;left:${W / 2 + az * .35}px;top:${H * .04}px;width:${z}px;height:${z}px;border-radius:50%;background:#fff;box-shadow:0 4px 0 #0003;display:grid;place-items:center;font:900 ${z * .6}px PJLetra,system-ui;color:#33334d`, '?');
+      const bub = D(`position:absolute;left:${W / 2 + az * .35}px;top:${H * .04}px;width:${z}px;height:${z}px;border-radius:50%;background:#fff;box-shadow:none;display:grid;place-items:center;font:900 ${z * .6}px PJLetra,system-ui;color:#33334d`, '?');
       const opts = shuf([fd, ...shuf(Object.values(FOOD).filter(f => f !== fd)).slice(0, 2)]); let hintT = null;
       const bank = []; opts.forEach((f, i) => {
         const ox = W / 2 + (i - 1) * Math.min(W * .28, 170) - z / 2, oy = H - z - 22, d = sp(f, FCOL[f], z, ox, oy); d.style.zIndex = 5;
@@ -198,7 +198,7 @@
         const d = D(`position:absolute;left:${x - z / 2}px;top:${y - z / 2}px;width:${z}px;height:${z}px;border:4px dashed #33334d55;border-radius:22px;background:#ffffffaa;box-sizing:border-box`, h); sl.push({ x, y, d });
       }
       shuf([...Array(n).keys()]).forEach((v, i) => {
-        const ox = (i + .5) * W / n - z / 2, oy = H - z - 26, d = D(`position:absolute;left:${ox}px;top:${oy}px;width:${z}px;height:${z}px;border-radius:22px;background:${PAL[v % PAL.length]};box-shadow:0 6px 0 #0003;display:grid;place-items:center;font:900 ${z * .6}px PJLetra,system-ui;color:#fff;z-index:5;user-select:none`, String(v + 1));
+        const ox = (i + .5) * W / n - z / 2, oy = H - z - 26, d = D(`position:absolute;left:${ox}px;top:${oy}px;width:${z}px;height:${z}px;border-radius:22px;background:${PAL[v % PAL.length]};box-shadow:none;display:grid;place-items:center;font:900 ${z * .6}px PJLetra,system-ui;color:#fff;z-index:5;user-select:none`, String(v + 1));
         dg(d, (cx, cy) => {
           const s = sl[v];
           if (Math.hypot(cx - s.x, cy - s.y) < z * .6) { d.style.transition = 'left .2s,top .2s'; d.style.left = s.x - z / 2 + 'px'; d.style.top = s.y - z / 2 + 'px'; d.style.zIndex = 2; d.onpointerdown = null; s.d.style.borderColor = '#06d6a0'; say(String(v + 1)); win(s.x, s.y); if (--left === 0) { sfx('win', { v: .5 }); conf(W / 2, H / 2, 60); to(() => { lvl++; round(); }, 1400); } }
@@ -217,8 +217,8 @@
       const n = Math.min(4, 3 + (lvl > 1 ? 1 : 0)), keys = shuf(Object.keys(FOOD)).slice(0, n), z = Math.min(110, (H - 30) / n - 14, W * .2), rows = H / n;
       const lc = cv(), done = [], pairs = [];
       const right = shuf(keys);
-      const L = keys.map((k, i) => { const x = W * .16, y = rows * (i + .5), el = D(`position:absolute;left:${x - z / 2}px;top:${y - z / 2}px;width:${z}px;height:${z}px;border-radius:50%;background:#fff;box-shadow:0 5px 0 #0003;padding:${z * .08}px;box-sizing:border-box`, S(k)); return { k, x, y, el }; });
-      const Rr = right.map((k, i) => { const x = W * .84, y = rows * (i + .5), f = FOOD[k], el = D(`position:absolute;left:${x - z / 2}px;top:${y - z / 2}px;width:${z}px;height:${z}px;border-radius:50%;background:#fff;box-shadow:0 5px 0 #0003;padding:${z * .1}px;box-sizing:border-box`, S(f, FCOL[f])); return { k, x, y, el }; });
+      const L = keys.map((k, i) => { const x = W * .16, y = rows * (i + .5), el = D(`position:absolute;left:${x - z / 2}px;top:${y - z / 2}px;width:${z}px;height:${z}px;border-radius:50%;background:#fff;box-shadow:none;padding:${z * .08}px;box-sizing:border-box`, S(k)); return { k, x, y, el }; });
+      const Rr = right.map((k, i) => { const x = W * .84, y = rows * (i + .5), f = FOOD[k], el = D(`position:absolute;left:${x - z / 2}px;top:${y - z / 2}px;width:${z}px;height:${z}px;border-radius:50%;background:#fff;box-shadow:none;padding:${z * .1}px;box-sizing:border-box`, S(f, FCOL[f])); return { k, x, y, el }; });
       let cur = null, p = [0, 0], left = n;
       const redraw = () => { lc.clearRect(0, 0, W, H); lc.lineCap = 'round'; lc.lineWidth = 10; done.forEach(([a, b, c]) => { lc.strokeStyle = c; lc.beginPath(); lc.moveTo(a.x, a.y); lc.lineTo(b.x, b.y); lc.stroke(); }); if (cur) { lc.strokeStyle = '#9b5de5'; lc.beginPath(); lc.moveTo(cur.x, cur.y); lc.lineTo(p[0], p[1]); lc.stroke(); } };
       A.onpointerdown = ev => { const q = pt(ev); p = q; cur = L.find(o => !o.done && dist(q, [o.x, o.y]) < z * .65) || null; redraw(); };
@@ -248,7 +248,7 @@
       if (grid.every((v, i) => v === i)) { const m = adj(ec)[0]; grid[ec] = grid[m]; grid[m] = empty; ec = m; }
       const els = [];
       for (let p = 0; p < cols * rows - 1; p++) {
-        const [pc, pr] = pos[p], d = D(`position:absolute;width:${pw}px;height:${ph}px;border:3px solid #fff;border-radius:12px;overflow:hidden;box-sizing:border-box;box-shadow:0 4px 0 #0003;transition:left .18s,top .18s;touch-action:none;cursor:pointer;z-index:2`, `<svg viewBox="${pc * 400 / cols} ${pr * 300 / rows} ${400 / cols} ${300 / rows}" preserveAspectRatio="none" style="width:100%;height:100%;display:block;pointer-events:none">${sc}</svg>`);
+        const [pc, pr] = pos[p], d = D(`position:absolute;width:${pw}px;height:${ph}px;border:3px solid #fff;border-radius:12px;overflow:hidden;box-sizing:border-box;box-shadow:none;transition:left .18s,top .18s;touch-action:none;cursor:pointer;z-index:2`, `<svg viewBox="${pc * 400 / cols} ${pr * 300 / rows} ${400 / cols} ${300 / rows}" preserveAspectRatio="none" style="width:100%;height:100%;display:block;pointer-events:none">${sc}</svg>`);
         els[p] = d;
       }
       const put = () => { grid.forEach((p, c) => { if (p === empty) return; const d = els[p]; d.style.left = fx + (c % cols) * pw + 'px'; d.style.top = fy + ((c / cols) | 0) * ph + 'px'; }); };

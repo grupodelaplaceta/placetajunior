@@ -449,7 +449,7 @@ function verInfo(id) {
       : `<button class="pjd-jugar" type="button" onclick="abrirActividad('${a.id}', false)">${dIco('jugar')} ${L('Jugar ahora')}</button>`;
   const page = document.getElementById('detail-page');
   page.classList.add('pjd');
-  page.style.setProperty('--pjd-c', { blue: '#2E6BE6', red: '#E03131', green: '#1E9E4A', orange: '#E8590C', purple: '#5B14C8', yellow: '#B38F00' }[color] || '#5B14C8');
+  page.style.setProperty('--pjd-c', { blue: '#2E6BE6', red: '#E03131', green: '#1E9E4A', orange: '#E8590C', purple: '#6D28D9', yellow: '#B38F00' }[color] || '#6D28D9');
   page.innerHTML = `
     <a class="pjd-volver" href="javascript:cerrarDetalle()">${dIco('atras')} ${L('Volver a Actividades')}</a>
     <section class="pjd-hero">
@@ -1004,7 +1004,7 @@ function mostrarSelectorPdf(id) {
     hoja.classList.toggle('tinta', estado.tinta === '1'); hoja.classList.toggle('marcar', estado.modo === 'marcar');
     popup.querySelector('.pj-pdf-h-txt').textContent = estado.mayus === '1' ? 'AA BB CC' : 'aa bb cc';
   };
-  hoja.style.setProperty('--ws-c', { blue: '#2E6BE6', red: '#E03131', green: '#1E9E4A', orange: '#E8590C', purple: '#5B14C8', yellow: '#B38F00' }[categoriaColor(a.categoria || '')] || '#5B14C8');
+  hoja.style.setProperty('--ws-c', { blue: '#2E6BE6', red: '#E03131', green: '#1E9E4A', orange: '#E8590C', purple: '#6D28D9', yellow: '#B38F00' }[categoriaColor(a.categoria || '')] || '#6D28D9');
   pintar();
   popup.querySelectorAll('.pj-pdf-op').forEach((b) => b.addEventListener('click', () => {
     estado[b.dataset.g] = b.dataset.v;
@@ -1185,9 +1185,9 @@ async function descargarPdf(id, pref = null) {
   }
   const ws = document.getElementById('print-worksheet');
   cuerpo = cuerpo.replaceAll('__PJ_UNIT_HEADER__', `<div class="ws-meta"><span class="ws-campo">${esc(traducirFicha('Nombre y apellidos'))}<i></i></span><span class="ws-campo">${esc(traducirFicha('Fecha'))}<i></i></span><span class="ws-campo">${esc(traducirFicha('Curso'))}<i></i></span><span class="ws-campo pts">${esc(traducirFicha('Puntos'))}<i></i></span></div>`);
-  const COLOR_FICHA = { blue: '#2E6BE6', red: '#E03131', green: '#1E9E4A', orange: '#E8590C', purple: '#5B14C8', yellow: '#B38F00' };
+  const COLOR_FICHA = { blue: '#2E6BE6', red: '#E03131', green: '#1E9E4A', orange: '#E8590C', purple: '#6D28D9', yellow: '#B38F00' };
   ws.dataset.color = categoriaColor(a.categoria || '');
-  ws.style.setProperty('--ws-c', COLOR_FICHA[ws.dataset.color] || '#5B14C8');
+  ws.style.setProperty('--ws-c', COLOR_FICHA[ws.dataset.color] || '#6D28D9');
   ws.classList.toggle('ws-tinta', !!opciones.tinta);
   // QR a la misma actividad en la web (en el idioma de la ficha)
   const urlWeb = location.origin.replace(/^http:\/\/localhost(:\d+)?/, 'https://junior.laplaceta.org') + '/actividad/' + encodeURIComponent(a.id) + '/jugar' + (pjIdiomaFicha !== 'es' ? '?lang=' + pjIdiomaFicha : '');

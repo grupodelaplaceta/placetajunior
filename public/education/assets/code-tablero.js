@@ -65,7 +65,7 @@
       parts.push('<rect x="' + (pad + p.x * c + 1) + '" y="' + (pad + p.y * c + 1) + '" width="' + (c - 2) + '" height="' + (c - 2) + '" rx="3" fill="#5b5369"/>');
     });
     monedas.forEach(function (p) {
-      parts.push('<circle cx="' + (pad + p.x * c + c / 2) + '" cy="' + (pad + p.y * c + c / 2) + '" r="4" fill="#ffd21f" stroke="#b7791f" stroke-width="1.2"/>');
+      parts.push('<circle cx="' + (pad + p.x * c + c / 2) + '" cy="' + (pad + p.y * c + c / 2) + '" r="4" fill="#FFC400" stroke="#b7791f" stroke-width="1.2"/>');
     });
     if (meta) {
       var mx = pad + meta.x * c + c / 2, my = pad + meta.y * c + c / 2;

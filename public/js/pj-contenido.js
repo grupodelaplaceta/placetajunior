@@ -80,7 +80,7 @@
     s.textContent = '.pjc-elim{max-width:560px;margin:40px auto;padding:0 16px;text-align:center;font-family:"Plus Jakarta Sans",PJLetra,sans-serif;color:#1D1744}' +
       '.pjc-portada{position:relative;aspect-ratio:16/9;border-radius:24px;background:#B9B6C4;overflow:hidden}.pjc-portada img{display:block;width:100%;height:100%;object-fit:cover}' +
       '.pjc-elim h1{font:400 clamp(26px,5vw,34px) "Fredoka One",PJLetra,sans-serif;margin:20px 0 6px}.pjc-elim p{font-size:17px;margin:0 0 18px;color:#4A4270}' +
-      '.pjc-btn,.pjc-btn:visited{display:inline-block;background:#5B14C8;color:#fff!important;text-decoration:none;font-weight:800;border-radius:999px;padding:12px 22px}';
+      '.pjc-btn,.pjc-btn:visited{display:inline-block;background:#6D28D9;color:#fff!important;text-decoration:none;font-weight:800;border-radius:999px;padding:12px 22px}';
     document.head.appendChild(s);
   }
   // Pinta la pantalla de «Actividad eliminada» en un contenedor (o a pantalla completa)

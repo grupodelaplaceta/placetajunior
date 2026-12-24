@@ -23,7 +23,7 @@
     asignatura: (g, c) => { const gr = g.createLinearGradient(0, 0, W, H); gr.addColorStop(0, mezclar(c, '#000000', .25)); gr.addColorStop(1, mezclar(c, '#000000', .6)); g.fillStyle = gr; g.fillRect(0, 0, W, H); circulos(g, 'rgba(255,255,255,.07)'); },
     cielo: (g) => { const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#3B8EEA'); gr.addColorStop(1, '#9ED8FF'); g.fillStyle = gr; g.fillRect(0, 0, W, H); nubes(g); },
     pizarra: (g) => { g.fillStyle = '#23463A'; g.fillRect(0, 0, W, H); g.strokeStyle = 'rgba(255,255,255,.08)'; g.lineWidth = 2; for (let y = 60; y < H; y += 60) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); } },
-    noche: (g) => { const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#1D1744'); gr.addColorStop(1, '#4D0DB3'); g.fillStyle = gr; g.fillRect(0, 0, W, H); estrellas(g); },
+    noche: (g) => { const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#1D1744'); gr.addColorStop(1, '#5B21B6'); g.fillStyle = gr; g.fillRect(0, 0, W, H); estrellas(g); },
     papel: (g) => { g.fillStyle = '#F6EBD9'; g.fillRect(0, 0, W, H); g.fillStyle = 'rgba(160,120,60,.08)'; for (let i = 0; i < 400; i++) g.fillRect((i * 97) % W, (i * 57) % H, 3, 3); }
   };
   const NOMBRE_FONDO = { asignatura: 'Color de la asignatura', cielo: 'Cielo', pizarra: 'Pizarra', noche: 'Noche', papel: 'Papel' };

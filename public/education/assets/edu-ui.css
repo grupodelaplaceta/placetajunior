@@ -19,7 +19,7 @@
   --f1: 'Fredoka', 'Arial Rounded MT Bold', PJLetra,system-ui, sans-serif;
   --f2: 'Plus Jakarta Sans', PJLetra,system-ui, -apple-system, 'Segoe UI', sans-serif;
   --edu-control-min: 44px;
-  --edu-ring: 0 0 0 4px color-mix(in srgb, var(--purple, #5B14C8) 18%, transparent);
+  --edu-ring: 0 0 0 4px color-mix(in srgb, var(--purple, #6D28D9) 18%, transparent);
   --edu-card-shadow: 0 1px 0 var(--line, #E6E2F6), 0 12px 26px -20px rgba(60, 20, 140, .45);
 }
 
@@ -55,8 +55,8 @@ button, .btn {
 }
 button:not(:disabled):hover { transform: translateY(-1px); }
 button:not(:disabled):active { transform: translateY(1px); }
-button.sec, .b-wh { border: 1.5px solid color-mix(in srgb, var(--purple, #5B14C8) 25%, transparent); }
-button.plana:hover { background: color-mix(in srgb, var(--purple, #5B14C8) 20%, var(--card, #fff)); }
+button.sec, .b-wh { border: 1.5px solid color-mix(in srgb, var(--purple, #6D28D9) 25%, transparent); }
+button.plana:hover { background: color-mix(in srgb, var(--purple, #6D28D9) 20%, var(--card, #fff)); }
 button[disabled] { cursor: not-allowed; }
 
 /* ── Campos de formulario ──────────────────────────────────────── */
@@ -68,7 +68,7 @@ textarea {
   min-width: 0;
   min-height: var(--edu-control-min);
   padding: 10px 13px;
-  border: 1.5px solid color-mix(in srgb, var(--purple, #5B14C8) 22%, var(--line, #E6E2F6));
+  border: 1.5px solid color-mix(in srgb, var(--purple, #6D28D9) 22%, var(--line, #E6E2F6));
   border-radius: 12px;
   background: var(--card, #fff);
   color: var(--ink, #1D1744);
@@ -77,11 +77,11 @@ textarea {
 input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):focus,
 select:focus, textarea:focus {
   outline: none;
-  border-color: var(--purple, #5B14C8);
+  border-color: var(--purple, #6D28D9);
   box-shadow: var(--edu-ring);
 }
 input::placeholder, textarea::placeholder { color: color-mix(in srgb, var(--mute, #5A5680) 75%, transparent); opacity: 1; }
-input[type="checkbox"], input[type="radio"] { width: 18px; height: 18px; accent-color: var(--purple, #5B14C8); }
+input[type="checkbox"], input[type="radio"] { width: 18px; height: 18px; accent-color: var(--purple, #6D28D9); }
 label { line-height: 1.4; }
 
 /* ── Tarjetas, tablas y estados ────────────────────────────────── */
@@ -98,7 +98,7 @@ th {
   text-transform: uppercase;
   white-space: nowrap;
 }
-tbody tr:hover td { background: color-mix(in srgb, var(--purple, #5B14C8) 4%, transparent); }
+tbody tr:hover td { background: color-mix(in srgb, var(--purple, #6D28D9) 4%, transparent); }
 .tabla { border-radius: 16px; }
 
 .nota { color: var(--mute, #5A5680); }
@@ -115,7 +115,7 @@ main { gap: 18px; }
 }
 
 /* Mismo color de foco y de selección en todas las páginas */
-::selection { background: color-mix(in srgb, var(--purple, #5B14C8) 25%, transparent); }
+::selection { background: color-mix(in srgb, var(--purple, #6D28D9) 25%, transparent); }
 
 /* ── Móvil: cabecera con navegación deslizable ────────────────── */
 @media (max-width: 700px) {
@@ -154,7 +154,7 @@ td.codigo, th.codigo {
   background: none;
   border-radius: 0;
   padding: 12px 14px;
-  color: var(--purple, #5B14C8);
+  color: var(--purple, #6D28D9);
   font-family: var(--f1);
   font-size: 15px;
   letter-spacing: .06em;

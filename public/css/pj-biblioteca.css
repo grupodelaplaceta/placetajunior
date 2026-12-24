@@ -34,7 +34,7 @@ a.bib-comprar{display:inline-flex;align-items:center;min-height:48px;margin-top:
 .bib h1{clear:none}
 .bib-intro{text-align:center;margin:-8px 0 20px;color:#4A4270;font-weight:700}
 .bib-estante{display:grid;gap:18px;max-width:980px;margin:0 auto}
-.bib-tomo{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:14px;align-items:center;padding:14px;border-radius:26px;background:var(--suave);box-shadow:0 7px 0 var(--libro);color:#1D1744;text-decoration:none;transition:transform .15s}
+.bib-tomo{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:14px;align-items:center;padding:14px;border-radius:26px;background:var(--suave);box-shadow:none;color:#1D1744;text-decoration:none;transition:transform .15s}
 .bib-tomo:hover,.bib-tomo:focus-visible{transform:translateY(-4px)}
 .bib-cubierta img,.bib-cabeza>img{display:block;width:100%;height:auto;border-radius:6px 18px 18px 6px;box-shadow:-6px 0 0 var(--libro),0 12px 24px rgba(29,23,68,.22)}
 .bib-cubierta{padding-left:6px}
@@ -48,12 +48,12 @@ a.bib-comprar{display:inline-flex;align-items:center;min-height:48px;margin-top:
 .bib-estante{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .bib-tomo{grid-template-columns:1fr;align-content:start;padding:18px}
 }
-.bib-cabeza{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;justify-items:center;text-align:center;max-width:920px;margin:10px auto 0;padding:22px 18px;border-radius:30px;background:var(--suave);box-shadow:0 8px 0 var(--libro)}
+.bib-cabeza{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;justify-items:center;text-align:center;max-width:920px;margin:10px auto 0;padding:22px 18px;border-radius:30px;background:var(--suave);box-shadow:none}
 .bib-cabeza>img{max-width:260px}
 .bib-cabeza .bib-chips{justify-content:center}
 .bib .bib-cabeza h1{margin:10px 0 6px;text-align:inherit}
 .bib-cabeza p{margin:0 0 4px;color:#3A3360;font-weight:600}
-.bib-jugar{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;margin-top:12px;padding:0 30px;border-radius:999px;background:#6D28D9;box-shadow:0 5px 0 #3B0A8C;color:#fff;font:400 21px "Fredoka One",sans-serif;text-decoration:none}
+.bib-jugar{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;margin-top:12px;padding:0 30px;border-radius:999px;background:#6D28D9;box-shadow:none;color:#fff;font:400 21px "Fredoka One",sans-serif;text-decoration:none}
 .bib-jugar svg{width:24px;height:24px}
 @media (min-width:760px){.bib-cabeza{grid-template-columns:300px minmax(0,1fr);text-align:left;justify-items:start;align-items:center;padding:30px;gap:34px}.bib-cabeza .bib-chips{justify-content:flex-start}}
 .bib-pag h2{margin:34px auto 14px;max-width:920px;font:400 24px "Fredoka One",sans-serif;color:#1D1744}
@@ -72,4 +72,4 @@ ol.bib-juegos{list-style:none;padding:0;max-width:920px;margin:0 auto}
 .bib-otros a{display:grid;gap:6px;color:#1D1744;text-decoration:none;font-weight:800;text-align:center}
 .bib-otros img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 8px 18px rgba(29,23,68,.16)}
 .bib-todos{text-align:center;margin:22px 0 0}
-.bib-todos a{font-weight:800;color:#5B14C8}
+.bib-todos a{font-weight:800;color:#6D28D9}

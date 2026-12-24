@@ -1,13 +1,13 @@
 .education-nav{display:flex;align-items:center;justify-content:flex-end;gap:4px;flex:1}
 .education-nav a{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:8px 13px;border-radius:999px;color:#fff;text-decoration:none;font:500 13px/1.2 "Plus Jakarta Sans",PJLetra,system-ui,sans-serif;white-space:nowrap;transition:background .16s,transform .16s}
 .education-nav a:hover{background:#ffffff2e}
-.education-nav a[aria-current="page"]{background:#ffd21f;color:#1d1744;font-weight:800}
+.education-nav a[aria-current="page"]{background:#FFC400;color:#1d1744;font-weight:800}
 .education-nav [hidden]{display:none!important}
 @media(max-width:760px){.education-nav{order:3;justify-content:flex-start;flex-basis:100%;overflow-x:auto;padding:2px 0;scrollbar-width:thin}.education-nav a{min-height:37px;padding:7px 10px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){.education-nav a{transition:none}}
 .education-nav a{font-weight:600;transition:background .16s ease,transform .16s ease,color .16s ease}
 .education-nav a:hover{transform:translateY(-1px)}
-.education-nav a[aria-current="page"]{box-shadow:0 3px 0 #c46500}
+.education-nav a[aria-current="page"]{box-shadow:none}
 @media(max-width:760px){
   .education-nav{gap:5px}
   .education-nav a{min-height:40px}

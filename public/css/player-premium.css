@@ -1,6 +1,6 @@
 /* Placeta Junior · acabado común del reproductor: mismo fondo, tarjetas y botones en todos los tipos.
    Se carga al final del paquete de estilos. */
-body.pj-home #player-content .kp-stage { background: linear-gradient(180deg, #efeaff 0%, #f8f7fd 45%, #fdf6e8 100%); }
+body.pj-home #player-content .kp-stage { background: #F7F6FD; }
 
 /* Sin microcortes: al redibujar la misma pantalla (cada toque) no se repiten las animaciones de entrada */
 #player-content.kp-mismo .kp-screen, #player-content.kp-mismo .kp-screen::before, #player-content.kp-mismo .kp-qcard, #player-content.kp-mismo .kp-opt,
@@ -13,20 +13,20 @@ body.pj-home #player-content .kp-stage .kp-screen::before { display: none; }
 
 /* Acción principal: un solo botón naranja en todos los tipos */
 body.pj-home #player-content .kp-stage :is(.pn-btn.primary, .pp-check, .pp-btn.primary, .kp-btn:not(.kp-btn-next):not(.kp-btn-alt), .lg-hecho) {
-  background: #ff8a00; border: 0; border-radius: 999px; color: #231447; box-shadow: 0 5px 0 #b45f00; min-height: 52px; padding-inline: 28px; font-weight: 700; font-size: 17px; }
-body.pj-home #player-content .kp-stage :is(.pn-btn.primary, .pp-check, .pp-btn.primary, .kp-btn:not(.kp-btn-next):not(.kp-btn-alt), .lg-hecho):active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 #b45f00; }
-body.pj-home #player-content .kp-stage :is(.pn-btn.primary, .pp-check, .kp-btn, .lg-hecho):disabled { background: #e6e2f3; color: #6c6686; box-shadow: 0 5px 0 #d3cde8; }
+  background: #ff8a00; border: 0; border-radius: 999px; color: #231447; box-shadow: none; min-height: 52px; padding-inline: 28px; font-weight: 700; font-size: 17px; }
+body.pj-home #player-content .kp-stage :is(.pn-btn.primary, .pp-check, .pp-btn.primary, .kp-btn:not(.kp-btn-next):not(.kp-btn-alt), .lg-hecho):active:not(:disabled) { transform: translateY(3px); box-shadow: none; }
+body.pj-home #player-content .kp-stage :is(.pn-btn.primary, .pp-check, .kp-btn, .lg-hecho):disabled { background: #e6e2f3; color: #6c6686; box-shadow: 0 0 0 1px rgba(29,23,68,.09); }
 
 /* Secundarios */
-body.pj-home #player-content .kp-stage .pn-btn:not(.primary):not(.on) { background: #fff; border: 2px solid #ddd5f7; border-radius: 16px; color: #30205d; box-shadow: 0 4px 0 #ddd5f7; }
+body.pj-home #player-content .kp-stage .pn-btn:not(.primary):not(.on) { background: #fff; border: 2px solid #ddd5f7; border-radius: 16px; color: #30205d; box-shadow: 0 0 0 1px rgba(29,23,68,.09); }
 
 /* Respuestas */
-body.pj-home #player-content .kp-stage :is(.pn-opt, .kp-opt) { background: #fff; border: 2px solid #e3ddf8; border-radius: 18px; box-shadow: 0 4px 0 #ddd5f7; min-height: 58px; font-weight: 700; }
-body.pj-home #player-content .kp-stage :is(.pn-opt, .kp-opt):active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #ddd5f7; }
-body.pj-home #player-content .kp-stage :is(.pn-opt, .kp-opt).ok { background: #e4f8e7; border-color: #22a447; box-shadow: 0 4px 0 #22a447; }
+body.pj-home #player-content .kp-stage :is(.pn-opt, .kp-opt) { background: #fff; border: 2px solid #e3ddf8; border-radius: 18px; box-shadow: 0 0 0 1px rgba(29,23,68,.09); min-height: 58px; font-weight: 700; }
+body.pj-home #player-content .kp-stage :is(.pn-opt, .kp-opt):active:not(:disabled) { transform: translateY(3px); box-shadow: 0 0 0 1px rgba(29,23,68,.09); }
+body.pj-home #player-content .kp-stage :is(.pn-opt, .kp-opt).ok { background: #e4f8e7; border-color: #22a447; box-shadow: none; }
 body.pj-home #player-content .kp-stage :is(.pn-opt, .kp-opt).bad { background: #ffe9e9; border-color: #e0484d; box-shadow: none; }
 
 /* «Continuar»: discreto mientras la pantalla está sin responder */
-html body #player-content .kp-nav-row .kp-nav-btn.kp-continuar.kp-saltar { background: #fff !important; color: #4b3a8c !important; border: 2px solid #ddd5f7 !important; box-shadow: 0 4px 0 #ddd5f7 !important; }
+html body #player-content .kp-nav-row .kp-nav-btn.kp-continuar.kp-saltar { background: #fff !important; color: #4b3a8c !important; border: 2px solid #ddd5f7 !important; box-shadow: 0 0 0 1px rgba(29,23,68,.09)!important; }
 
 @media (prefers-reduced-motion: reduce) { #player-content * { animation: none !important; } }

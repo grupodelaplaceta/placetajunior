@@ -82,8 +82,8 @@ test('las nuevas actividades adaptan sus componentes a pantallas estrechas', () 
   assert.match(css, /\.pn-screen \.pn-clockwrap:has\([^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/);
   assert.match(css, /\.pn-screen \.pn-keys\s*\{[^}]*minmax\(0,\s*1fr\)/);
   assert.match(jugar, /jugar\.bundle\.css/);
-  assert.match(preview, /primaria-nueva\.css\?v=20261129t/);
-  assert.match(sw, /placetajunior-assets-v66/);
+  assert.match(preview, /primaria-nueva\.css\?v=20261224q/);
+  assert.match(sw, /placetajunior-assets-v67/);
 });
 
 test('el editor del Studio configura todos los tipos nuevos', () => {

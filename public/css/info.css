@@ -44,17 +44,17 @@
   padding: 8px 15px; border-radius: 999px; transition: background .15s, transform .12s;
 }
 .info-page .nav-links a:hover { background: rgba(255, 255, 255, .16); transform: scale(1.04); }
-.info-page .nav-links a.active { background: var(--pj-yellow); color: #4e3b70; box-shadow: 0 3px 0 #caa900; }
+.info-page .nav-links a.active { background: var(--pj-yellow); color: #4e3b70; box-shadow: none; }
 .info-page .nav-cta .btn-primary {
   background: var(--pj-green-bright, #32cd32); color: #0b3d12;
   font-weight: 800; font-size: 14px;
   padding: 10px 18px; border-radius: 999px; text-decoration: none;
   display: inline-flex; align-items: center; gap: 6px;
-  box-shadow: 0 4px 0 rgba(0,0,0,.25);
+  box-shadow: none;
   transition: transform .15s, box-shadow .15s, filter .15s;
 }
 .info-page .nav-cta .btn-primary:hover { filter: brightness(1.06); }
-.info-page .nav-cta .btn-primary:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,.2); }
+.info-page .nav-cta .btn-primary:active { transform: translateY(3px); box-shadow: none; }
 
 /* ── Hero ───────────────────────────────────────────────────────── */
 .info-page .info-hero {

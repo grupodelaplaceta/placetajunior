@@ -111,7 +111,7 @@
     if (ev === 'munecos' || ev === 'nevada') [[110, 520], [1110, 520], [690, 600]].forEach(([x, y]) => decor.push(`<g transform="translate(${x} ${y}) scale(2.2)">${dibujo('muneco')}</g>`));
     if (ev === 'nochebuena') decor.push('<g transform="translate(600 600)"><rect x="-260" y="-18" width="520" height="22" rx="8" fill="#B71C1C"/><rect x="-250" y="4" width="10" height="30" fill="#6D4C41"/><rect x="240" y="4" width="10" height="30" fill="#6D4C41"/>' + [-200, -100, 0, 100, 200].map((x) => `<g transform="translate(${x} -26)">${dibujo('vela')}</g>`).join('') + '</g>');
     if (ev === 'coro') for (let i = 0; i < 7; i++) decor.push(`<g transform="translate(${186 + i * 130} ${334 + (i % 3) * 30}) scale(1.3)"><g class="nv-nota n${i % 3}"><path d="M9 18V5l11-2v13M9 9l11-2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="6" cy="18" rx="3" ry="2.4" fill="currentColor"/><ellipse cx="17" cy="16" rx="3" ry="2.4" fill="currentColor"/></g></g>`);
-    if ((ev === 'nochevieja' && noche) || ev === 'anionuevo') [[220, 120, '#FFD21F'], [520, 80, '#FF4B4B'], [820, 130, '#2EC4B6'], [1040, 90, '#FF8A00']].forEach(([x, y, c], i) => decor.push(`<g transform="translate(${x} ${y})"><g class="nv-fuego f${i}">${Array.from({ length: 12 }, (_, k) => { const a = k * Math.PI / 6; return `<path d="M0 0L${(Math.cos(a) * 46).toFixed(0)} ${(Math.sin(a) * 46).toFixed(0)}" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`; }).join('')}</g></g>`));
+    if ((ev === 'nochevieja' && noche) || ev === 'anionuevo') [[220, 120, '#FFC400'], [520, 80, '#F0506E'], [820, 130, '#2EC4B6'], [1040, 90, '#FF8A00']].forEach(([x, y, c], i) => decor.push(`<g transform="translate(${x} ${y})"><g class="nv-fuego f${i}">${Array.from({ length: 12 }, (_, k) => { const a = k * Math.PI / 6; return `<path d="M0 0L${(Math.cos(a) * 46).toFixed(0)} ${(Math.sin(a) * 46).toFixed(0)}" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`; }).join('')}</g></g>`));
     if (ev === 'cabalgata') decor.push(`<g transform="translate(950 520)" class="nv-carroza"><rect x="-90" y="-40" width="180" height="60" rx="14" fill="#FFC107"/><circle cx="-55" cy="24" r="16" fill="#6D4C41"/><circle cx="55" cy="24" r="16" fill="#6D4C41"/><g transform="translate(0 -78) scale(1.1)">${V.personaje({ piel: '#C98E62', pelo: '#1D1744', abrigo: '#8E24AA', bufanda: '#FFC107', gorro: 'corona', barba: '#1D1744', pose: 'saluda' })}</g></g>`);
     if (ev === 'inocentes') decor.push('<g transform="translate(628 520) rotate(-10)"><path d="M0 0l14 6-14 6 4-6z" fill="#fff" stroke="#9E9E9E"/></g>');
     if (ev === 'bolas') for (let i = 0; i < 5; i++) decor.push(`<circle cx="${300 + i * 150}" cy="${430 + (i % 2) * 30}" r="7" fill="#fff" stroke="#B9DBF2" class="nv-bolanieve b${i % 3}"/>`);
@@ -322,7 +322,7 @@
       if (teclas.izq) x -= dt * .55; if (teclas.der) x += dt * .55; x = Math.max(90, Math.min(810, x));
       if (t - ultimo > (1700 - nivel * 250) && regalos.length < 4) { nuevo(); ultimo = t; }
       g.clearRect(0, 0, 900, 560);
-      const cielo = g.createLinearGradient(0, 0, 0, 560); cielo.addColorStop(0, '#1D1744'); cielo.addColorStop(1, '#5B14C8'); g.fillStyle = cielo; g.fillRect(0, 0, 900, 560);
+      const cielo = g.createLinearGradient(0, 0, 0, 560); cielo.addColorStop(0, '#1D1744'); cielo.addColorStop(1, '#6D28D9'); g.fillStyle = cielo; g.fillRect(0, 0, 900, 560);
       g.fillStyle = '#fff'; for (let i = 0; i < 30; i++) { g.beginPath(); g.arc((i * 131 + t * .02 * (i % 3 + 1)) % 900, (i * 71 + t * .04) % 560, 2, 0, 7); g.fill(); }
       g.fillStyle = '#E8F1FB'; g.fillRect(0, 520, 900, 40);
       regalos.forEach((r) => { r.y += r.v * dt * .1; regalo(r); });
@@ -424,7 +424,7 @@
       <rect x="60" y="300" width="480" height="20" rx="6" fill="#8D6E63"/><rect x="72" y="318" width="456" height="62" fill="#6D4C41"/><path d="M90 340h420" stroke="#8D6E63" stroke-width="4"/>
       <g transform="translate(330 222) rotate(-6)"><rect width="190" height="80" rx="6" fill="#FFFDF7" stroke="#E0D7F5" stroke-width="2"/>
         <text x="14" y="24" class="nv-mesa-txt">Hola, ${esc(nombre)}:</text>
-        ${[40, 52, 64].map((y, i) => `<path d="M14 ${y}h${150 - i * 30}" stroke="#5B14C8" stroke-width="3" stroke-linecap="round" class="nv-linea l${i}"/>`).join('')}
+        ${[40, 52, 64].map((y, i) => `<path d="M14 ${y}h${150 - i * 30}" stroke="#6D28D9" stroke-width="3" stroke-linecap="round" class="nv-linea l${i}"/>`).join('')}
         <g class="nv-pluma"><path d="M0 0l26-26 6 6-26 26z" fill="#FF8A00"/><path d="M0 0l-4 6 6-4z" fill="#1D1744"/></g></g>
     </svg><p class="nv-mesa-pie">Candela te está escribiendo una carta…</p>`;
     son('hoja');
@@ -442,29 +442,29 @@
     g.fillStyle = '#FFFDF7'; g.fillRect(0, 0, W, H);
     g.strokeStyle = '#B71C1C'; g.lineWidth = 26; g.strokeRect(30, 30, W - 60, H - 60);
     g.strokeStyle = '#FFC107'; g.lineWidth = 6; g.strokeRect(62, 62, W - 124, H - 124);
-    const franja = ['#E53935', '#FF8A00', '#FFD21F', '#2FCB3B', '#2E8BFF']; franja.forEach((c, i) => { g.fillStyle = c; g.fillRect(30 + i * (W - 60) / 5, 30, (W - 60) / 5, 14); });
+    const franja = ['#E53935', '#FF8A00', '#FFC400', '#12C994', '#2E8BFF']; franja.forEach((c, i) => { g.fillStyle = c; g.fillRect(30 + i * (W - 60) / 5, 30, (W - 60) / 5, 14); });
   }
   function adornoCanvas(g, k, x, y, s, c) { const im = new Image(); im.onload = () => g.drawImage(im, x - 22 * s, y - 22 * s, 44 * s, 44 * s); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-22 -22 44 44">${dibujo(k, c)}</svg>`); }
   function pintaDiploma(g, nombre) {
     const W = 1754, H = 1240; borde(g, W, H);
-    g.textAlign = 'center'; g.fillStyle = '#5B14C8'; g.font = '700 64px "Fredoka One", sans-serif'; g.fillText('PLACETA JUNIOR', W / 2, 200);
+    g.textAlign = 'center'; g.fillStyle = '#6D28D9'; g.font = '700 64px "Fredoka One", sans-serif'; g.fillText('PLACETA JUNIOR', W / 2, 200);
     g.fillStyle = '#B71C1C'; g.font = '700 120px "Fredoka One", sans-serif'; g.fillText('Diploma de Adviento', W / 2, 360);
     g.fillStyle = '#4A4270'; g.font = '500 44px Plus Jakarta Sans, "Fredoka One", sans-serif'; g.fillText('Se entrega con mucha alegría a', W / 2, 470);
     g.fillStyle = '#1D1744'; g.font = '700 110px HandlyCasual, "Fredoka One", sans-serif'; g.fillText(nombre || '________________', W / 2, 620);
     g.strokeStyle = '#FFC107'; g.lineWidth = 5; g.beginPath(); g.moveTo(W / 2 - 480, 655); g.lineTo(W / 2 + 480, 655); g.stroke();
     g.fillStyle = '#4A4270'; g.font = '500 44px Plus Jakarta Sans, "Fredoka One", sans-serif';
     envolver(g, `por abrir las ventanitas del calendario de Adviento ${ANIO} de la Villa de Navidad y completar ${nHechos()} días de juegos y retos.`, W / 2, 760, 1200, 62);
-    g.font = '700 46px HandlyCasual, "Fredoka One", sans-serif'; g.fillStyle = '#5B14C8'; g.fillText('Candela', W / 2 + 470, 1040); g.font = '500 30px Plus Jakarta Sans, sans-serif'; g.fillStyle = '#6B6290'; g.fillText('Villa de Navidad · Diciembre de ' + ANIO, W / 2 - 400, 1040);
+    g.font = '700 46px HandlyCasual, "Fredoka One", sans-serif'; g.fillStyle = '#6D28D9'; g.fillText('Candela', W / 2 + 470, 1040); g.font = '500 30px Plus Jakarta Sans, sans-serif'; g.fillStyle = '#6B6290'; g.fillText('Villa de Navidad · Diciembre de ' + ANIO, W / 2 - 400, 1040);
     ['estrella', 'campana', 'bola', 'baston', 'copo', 'regalo'].forEach((k, i) => adornoCanvas(g, k, 170 + i * 283, 1130, 1.8, ['#E53935', '#1E88E5', '#43A047', '#FFC107', '#8E24AA', '#E53935'][i]));
   }
   function pintaCarta(g, nombre) {
     const W = 1240, H = 1754, C = CARTAS[E.carta || 0]; borde(g, W, H);
-    g.textAlign = 'left'; g.fillStyle = '#5B14C8'; g.font = '700 44px "Fredoka One", sans-serif'; g.fillText('Villa de Navidad, 25 de diciembre de ' + ANIO, 140, 210);
+    g.textAlign = 'left'; g.fillStyle = '#6D28D9'; g.font = '700 44px "Fredoka One", sans-serif'; g.fillText('Villa de Navidad, 25 de diciembre de ' + ANIO, 140, 210);
     g.fillStyle = '#1D1744'; g.font = '700 80px HandlyCasual, "Fredoka One", sans-serif'; g.fillText('Hola, ' + (nombre || '________') + ':', 140, 360);
     g.fillStyle = '#B71C1C'; g.font = '700 66px HandlyCasual, "Fredoka One", sans-serif'; g.fillText(C[0], 140, 480);
     g.fillStyle = '#2A2350'; g.font = '500 54px HandlyCasual, Plus Jakarta Sans, sans-serif';
     let y = envolver(g, C[1], 140, 590, 960, 78); y = envolver(g, C[2], 140, y + 40, 960, 78);
-    g.fillStyle = '#5B14C8'; g.font = '700 70px HandlyCasual, "Fredoka One", sans-serif'; g.fillText('Un abrazo,', 700, Math.min(H - 330, y + 90)); g.fillText('Candela', 760, Math.min(H - 240, y + 180));
+    g.fillStyle = '#6D28D9'; g.font = '700 70px HandlyCasual, "Fredoka One", sans-serif'; g.fillText('Un abrazo,', 700, Math.min(H - 330, y + 90)); g.fillText('Candela', 760, Math.min(H - 240, y + 180));
     ['bola', 'estrella', 'campana', 'regalo'].forEach((k, i) => adornoCanvas(g, k, 180 + i * 120, H - 200, 1.6, ['#E53935', '#FFC107', '#FFC107', '#1E88E5'][i]));
     // Foto de Candela junto a la firma
     const foto = new Image(); foto.onload = () => { const cx = 1000, cy = H - 230, r = 120; g.save(); g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fillStyle = '#FFE082'; g.fill(); g.clip(); g.drawImage(foto, cx - r * 1.15, cy - r * 1.05, r * 2.3, r * 2.3); g.restore(); g.strokeStyle = '#B71C1C'; g.lineWidth = 8; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.stroke(); };

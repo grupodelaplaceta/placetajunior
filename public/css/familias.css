@@ -51,7 +51,7 @@
 .familias-page .familias-hero { background-image:none;background-color:#fff1d8; }
 .familias-page .familias-article section { border-radius:22px; box-shadow:0 12px 30px -24px rgba(48,24,102,.5); transition:transform .18s ease,box-shadow .18s ease; }
 .familias-page .familias-article section:hover { transform:translateY(-2px); box-shadow:0 16px 34px -24px rgba(48,24,102,.55); }
-.familias-page .familias-cta { min-height:46px; box-shadow:0 4px 0 #3a1e7a; transition:transform .16s ease,filter .16s ease; }
+.familias-page .familias-cta { min-height:46px; box-shadow:none; transition:transform .16s ease,filter .16s ease; }
 .familias-page .familias-cta:hover { transform:translateY(-2px); filter:brightness(1.08); }
 .familias-page .nav-links a:focus-visible,.familias-page .familias-cta:focus-visible { outline:3px solid #2e8bff; outline-offset:3px; }
 @media (prefers-reduced-motion:reduce) { .familias-page .familias-article section,.familias-page .familias-cta { transition:none; } }

@@ -15,7 +15,7 @@
   const ctx = () => { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch (e) { AC = null; } return AC; };
   const silencio = () => !!(window.pjSonido && pjSonido.isMuted && pjSonido.isMuted());
   const NOTAS = [['Do', 261.63], ['Re', 293.66], ['Mi', 329.63], ['Fa', 349.23], ['Sol', 392.0], ['La', 440.0], ['Si', 493.88], ['Do', 523.25]];
-  const COLOR_NOTA = ['#FF4B4B', '#FF8A00', '#FFD21F', '#2FCB3B', '#2EC4B6', '#2E8BFF', '#7C4DD8', '#D6336C'];
+  const COLOR_NOTA = ['#F0506E', '#FF8A00', '#FFC400', '#12C994', '#2EC4B6', '#2E8BFF', '#7C4DD8', '#D6336C'];
   // Timbres: cada instrumento es una combinación de onda, envolvente y armónicos
   const TIMBRES = {
     piano: { o: 'triangle', a: .005, d: .9, h: [[2, .3], [3, .12]] },
@@ -119,11 +119,11 @@
     const s = {
       piano: '<rect x="6" y="18" width="52" height="28" rx="4" fill="#1D1744"/><g fill="#fff">' + [0, 1, 2, 3, 4, 5].map(i => `<rect x="${9 + i * 8}" y="22" width="7" height="21" rx="1"/>`).join('') + '</g><g fill="#1D1744">' + [0, 1, 3, 4].map(i => `<rect x="${14 + i * 8}" y="22" width="4" height="12"/>`).join('') + '</g>',
       flauta: '<rect x="6" y="28" width="52" height="8" rx="4" fill="#C9A96A"/><g fill="#6E4319"><circle cx="26" cy="32" r="2"/><circle cx="34" cy="32" r="2"/><circle cx="42" cy="32" r="2"/><circle cx="50" cy="32" r="2"/></g>',
-      xilofono: [0, 1, 2, 3, 4, 5].map(i => `<rect x="${8 + i * 8}" y="${16 + i * 2}" width="6" height="${32 - i * 4}" rx="2" fill="${COLOR_NOTA[i]}"/>`).join('') + '<path d="M48 10l8 8" stroke="#6E4319" stroke-width="3"/><circle cx="46" cy="9" r="4" fill="#FF4B4B"/>',
+      xilofono: [0, 1, 2, 3, 4, 5].map(i => `<rect x="${8 + i * 8}" y="${16 + i * 2}" width="6" height="${32 - i * 4}" rx="2" fill="${COLOR_NOTA[i]}"/>`).join('') + '<path d="M48 10l8 8" stroke="#6E4319" stroke-width="3"/><circle cx="46" cy="9" r="4" fill="#F0506E"/>',
       guitarra: '<circle cx="24" cy="40" r="13" fill="#E8590C"/><circle cx="34" cy="32" r="10" fill="#E8590C"/><circle cx="28" cy="37" r="4" fill="#1D1744"/><rect x="36" y="12" width="5" height="26" fill="#8A5530" transform="rotate(35 38 25)"/>',
-      trompeta: '<path d="M8 30h30l14-10v24L38 34H8z" fill="#FFD21F" stroke="#C9A400" stroke-width="2"/><rect x="18" y="22" width="3" height="8" fill="#C9A400"/><rect x="24" y="22" width="3" height="8" fill="#C9A400"/>',
+      trompeta: '<path d="M8 30h30l14-10v24L38 34H8z" fill="#FFC400" stroke="#C9A400" stroke-width="2"/><rect x="18" y="22" width="3" height="8" fill="#C9A400"/><rect x="24" y="22" width="3" height="8" fill="#C9A400"/>',
       violin: '<path d="M24 20q-10 6-4 14-6 8 4 14h10q10-6 4-14 6-8-4-14z" fill="#A0682E"/><rect x="27" y="4" width="4" height="18" fill="#5C3418"/><path d="M14 52L52 16" stroke="#6E4319" stroke-width="2"/>',
-      tambor: '<ellipse cx="32" cy="22" rx="20" ry="7" fill="#F7E3B5" stroke="#8A5530" stroke-width="2"/><path d="M12 22v20q20 12 40 0V22" fill="#FF4B4B"/><path d="M12 42q20 12 40 0" fill="none" stroke="#8A5530" stroke-width="2"/><path d="M44 6l8 12M20 6l-6 12" stroke="#6E4319" stroke-width="3"/>'
+      tambor: '<ellipse cx="32" cy="22" rx="20" ry="7" fill="#F7E3B5" stroke="#8A5530" stroke-width="2"/><path d="M12 22v20q20 12 40 0V22" fill="#F0506E"/><path d="M12 42q20 12 40 0" fill="none" stroke="#8A5530" stroke-width="2"/><path d="M44 6l8 12M20 6l-6 12" stroke="#6E4319" stroke-width="3"/>'
     }[k];
     return `<svg viewBox="0 0 64 56" aria-hidden="true">${s}</svg>`;
   }

@@ -20,7 +20,7 @@ main { max-width: 1120px; }
   padding: 18px 20px;
   border-radius: 20px;
   background: var(--card);
-  box-shadow: 0 1px 0 var(--line), 0 10px 22px -18px rgba(60, 20, 140, .4);
+  box-shadow:  0 10px 22px -18px rgba(60, 20, 140, .4);
 }
 .cifra b { font-family: var(--f1); font-weight: 600; font-size: 30px; line-height: 1.05; color: var(--purple); }
 .cifra span { color: var(--mute); font-size: 13px; font-weight: 700; }

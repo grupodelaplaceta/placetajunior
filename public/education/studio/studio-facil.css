@@ -19,11 +19,11 @@ body.studio-page .st{max-width:1360px;margin:0 auto;padding:8px 14px}
 .studio-page .st-lista-bloques{min-height:180px;padding-bottom:40px}
 .studio-page .st-barra{padding:8px 12px}
 .sf-sombra{position:fixed;z-index:999;pointer-events:none;transform:translate(-50%,-60%) rotate(-3deg);width:auto!important;max-width:240px;opacity:.95;box-shadow:0 14px 30px rgba(29,23,68,.35);background:#fff;border-radius:14px}
-.sf-cogido{transform:scale(1.06);outline:3px solid #FFD21F}
+.sf-cogido{transform:scale(1.06);outline:3px solid #FFC400}
 .studio-page .sf-aqui{outline:4px solid #FF8A00!important;outline-offset:2px}
 .sf-herr{display:flex;flex-wrap:wrap;gap:6px}
 .sf-pieza{display:flex;flex-direction:column;align-items:center;min-width:58px;padding:5px;border:2px solid #E6E2F6;border-radius:12px;background:#fff;color:#1D1744;font:700 11px PJLetra,system-ui;cursor:grab;touch-action:none}
-.sf-pieza b{font-size:20px}.sf-pieza[aria-pressed="true"]{border-color:#5B14C8;background:#F1ECFD}
+.sf-pieza b{font-size:20px}.sf-pieza[aria-pressed="true"]{border-color:#6D28D9;background:#F1ECFD}
 .sf-tablero{display:grid;gap:3px;padding:6px;border-radius:14px;background:#D9F2D0;max-width:360px}
 .sf-celda{aspect-ratio:1;min-width:0;padding:0;border:0;border-radius:7px;background:#fff;font-size:clamp(14px,2.4vw,22px);cursor:pointer}
 .sf-cols-3{grid-template-columns:repeat(3,1fr)}.sf-cols-4{grid-template-columns:repeat(4,1fr)}.sf-cols-5{grid-template-columns:repeat(5,1fr)}.sf-cols-6{grid-template-columns:repeat(6,1fr)}.sf-cols-7{grid-template-columns:repeat(7,1fr)}.sf-cols-8{grid-template-columns:repeat(8,1fr)}.sf-cols-9{grid-template-columns:repeat(9,1fr)}.sf-cols-10{grid-template-columns:repeat(10,1fr)}
@@ -43,26 +43,26 @@ body #studio-menu button{min-height:48px;height:auto;align-self:center;font-size
 .sg-filtros{display:flex;flex-direction:column;gap:12px;margin-bottom:16px}
 #sg-buscar{width:100%;min-height:52px;border:2px solid #CDB6FF;border-radius:99px;padding:0 22px;font:600 17px 'Plus Jakarta Sans',sans-serif}
 .sg-chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
-.sg-chips button{flex:none;min-height:40px;padding:0 16px;border-radius:99px;border:2px solid #E6E0FA;background:#fff;color:#4D0DB3;font:700 15px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
-.sg-chips button[aria-pressed="true"]{background:#5B14C8;border-color:#5B14C8;color:#fff}
+.sg-chips button{flex:none;min-height:40px;padding:0 16px;border-radius:99px;border:2px solid #E6E0FA;background:#fff;color:#5B21B6;font:700 15px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.sg-chips button[aria-pressed="true"]{background:#6D28D9;border-color:#6D28D9;color:#fff}
 .sg-galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:16px}
-.sg-tarjeta{display:flex;flex-direction:column;border:2px solid #E6E0FA;border-radius:22px;background:#fff;overflow:hidden;box-shadow:0 4px 0 #E6E0FA;transition:transform .15s,border-color .15s,box-shadow .15s;animation:pj-entra .35s both}
-.sg-tarjeta:hover{transform:translateY(-4px);border-color:var(--c,#5B14C8);box-shadow:0 8px 0 var(--c,#5B14C8)}
+.sg-tarjeta{display:flex;flex-direction:column;border:2px solid #E6E0FA;border-radius:22px;background:#fff;overflow:hidden;box-shadow:0 0 0 1px rgba(29,23,68,.09);transition:transform .15s,border-color .15s,box-shadow .15s;animation:pj-entra .35s both}
+.sg-tarjeta:hover{transform:translateY(-4px);border-color:var(--c,#6D28D9);box-shadow:none}
 .sg-usar,.sg-blanco{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:4px;padding:0 0 10px;flex:1}
 .sg-blanco{border-style:dashed;align-items:stretch}
 .sg-mini{position:relative;display:grid;place-items:center;aspect-ratio:16/10;background:var(--c,#EFE9FF);overflow:hidden;isolation:isolate}
 .sg-blanco .sg-mini{background:#F5F1FF}
-.sg-mini::before{content:"";position:absolute;width:55%;aspect-ratio:1;right:-14%;top:-30%;border-radius:50%;background:#FFD21F;z-index:-1}
+.sg-mini::before{content:"";position:absolute;width:55%;aspect-ratio:1;right:-14%;top:-30%;border-radius:50%;background:#FFC400;z-index:-1}
 .sg-blanco .sg-mini::before{display:none}
-.sg-ico{width:42%;aspect-ratio:1;display:grid;place-items:center;border-radius:24%;background:#fff;font-size:clamp(30px,4vw,44px);box-shadow:0 5px 0 rgba(0,0,0,.18);transition:transform .2s}
-.sg-blanco .sg-ico{color:#5B14C8;font-weight:800;box-shadow:none;border:3px dashed #CDB6FF}
+.sg-ico{width:42%;aspect-ratio:1;display:grid;place-items:center;border-radius:24%;background:#fff;font-size:clamp(30px,4vw,44px);box-shadow:none;transition:transform .2s}
+.sg-blanco .sg-ico{color:#6D28D9;font-weight:800;box-shadow:none;border:3px dashed #CDB6FF}
 .sg-tarjeta:hover .sg-ico{transform:rotate(-6deg) scale(1.08)}
 .sg-edad{position:absolute;left:10px;bottom:10px;background:#fff;color:#1D1744;border-radius:99px;padding:3px 10px;font:700 12px 'Plus Jakarta Sans',sans-serif}
 .sg-tarjeta strong{padding:8px 14px 0;font:400 18px 'Fredoka One','Fredoka',sans-serif;color:#1D1744}
 .sg-tarjeta small{padding:0 14px;color:#464064;font-size:14px;line-height:1.35}
 .sg-acciones{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 12px 12px}
 .sg-cat{font:700 11px 'Plus Jakarta Sans',sans-serif;text-transform:uppercase;color:var(--c);letter-spacing:.4px}
-.sg-ver{min-height:36px;padding:0 12px;border-radius:99px;border:2px solid var(--c,#5B14C8);background:#fff;color:var(--c,#5B14C8);font:700 13px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.sg-ver{min-height:36px;padding:0 12px;border-radius:99px;border:2px solid var(--c,#6D28D9);background:#fff;color:var(--c,#6D28D9);font:700 13px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
 .sg-ver:hover{background:var(--c);color:#fff}
 @media(prefers-reduced-motion:reduce){.sg-tarjeta{animation:none}.sg-tarjeta:hover,.sg-tarjeta:hover .sg-ico{transform:none}}
 #templates.st-plantillas{display:block!important}

@@ -6,7 +6,7 @@
   var PIEL = ['#FBD9BD', '#F6C6A0', '#E8AC7E', '#C98A5B', '#9A633C', '#6B4128'];
   var PELO = ['#6B3F22', '#24160F', '#E8B84A', '#C4502A', '#A8774A', '#7C4DD8', '#2E7BEF'];
   var PELO_OSCURO = ['#4E2C16', '#000000', '#C4962E', '#9A3A1C', '#80562F', '#5B2FB8', '#1C5BC0'];
-  var ROPA = ['#FFD21F', '#5B14C8', '#2FCB3B', '#2E8BFF', '#FF8A00', '#FF4B4B', '#D6336C', '#1D1744'];
+  var ROPA = ['#FFC400', '#6D28D9', '#12C994', '#2E8BFF', '#FF8A00', '#F0506E', '#D6336C', '#1D1744'];
   var PEINADOS = ['Corto', 'Media melena', 'Rizos', 'Coleta', 'Rapado', 'Trenzas', 'Moño', 'Gorra'];
   var EXTRAS = ['Nada', 'Gafas', 'Pecas', 'Lazo'];
   var NOMBRES = { piel: 'Piel', h: 'Peinado', c: 'Color del pelo', r: 'Ropa', x: 'Complemento' };
@@ -38,18 +38,18 @@
       case 0: return '<path d="M-23-14c-2-17 9-26 23-26s25 9 23 26c-5-3-8-8-9-12-4 6-10 8-15 7-4 3-12 5-22 5z" fill="' + col + '"/><path d="M-8-35q8-5 17-1" fill="none" stroke="' + osc + '" stroke-width="2.6" stroke-linecap="round"/>';
       case 1: return '<path d="M-24-12c-1-18 11-28 24-28s25 10 24 28c-9-1-16-6-19-13-5 8-17 13-29 13z" fill="' + col + '"/><path d="M-11-35q10-6 22-2" fill="none" stroke="' + osc + '" stroke-width="2.6" stroke-linecap="round"/>';
       case 2: return '<g fill="' + col + '"><circle cx="-14" cy="-30" r="10"/><circle cx="0" cy="-35" r="11"/><circle cx="14" cy="-30" r="10"/><circle cx="-21" cy="-21" r="8"/><circle cx="21" cy="-21" r="8"/></g>';
-      case 3: return '<path d="M-23-13c-1-17 10-27 23-27s24 10 23 27c-12-3-31-3-46 0z" fill="' + col + '"/><path d="M19-29l9-6v13zM19-29l-5-9 12 1z" fill="#FF8A00"/><circle cx="19" cy="-29" r="3.2" fill="#FFD21F"/>';
+      case 3: return '<path d="M-23-13c-1-17 10-27 23-27s24 10 23 27c-12-3-31-3-46 0z" fill="' + col + '"/><path d="M19-29l9-6v13zM19-29l-5-9 12 1z" fill="#FF8A00"/><circle cx="19" cy="-29" r="3.2" fill="#FFC400"/>';
       case 4: return '<path d="M-22-16c1-14 10-22 22-22s21 8 22 22c-14-5-30-5-44 0z" fill="' + col + '"/>';
       case 5: return '<path d="M-23-13c-1-17 10-27 23-27s24 10 23 27c-7-2-13-5-23-12-10 7-16 10-23 12z" fill="' + col + '"/>';
       case 6: return '<path d="M-23-13c-1-17 10-27 23-27s24 10 23 27c-12-3-31-3-46 0z" fill="' + col + '"/>';
-      case 7: return '<path d="M-23-16c-1-16 10-25 23-25s24 9 23 25z" fill="' + osc + '"/><path d="M-23-16h50c4 0 8 2 8 5H-23z" fill="' + osc + '"/><path d="M-24-16c-2-18 10-28 24-28s26 10 24 28z" fill="#FF4B4B"/><path d="M18-16h16c3 0 4 3 1 4H18z" fill="#C92A2A"/><circle cy="-44" r="3" fill="#FFD21F"/>';
+      case 7: return '<path d="M-23-16c-1-16 10-25 23-25s24 9 23 25z" fill="' + osc + '"/><path d="M-23-16h50c4 0 8 2 8 5H-23z" fill="' + osc + '"/><path d="M-24-16c-2-18 10-28 24-28s26 10 24 28z" fill="#F0506E"/><path d="M18-16h16c3 0 4 3 1 4H18z" fill="#C92A2A"/><circle cy="-44" r="3" fill="#FFC400"/>';
     }
     return '';
   }
   function extra(x) {
     if (x === 1) return '<g fill="none" stroke="' + TINTA + '" stroke-width="2.4"><circle cx="-9" cy="-10" r="7"/><circle cx="9" cy="-10" r="7"/><path d="M-2-10h4M-16-11l-6-2M16-11l6-2"/></g>';
     if (x === 2) return '<g fill="#B5651D" opacity=".55"><circle cx="-14" cy="-1" r="1.3"/><circle cx="-10" cy="1" r="1.3"/><circle cx="-16" cy="2" r="1.3"/><circle cx="14" cy="-1" r="1.3"/><circle cx="10" cy="1" r="1.3"/><circle cx="16" cy="2" r="1.3"/></g>';
-    if (x === 3) return '<path d="M-6 25l-9-6v12zM6 25l9-6v12z" fill="#FF8A00"/><circle cy="25" r="3.6" fill="#FFD21F"/>';
+    if (x === 3) return '<path d="M-6 25l-9-6v12zM6 25l9-6v12z" fill="#FF8A00"/><circle cy="25" r="3.6" fill="#FFC400"/>';
     return '';
   }
 

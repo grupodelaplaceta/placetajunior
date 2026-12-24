@@ -2,7 +2,7 @@
  * Respeta «reducir movimiento» y el botón de silencio. Sin estilos en línea (solo CSSOM). */
 (function () {
   'use strict';
-  var COLORES = ['#FF4B4B', '#FF8A00', '#FFD21F', '#2FCB3B', '#2E8BFF', '#7A2BE6', '#E0388A'];
+  var COLORES = ['#F0506E', '#FF8A00', '#FFC400', '#12C994', '#2E8BFF', '#7A2BE6', '#E0388A'];
   var KEY = 'pj-code-sonido', ctx = null;
   function quieto() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
   function activo() {

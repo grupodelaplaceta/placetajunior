@@ -1,12 +1,12 @@
 /* Capa común de acabado: contraste, foco visible y respuesta al tocar. Colores planos. */
 :focus-visible{outline:3px solid #FF8A00!important;outline-offset:3px}
-::selection{background:#FFD21F;color:#1D1744}
+::selection{background:#FFC400;color:#1D1744}
 .nota,.pjs-lead,.rt-nota,.kp-hint,.cp .nota,.st-ayuda{color:#464064!important}
 .kp-hint{font-size:14px}
-.pjs-card,.cp-caja,.cp-equipo,.cp-alumno,.reto-card{border:2px solid #DDD5F7;box-shadow:0 4px 0 #E6E0FA}
+.pjs-card,.cp-caja,.cp-equipo,.cp-alumno,.reto-card{border:2px solid #DDD5F7;box-shadow:0 0 0 1px rgba(29,23,68,.09)}
 :is(.pjs-btn,.cp-btn,.st-btn,.kp-btn,.kp-check,.kp-opt,.cp-alumno,.reto-card){transition:transform .12s,box-shadow .12s,border-color .12s}
 @media (hover:hover){:is(.pjs-btn,.cp-btn,.st-btn,.kp-btn,.kp-check,.kp-opt,.cp-alumno,.reto-card):hover:not(:disabled){transform:translateY(-2px)}
- :is(.cp-alumno,.reto-card,.kp-opt):hover:not(:disabled){border-color:#5B14C8}}
+ :is(.cp-alumno,.reto-card,.kp-opt):hover:not(:disabled){border-color:#6D28D9}}
 :is(.pjs-btn,.cp-btn,.st-btn,.kp-btn,.kp-check,.kp-opt,.cp-alumno):active:not(:disabled){transform:translateY(2px) scale(.98)}
 :is(input,select,textarea):not([type=checkbox]):not([type=radio]){border-color:#9C8FD0}
 .pjs-subnav a{display:inline-flex;align-items:center;gap:6px}
@@ -16,9 +16,9 @@
 
 /* Miniaturas por defecto de la portada: color plano de la asignatura, ficha blanca con icono y formas de marca */
 .cover:has(> .cfb){background:var(--c)!important;isolation:isolate}
-.cover:has(> .cfb)::before{content:"";position:absolute;width:46%;aspect-ratio:1;right:-12%;top:-26%;border-radius:50%;background:#FFD21F;z-index:-1}
-.cover:has(> .cfb)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;z-index:2;background:linear-gradient(90deg,#FF4B4B 0 20%,#FF8A00 20% 40%,#FFD21F 40% 60%,#2FCB3B 60% 80%,#2E8BFF 80%)}
-.cover > .cfb{inset:auto;left:50%;top:47%;width:42%;aspect-ratio:1;max-height:72%;transform:translate(-50%,-50%);background:#fff;border-radius:22%;opacity:1;color:var(--c);box-shadow:0 6px 0 rgba(0,0,0,.16);display:grid;place-items:center;transition:transform .2s}
+.cover:has(> .cfb)::before{content:"";position:absolute;width:46%;aspect-ratio:1;right:-12%;top:-26%;border-radius:50%;background:#FFC400;z-index:-1}
+.cover:has(> .cfb)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;z-index:2;background:linear-gradient(90deg,#F0506E 0 20%,#FF8A00 20% 40%,#FFC400 40% 60%,#12C994 60% 80%,#2E8BFF 80%)}
+.cover > .cfb{inset:auto;left:50%;top:47%;width:42%;aspect-ratio:1;max-height:72%;transform:translate(-50%,-50%);background:#fff;border-radius:22%;opacity:1;color:var(--c);box-shadow:none;display:grid;place-items:center;transition:transform .2s}
 .cover > .cfb .ic{width:62%;height:62%;max-height:none;stroke-width:2.2}
 @media (hover:hover){.card:hover .cover > .cfb{transform:translate(-50%,-50%) rotate(-6deg) scale(1.06)}}
 
@@ -45,11 +45,11 @@ body.pj-home > .pjs-top{font-family:'Plus Jakarta Sans',sans-serif}
 
 /* Detalle pensado para niños: un botón grande, datos claros, nada vacío */
 .detail-tabs.is-solo,.detail-card.is-empty{display:none!important}
-.pj-home .detail-play{min-height:64px!important;font-size:22px!important;border-radius:99px!important;background:#2FCB3B!important;color:#10331a!important;box-shadow:0 6px 0 #1E9E2A!important;font-family:'Fredoka One','Fredoka',sans-serif!important;letter-spacing:.3px}
+.pj-home .detail-play{min-height:64px!important;font-size:22px!important;border-radius:99px!important;background:#12C994!important;color:#10331a!important;box-shadow:none!important;font-family:'Fredoka One','Fredoka',sans-serif!important;letter-spacing:.3px}
 .pj-home .detail-play:hover{transform:translateY(-2px)}
-.pj-home .detail-play:active{transform:translateY(3px);box-shadow:0 3px 0 #1E9E2A!important}
+.pj-home .detail-play:active{transform:translateY(3px);box-shadow:none!important}
 .pj-home .detail-stats{display:flex!important;flex-wrap:wrap;gap:10px}
-.pj-home .detail-stats .dstat{flex:1 1 140px;border:2px solid #E6E0FA;border-radius:18px;box-shadow:0 4px 0 #E6E0FA}
+.pj-home .detail-stats .dstat{flex:1 1 140px;border:2px solid #E6E0FA;border-radius:18px;box-shadow:0 0 0 1px rgba(29,23,68,.09)}
 .pj-home .detail-stats .dstat-val{font-family:'Fredoka One','Fredoka',sans-serif;font-size:22px}
 .pj-home .detail-hero{border-radius:24px}
 .pj-home .detail-page{padding-inline:clamp(16px,3vw,36px)!important}
@@ -57,7 +57,7 @@ body.pj-home > .pjs-top{font-family:'Plus Jakarta Sans',sans-serif}
 
 /* Títulos con la tipografía de marca en herramientas y textos legales */
 .devai .card h2,.lm h1,.lm h2{font-family:'Fredoka One','Fredoka',sans-serif!important;font-weight:400!important;color:#1D1744!important;letter-spacing:.2px}
-.devai .card{border-radius:22px;border:2px solid #E6E0FA;box-shadow:0 4px 0 #E6E0FA}
+.devai .card{border-radius:22px;border:2px solid #E6E0FA;box-shadow:0 0 0 1px rgba(29,23,68,.09)}
 
 /* Animaciones suaves y alegres (se desactivan con «reducir movimiento») */
 @keyframes pj-entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -95,7 +95,7 @@ dialog::backdrop{background:rgba(29,23,68,.45)}
 /* ── Animaciones con la misma curva y duración en todas partes ── */
 :root{--pj-curva:cubic-bezier(.2,.8,.2,1)}
 :is(a,button,.card,.pjs-card,.sg-tarjeta,.dstat,input,select,textarea){transition-timing-function:var(--pj-curva)}
-:is(input,select,textarea):focus{border-color:#5B14C8!important;box-shadow:0 0 0 4px #E8DEFF!important;outline:none}
+:is(input,select,textarea):focus{border-color:#6D28D9!important;box-shadow:0 0 0 4px #E8DEFF!important;outline:none}
 .pjs-nav a,.pjs-subnav a{transition:background-color .18s,color .18s,transform .15s}
 .pjs-nav a:active,.pjs-subnav a:active{transform:scale(.95)}
 details>summary{transition:background-color .15s}
@@ -109,21 +109,21 @@ details[open]>*:not(summary){animation:pj-entra .25s var(--pj-curva) both}
 .pjs-idiomas-lista{position:absolute;right:0;top:calc(100% + 8px);z-index:70;display:flex;gap:6px;padding:8px;background:#fff;border-radius:18px;box-shadow:0 12px 30px rgba(29,23,68,.25);animation:pj-dialogo .2s var(--pj-curva) both}
 .pjs-idiomas-lista[hidden]{display:none}
 .pjs-idiomas-lista button{display:grid;place-items:center;width:52px;height:44px;border:3px solid transparent;border-radius:14px;background:#F5F1FF;cursor:pointer}
-.pjs-idiomas-lista button[aria-checked="true"]{border-color:#5B14C8}
+.pjs-idiomas-lista button[aria-checked="true"]{border-color:#6D28D9}
 .pjs-idiomas-lista button:hover{transform:scale(1.08)}
 .pjs-idiomas-lista img{width:32px;height:22px}
 
 /* Página de calidad y seguridad */
 .calidad .cal-lead{font-size:18px;max-width:640px}
 .cal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px;margin:20px 0 28px}
-.cal-grid section{background:#fff;border:2px solid #E6E0FA;border-radius:22px;padding:18px;box-shadow:0 4px 0 #E6E0FA;animation:pj-entra .4s var(--pj-curva) both}
-.cal-grid section>span{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:#FFD21F;font-size:26px}
+.cal-grid section{background:#fff;border:2px solid #E6E0FA;border-radius:22px;padding:18px;box-shadow:0 0 0 1px rgba(29,23,68,.09);animation:pj-entra .4s var(--pj-curva) both}
+.cal-grid section>span{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:#FFC400;font-size:26px}
 .lm .cal-grid h2{margin:12px 0 6px;font-size:19px!important}
 .cal-grid p{margin:0;font-size:15px!important}
 /* Portada: menú de idioma solo con banderas, grandes y en fila */
 .lang .menu.open{display:flex!important;flex-wrap:wrap;gap:6px;padding:8px!important;border-radius:18px!important;min-width:0;width:max-content;max-width:250px}
 .lang .menu button[data-a="lang"]{display:grid!important;place-items:center;width:52px;height:44px;padding:0!important;border-radius:14px!important;border:3px solid transparent;background:#F5F1FF}
-.lang .menu button[data-a="lang"][aria-pressed="true"]{border-color:#5B14C8}
+.lang .menu button[data-a="lang"][aria-pressed="true"]{border-color:#6D28D9}
 .lang .menu button[data-a="lang"] .flag{width:32px;height:22px;margin:0}
 .lang .menu hr{flex-basis:100%;margin:4px 0}
 .lang .menu button[data-a="case"]{flex:1}

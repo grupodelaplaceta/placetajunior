@@ -10,9 +10,9 @@
   --muted: #5f6378;
   --line: #d9dcea;
   --paper: #ffffff;
-  --violet: #5b14c8;
+  --violet: #6D28D9;
   --yellow-soft: #fff4c2;
-  --yellow: #ffd21f;
+  --yellow: #FFC400;
   --board: #eef4ff;
   --board-line: #c9d8f5;
   --green: #16a34a;
@@ -173,7 +173,7 @@
   background: var(--pjc);
   background-color: var(--pjc);
   color: #fff;
-  box-shadow: 0 5px 0 var(--pjc-edge);
+  box-shadow: none;
   cursor: pointer;
   transition: transform .12s ease, box-shadow .12s ease;
 }
@@ -196,8 +196,8 @@
   text-shadow: none;
   overflow-wrap: anywhere;
 }
-.kp-code .cute-block:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 7px 0 var(--pjc-edge); }
-.kp-code .cute-block:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 var(--pjc-edge); }
+.kp-code .cute-block:hover:not(:disabled) { transform: translateY(-2px); box-shadow: none; }
+.kp-code .cute-block:active:not(:disabled) { transform: translateY(4px); box-shadow: none; }
 .kp-code .cute-block:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .kp-code .cute-block:disabled { opacity: .45; cursor: not-allowed; }
 
@@ -262,7 +262,7 @@
   border-radius: 12px;
   background: var(--pjc);
   color: #fff;
-  box-shadow: 0 4px 0 color-mix(in srgb, var(--pjc) 70%, #000);
+  box-shadow: none;
   font-size: 14px;
   font-weight: 800;
   overflow-wrap: anywhere;
@@ -311,7 +311,7 @@
 /* ── Acciones ─────────────────────────────────────────────────────── */
 .kp-code .code-acciones { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin: 14px 0 12px; }
 .kp-code .code-acciones > button { flex: none; width: 100%; min-height: 54px; padding: 10px 12px; font-size: 16px; font-weight: 800; box-shadow: none; }
-.kp-code .code-run-btn { border: 0; border-radius: 14px; background: var(--green); color: #fff; box-shadow: 0 5px 0 var(--green-edge); }
+.kp-code .code-run-btn { border: 0; border-radius: 14px; background: var(--green); color: #fff; box-shadow: none; }
 .kp-code .code-undo-btn,
 .kp-code .code-clear-btn { border: 3px solid var(--line); border-radius: 14px; background: #ffffff; color: var(--ink); }
 .kp-code .code-acciones > button:disabled { opacity: .45; }

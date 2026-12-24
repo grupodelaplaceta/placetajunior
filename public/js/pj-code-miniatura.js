@@ -34,7 +34,7 @@
     const T = [], P = [];   // textos (se escriben luego con las letras de marca) y piezas SVG
     const txt = (x, y, t, tam, c, peso, centro) => T.push({ x, y, t, f: `${peso || 700} ${tam}px ${tam >= 30 ? '"PJM Fredoka"' : '"PJM Plus Jakarta Sans"'}, sans-serif`, c, centro });
     const lineas = (x, y, n, w) => { for (let i = 0; i < n; i++) P.push(`<rect x="${x}" y="${y + i * 30}" width="${w - i * 50}" height="14" rx="7" fill="#9C94BF" opacity=".5"/>`); };
-    const boton = (x, y, w, t, c) => { P.push(`<rect x="${x}" y="${y}" width="${w}" height="54" rx="27" fill="${c || '#5B14C8'}"/>`); txt(x + w / 2, y + 36, t, 22, '#fff', 700, 1); };
+    const boton = (x, y, w, t, c) => { P.push(`<rect x="${x}" y="${y}" width="${w}" height="54" rx="27" fill="${c || '#6D28D9'}"/>`); txt(x + w / 2, y + 36, t, 22, '#fff', 700, 1); };
     const gato = (x, y, k) => P.push(`<g transform="translate(${x} ${y}) scale(${k || 1})"><path d="M-40 -30l8-30 22 18zM40 -30l-8-30-22 18z" fill="#FFB74D"/><circle r="48" fill="#FFB74D"/><circle cx="-17" cy="-6" r="7" fill="#1D1744"/><circle cx="17" cy="-6" r="7" fill="#1D1744"/><path d="M-16 16q16 14 32 0" stroke="#1D1744" stroke-width="5" fill="none" stroke-linecap="round"/></g>`);
     const cod = r.codigo || '';
     const burbuja = (x, y, w, t, c) => { P.push(`<rect x="${x}" y="${y}" width="${w}" height="64" rx="22" fill="${c || '#2EC4B6'}"/>`); txt(x + 24, y + 42, t, 26, '#fff'); };
@@ -42,57 +42,57 @@
     const ESO = {
       'WEB-107': () => {   // dado mágico
         txt(70, 130, titulo, 40, '#1D1744');
-        P.push('<rect x="90" y="165" width="210" height="210" rx="40" fill="#fff" stroke="#5B14C8" stroke-width="8"/>');
-        [[140, 215], [250, 215], [140, 270], [250, 270], [140, 325], [250, 325]].forEach(([x, y]) => P.push(`<circle cx="${x}" cy="${y}" r="17" fill="#5B14C8"/>`));
+        P.push('<rect x="90" y="165" width="210" height="210" rx="40" fill="#fff" stroke="#6D28D9" stroke-width="8"/>');
+        [[140, 215], [250, 215], [140, 270], [250, 270], [140, 325], [250, 325]].forEach(([x, y]) => P.push(`<circle cx="${x}" cy="${y}" r="17" fill="#6D28D9"/>`));
         boton(350, 190, 230, 'Tirar el dado'); burbuja(350, 280, 230, '¡Premio!', '#FF8A00');
       },
       'WEB-108': () => {   // semáforo
         txt(70, 130, titulo, 40, '#1D1744');
         P.push('<rect x="250" y="155" width="150" height="300" rx="40" fill="#1D1744"/><rect x="310" y="455" width="30" height="40" fill="#1D1744"/>');
-        [['#FF4B4B', .35], ['#FFC21F', .35], ['#2FCB3B', 1]].forEach(([c, o], i) => P.push(`<circle cx="325" cy="${210 + i * 92}" r="38" fill="${c}" opacity="${o}"/>`));
+        [['#F0506E', .35], ['#FFC21F', .35], ['#12C994', 1]].forEach(([c, o], i) => P.push(`<circle cx="325" cy="${210 + i * 92}" r="38" fill="${c}" opacity="${o}"/>`));
         txt(460, 300, 'cada 2 s', 26, '#6B6290', 700, 1);
       },
       'WEB-109': () => {   // mini quiz
         txt(70, 130, '¿Cuál es la capital de Francia?', 32, '#1D1744');
         campo(70, 165, 330, 'París'); boton(420, 166, 170, 'Comprobar');
-        burbuja(70, 260, 380, '¡Correcto! +1 punto', '#2FCB3B');
-        P.push('<rect x="470" y="255" width="120" height="80" rx="20" fill="#fff"/>'); txt(530, 310, '3', 44, '#5B14C8', 700, 1);
+        burbuja(70, 260, 380, '¡Correcto! +1 punto', '#12C994');
+        P.push('<rect x="470" y="255" width="120" height="80" rx="20" fill="#fff"/>'); txt(530, 310, '3', 44, '#6D28D9', 700, 1);
       },
       'WEB-110': () => {   // calculadora de la compra
         txt(70, 130, titulo, 38, '#1D1744');
         txt(70, 185, 'Precio', 22, '#6B6290', 600); campo(70, 195, 230, '2,50 €');
         txt(330, 185, 'Cantidad', 22, '#6B6290', 600); campo(330, 195, 150, '4');
         boton(500, 196, 110, '×', '#FF8A00');
-        burbuja(70, 290, 440, 'Total: 4 × 2,50 = 10 €', '#5B14C8');
+        burbuja(70, 290, 440, 'Total: 4 × 2,50 = 10 €', '#6D28D9');
       },
       'WEB-111': () => {   // adivina el número
-        P.push('<circle cx="170" cy="250" r="100" fill="#5B14C8"/>'); txt(170, 290, '?', 120, '#fff', 700, 1);
+        P.push('<circle cx="170" cy="250" r="100" fill="#6D28D9"/>'); txt(170, 290, '?', 120, '#fff', 700, 1);
         txt(320, 150, titulo, 34, '#1D1744');
         campo(320, 180, 150, '12'); boton(480, 181, 130, 'Probar');
         burbuja(320, 265, 220, 'Más alto', '#FF8A00'); txt(320, 380, 'Intentos: 3', 24, '#6B6290', 700);
       },
       'WEB-112': () => {   // cuenta atrás
         txt(70, 130, titulo, 40, '#1D1744');
-        P.push('<circle cx="330" cy="290" r="120" fill="#fff"/><circle cx="330" cy="290" r="120" fill="none" stroke="#E7E2F4" stroke-width="22"/><path d="M330 170a120 120 0 0 1 104 180" fill="none" stroke="#FF4B4B" stroke-width="22" stroke-linecap="round"/>');
+        P.push('<circle cx="330" cy="290" r="120" fill="#fff"/><circle cx="330" cy="290" r="120" fill="none" stroke="#E7E2F4" stroke-width="22"/><path d="M330 170a120 120 0 0 1 104 180" fill="none" stroke="#F0506E" stroke-width="22" stroke-linecap="round"/>');
         txt(330, 335, '3', 120, '#1D1744', 700, 1);
       },
       'WEB-113': () => {   // piedra, papel o tijera
         txt(70, 120, titulo, 34, '#1D1744');
         const ficha = (x, c, d) => P.push(`<rect x="${x}" y="150" width="200" height="180" rx="28" fill="#fff"/><g transform="translate(${x + 100} 240)" fill="${c}">${d}</g>`);
         ficha(70, '#9C94BF', '<path d="M-55 20q-10-50 40-62 45-8 65 25 12 40-25 55-55 12-80-18z"/>');
-        ficha(390, '#FF4B4B', '<circle cx="-30" cy="35" r="20" fill="none" stroke="#FF4B4B" stroke-width="10"/><circle cx="30" cy="35" r="20" fill="none" stroke="#FF4B4B" stroke-width="10"/><path d="M-18 18 40-55M18 18-40-55" stroke="#FF4B4B" stroke-width="12" stroke-linecap="round"/>');
-        txt(330, 255, 'contra', 26, '#6B6290', 700, 1); burbuja(90, 345, 260, '¡Ganas tú!', '#2FCB3B');
+        ficha(390, '#F0506E', '<circle cx="-30" cy="35" r="20" fill="none" stroke="#F0506E" stroke-width="10"/><circle cx="30" cy="35" r="20" fill="none" stroke="#F0506E" stroke-width="10"/><path d="M-18 18 40-55M18 18-40-55" stroke="#F0506E" stroke-width="12" stroke-linecap="round"/>');
+        txt(330, 255, 'contra', 26, '#6B6290', 700, 1); burbuja(90, 345, 260, '¡Ganas tú!', '#12C994');
       },
       'WEB-114': () => {   // tabla de multiplicar
         txt(70, 120, titulo, 36, '#1D1744');
         campo(70, 150, 120, '7'); boton(210, 151, 170, 'Ver tabla');
         P.push('<rect x="410" y="110" width="210" height="320" rx="24" fill="#fff"/>');
-        for (let i = 1; i <= 7; i++) txt(435, 120 + i * 42, `7 × ${i} = ${7 * i}`, 24, i % 2 ? '#5B14C8' : '#1D1744', 700);
+        for (let i = 1; i <= 7; i++) txt(435, 120 + i * 42, `7 × ${i} = ${7 * i}`, 24, i % 2 ? '#6D28D9' : '#1D1744', 700);
         P.push('<path d="M90 270q120-60 290-10" fill="none" stroke="#FF8A00" stroke-width="6" stroke-dasharray="4 14" stroke-linecap="round"/>');
       },
       'WEB-115': () => {   // marcador
         txt(70, 120, titulo, 36, '#1D1744');
-        [['Rojos', '#FF4B4B', '3'], ['Azules', '#2E7BE6', '2']].forEach(([n, c, v], i) => {
+        [['Rojos', '#F0506E', '3'], ['Azules', '#2E7BE6', '2']].forEach(([n, c, v], i) => {
           const x = 70 + i * 280; P.push(`<rect x="${x}" y="145" width="250" height="210" rx="26" fill="#fff"/><rect x="${x}" y="145" width="250" height="50" rx="20" fill="${c}"/>`);
           txt(x + 125, 180, n, 24, '#fff', 700, 1); txt(x + 125, 300, v, 96, c, 700, 1); boton(x + 45, 370, 160, '+1', c);
         });
@@ -102,7 +102,7 @@
     else if (bl.has('icono') || bl.has('cambiar_imagen')) {   // botones con iconos / cuento que cambia
       txt(70, 130, titulo, 38, '#1D1744');
       P.push('<rect x="70" y="160" width="230" height="230" rx="30" fill="#fff"/>'); gato(185, 280, 1.3);
-      P.push('<path d="M330 275h60m-18-18 18 18-18 18" stroke="#5B14C8" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>');
+      P.push('<path d="M330 275h60m-18-18 18 18-18 18" stroke="#6D28D9" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>');
       P.push('<rect x="410" y="160" width="200" height="230" rx="30" fill="#fff"/><path d="M510 210l14 30 33 4-24 23 6 33-29-16-29 16 6-33-24-23 33-4z" fill="#FFC21F"/>');
       boton(410, 400, 200, 'Cambiar');
     }
@@ -113,24 +113,24 @@
       P.push('<path d="M90 270h420a20 20 0 0 1 20 20v60a20 20 0 0 1-20 20H130l-30 26 6-26h-16a20 20 0 0 1-20-20v-60a20 20 0 0 1 20-20z" fill="#2EC4B6"/>'); txt(110, 335, '¡Hola, Lucía! Encantada.', 28, '#fff');
     } else if (bl.has('variable') || bl.has('sumar')) {   // contador
       txt(70, 130, titulo, 40, '#1D1744');
-      P.push('<rect x="70" y="160" width="280" height="200" rx="28" fill="#fff"/>'); txt(210, 300, '12', 110, '#5B14C8', 700, 1); txt(210, 345, 'clics', 22, '#6B6290', 600, 1);
-      boton(390, 190, 200, '+1', '#2FCB3B'); boton(390, 270, 200, 'Reiniciar', '#FF4B4B');
+      P.push('<rect x="70" y="160" width="280" height="200" rx="28" fill="#fff"/>'); txt(210, 300, '12', 110, '#6D28D9', 700, 1); txt(210, 345, 'clics', 22, '#6B6290', 600, 1);
+      boton(390, 190, 200, '+1', '#12C994'); boton(390, 270, 200, 'Reiniciar', '#F0506E');
     } else if (bl.has('columnas') || bl.has('tema')) {   // portada con estilo en columnas
-      P.push('<rect x="0" y="70" width="660" height="80" fill="#5B14C8"/>'); txt(40, 124, titulo, 36, '#fff');
-      [0, 1, 2].forEach((i) => { const x = 30 + i * 210; P.push(`<rect x="${x}" y="180" width="190" height="230" rx="22" fill="#fff"/><circle cx="${x + 95}" cy="240" r="34" fill="${['#FF8A00', '#2EC4B6', '#FF4B4B'][i]}"/>`); lineas(x + 25, 300, 3, 140); });
+      P.push('<rect x="0" y="70" width="660" height="80" fill="#6D28D9"/>'); txt(40, 124, titulo, 36, '#fff');
+      [0, 1, 2].forEach((i) => { const x = 30 + i * 210; P.push(`<rect x="${x}" y="180" width="190" height="230" rx="22" fill="#fff"/><circle cx="${x + 95}" cy="240" r="34" fill="${['#FF8A00', '#2EC4B6', '#F0506E'][i]}"/>`); lineas(x + 25, 300, 3, 140); });
     } else if (bl.has('caja') || bl.has('lista')) {      // ficha de personaje
       txt(70, 128, titulo, 38, '#1D1744');
       P.push('<rect x="60" y="155" width="560" height="250" rx="26" fill="#fff"/>'); gato(170, 270, 1.1);
       ['Nombre: Miau', 'Poder: saltar', 'Comida: pescado'].forEach((t, i) => { P.push(`<circle cx="300" cy="${220 + i * 50}" r="8" fill="#FF8A00"/>`); txt(320, 228 + i * 50, t, 24, '#1D1744', 600); });
     } else if (bl.has('animar') || bl.has('mostrar_ocultar')) {   // animal en movimiento
       txt(70, 128, titulo, 38, '#1D1744');
-      gato(330, 270, 1.2); P.push('<path d="M190 240h60M170 270h70M190 300h60" stroke="#5B14C8" stroke-width="8" stroke-linecap="round" opacity=".6"/><path d="M460 200q20 -30 40 0M480 180q14 -20 28 0" stroke="#FF8A00" stroke-width="6" fill="none" stroke-linecap="round"/>');
+      gato(330, 270, 1.2); P.push('<path d="M190 240h60M170 270h70M190 300h60" stroke="#6D28D9" stroke-width="8" stroke-linecap="round" opacity=".6"/><path d="M460 200q20 -30 40 0M480 180q14 -20 28 0" stroke="#FF8A00" stroke-width="6" fill="none" stroke-linecap="round"/>');
       boton(220, 360, 220, '¡Muévete!');
     } else if (bl.has('mostrar_mensaje') || bl.has('sonido') || bl.has('cambiar_fondo')) {   // botón sorpresa
       txt(70, 128, titulo, 38, '#1D1744'); gato(170, 260, 1); boton(300, 230, 220, '¡Púlsame!');
-      P.push('<path d="M300 320h300a18 18 0 0 1 18 18v40a18 18 0 0 1-18 18H340l-24 20 4-20h-20a18 18 0 0 1-18-18v-40a18 18 0 0 1 18-18z" fill="#FFD21F"/>'); txt(320, 368, '¡Sorpresa!', 26, '#1D1744');
+      P.push('<path d="M300 320h300a18 18 0 0 1 18 18v40a18 18 0 0 1-18 18H340l-24 20 4-20h-20a18 18 0 0 1-18-18v-40a18 18 0 0 1 18-18z" fill="#FFC400"/>'); txt(320, 368, '¡Sorpresa!', 26, '#1D1744');
     } else if (/WEB-003/.test(cod)) {                     // tarjeta
-      P.push('<rect x="140" y="110" width="380" height="300" rx="26" fill="#fff" transform="rotate(-3 330 260)"/><path d="M330 300c-60-40-90-70-90-100a45 45 0 0 1 90-10 45 45 0 0 1 90 10c0 30-30 60-90 100z" fill="#FF4B4B"/>');
+      P.push('<rect x="140" y="110" width="380" height="300" rx="26" fill="#fff" transform="rotate(-3 330 260)"/><path d="M330 300c-60-40-90-70-90-100a45 45 0 0 1 90-10 45 45 0 0 1 90 10c0 30-30 60-90 100z" fill="#F0506E"/>');
       txt(330, 380, '¡Para ti!', 34, '#1D1744', 700, 1);
     } else if (/WEB-103/.test(cod)) {                     // portada ordenada
       P.push('<rect x="40" y="90" width="580" height="60" rx="14" fill="#fff"/>'); txt(60, 132, titulo, 30, '#1D1744');
@@ -144,7 +144,7 @@
     }
     return { w: 680, h: 520, textos: T.map((q) => Object.assign({}, q, { x: q.x + 10 })), svg: `<svg xmlns="http://www.w3.org/2000/svg" width="680" height="520" viewBox="0 0 680 520">
       <rect width="680" height="520" rx="30" fill="#1D1744"/><rect x="10" y="10" width="660" height="54" rx="22" fill="#2A1F5A"/>
-      <circle cx="44" cy="37" r="9" fill="#FF4B4B"/><circle cx="72" cy="37" r="9" fill="#FFD21F"/><circle cx="100" cy="37" r="9" fill="#2FCB3B"/><rect x="130" y="24" width="380" height="26" rx="13" fill="#3B2F72"/>
+      <circle cx="44" cy="37" r="9" fill="#F0506E"/><circle cx="72" cy="37" r="9" fill="#FFC400"/><circle cx="100" cy="37" r="9" fill="#12C994"/><rect x="130" y="24" width="380" height="26" rx="13" fill="#3B2F72"/>
       <rect x="10" y="70" width="660" height="440" rx="22" fill="${fondo}"/><g transform="translate(10 0)"><clipPath id="pag"><rect x="0" y="70" width="660" height="440" rx="22"/></clipPath><g clip-path="url(#pag)">${P.join('')}</g></g></svg>` };
   }
 
@@ -181,11 +181,11 @@
     const adornos = [[w - 1, 0], [0, h - 1]].filter(([x, y]) => !(e.obstaculos || []).some((o) => o.x === x && o.y === y)).map(([x, y]) => en({ x, y }, `<g opacity=".7">${T.adorno}</g>`)).join('');
     const monedas = (e.monedas || []).map((m) => en(m, '<circle r="20" fill="#FFC107" stroke="#E0A000" stroke-width="5"/><path d="M0-9v18" stroke="#E0A000" stroke-width="5" stroke-linecap="round"/>')).join('');
     const meta = (ej.objetivo || {}).posicion;
-    const estrella = meta ? en(meta, '<circle r="38" fill="#fff" opacity=".55"/><path d="M0-32l9 19 21 2-16 14 5 21-19-11-19 11 5-21-16-14 21-2z" fill="#FFD21F" stroke="#E0A000" stroke-width="4" stroke-linejoin="round"/>') : '';
+    const estrella = meta ? en(meta, '<circle r="38" fill="#fff" opacity=".55"/><path d="M0-32l9 19 21 2-16 14 5 21-19-11-19 11 5-21-16-14 21-2z" fill="#FFC400" stroke="#E0A000" stroke-width="4" stroke-linejoin="round"/>') : '';
     const ruta = camino(ej), puntos = ruta.map((p) => `${p.x * C + C / 2},${p.y * C + C / 2}`).join(' ');
     const linea = ruta.length > 1 ? `<polyline points="${puntos}" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/><polyline points="${puntos}" fill="none" stroke="#FF8A00" stroke-width="8" stroke-dasharray="2 18" stroke-linecap="round" stroke-linejoin="round"/>` : '';
     const ini = ej.inicio || { x: 0, y: 0 }, dir = { derecha: 0, abajo: 1, izquierda: 2, arriba: 3 }[ini.direccion] || 0;
-    const candela = window.PJCandela ? en(ini, PJCandela.personaje(C, '#5B14C8', dir)) : en(ini, '<circle r="30" fill="#5B14C8"/>');
+    const candela = window.PJCandela ? en(ini, PJCandela.personaje(C, '#6D28D9', dir)) : en(ini, '<circle r="30" fill="#6D28D9"/>');
     const bw = w * C, bh = h * C;
     // Recorte a la zona del reto (lo que importa) con una casilla de margen, mínimo 4×3
     const pts = ruta.concat([ini], e.obstaculos || [], e.monedas || [], meta ? [meta] : []);
@@ -202,7 +202,7 @@
   const cargar = (src) => new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
   function asegurarCandela() {
     if (window.PJCandela) return Promise.resolve();
-    return new Promise((r) => { const s = document.createElement('script'); s.src = '/code/candela.js?v=1'; s.onload = s.onerror = r; document.head.appendChild(s); });
+    return new Promise((r) => { const s = document.createElement('script'); s.src = '/code/candela.js?v=20261224q'; s.onload = s.onerror = r; document.head.appendChild(s); });
   }
   function lineas(g, txt, max, n) {
     const out = []; let l = '';
@@ -258,7 +258,7 @@
       await fuentes();
       const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d');
       // fondo de marca con rejilla de «programación»
-      const gr = g.createLinearGradient(0, 0, W, H); gr.addColorStop(0, '#4D0DB3'); gr.addColorStop(1, '#1D1744'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+      const gr = g.createLinearGradient(0, 0, W, H); gr.addColorStop(0, '#5B21B6'); gr.addColorStop(1, '#1D1744'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
       g.strokeStyle = 'rgba(255,255,255,.06)'; g.lineWidth = 2; for (let x = 0; x < W; x += 48) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); } for (let y = 0; y < H; y += 48) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
       // tablero del primer reto: grande, girado y algo recortado por la derecha
       const T = a._web ? webSVG(a._web) : tableroSVG(ejs[0]), im = await cargar('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(T.svg));
@@ -292,7 +292,7 @@
       g.fillText(corto.sub || (a._web ? L('Crea una página web con bloques') : ejs.length + ' ' + L(ejs.length === 1 ? 'reto con bloques' : 'retos con bloques')), 64, H - 128);
       const nivel = nivelDe(a, ejs);
       if (nivel) {
-        const col = { Inicial: '#2FCB3B', Intermedio: '#FF8A00', Avanzado: '#FF4B4B' }[nivel];
+        const col = { Inicial: '#12C994', Intermedio: '#FF8A00', Avanzado: '#F0506E' }[nivel];
         g.font = '700 26px "PJM Plus Jakarta Sans", Plus Jakarta Sans, sans-serif'; const txt = L('Nivel ' + nivel.toLowerCase()), nw = g.measureText(txt).width + 70, ny = H - 100;
         g.fillStyle = 'rgba(255,255,255,.16)'; g.beginPath(); g.roundRect(64, ny, nw, 52, 26); g.fill();
         [0, 1, 2].forEach((k) => { g.fillStyle = k <= ['Inicial', 'Intermedio', 'Avanzado'].indexOf(nivel) ? col : 'rgba(255,255,255,.3)'; g.fillRect(84 + k * 10, ny + 36 - k * 8 - 10, 7, 10 + k * 8); });
@@ -304,7 +304,7 @@
         const txtEdad = edad + ' ' + L('años');
         g.font = '700 44px "PJM Fredoka", "Fredoka One", sans-serif'; const ew = g.measureText(txtEdad).width + 50, ex = W - 48 - ew, ey = H - 128;
         g.shadowColor = 'rgba(0,0,0,.3)'; g.shadowBlur = 14; g.shadowOffsetY = 6;
-        g.fillStyle = '#FFD21F'; g.beginPath(); g.roundRect(ex, ey, ew, 78, 24); g.fill(); g.shadowColor = 'transparent';
+        g.fillStyle = '#FFC400'; g.beginPath(); g.roundRect(ex, ey, ew, 78, 24); g.fill(); g.shadowColor = 'transparent';
         g.fillStyle = '#1D1744'; g.textBaseline = 'middle'; g.fillText(txtEdad, ex + 25, ey + 41);
         const etapa = L(etapaDe(a));
         g.font = '700 28px "PJM Plus Jakarta Sans", sans-serif'; const tw = g.measureText(etapa).width + 36;
@@ -312,7 +312,7 @@
         g.fillStyle = '#fff'; g.fillText(etapa, W - 48 - tw + 18, ey - 32); g.textBaseline = 'alphabetic';
       }
       // franja de colores de la marca
-      ['#FF4B4B', '#FF8A00', '#FFD21F', '#2FCB3B', '#2E8BFF'].forEach((c, i) => { g.fillStyle = c; g.fillRect(i * W / 5, H - 14, W / 5, 14); });
+      ['#F0506E', '#FF8A00', '#FFC400', '#12C994', '#2E8BFF'].forEach((c, i) => { g.fillStyle = c; g.fillRect(i * W / 5, H - 14, W / 5, 14); });
       return cv.toDataURL('image/jpeg', 0.86);
     })();
     cache.set(clave, p);

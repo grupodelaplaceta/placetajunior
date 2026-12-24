@@ -1,6 +1,11 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-24 · Colores planos
+
+- Estilo plano en toda la web: sin botones con relieve ni fondos sombreados.
+- Colores al tono del logotipo (morado, rosa, verde y amarillo).
+
 ## 2026-12-24 · Biblioteca por libros y catálogo por asignaturas
 
 - Cada cuadernillo tiene su página, con sus colores y sus juegos.

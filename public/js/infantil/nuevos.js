@@ -8,7 +8,7 @@
   const shuf = (a) => a.slice().sort(() => Math.random() - 0.5);
   const shake = (el) => el.animate([{ transform: 'translateX(-9px)' }, { transform: 'translateX(9px)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(0)' }], { duration: 320 });
   const siguiente = (A, cb) => to(() => { A.innerHTML = ''; cb(); }, 1300);
-  const boton = (txt, z, c, x, y) => D(`position:absolute;left:${x - z / 2}px;top:${y - z / 2}px;width:${z}px;height:${z}px;border-radius:26px;background:${c};box-shadow:0 7px 0 #0003;display:grid;place-items:center;font:900 ${z * 0.5}px PJLetra,system-ui;color:#fff;cursor:pointer;user-select:none;touch-action:manipulation`, txt);
+  const boton = (txt, z, c, x, y) => D(`position:absolute;left:${x - z / 2}px;top:${y - z / 2}px;width:${z}px;height:${z}px;border-radius:26px;background:${c};box-shadow:none;display:grid;place-items:center;font:900 ${z * 0.5}px PJLetra,system-ui;color:#fff;cursor:pointer;user-select:none;touch-action:manipulation`, txt);
 
   /* ---------- 1 · Suma de frutas ---------- */
   add(5, 'Suma de fruites', 'apple', (e) => {
@@ -19,7 +19,7 @@
       const tope = nivel < 3 ? 3 : nivel < 6 ? 5 : 7, a = 1 + I(tope), b = 1 + I(tope), sol = a + b, [k, c] = rnd(FR);
       const z = Math.min(70, (W - 120) / (a + b + 2)), y = H * 0.3; let x = W / 2 - ((a + b) * z * 1.05 + z) / 2 + z / 2;
       for (let i = 0; i < a; i++) { spc(k, c, z, x, y); x += z * 1.05; }
-      D(`position:absolute;left:${x - z / 2}px;top:${y - z / 2}px;width:${z}px;height:${z}px;display:grid;place-items:center;font:900 ${z * 0.8}px PJLetra,system-ui;color:#5b14c8`, '+'); x += z;
+      D(`position:absolute;left:${x - z / 2}px;top:${y - z / 2}px;width:${z}px;height:${z}px;display:grid;place-items:center;font:900 ${z * 0.8}px PJLetra,system-ui;color:#6D28D9`, '+'); x += z;
       for (let i = 0; i < b; i++) { spc(k, c, z, x, y); x += z * 1.05; }
       D(`position:absolute;left:0;right:0;top:${y + z * 0.75}px;text-align:center;font:900 ${Math.min(46, W / 12)}px PJLetra,system-ui;color:#33334d`, `${a} + ${b} = ?`);
       const ops = new Set([sol]); while (ops.size < 3) { const v = sol + (I(2) ? 1 : -1) * (1 + I(2)); if (v > 0) ops.add(v); }
@@ -45,7 +45,7 @@
     (function empezar() {
       A.innerHTML = '';
       const obj = LETRAS[Math.min(LETRAS.length - 1, ronda)], otras = LETRAS.filter((l) => l !== obj); let cazadas = 0, vivo = true;
-      const cab = D(`position:absolute;left:50%;top:12px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:#fff;border-radius:999px;padding:8px 20px;box-shadow:0 5px 0 #0002;font:900 ${Math.min(30, W / 16)}px PJLetra,system-ui;color:#5b14c8;z-index:5`, `<span style="font-size:1.6em">${obj}</span><span style="color:#33334d">0 / 5</span>`);
+      const cab = D(`position:absolute;left:50%;top:12px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:#fff;border-radius:999px;padding:8px 20px;box-shadow:none;font:900 ${Math.min(30, W / 16)}px PJLetra,system-ui;color:#6D28D9;z-index:5`, `<span style="font-size:1.6em">${obj}</span><span style="color:#33334d">0 / 5</span>`);
       say(obj);
       const burbuja = () => {
         if (!vivo || !A.isConnected) return;
@@ -89,7 +89,7 @@
           const bz = Math.min(120, W / 4.2); let hecho = 0;
           ops.forEach(([k, c], i) => {
             const cx = W / 2 + (i - 1) * (bz + 22), cy = H - bz * 0.75 - 20;
-            const card = D(`position:absolute;left:${cx - bz / 2}px;top:${cy - bz / 2}px;width:${bz}px;height:${bz}px;border-radius:26px;background:#fff;box-shadow:0 7px 0 #0002;cursor:pointer`);
+            const card = D(`position:absolute;left:${cx - bz / 2}px;top:${cy - bz / 2}px;width:${bz}px;height:${bz}px;border-radius:26px;background:#fff;box-shadow:none;cursor:pointer`);
             spc(k, c, bz * 0.8, cx, cy).style.pointerEvents = 'none';
             card.onpointerdown = () => {
               if (hecho) return;

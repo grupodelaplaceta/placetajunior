@@ -8,10 +8,10 @@
 // Carátula por defecto con la imagen de marca: color plano por asignatura, formas planas,
 // icono vectorial en una ficha blanca y título con la tipografía de Placeta Junior.
 const CARATULA_TEMAS = [
-  [/code|progra|inform|computacional|botxifra|stem|robot/i, '#5B14C8', '#FFD21F', 'M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5M13.5 5l-3 14'],
-  [/mate|calc|n[uú]mer|geom/i, '#2E7BEF', '#FFD21F', 'M5 4h14v16H5zM8 8h8M8 12h2M12 12h2M16 12h0M8 16h2M12 16h2'],
+  [/code|progra|inform|computacional|botxifra|stem|robot/i, '#6D28D9', '#FFC400', 'M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5M13.5 5l-3 14'],
+  [/mate|calc|n[uú]mer|geom/i, '#2E7BEF', '#FFC400', 'M5 4h14v16H5zM8 8h8M8 12h2M12 12h2M16 12h0M8 16h2M12 16h2'],
   [/leng|lect|idiom|castell|valenc|catal|euskar|literat|escrit/i, '#E8590C', '#FFE08A', 'M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4zM20 5h-4a3 3 0 0 0-3 3'],
-  [/ingl|english/i, '#D6336C', '#FFD21F', 'M4 5h16v11H9l-5 4zM8 9h8M8 12h5'],
+  [/ingl|english/i, '#D6336C', '#FFC400', 'M4 5h16v11H9l-5 4zM8 9h8M8 12h5'],
   [/cien|natur|bio|medio|animal|f[ií]sic|qu[ií]m/i, '#2B9348', '#FFE08A', 'M9 3h6M10 3v6L5 19a1 1 0 0 0 1 2h12a1 1 0 0 0 1-2l-5-10V3M7.5 14h9'],
   [/geo|hist|social|mundo|mapa/i, '#E03131', '#FFE08A', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18'],
   [/arte|pl[aá]st|dib|m[uú]sic/i, '#F08C00', '#FFFFFF', 'M12 3a9 9 0 0 0 0 18c1.5 0 2-1 2-2s-1-2 0-3 4 0 5-2a9 9 0 0 0-7-11zM8 10h0M12 7h0M16 10h0']
@@ -19,7 +19,7 @@ const CARATULA_TEMAS = [
 function temaCaratula(cat, tipo) {
   const txt = `${cat || ''} ${tipo === 'code_blocks' ? 'code' : ''}`;
   const t = CARATULA_TEMAS.find(([re]) => re.test(txt));
-  return t ? t.slice(1) : ['#5B14C8', '#FFD21F', 'M12 3l2.7 5.6 6.1.8-4.5 4.2 1.2 6-5.5-3-5.5 3 1.2-6-4.5-4.2 6.1-.8z'];
+  return t ? t.slice(1) : ['#6D28D9', '#FFC400', 'M12 3l2.7 5.6 6.1.8-4.5 4.2 1.2 6-5.5-3-5.5 3 1.2-6-4.5-4.2 6.1-.8z'];
 }
 async function generarCaratula(a) {
   const imgLogo = await Promise.race([cargarLogo(), new Promise((r) => setTimeout(() => r(null), 1200))]);
@@ -34,7 +34,7 @@ async function generarCaratula(a) {
     ctx.fillStyle = acento; ctx.beginPath(); ctx.arc(W - 40, 30, 92, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = 'rgba(255,255,255,.14)'; ctx.beginPath(); ctx.arc(40, H + 10, 130, 0, Math.PI * 2); ctx.fill();
     // Franja de colores de la marca
-    ['#FF4B4B', '#FF8A00', '#FFD21F', '#2FCB3B', '#2E8BFF'].forEach((c, i) => { ctx.fillStyle = c; ctx.fillRect(i * W / 5, H - 12, W / 5 + 1, 12); });
+    ['#F0506E', '#FF8A00', '#FFC400', '#12C994', '#2E8BFF'].forEach((c, i) => { ctx.fillStyle = c; ctx.fillRect(i * W / 5, H - 12, W / 5 + 1, 12); });
     // Ficha blanca con el icono de la asignatura
     const fx = 44, fy = 52, fs = 132;
     ctx.fillStyle = 'rgba(0,0,0,.18)'; roundRectPath(ctx, fx, fy + 8, fs, fs, 30); ctx.fill();
@@ -68,7 +68,7 @@ async function generarCaratula(a) {
     const edad = String(a.edad || '').replace(/\s/g, '');
     if (edad) {
       const te = edad + ' ' + Lp('años'); ctx.font = '400 26px "Fredoka One","Fredoka",sans-serif'; const ew = ctx.measureText(te).width + 32, ex = W - 24 - ew, ey = H - 28 - 46;
-      ctx.fillStyle = '#FFD21F'; roundRectPath(ctx, ex, ey, ew, 46, 16); ctx.fill();
+      ctx.fillStyle = '#FFC400'; roundRectPath(ctx, ex, ey, ew, 46, 16); ctx.fill();
       ctx.fillStyle = '#1D1744'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.fillText(te, ex + 16, ey + 24);
     }
     return cv.toDataURL('image/png');
