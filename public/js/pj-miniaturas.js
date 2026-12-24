@@ -151,8 +151,9 @@
 
   /* Zonas fijas (para que nada se pise): logo y asignatura arriba, edad arriba a la derecha, título y subtítulo
      a la izquierda, hasta tres tarjetas abajo y Candela o la foto a la derecha. */
-  const ZONA_TEXTO = { x: 52, y: 168, w: 650 };
-  const HUECOS = [[140, 604], [336, 604], [532, 604]], LADO = 180;
+  const MARGEN = 60; // aire alrededor de todo el contenido, como en las portadas
+  const ZONA_TEXTO = { x: 68, y: 186, w: 620 };
+  const LADO = 160, HUECOS = [0, 1, 2].map((i) => [MARGEN + LADO / 2 + i * (LADO + 18), 720 - MARGEN - LADO / 2]);
   // Las tarjetas que nadie ha movido a mano se colocan solas en su hueco
   function colocar(D) {
     D.capas.filter((c) => c.tarjeta && !c.libre).slice(0, 3).forEach((c, i) => {
@@ -164,7 +165,7 @@
   // Avisa si algo colocado a mano tapa el título, el logo o la edad
   function colision(D) {
     if (D.estilo === 'clasica') return '';
-    const zonas = [['el título', [56, 180, 660, 440]], ['el logo', [44, 22, 250, 140]], ['la edad', [1060, 40, 1240, 210]]];
+    const zonas = [['el título', [68, 190, 680, 450]], ['el logo', [MARGEN, MARGEN - 8, 280, 164]], ['la edad', [1040, MARGEN, 1220, 232]]];
     for (const c of D.capas) {
       if (c.tipo === 'fondo' || c.tipo === 'candela' || (c.tarjeta && !c.libre)) continue;
       const [x0, y0, x1, y1] = caja(c), z = zonas.find(([, [a, b, d, e]]) => x0 < d && x1 > a && y0 < e && y1 > b);
@@ -209,17 +210,19 @@
     fondoComposicion(g, D, P);
     estrella(g, 734, 190, 22, P.t1 === '#ffffff' ? P.t2 : P.t1, -.2); estrella(g, 678, 602, 20, P.b2, .2);
     const logo = noche ? LOGO_BLANCO : LOGO_COLOR;
-    if (logo) { const h = 124, w = h * logo.width / logo.height; g.drawImage(logo, 44, 22, w, h); }
+    const altoLogo = 108, anchoLogo = logo ? altoLogo * logo.width / logo.height : 200;
+    if (logo) g.drawImage(logo, MARGEN, MARGEN - 8, anchoLogo, altoLogo);
     // asignatura, en la pastilla superior
     const asig = String(asignatura(D.categoria, l) || '').toUpperCase();
     if (asig) {
       g.font = '700 32px ' + FD; const ka = Math.min(1, 240 / Math.max(1, g.measureText(asig).width)), an = g.measureText(asig).width * ka + 120;
-      pildora(g, 330, 44, an, 80, P.p);
-      g.fillStyle = mezclar(P.p, P.pt, .82); g.beginPath(); g.arc(371, 84, 31, 0, 7); g.fill(); iconoAsig(g, D.categoria, 371, 84, 36, P.p);
-      izquierda(g, asig, 414, 86, '700 ' + 32 * ka + 'px ' + FD, P.pt);
+      const px = MARGEN + anchoLogo + 26, py = MARGEN + 8;
+      pildora(g, px, py, an, 76, P.p);
+      g.fillStyle = mezclar(P.p, P.pt, .82); g.beginPath(); g.arc(px + 39, py + 38, 29, 0, 7); g.fill(); iconoAsig(g, D.categoria, px + 39, py + 38, 34, P.p);
+      izquierda(g, asig, px + 82, py + 40, '700 ' + 32 * ka + 'px ' + FD, P.pt);
     }
     // título y subtítulo dentro de su zona, encima de las tarjetas
-    const hayTarjetas = D.capas.some((c) => c.tarjeta && !c.libre), abajo = hayTarjetas ? 494 : 696, altoSub = T.subtitulo ? 94 : 0;
+    const hayTarjetas = D.capas.some((c) => c.tarjeta && !c.libre), abajo = hayTarjetas ? 720 - MARGEN - LADO - 26 : 720 - MARGEN, altoSub = T.subtitulo ? 94 : 0;
     const ln = String(T.titulo || '').split('\n').map((t) => t.trim().toUpperCase()).filter(Boolean);
     let ts = 0, fin = ZONA_TEXTO.y;
     if (ln.length) {
@@ -244,6 +247,8 @@
     // edad, como en las portadas: flor amarilla con el número
     if (D.edad) {
       const x = 1150, y = 122, unidad = { es: 'AÑOS', ca: 'ANYS', en: 'YEARS', eu: 'URTE' }[l] || 'AÑOS';
+      g.save(); // la medalla, algo más pequeña y separada del borde
+      if (lupa) g.translate(-36, 0); else { g.translate(1280 - MARGEN - 90, MARGEN + 90); g.scale(.84, .84); g.translate(-x, -y); }
       g.save(); g.shadowColor = 'rgba(0,0,0,.22)'; g.shadowBlur = 16 * k; g.shadowOffsetY = 6 * k;
       const redonda = D.estilo === 'diagonal' || D.estilo === 'marco';
       if (lupa) { g.fillStyle = AMARILLO; g.beginPath(); g.moveTo(x - 80, 0); g.lineTo(x + 80, 0); g.lineTo(x + 80, 214); g.lineTo(x, 178); g.lineTo(x - 80, 214); g.closePath(); g.fill(); }
@@ -254,6 +259,7 @@
       txt(g, D.edad, x, lupa ? 78 : y - 22, '700 ' + 94 * ke + 'px ' + FD, lupa ? TINTA : P.en || TINTA);
       if (!lupa) pildora(g, x - 62, y + 30, 124, 46, P.ep || TINTA);
       txt(g, unidad, x, lupa ? 146 : y + 54, '700 29px ' + FD, lupa ? TINTA : P.et || AMARILLO);
+      g.restore();
     }
     if (marco) { g.save(); g.translate(marco.x, marco.y); g.rotate(marco.rot * Math.PI / 180); g.strokeStyle = '#2E8BFF'; g.lineWidth = 4; g.setLineDash([12, 8]); g.strokeRect(-marco.w / 2, -marco.h / 2, marco.w, marco.h); g.restore(); }
     return ts;
