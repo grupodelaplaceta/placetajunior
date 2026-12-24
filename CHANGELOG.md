@@ -1,6 +1,12 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-25 · App Android (en desarrollo)
+
+- Acceso con PlacetaID y alta Junior confirmada por el tutor (`/api/app/*`, cerrado hasta configurarlo).
+- Primera app en `android/`.
+- La comprobación automática vuelve a descargar el código.
+
 ## 2026-12-25 · Biblioteca como una sección más
 
 - En Inicio y en Actividades va siempre al final, con el mismo encabezado y deslizable en horizontal.
