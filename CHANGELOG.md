@@ -1,6 +1,10 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-24 · Biblioteca en una sola página
+
+- Sin estantería ni páginas por cuadernillo: portadas reales y sus juegos en `/biblioteca`.
+
 ## 2026-12-24 · Biblioteca en estantería
 
 - Los cuadernillos se muestran como libros en una estantería y sus juegos como el índice del libro.

@@ -1,31 +1,20 @@
-/* Biblioteca: estantería de cuadernillos */
-.bib .wrap,.bib-inicio{max-width:720px}
-.bib{text-align:center}
-.bib h1{clear:both;margin:6px 0 0;font-size:clamp(28px,8vw,44px);color:#1D1744}
-.bib-lema{margin:8px 0 0}
+/* Biblioteca: portadas de los cuadernillos */
+.bib h1{clear:both;margin:4px 0 18px;text-align:center;font-size:clamp(28px,8vw,44px);color:#1D1744}
 .bib .crumb{float:left}
-.estante{display:flex;justify-content:center;align-items:flex-end;gap:12px;padding:26px 14px 0;margin:8px 0 34px;border-bottom:14px solid #B9773F;border-radius:0 0 8px 8px;box-shadow:0 10px 14px -8px rgba(29,23,68,.35);clear:both}
-.libro{position:relative;width:96px;height:148px;box-sizing:border-box;padding:12px 4px 8px 12px;display:flex;flex-direction:column;align-items:center;border-radius:5px 12px 12px 5px;background:var(--c);box-shadow:inset 9px 0 0 rgba(0,0,0,.14),inset -3px 0 0 rgba(255,255,255,.45),3px 0 8px rgba(29,23,68,.22);color:#1D1744;text-decoration:none;transition:transform .18s}
-.libro:hover,.libro:focus-visible{transform:translateY(-8px)}
-.libro[aria-current]{transform:translateY(-16px);height:160px}
-.libro b{font:700 46px/.95 "Fredoka One",sans-serif}
-.libro small{font-size:12px;font-weight:800}
-.libro img{width:56px;height:56px;margin-top:auto;object-fit:contain;background:#fff;border-radius:50%;padding:6px}
-.libro span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.bib-inicio{margin-bottom:6px;text-align:center}
-.bib-inicio h2{margin:0;font-size:22px}
+.bib-libros{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:36px;max-width:1040px;margin:0 auto}
+.bib-libro{max-width:420px;width:100%;margin:0 auto;scroll-margin-top:80px;text-align:center}
+.bib-libro>img{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 10px 26px rgba(29,23,68,.16)}
+.bib-juegos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.bib-juegos a{min-height:52px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 10px;border-radius:16px;background:#fff;border:2px solid #e5e0f6;box-shadow:0 4px 0 #e5e0f6;color:#1D1744;font-weight:700;text-decoration:none}
+.bib-juegos svg{width:18px;height:18px;color:#7C3AED;flex:none}
+p.bib-comprar{margin:14px 0 0;color:#5d5785;font-weight:700}
+a.bib-comprar{display:inline-flex;align-items:center;min-height:48px;margin-top:14px;padding:0 24px;border-radius:999px;background:#7C3AED;color:#fff;font-weight:700;text-decoration:none}
+.bib-inicio{margin-bottom:24px}
+.bib-inicio h2{margin:0 0 12px;font-size:22px}
 .bib-inicio h2 a{color:#1D1744;text-decoration:none}
-.bib-inicio .estante{margin-bottom:22px;padding-top:14px}
-.bib-tema{background:var(--pjb-fondo);color:var(--pjb-tinta);flex:1}
-.hoja{max-width:460px;margin:0 auto 24px;padding:20px 16px 8px;border-radius:8px 24px 24px 8px;background:#fff;box-shadow:inset 8px 0 0 var(--c),0 8px 20px rgba(29,23,68,.12)}
-.hoja h1{margin:0 0 10px;font-size:22px;color:var(--pjb-principal)}
-.hoja ol{list-style:none;margin:0;padding:0}
-.hoja li+li{border-top:2px dashed #e7e2f5}
-.hoja a{display:flex;align-items:center;gap:14px;padding:12px 4px 12px 10px;color:var(--pjb-tinta);text-decoration:none;text-align:left}
-.hoja a img{width:144px;height:81px;border-radius:12px;flex:none}
-.hoja a b{flex:1;font-size:18px}
-.hoja a svg{width:22px;height:22px;color:var(--pjb-principal);flex:none}
-.bib-tema .pj-promo{background:#fff;max-width:420px;margin:0 auto}
+.bib-inicio>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:720px}
+.bib-inicio img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 6px 16px rgba(29,23,68,.14)}
+.pj-promo{background:#fff;max-width:420px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){.libro{transition:none}}
 .pj-promo{background:#fff;max-width:420px;margin:0 auto}
 .pj-promo{background:#fff;max-width:420px;margin:22px auto 0}
