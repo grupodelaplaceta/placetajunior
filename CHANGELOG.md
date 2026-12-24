@@ -1,6 +1,10 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-25 · Biblioteca como una sección más
+
+- En Inicio y en Actividades va siempre al final, con el mismo encabezado y deslizable en horizontal.
+
 ## 2026-12-24 · Colores planos
 
 - Estilo plano en toda la web: sin botones con relieve ni fondos sombreados.

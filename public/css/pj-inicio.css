@@ -156,5 +156,4 @@
 .cat-cuantas{flex:none;font-weight:800;font-size:13px;color:#1D1744;background:#fff;padding:4px 10px;border-radius:999px}
 .cat-mas{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:360px;min-height:50px;margin:14px auto 0;border:2.5px solid var(--c);border-radius:999px;background:#fff;color:#1D1744;font:400 17px var(--f1);cursor:pointer}
 .cat-mas .ic,.cat-mas svg{width:18px;height:18px}
-.por-grupos .bib-inicio{padding:0;margin-bottom:28px}
 @media (max-width:480px){.cat-cuantas{display:none}.cat-cab h2{font-size:20px}}

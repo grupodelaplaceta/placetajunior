@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="/css/accesibilidad.css?v=20261224q">
 <script src="/code/retos-base.js?v=20261129n"></script>
 <script src="/js/pj-biblioteca.js?v=20261224c"></script>
-<link rel="stylesheet" href="/css/pj-biblioteca.css?v=20261224q">
+<link rel="stylesheet" href="/css/pj-biblioteca.css?v=20261225">
 <script src="/js/pj-code-oficiales.js?v=1"></script>
 <script src="/js/pj-nadal.js?v=6"></script>
 <script src="/js/pj-code-miniatura.js?v=20261224q"></script>
@@ -358,7 +358,7 @@ main button:active{transform:scale(.97)}
 <link rel="stylesheet" href="/css/pj-tipografia.css?v=1">
   <link rel="stylesheet" href="/css/pj-pdf.css?v=20261224q" />
 <link rel="stylesheet" href="/css/pj-tactil.css?v=1">
-<link rel="stylesheet" href="/css/pj-inicio.css?v=20261224q">
+<link rel="stylesheet" href="/css/pj-inicio.css?v=20261225">
 <style>#intro{position:fixed;inset:0;z-index:9999;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;transition:opacity .35s}#intro.fuera{opacity:0;pointer-events:none}#intro img{width:min(74vw,420px);height:auto;animation:intro-entra .7s cubic-bezier(.2,1.5,.4,1) both}#intro span{display:flex;gap:10px}#intro i{width:13px;height:13px;border-radius:50%;background:#F0506E;animation:intro-salta 1s ease-in-out infinite}#intro i:nth-child(2){background:#FF8A00;animation-delay:.09s}#intro i:nth-child(3){background:#FFC400;animation-delay:.18s}#intro i:nth-child(4){background:#12C994;animation-delay:.27s}#intro i:nth-child(5){background:#2E8BFF;animation-delay:.36s}#intro i:nth-child(6){background:#7C3AED;animation-delay:.45s}@keyframes intro-entra{from{opacity:0;transform:scale(.7)}}@keyframes intro-salta{40%{transform:translateY(-12px)}}@media (prefers-reduced-motion:reduce){#intro img,#intro i{animation:none}}</style>
 </head>
 <body>
@@ -753,7 +753,7 @@ var LOGO="img/PJ-BLANCO-LOGO.png";
 var L=['es','ca','eu','en'],S={l:'es',c:'uc'},li=0,SF='all',$=function(s){return document.querySelector(s)},first=true;
 try{var al=(JSON.parse(localStorage.getItem('junior_acc_web')||'{}')||{}).idioma;if(al&&!localStorage.getItem('pj2'))S.l=al;var p=JSON.parse(localStorage.getItem('pj2'));if(p&&p.l){S=p;first=false}}catch(e){}
 /* Iconos SVG propios */
-var IC={vol:'<path d="M3 10v4h4l5 4V6L7 10z" fill="currentColor" fill-opacity=".2"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>',mutei:'<path d="M3 10v4h4l5 4V6L7 10z" fill="currentColor" fill-opacity=".2"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>',flask:'<path d="M9 3h6M10 3v6L5 19a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-10V3"/><path d="M7.5 15h9"/>',
+var IC={libro:'<path d="M12 6.5C10 5 6.5 4.5 3 5.5v13c3.500-1 7-.500 9 1 2-1.500 5.500-2 9-1v-13c-3.500-1-7-.500-9 1zM12 6.5v13"/>',vol:'<path d="M3 10v4h4l5 4V6L7 10z" fill="currentColor" fill-opacity=".2"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>',mutei:'<path d="M3 10v4h4l5 4V6L7 10z" fill="currentColor" fill-opacity=".2"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>',flask:'<path d="M9 3h6M10 3v6L5 19a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-10V3"/><path d="M7.5 15h9"/>',
 calc:'<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 7.5h7M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/>',
 chat:'<path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8 9.5h8M8 13h5"/>',
 globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
@@ -965,11 +965,14 @@ return '<section class="sec bib bib-pag" '+bibTema(l)+'><div class="wrap">'+crum
 +'<aside class="bib-papel">'+bibPortada(l)+'<div><b>'+bibTx('papel',l.paginas)+'</b>'+bibComprar(l)+'</div></aside>'
 +'<h2>'+bibTx('otros')+'</h2><div class="bib-otros">'+PJBiblioteca.libros.filter(function(x){return x.id!==l.id}).map(function(x){return '<a href="/biblioteca/'+x.id+'">'+bibPortada(x)+'<span>'+bibTx('edad',x.edad)+'</span></a>'}).join('')+'</div><p class="bib-todos"><a href="/biblioteca">'+bibTx('todos')+'</a></p></div></section>'}
 function biblioteca(id){var l=id&&PJBiblioteca.libro(id);return l?libroPagina(l):estanteria()}
-function bibAviso(){return '<div class="wrap bib-inicio"><h2><a href="/biblioteca">Biblioteca</a></h2><div>'+PJBiblioteca.libros.map(function(l){return '<a href="/biblioteca/'+l.id+'">'+bibPortada(l)+'</a>'}).join('')+'</div></div>'}
+/* Biblioteca como una sección más: mismo encabezado, deslizable y siempre la última */
+function bibCards(){return PJBiblioteca.libros.map(function(l){return '<a class="card bib-c" style="--c:#7C3AED" href="/biblioteca/'+l.id+'">'+bibPortada(l)+'<h3>'+l.titulo+' · '+bibTx('edad',l.edad)+'</h3><span class="play">'+ic('play')+t('jug')+'</span></a>'}).join('')}
+function bibFila(){var id='r'+(rid++);return '<section class="rowx bib-fila" style="--c:#7C3AED" aria-labelledby="h'+id+'"><div class="sh"><span class="ib">'+ic('libro')+'</span><h3 id="h'+id+'" class="f1" style="font-size:20px;flex:1;min-width:0"><a href="/biblioteca">Biblioteca</a></h3><div class="arr"><button data-a="scroll" data-v="-1" data-t="'+id+'" aria-label="'+t('prev')+': Biblioteca">'+ic('al')+'</button><button data-a="scroll" data-v="1" data-t="'+id+'" aria-label="'+t('next')+': Biblioteca">'+ic('ar')+'</button></div></div><div class="track" id="'+id+'" tabindex="0" role="group" aria-label="Biblioteca">'+bibCards()+'</div></section>'}
+function bibGrupo(){return '<section class="cat-grupo bib-fila" style="--c:#7C3AED" aria-labelledby="cg-bib"><div class="cat-cab"><span class="ib">'+ic('libro')+'</span><h2 id="cg-bib"><a href="/biblioteca">Biblioteca</a></h2><span class="cat-cuantas">'+bibTx('juegos',PJBiblioteca.libros.reduce(function(n,l){return n+l.actividades.length},0))+'</span></div><div class="track" tabindex="0" role="group" aria-label="Biblioteca">'+bibCards()+'</div></section>'}
 function home(){rid=0;var es=function(a){return /candela/i.test(a[3][0]+' '+a[3][li])},mis=A.filter(es),pop=A.filter(function(a){return !es(a)&&!/^pjb-/.test(a[0])}).sort(function(a,b){return b[6]-a[6]});
 return '<section class="ini" style="--hero:'+colorHero()+'"><span class="ini-o o1"></span><span class="ini-o o2"></span><div class="wrap"><div class="ini-foto">'+slides()+'</div>'
 +'<div class="ini-op"><h1 class="ini-h"><small>'+t('soy')+'</small>'+t('ih1')+'</h1><div class="doors">'+door('/actividades','play','var(--hero,#6D28D9)',t('n2'),t('dA'),'')+door('/juegos','joy','#FF8A00',t('n3'),t('dJ'),'',1)+door('/code','code','#12803A','Code',t('dC'),'')+'</div></div></div></section>'
-+'<section class="sec ini-filas"><div class="wrap">'+nadalRow()+bibAviso()+(pop.length?rowx(t('pop'),'flame','#C2560A',pop,'/actividades'):(SJ.length?'':'<p class="sub" role="status">'+t(ST==='load'?'load':ST==='err'?'err':'nores')+'</p>'))+recientes()+subRows()+'</div></section>'
++'<section class="sec ini-filas"><div class="wrap">'+nadalRow()+(pop.length?rowx(t('pop'),'flame','#C2560A',pop,'/actividades'):(SJ.length?'':'<p class="sub" role="status">'+t(ST==='load'?'load':ST==='err'?'err':'nores')+'</p>'))+recientes()+subRows()+bibFila()+'</div></section>'
 +'<section class="sec" style="padding-top:0"><div class="wrap"><div class="aula"><span class="ib" style="--c:#6D28D9">'+ic('users')+'</span><span><b>'+t('aulah')+'</b><small>'+t('aulap')+'</small></span><span class="aula-b"><button type="button" class="btn b-ol" data-a="code">'+ic('key')+t('code')+'</button><a class="btn b-or" href="/para-centros">'+t('aulab')+ic('ar')+'</a></span></div></div></section>'
 +famSec()+infoSec()}
 function nrm(x){return String(x||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').trim()}
@@ -980,7 +983,7 @@ var grupos=SJ.map(function(x){return [x,resto.filter(function(a){return a[1]===x
 var sueltas=resto.filter(function(a){return !sj(a[1])});
 var h=grupos.map(function(g){var x=g[0],n=g[1].length;return '<section class="cat-grupo" style="--c:'+x[2]+'" aria-labelledby="cg-'+x[0]+'"><div class="cat-cab"><span class="ib">'+ic(x[1])+'</span><h2 id="cg-'+x[0]+'">'+x[3][li]+'</h2><span class="cat-cuantas">'+n+' '+t(n===1?'act1':'acts')+'</span></div><div class="grid">'+g[1].slice(0,4).map(card).join('')+'</div>'+(n>4?'<button type="button" class="cat-mas" data-a="cs" data-v="'+x[0]+'">'+t('see')+' · '+n+ic('ar')+'</button>':'')+'</section>'}).join('');
 if(sueltas.length)h+='<section class="cat-grupo"><div class="grid">'+sueltas.map(card).join('')+'</div></section>';
-return (libros?bibAviso():'')+h}
+return h+(libros?bibGrupo():'')}
 function catGrid(){if(!A.length)return '<p class="sub cat-vacio" role="status">'+t(ST==='load'?'load':ST==='err'?'err':'nores')+'</p>';var l=catList();
 if(l.length&&FS==='all'&&!CQ)return catGrupos(l);
 return l.length?l.map(card).join(''):'<div class="cat-vacio" role="status">'+ic('search')+'<p>'+t('nores')+'</p><button type="button" class="btn b-ol" data-a="clr">'+t('clr')+'</button></div>'}
