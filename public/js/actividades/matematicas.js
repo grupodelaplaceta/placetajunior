@@ -216,7 +216,7 @@
       lleva: 'Bé! Escric el {u} a baix i me n\'emporte {d}.', escribe: 'Bé! Escric el {u}.', baja: 'Baixe l\'{c} que me n\'emportava.',
       cero: 'Bé! És un 0 a l\'esquerra: no cal escriure\'l.', mal: 'Quasi. Torna a comptar: {txt}', fin: 'Operació acabada!',
       pistaSuma: 'Comença en {a} i compta {b} més amb els dits.', pistaResta: 'Comença en {b} i compta fins arribar a {a}: el que comptes és el resultat.',
-      llevo: 'me n\'emporte', tuRespuesta: 'La teua resposta' },
+      llevo: 'me n\'emporte', tuRespuesta: 'La teva resposta' },
     en: { suma: 'Add the {col} column', resta: 'Subtract in the {col} column', puede: 'Can you take {b} from {a}?', si: 'Yes', no: 'No',
       noPuede: '{a} is smaller than {b}: you can\'t. Put a 1 in front: {a2}. And carry one to the next column.',
       siPuede: 'Great! {a} is bigger than or equal to {b}: yes, you can.', malDecide: 'Look again: is {a} bigger than or equal to {b}?',

@@ -220,7 +220,7 @@
      ========================================================= */
   const FRASES = {
     es: ['El gato duerme encima de la mesa.', 'Mañana iremos al parque con mis amigos.', 'La luna brilla mucho esta noche.', 'Mi hermana pinta un árbol verde.', 'Los pájaros cantan en la ventana.', 'En invierno hace frío y llueve.', 'Me gusta leer cuentos antes de dormir.', 'El perro corre detrás de la pelota.'],
-    ca: ['El gat dorm damunt de la taula.', 'Demà anirem al parc amb els amics.', 'La lluna brilla molt aquesta nit.', 'La meua germana pinta un arbre verd.', 'Els ocells canten a la finestra.', "A l'hivern fa fred i plou.", "M'agrada llegir contes abans de dormir.", 'El gos corre darrere de la pilota.'],
+    ca: ['El gat dorm damunt de la taula.', 'Demà anirem al parc amb els amics.', 'La lluna brilla molt aquesta nit.', 'La meva germana pinta un arbre verd.', 'Els ocells canten a la finestra.', "A l'hivern fa fred i plou.", "M'agrada llegir contes abans de dormir.", 'El gos corre darrere de la pilota.'],
     eu: ['Katua mahai gainean lo dago.', 'Bihar parkera joango gara lagunekin.', 'Ilargiak asko distiratzen du gaur gauean.', 'Nire ahizpak zuhaitz berde bat margotzen du.', 'Txoriak leihoan kantatzen ari dira.', 'Neguan hotz egiten du eta euria ari du.', 'Lo egin aurretik ipuinak irakurtzea gustatzen zait.', 'Txakurra pilotaren atzetik korrika doa.'],
     en: ['The cat is sleeping on the table.', 'Tomorrow we will go to the park with our friends.', 'The moon is very bright tonight.', 'My sister is painting a green tree.', 'The birds are singing at the window.', 'In winter it is cold and it rains.', 'I like reading stories before bed.', 'The dog runs after the ball.']
   };

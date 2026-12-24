@@ -1,6 +1,11 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-24 · Catalán
+
+- Los textos en valenciano/catalán pasan a catalán estándar y el idioma se llama «Català».
+- La biblioteca (nombres de los juegos, títulos, descripciones y aviso de compra) tiene traducción revisada a catalán, euskera e inglés.
+
 ## 2026-12-24 · Traducción automática y dibujos
 
 - Al jugar en otro idioma ya no se traducen los nombres internos de los dibujos, que dejaban los patrones con palabras en lugar de imágenes, ni los colores del cuadernillo.

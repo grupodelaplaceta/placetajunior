@@ -31,12 +31,34 @@
     l.portada = '/img/biblioteca/' + l.id + '.webp';
     l.tema = { fondo: '#FAEBC0', principal: '#7C3AED', tinta: l.tinta, acento: l.color };
   });
+  // Traducciones revisadas (castellano, catalán, euskera, inglés): así no pasan por la traducción automática
+  const TX = {
+    patrones: ['Patrones', 'Patrons', 'Patroiak', 'Patterns'],
+    intruso: ['El intruso', 'L’intrús', 'Arrotza', 'Odd one out'],
+    parejas: ['Parejas', 'Parelles', 'Bikoteak', 'Pairs'],
+    cuadriculas: ['Cuadrículas', 'Quadrícules', 'Koadrikulak', 'Grids'],
+    contar: ['Contar', 'Comptar', 'Zenbatu', 'Counting'],
+    laberintos: ['Laberintos', 'Laberints', 'Labirintoak', 'Mazes'],
+    cuadernillo: ['Cuadernillo {n} años', 'Quadern {n} anys', '{n} urteko koadernoa', 'Workbook, age {n}'],
+    descripcion: ['Del cuadernillo «Lógica y patrones» ({n} años) de Placeta Junior.', 'Del quadern «Lògica i patrons» ({n} anys) de Placeta Junior.', 'Placeta Junior-en «Logika eta patroiak» koadernotik ({n} urte).', 'From the Placeta Junior workbook “Logic and patterns” (age {n}).'],
+    logica: ['Lógica', 'Lògica', 'Logika', 'Logic'],
+    comprar: ['Comprar en Amazon', 'Compra’l a Amazon', 'Erosi Amazonen', 'Buy on Amazon'],
+    pronto: ['Próximamente en Amazon', 'Properament a Amazon', 'Laster Amazonen', 'Coming soon on Amazon']
+  };
+  const IDIOMAS = ['es', 'ca', 'eu', 'en'];
+  function idioma() {
+    const leer = (k) => { try { return JSON.parse(g.localStorage.getItem(k) || '{}') || {}; } catch (e) { return {}; } };
+    const v = String(leer('junior_acc_web').idioma || leer('pj2').l || 'es').toLowerCase();
+    return v === 'val' || v === 'va' ? 'ca' : v;
+  }
+  const tx = (clave, lang, n) => (TX[clave][Math.max(0, IDIOMAS.indexOf(lang || idioma()))]).replace('{n}', n);
   const origen = g.location && g.location.origin && g.location.origin !== 'null' ? g.location.origin : '';
   function actividad(l, [clave, nombre, tipo, datos]) {
     const img = origen + '/img/biblioteca/' + l.id + '-' + clave + '.webp?v=2';
     return {
       id: 'pjb-' + l.id + '-' + clave, titulo: nombre + ' · Cuadernillo ' + l.edad + ' años', descripcion: 'Del cuadernillo «' + l.titulo + '» (' + l.edad + ' años) de Placeta Junior.',
       categoria: 'Lógica', tipo, edad_recomendada: String(l.edad), dificultad: 'facil', nombre_entidad: 'Placeta Junior', miniatura_url: img,
+      traducciones: Object.fromEntries(IDIOMAS.slice(1).map((i) => [i, { titulo: tx(clave, i) + ' · ' + tx('cuadernillo', i, l.edad), descripcion: tx('descripcion', i, l.edad), categoria: tx('logica', i) }])),
       cuadernillo: l.id, contenido: { tema: l.tema, cuadernillo: l.id, bloques: [{ tipo, datos }] }
     };
   }
@@ -45,11 +67,11 @@
   function promo(id) {
     const l = LIBROS.find((x) => x.id === id);
     if (!l) return '';
-    const boton = /^https:\/\//.test(l.amazon) ? `<a href="${l.amazon}" target="_blank" rel="noopener noreferrer">Comprar en Amazon</a>` : '<button type="button" disabled>Próximamente en Amazon</button>';
+    const boton = /^https:\/\//.test(l.amazon) ? `<a href="${l.amazon}" target="_blank" rel="noopener noreferrer">${tx('comprar')}</a>` : `<button type="button" disabled>${tx('pronto')}</button>`;
     return `<aside class="pj-promo" style="--pjb-fondo:${l.tema.fondo};--pjb-tinta:${l.tema.tinta};--pjb-principal:${l.tema.principal}"><img src="${l.portada}" alt="Portada del cuadernillo ${l.titulo}, ${l.edad} años" width="150" height="150" loading="lazy"><p>Cuadernillo «${l.titulo}» · ${l.edad} años · ${l.paginas} páginas en papel</p>${boton}</aside>`;
   }
   const api = {
-    promo,
+    promo, tx,
     libros: LIBROS, todas,
     libro: (id) => LIBROS.find((l) => l.id === id) || null,
     de: (id) => { const l = api.libro(id); return l ? l.actividades.map((a) => actividad(l, a)) : []; },

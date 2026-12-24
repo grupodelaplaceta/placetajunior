@@ -115,7 +115,7 @@
   var ESTADOS = {
     disponible: ['ok', 'Hay premio: consíguelo jugando', 'Hi ha premi: aconsegueix-lo jugant'],
     pocas: ['poco', '¡Quedan pocas unidades!', 'Queden poques unitats!'],
-    todo_reservado: ['poco', 'Ahora mismo están todos reservados. Prueba en unos minutos.', 'Ara mateix estan tots reservats. Torna-ho a provar d’ací uns minuts.'],
+    todo_reservado: ['poco', 'Ahora mismo están todos reservados. Prueba en unos minutos.', 'Ara mateix estan tots reservats. Torna-ho a provar d’aquí uns minuts.'],
     agotado: ['no', 'Premio agotado. Puedes jugar igualmente.', 'Premi esgotat. Pots jugar igualment.'],
     cerrado: ['neutro', 'Los premios se activan durante el Parc de Nadal. Puedes practicar.', 'Els premis s’activen durant el Parc de Nadal. Pots practicar.'],
     sin_servicio: ['no', 'No podemos reservar premios ahora. Puedes jugar sin premio.', 'Ara no podem reservar premis. Pots jugar sense premi.']
@@ -145,7 +145,7 @@
     zona.append(
       el('div', { 'class': 'premio-mira' }, [el('img', { src: '/img/nadal/' + juego.id + '.webp', alt: T('Adorno ', 'Adorn ') + T(juego.premio[0], juego.premio[1]) }), hueco]),
       el('h2', { text: T('Cómo se juega', 'Com s’hi juga') }), el('ol', { 'class': 'como' }, juego.como.map(function (p, i) { return el('li', {}, [el('b', { text: String(i + 1) }), icono(p[0], 'grande'), el('span', { text: T(p[1], p[2]) })]); })),
-      el('div', { 'class': 'niveles', role: 'group', 'aria-label': T('Elige tu edad', 'Tria la teua edat') }, niveles),
+      el('div', { 'class': 'niveles', role: 'group', 'aria-label': T('Elige tu edad', 'Tria la teva edat') }, niveles),
       empezar);
     if (vale) {
       hueco.appendChild(el('button', { type: 'button', 'class': 'boton ver-vale', text: T('Ver mi vale', 'Veure el meu val'), on: function () { mostrarVale(vale); } }));

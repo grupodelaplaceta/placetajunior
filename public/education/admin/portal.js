@@ -48,7 +48,7 @@
     'No había cambios.': ['No hi havia canvis.', 'There were no changes.'], 'Guardado (': ['Desat (', 'Saved ('],
     '). Las familias deberán volver a aceptar las condiciones.': ['). Les famílies hauran de tornar a acceptar les condicions.', '). Families will need to accept the terms again.'],
     'Publicado (versión ': ['Publicat (versió ', 'Published (version '],
-    'Todavía no tienes ningún centro activo. Cuando se apruebe tu solicitud, aparecerá aquí.': ['Encara no tens cap centre actiu. Quan s’aprove la sol·licitud, apareixerà ací.', 'You do not have an active school yet. It will appear here once your request is approved.'],
+    'Todavía no tienes ningún centro activo. Cuando se apruebe tu solicitud, aparecerá aquí.': ['Encara no tens cap centre actiu. Quan s’aprove la sol·licitud, apareixerà aquí.', 'You do not have an active school yet. It will appear here once your request is approved.'],
     'Cerrar sesión': ['Tanca la sessió', 'Sign out'], 'Sesión caducada. Entra de nuevo.': ['La sessió ha caducat. Torna a entrar.', 'Your session expired. Sign in again.'],
     '¿Desvincular este equipo? Dejará de recibir configuración y deberá vincularse de nuevo con el código del centro.': ['Vols desvincular aquest equip? Deixarà de rebre la configuració i s’haurà de tornar a vincular amb el codi del centre.', 'Unlink this device? It will stop receiving settings and must be linked again with the school code.'],
     'Texto de la nueva versión (mínimo 20 caracteres):': ['Text de la versió nova (mínim 20 caràcters):', 'New version text (at least 20 characters):'],

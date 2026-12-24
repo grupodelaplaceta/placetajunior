@@ -373,7 +373,7 @@ function pjTextoUnidades(key, values = {}) {
     },
     ca: {
       countOne: '{n} unitat', countMany: '{n} unitats', title: 'Tria una unitat per començar',
-      lead: 'Cada unitat és una part diferent de l’aventura. Tria la que vulgues jugar!',
+      lead: 'Cada unitat és una part diferent de l’aventura. Tria la que vulguis jugar!',
       unit: 'Unitat {n}', completed: ' · Completada', playUnit: 'Jugar la unitat {n}: {title}',
       lockedUnit: 'Unitat {n} bloquejada. Completa la unitat anterior', start: 'Començar',
       replay: 'Tornar a jugar', locked: '🔒 Completa l’anterior', chooser: 'Tria una unitat',
@@ -954,7 +954,7 @@ function mostrarSelectorPdf(id) {
   const a = (typeof TODAS !== 'undefined' && TODAS.find(x => x.id === id)) || {};
   const pref = obtenerPreferenciaPdf();
   pjIdiomaFicha = ['ca', 'eu', 'en'].includes(idiomaWebFicha()) ? idiomaWebFicha() : 'es';
-  const IDI = { es: 'Castellano', ca: 'Valencià / Català', eu: 'Euskara', en: 'English' };
+  const IDI = { es: 'Castellano', ca: 'Català', eu: 'Euskara', en: 'English' };
   const tr = (t) => esc(traducirFicha(t));
   const ico = (n) => (window.PJIco ? PJIco.svg(n) : '');
   const popup = document.createElement('div');

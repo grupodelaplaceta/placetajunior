@@ -783,7 +783,7 @@ function verificarVerticales(root) {
   return allOk;
 }
 
-const PJ_NAV = { es: ['Atrás', 'Continuar', 'Música', 'Ficha en papel (profesorado)', 'Elegir otra unidad'], ca: ['Arrere', 'Continuar', 'Música', 'Fitxa en paper (professorat)', 'Triar una altra unitat'], eu: ['Atzera', 'Jarraitu', 'Musika', 'Paperezko fitxa (irakasleak)', 'Beste unitate bat aukeratu'], en: ['Back', 'Continue', 'Music', 'Paper worksheet (teachers)', 'Choose another unit'] };
+const PJ_NAV = { es: ['Atrás', 'Continuar', 'Música', 'Ficha en papel (profesorado)', 'Elegir otra unidad'], ca: ['Enrere', 'Continuar', 'Música', 'Fitxa en paper (professorat)', 'Triar una altra unitat'], eu: ['Atzera', 'Jarraitu', 'Musika', 'Paperezko fitxa (irakasleak)', 'Beste unitate bat aukeratu'], en: ['Back', 'Continue', 'Music', 'Paper worksheet (teachers)', 'Choose another unit'] };
 function pjNavTexto(i) { let l = 'es'; try { l = String(JSON.parse(localStorage.getItem('junior_acc_web') || '{}').idioma || 'es'); } catch (e) { /* ok */ } return (PJ_NAV[l === 'val' ? 'ca' : l] || PJ_NAV.es)[i]; }
 function pjMusicaActiva() { try { const m = localStorage.getItem('pj-musica'); return m !== '0' && m !== 'no'; } catch (e) { return true; } }
 function pjAlternarMusica(boton) {
@@ -2789,8 +2789,8 @@ function pjCodeTexto(key) {
     },
     ca: {
       repetirHasta: 'FINS A LA META',
-      descRepeatUntil: 'Repetix el que hi ha dins fins a arribar a l’estrela',
-      failLoop: 'El bucle no aconseguix arribar a l’estrela.',
+      descRepeatUntil: 'Repeteix el que hi ha dins fins a arribar a l’estrela',
+      failLoop: 'El bucle no aconsegueix arribar a l’estrela.',
       preview: 'ruta prevista',
       showPath: 'Veure la ruta',
       slow: 'A poc a poc',
@@ -2802,11 +2802,11 @@ function pjCodeTexto(key) {
       ideaSeq: 'Seqüència',
       ideaSeqText: 'Candela fa les ordres d’una en una, de dalt a baix.',
       ideaLoop: 'Bucle',
-      ideaLoopText: 'Un bucle repetix ordres sense escriure-les moltes vegades.',
+      ideaLoopText: 'Un bucle repeteix ordres sense escriure-les moltes vegades.',
       ideaIf: 'Condició',
       ideaIfText: 'Amb SI, Candela mira abans de decidir què fer.',
       blocksUsed: 'Blocs: {0}',
-      tipLoop: 'Truc: hi ha ordres iguals seguides. Prova d’ajuntar-les amb REPETIX.',
+      tipLoop: 'Truc: hi ha ordres iguals seguides. Prova d’ajuntar-les amb REPETEIX.',
       stepOf: 'Pas {0} de {1}',
       yes: 'sí',
       no: 'no',
@@ -2815,14 +2815,14 @@ function pjCodeTexto(key) {
       addBlocks: '1. Tria els blocs', paletteHelp: 'Prem un bloc per a afegir-lo. També el pots arrossegar.',
       program: 'El teu programa', reorder: 'Usa ↑ i ↓ per a ordenar',
       run: 'Prova el meu programa', undo: 'Desfés', reset: 'Comença de nou',
-      hint: 'Afig blocs, ordena’ls i prova el programa. Guia Candela fins a l’estrela!',
+      hint: 'Afegeix blocs, ordena’ls i prova el programa. Guia Candela fins a l’estrela!',
       empty: 'Tria blocs de dalt per a construir el programa.',
-      add: 'Afig', board: 'Tauler del repte de programació',
+      add: 'Afegeix', board: 'Tauler del repte de programació',
       avanzar: 'AVANÇA', retroceder: 'RETROCEDEIX', girar: 'GIRA',
-      loopHere: 'Posa ací els passos que es repetixen', loopSame: 'Açò és el que fa:', loopDone: 'Fet', loopAdd: 'Afig passos',
-      girar180: 'GIRA 180°', saltar: 'SALTA', repetir: 'REPETIX', si: 'SI', sonido: 'SO',
+      loopHere: 'Posa aquí els passos que es repetixen', loopSame: 'Açò és el que fa:', loopDone: 'Fet', loopAdd: 'Afegeix passos',
+      girar180: 'GIRA 180°', saltar: 'SALTA', repetir: 'REPETEIX', si: 'SI', sonido: 'SO',
       turnRight: 'Gira a la dreta', turnLeft: 'Gira a l’esquerra',
-      tutOrder: 'Ordena els passos amb ↑ ↓ i elimina els que no vulgues amb ✕.',
+      tutOrder: 'Ordena els passos amb ↑ ↓ i elimina els que no vulguis amb ✕.',
       tutRun: 'Prem Prova el meu programa per a veure com s’executa pas a pas.',
       tuto: 'Programem!', play: 'A jugar!',
       exercise: 'Exercici', step: 'pas', steps: 'passos', editor: 'Editor de programació',
@@ -2830,15 +2830,15 @@ function pjCodeTexto(key) {
       stepFour: 'Arriba a l’<b>estrela ⭐</b> per a superar el repte.',
       progression: 'Cada exercici és una mica més difícil. Tu pots!',
       hints: 'Pistes', inside: 'dins', close: 'Tanca: els passos següents aniran fora',
-      addInside: 'Afig passos dins', turnDirection: 'Direcció del gir',
+      addInside: 'Afegeix passos dins', turnDirection: 'Direcció del gir',
       optionFor: 'Opció per a', amountFor: 'Quantitat per a',
       changeRight: 'Canvia al gir cap a la dreta', changeLeft: 'Canvia al gir cap a l’esquerra',
       repeatCount: 'Nombre de repeticions, entre 1 i 50', soundChoice: 'So que es reproduirà',
       removeBlock: 'Elimina aquest bloc', moveUp: 'Puja', moveDown: 'Baixa',
-      else: 'SI NO', addElse: 'Afig passos si no es compleix la condició',
+      else: 'SI NO', addElse: 'Afegeix passos si no es compleix la condició',
       condition: 'Condició que es comprovarà davant', ahead: '¿davant?',
       obstacle: 'obstacle', coin: 'moneda', clear: 'lliure', edge: 'vora', star: 'estrela',
-      addBlock: 'Afig', descAdvance: 'Avança una casella', descBack: 'Retrocedeix una casella',
+      addBlock: 'Afegeix', descAdvance: 'Avança una casella', descBack: 'Retrocedeix una casella',
       descTurn: 'Gira a la dreta o a l’esquerra', descTurn180: 'Fes mitja volta',
       descJump: 'Salta a la casella següent', descRepeat: 'Repeteix els passos de dins',
       descIf: 'Comprova una condició i tria quins passos executar', descSound: 'Reprodueix un so',

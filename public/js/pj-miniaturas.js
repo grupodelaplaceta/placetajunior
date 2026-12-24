@@ -10,7 +10,7 @@
   const W = 1280, H = 720, S = 2.56, SALIDA = 1920;
   // El servidor admite 400 KB por miniatura y 2 MB por envío (cuatro idiomas)
   const PESO_MAX = 330 * 1024;
-  const IDIOMAS = [['es', 'Castellano'], ['ca', 'Valencià'], ['en', 'English'], ['eu', 'Euskara']];
+  const IDIOMAS = [['es', 'Castellano'], ['ca', 'Català'], ['en', 'English'], ['eu', 'Euskara']];
   const BASE = '/img/miniaturas/';
   const CANDELAS = [1, 2, 3, 4, 5].map((n) => BASE + 'candela-' + n + '.webp');
   // Colores de asignatura (los mismos que la portada de la web)

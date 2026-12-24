@@ -4,9 +4,9 @@
    No traduce pantallas donde el alumnado escribe o forma palabras, para no romper la corrección. */
 (function () {
   'use strict';
-  var NOMBRES = { ca: 'Valencià / Català', eu: 'Euskara', en: 'English' };
+  var NOMBRES = { ca: 'Català', eu: 'Euskara', en: 'English' };
   var AVISO = {
-    ca: 'Traducció automàtica: pot contindre errors perquè no ha passat control editorial.',
+    ca: 'Traducció automàtica: pot contenir errors perquè no ha passat control editorial.',
     eu: 'Itzulpen automatikoa: akatsak izan ditzake, ez baita edizio-kontroletik pasatu.',
     en: 'Automatic translation: it may contain mistakes because it has not been editorially reviewed.'
   };
@@ -20,7 +20,7 @@
 
   function cargarCache(l) {
     if (cache[l]) return cache[l];
-    try { cache[l] = JSON.parse(localStorage.getItem('pj-trad-' + l) || '{}') || {}; } catch (e) { cache[l] = {}; }
+    try { cache[l] = JSON.parse(localStorage.getItem('pj-trad2-' + l) || '{}') || {}; } catch (e) { cache[l] = {}; }
     // Las traducciones manuales (js/pj-traducciones.js) van primero: así no se gasta la API en textos fijos
     var man = window.PJTraducciones && PJTraducciones.tabla[l];
     if (man) Object.keys(man).forEach(function (k) { cache[l][k] = man[k]; cache[l][man[k]] = man[k]; });
@@ -33,7 +33,7 @@
     guardarPendiente = setTimeout(function () {
       var c = cache[l], k = Object.keys(c);
       if (k.length > 3000) k.slice(0, k.length - 3000).forEach(function (x) { delete c[x]; });
-      try { localStorage.setItem('pj-trad-' + l, JSON.stringify(c)); } catch (e) { /* sin espacio */ }
+      try { localStorage.setItem('pj-trad2-' + l, JSON.stringify(c)); } catch (e) { /* sin espacio */ }
     }, 800);
   }
 

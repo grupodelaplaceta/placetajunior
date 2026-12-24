@@ -39,9 +39,9 @@ Actividades completadas|Activitats completades|Osatutako jarduerak|Completed act
 # perfiles con progreso|# perfils amb progrés|# profil aurrerapenarekin|# profiles with progress
 Envío de progreso desactivado|Enviament de progrés desactivat|Aurrerapena bidaltzea desgaituta|Progress sharing is off
 Aciertos|Encerts|Asmatzeak|Correct
-Fallos|Errades|Hutsak|Mistakes
+Fallos|Errors|Hutsak|Mistakes
 aciertos|encerts|asmatze|correct
-fallos|errades|huts|mistakes
+fallos|errors|huts|mistakes
 Primeros pasos|Primers passos|Lehen urratsak|First steps
 Todo preparado|Tot preparat|Dena prest|All set
 Vincula el primer equipo|Vincula el primer equip|Lotu lehen gailua|Link the first device
@@ -54,7 +54,7 @@ Grupo (opcional)|Grup (opcional)|Taldea (aukerakoa)|Group (optional)
 Dibujo|Dibuix|Marrazkia|Picture
 PIN (opcional)|PIN (opcional)|PINa (aukerakoa)|PIN (optional)
 Cambiar PIN (vacío = conservar)|Canvia el PIN (buit = conservar)|Aldatu PINa (hutsik = mantendu)|Change PIN (empty = keep)
-Añadir alumnado|Afig alumnat|Gehitu ikasleak|Add students
+Añadir alumnado|Afegeix alumnat|Gehitu ikasleak|Add students
 ¿Cuántas cuentas?|Quants comptes?|Zenbat kontu?|How many accounts?
 Nombres o alias, uno por línea (máximo 40)|Noms o àlies, un per línia (màxim 40)|Izenak edo ezizenak, bat lerroko (gehienez 40)|Names or aliases, one per line (max 40)
 Guarda solo lo imprescindible: sin apellidos, correos ni documentos.|Guarda només l'imprescindible: sense cognoms, correus ni documents.|Gorde ezinbestekoa soilik: abizenik, posta-helbiderik eta agiririk gabe.|Store only the essentials: no surnames, emails or ID documents.
@@ -72,8 +72,8 @@ Ver más|Veure'n més|Ikusi gehiago|Show more
 Ninguna cuenta coincide con la búsqueda.|Cap compte coincideix amb la cerca.|Ez dago bilaketarekin bat datorren konturik.|No account matches your search.
 Buscar|Busca|Bilatu|Search
 Todos los grupos|Tots els grups|Talde guztiak|All groups
-Las cuentas se crean aquí y los equipos vinculados las descargan solos.|Els comptes es creen ací i els equips vinculats els baixen sols.|Kontuak hemen sortzen dira eta lotutako gailuek berez deskargatzen dituzte.|Accounts are created here and linked devices download them automatically.
-＋ Añadir|＋ Afig|＋ Gehitu|＋ Add
+Las cuentas se crean aquí y los equipos vinculados las descargan solos.|Els comptes es creen aquí i els equips vinculats els baixen sols.|Kontuak hemen sortzen dira eta lotutako gailuek berez deskargatzen dituzte.|Accounts are created here and linked devices download them automatically.
+＋ Añadir|＋ Afegeix|＋ Gehitu|＋ Add
 El progreso no se envía al centro.|El progrés no s'envia al centre.|Aurrerapena ez da ikastetxera bidaltzen.|Progress is not sent to the school.
 Cambiar en Ajustes|Canvia-ho en Ajustos|Aldatu Ezarpenetan|Change in Settings
 Descargar CSV|Baixa CSV|Deskargatu CSVa|Download CSV
@@ -85,7 +85,7 @@ Versión #|Versió #|# bertsioa|Version #
 Versión no informada|Versió no informada|Bertsio ezezaguna|Version not reported
 Sin actividad registrada|Sense activitat registrada|Jarduerarik ez|No activity recorded
 Aún no hay equipos vinculados. Escribe el código del centro en cada equipo.|Encara no hi ha equips vinculats. Escriu el codi del centre a cada equip.|Oraindik ez dago gailu loturik. Idatzi ikastetxeko kodea gailu bakoitzean.|No linked devices yet. Enter the school code on each device.
-Escribe el código del centro en cada equipo para vincularlo.|Escriu el codi del centre a cada equip per a vincular-lo.|Idatzi ikastetxeko kodea gailu bakoitzean lotzeko.|Enter the school code on each device to link it.
+Escribe el código del centro en cada equipo para vincularlo.|Escriu el codi del centre a cada equip per vincular-lo.|Idatzi ikastetxeko kodea gailu bakoitzean lotzeko.|Enter the school code on each device to link it.
 Esperando a que se conecte|Esperant que es connecte|Konektatu zain|Waiting for it to connect
 Aviso recibido|Avís rebut|Abisua jasota|Notice received
 Descargando|Baixant|Deskargatzen|Downloading
@@ -111,15 +111,15 @@ El progreso solo aparece si el centro ha activado su envío en Ajustes.|El progr
 Documentos de tu centro y referencias oficiales. Es una ayuda, no asesoramiento jurídico.|Documents del centre i referències oficials. És una ajuda, no assessorament jurídic.|Ikastetxeko agiriak eta erreferentzia ofizialak. Laguntza da, ez aholkularitza juridikoa.|School documents and official references. Guidance only, not legal advice.
 Documentos de tu centro|Documents del centre|Ikastetxeko agiriak|Your school documents
 Informativo|Informatiu|Informaziorako|Information
-No hay documentos publicados para este centro.|No hi ha documents publicats per a este centre.|Ez dago agiri argitaraturik ikastetxe honentzat.|No documents published for this school.
+No hay documentos publicados para este centro.|No hi ha documents publicats per a aquest centre.|Ez dago agiri argitaraturik ikastetxe honentzat.|No documents published for this school.
 Referencias oficiales|Referències oficials|Erreferentzia ofizialak|Official references
 Lista de comprobación|Llista de comprovació|Egiaztapen-zerrenda|Checklist
 Personas con acceso|Persones amb accés|Sarbidea duten pertsonak|People with access
-Cuentas asociadas a este centro.|Comptes associats a este centre.|Ikastetxe honi lotutako kontuak.|Accounts linked to this school.
+Cuentas asociadas a este centro.|Comptes associats a aquest centre.|Ikastetxe honi lotutako kontuak.|Accounts linked to this school.
 Correo|Correu|Posta|Email
 Rol|Rol|Rola|Role
 Tus centros|Els teus centres|Zure ikastetxeak|Your schools
-Añadir otro centro|Afig un altre centre|Gehitu beste ikastetxe bat|Add another school
+Añadir otro centro|Afegeix un altre centre|Gehitu beste ikastetxe bat|Add another school
 Configuración común|Configuració comuna|Konfigurazio komuna|Shared settings
 Se aplica a los equipos de este centro al actualizar su política.|S'aplica als equips del centre quan actualitzen la política.|Ikastetxeko gailuei aplikatzen zaie politika eguneratzean.|Applies to this school's devices when they refresh their policy.
 Herramientas|Eines|Tresnak|Tools
@@ -132,13 +132,13 @@ Primaria|Primària|Lehen Hezkuntza|Primary
 Uso e interfaz|Ús i interfície|Erabilera eta interfazea|Use and interface
 Máximo de minutos por sesión (vacío = sin límite)|Màxim de minuts per sessió (buit = sense límit)|Saioko gehieneko minutuak (hutsik = mugarik ez)|Max minutes per session (empty = no limit)
 Para el profesorado: hacerla con papel y lápiz|Per al professorat: fer-la amb paper i llapis|Irakasleentzat: paperez eta arkatzez egiteko|For teachers: do it on paper with a pencil
-Ficha lista para imprimir o guardar en PDF.|Fitxa llesta per a imprimir o guardar en PDF.|Inprimatzeko edo PDFn gordetzeko fitxa.|Worksheet ready to print or save as PDF.
+Ficha lista para imprimir o guardar en PDF.|Fitxa llesta per imprimir o guardar en PDF.|Inprimatzeko edo PDFn gordetzeko fitxa.|Worksheet ready to print or save as PDF.
 Descargar ficha (PDF)|Baixa la fitxa (PDF)|Deskargatu fitxa (PDF)|Download worksheet (PDF)
 Jugar ahora|Juga ara|Jolastu orain|Play now
 Volver a Actividades|Torna a Activitats|Itzuli Jardueretara|Back to Activities
 Placeta Junior Centros|Placeta Junior Centres|Placeta Junior Ikastetxeak|Placeta Junior Schools
 Retos de programación para|Reptes de programació per a|Programazio erronkak|Coding challenges for
-tu aula|la teua aula|zure gelarako|your classroom
+tu aula|la teva aula|zure gelarako|your classroom
 Crea retos con requisitos que se comprueban solos, publícalos con un enlace o un código y mira cómo va tu clase. Tú tienes cuenta; tu alumnado, no la necesita.|Crea reptes amb requisits que es comproven sols, publica'ls amb un enllaç o un codi i mira com va la classe. Tu tens compte; l'alumnat no en necessita.|Sortu berez egiaztatzen diren erronkak, argitaratu esteka edo kode batekin eta ikusi gela nola doan. Zuk kontua duzu; ikasleek ez dute behar.|Create self-checking challenges, share them with a link or code and follow your class. You have an account; students do not need one.
 Crear un reto|Crea un repte|Sortu erronka|Create a challenge
 Dar de alta un centro|Dona d'alta un centre|Eman alta ikastetxe bat|Register a school
@@ -162,13 +162,13 @@ El alumno sigue instrucciones paso a paso.|L'alumne segueix instruccions pas a p
 Obligatorio|Obligatori|Nahitaezkoa|Required
 Debe utilizar determinados bloques.|Ha d'utilitzar determinats blocs.|Bloke jakin batzuk erabili behar ditu.|Certain blocks must be used.
 Libre con objetivos|Lliure amb objectius|Librea helburuekin|Free with goals
-Lo resuelve como quiera, cumpliendo requisitos.|Ho resol com vulga, complint requisits.|Nahi bezala ebazten du, baldintzak beteta.|Solve it any way while meeting the goals.
+Lo resuelve como quiera, cumpliendo requisitos.|Ho resol com vulgui, complint requisits.|Nahi bezala ebazten du, baldintzak beteta.|Solve it any way while meeting the goals.
 Proyecto|Projecte|Proiektua|Project
 Construye una web completa con varias condiciones.|Construeix una web completa amb diverses condicions.|Eraiki webgune oso bat hainbat baldintzarekin.|Build a complete website with several conditions.
 Evaluación|Avaluació|Ebaluazioa|Assessment
 El resultado se comprueba automáticamente al entregar.|El resultat es comprova automàticament en entregar.|Emaitza automatikoki egiaztatzen da entregatzean.|Checked automatically on submission.
 Combínalos|Combina'ls|Konbinatu|Mix them
-Cada centro mezcla las modalidades como necesite.|Cada centre mescla les modalitats com necessite.|Ikastetxe bakoitzak behar bezala nahasten ditu motak.|Each school mixes types as needed.
+Cada centro mezcla las modalidades como necesite.|Cada centre mescla les modalitats com necessito.|Ikastetxe bakoitzak behar bezala nahasten ditu motak.|Each school mixes types as needed.
 Sin cuentas de alumnado|Sense comptes d'alumnat|Ikasle-konturik gabe|No student accounts
 Ver Placeta Junior Code|Veure Placeta Junior Code|Ikusi Placeta Junior Code|See Placeta Junior Code
 Alta en Placeta Junior Education|Alta en Placeta Junior Education|Alta Placeta Junior Education-en|Join Placeta Junior Education
@@ -186,7 +186,7 @@ Escuela, colegio u otra organización educativa|Escola, col·legi o altra organi
 Docente individual|Docent individual|Irakasle indibiduala|Individual teacher
 Crea una actividad para tu grupo|Crea una activitat per al teu grup|Sortu jarduera bat zure taldearentzat|Create an activity for your group
 Autoría: Docente|Autoria: Docent|Egilea: Irakaslea|Author: Teacher
-Mis actividades|Les meues activitats|Nire jarduerak|My activities
+Mis actividades|Les meves activitats|Nire jarduerak|My activities
 Crear actividad|Crear activitat|Sortu jarduera|Create activity
 Editor|Editor|Editorea|Editor
 Cómo funciona|Com funciona|Nola dabilen|How it works
@@ -196,7 +196,7 @@ Crear mi primera actividad|Crear la primera activitat|Sortu nire lehen jarduera|
 ¿Cómo empiezas?|Com comences?|Nola hasiko zara?|How do you want to start?
 Empezar en blanco|Començar en blanc|Hutsetik hasi|Start blank
 Quiz rápido|Qüestionari ràpid|Galdetegi azkarra|Quick quiz
-Preguntas para comprobar lo aprendido.|Preguntes per a comprovar l'aprés.|Ikasitakoa egiaztatzeko galderak.|Questions to check learning.
+Preguntas para comprobar lo aprendido.|Preguntes per comprovar l'aprés.|Ikasitakoa egiaztatzeko galderak.|Questions to check learning.
 Preguntas tipo test|Preguntes tipus test|Test motako galderak|Multiple choice
 Une conceptos|Uneix conceptes|Lotu kontzeptuak|Match concepts
 Relacionar parejas|Relacionar parelles|Bikoteak lotu|Match pairs
@@ -237,7 +237,7 @@ Misión|Missió|Misioa|Mission
 Pista|Pista|Laguntza|Hint
 Etapa|Etapa|Etapa|Stage
 Dificultad|Dificultat|Zailtasuna|Difficulty
-Crea tu web con|Crea la teua web amb|Sortu zure webgunea|Build your website with
+Crea tu web con|Crea la teva web amb|Sortu zure webgunea|Build your website with
 bloques|blocs|blokeekin|blocks
 Empezar el primer reto|Començar el primer repte|Hasi lehen erronka|Start the first challenge
 Taller libre|Taller lliure|Tailer librea|Free workshop
@@ -260,7 +260,7 @@ Abrir el taller|Obrir el taller|Ireki tailerra|Open the workshop
 Retos abiertos|Reptes oberts|Erronka irekiak|Open challenges
 Empezar|Començar|Hasi|Start
 Crea tu primera página web|Crea la primera pàgina web|Sortu zure lehen webgunea|Make your first web page
-Mi página paso a paso|La meua pàgina pas a pas|Nire orria urratsez urrats|My page step by step
+Mi página paso a paso|La meva pàgina pas a pas|Nire orria urratsez urrats|My page step by step
 Un botón que responde|Un botó que respon|Erantzuten duen botoia|A button that answers
 Misiones de Candela|Missions de Candela|Candelaren misioak|Candela missions
 ¿Eres docente?|Eres docent?|Irakaslea zara?|Are you a teacher?
@@ -283,21 +283,21 @@ Eventos|Esdeveniments|Gertaerak|Events
 Estructura|Estructura|Egitura|Layout
 Acciones|Accions|Ekintzak|Actions
 Al pulsar|En prémer|Sakatzean|When pressed
-Toca un bloque para añadirlo, o arrástralo al programa.|Toca un bloc per a afegir-lo o arrossega'l al programa.|Ukitu bloke bat gehitzeko, edo arrastatu programara.|Tap a block to add it, or drag it in.
-Tu página|La teua pàgina|Zure orria|Your page
+Toca un bloque para añadirlo, o arrástralo al programa.|Toca un bloc per afegir-lo o arrossega'l al programa.|Ukitu bloke bat gehitzeko, edo arrastatu programara.|Tap a block to add it, or drag it in.
+Tu página|La teva pàgina|Zure orria|Your page
 Empezar de nuevo|Començar de nou|Berriro hasi|Start over
 Tu programa está vacío. Empieza con «Al abrir la página».|El programa està buit. Comença amb «En obrir la pàgina».|Programa hutsik dago. Hasi «Orria irekitzean» blokearekin.|Your program is empty. Start with “When the page opens”.
-Arrastra bloques, mira cómo aparece tu página y cumple los retos. Sin cuentas: no pedimos nombre, ni correo, ni contraseña.|Arrossega blocs, mira com apareix la pàgina i complix els reptes. Sense comptes: no demanem nom, correu ni contrasenya.|Arrastatu blokeak, ikusi orria nola agertzen den eta bete erronkak. Konturik gabe: ez dugu izenik, postarik ez pasahitzik eskatzen.|Drag blocks, watch your page appear and beat the challenges. No accounts: no name, email or password.
+Arrastra bloques, mira cómo aparece tu página y cumple los retos. Sin cuentas: no pedimos nombre, ni correo, ni contraseña.|Arrossega blocs, mira com apareix la pàgina i compleix els reptes. Sense comptes: no demanem nom, correu ni contrasenya.|Arrastatu blokeak, ikusi orria nola agertzen den eta bete erronkak. Konturik gabe: ez dugu izenik, postarik ez pasahitzik eskatzen.|Drag blocks, watch your page appear and beat the challenges. No accounts: no name, email or password.
 Pocos bloques, colores grandes y pasos guiados. Tu primera página web en minutos.|Pocs blocs, colors grans i passos guiats. La primera pàgina web en minuts.|Bloke gutxi, kolore handiak eta urrats gidatuak. Zure lehen webgunea minututan.|Few blocks, big colours and guided steps. Your first web page in minutes.
 Cajas, listas, repeticiones y botones que responden. Proyectos de verdad.|Caixes, llistes, repeticions i botons que responen. Projectes de veritat.|Kutxak, zerrendak, errepikapenak eta erantzuten duten botoiak. Benetako proiektuak.|Boxes, lists, loops and buttons that respond. Real projects.
 Con el enlace o el código que te dé tu profe, por ejemplo|Amb l'enllaç o el codi que et done el professorat, per exemple|Irakasleak emandako estekarekin edo kodearekin, adibidez|With the link or code from your teacher, for example
 Cuelga los bloques de «Al abrir la página». Los bloques sueltos no cuentan.|Penja els blocs d'«En obrir la pàgina». Els blocs solts no compten.|Lotu blokeak «Orria irekitzean» blokeari. Bloke solteek ez dute balio.|Attach blocks under “When the page opens”. Loose blocks do not count.
-Se marcan solos cuando tu programa de verdad lo cumple.|Es marquen sols quan el programa ho complix de veritat.|Berez markatzen dira zure programak benetan betetzen dituenean.|They tick themselves when your program really meets them.
+Se marcan solos cuando tu programa de verdad lo cumple.|Es marquen sols quan el programa ho compleix de veritat.|Berez markatzen dira zure programak benetan betetzen dituenean.|They tick themselves when your program really meets them.
 Al superarlo te lo celebramos y tu progreso se guarda en tu navegador.|En superar-lo ho celebrem i el progrés es guarda al navegador.|Gainditzean ospatu egingo dugu eta aurrerapena nabigatzailean gordeko da.|We celebrate when you finish, and progress is saved in your browser.
 Crea misiones con bloques, como en Scratch. Pinta el tablero, elige los bloques que puede usar el alumnado y prueba el reto tal como lo verá.|Crea missions amb blocs, com en Scratch. Pinta el tauler, tria els blocs que pot usar l'alumnat i prova el repte tal com el veurà.|Sortu misioak blokeekin, Scratch-en bezala. Margotu taula, aukeratu ikasleek erabil ditzaketen blokeak eta probatu erronka.|Create block missions, Scratch style. Paint the board, choose the allowed blocks and try it as students will see it.
 Pinta el tablero y elige los bloques. Se guarda solo.|Pinta el tauler i tria els blocs. Es guarda sol.|Margotu taula eta aukeratu blokeak. Berez gordetzen da.|Paint the board and pick blocks. Saves automatically.
 Un conjunto tiene hasta 12 retos. Se juegan en orden.|Un conjunt té fins a 12 reptes. Es juguen en ordre.|Multzo batek 12 erronka izan ditzake gehienez. Ordenan jokatzen dira.|A set holds up to 12 challenges, played in order.
-Tus proyectos se guardan solo en este navegador. Descarga una copia o la página para llevártelos.|Els projectes es guarden només en este navegador. Baixa una còpia o la pàgina per a emportar-te'ls.|Proiektuak nabigatzaile honetan bakarrik gordetzen dira. Deskargatu kopia bat edo orria eramateko.|Projects are saved only in this browser. Download a copy or the page to keep them.
+Tus proyectos se guardan solo en este navegador. Descarga una copia o la página para llevártelos.|Els projectes es guarden només en aquest navegador. Baixa una còpia o la pàgina per emportar-te'ls.|Proiektuak nabigatzaile honetan bakarrik gordetzen dira. Deskargatu kopia bat edo orria eramateko.|Projects are saved only in this browser. Download a copy or the page to keep them.
 Guardar copia (.json)|Guardar còpia (.json)|Gorde kopia (.json)|Save copy (.json)
 Abrir copia|Obrir còpia|Ireki kopia|Open copy
 `;

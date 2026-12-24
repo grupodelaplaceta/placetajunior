@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var PASOS = [['Mezclar', 'Barrejar'], ['Amasar', 'Pastar'], ['Cortar la forma', 'Tallar la forma']];
-  var TINTAS = [['#c0392b', 'Rojo', 'Roig'], ['#2f7d4a', 'Verde', 'Verd'], ['#ffffff', 'Blanco', 'Blanc']];
+  var TINTAS = [['#c0392b', 'Rojo', 'Vermell'], ['#2f7d4a', 'Verde', 'Verd'], ['#ffffff', 'Blanco', 'Blanc']];
   function mezclar(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   Nadal.registrar({
     id: 'galeta', icono: 'galleta',
@@ -71,10 +71,10 @@
           puesto[i] = tinta; punto.setAttribute('fill', TINTAS[tinta][0]); c.sonido('pop');
           if (puesto.every(function (v, k) { return v === modelo[k]; })) c.luego(function () { c.vaciar(); hornear(); }, 900);
         }
-        lienzo = galleta(puesto, pintar, c.T('Tu galleta', 'La teua galeta'));
+        lienzo = galleta(puesto, pintar, c.T('Tu galleta', 'La teva galeta'));
         c.zona.append(c.el('div', { 'class': 'taller' }, [
           c.el('figure', { 'class': 'modelo' }, [galleta(modelo, null, c.T('Modelo: ', 'Model: ') + modelo.map(function (m) { return c.T(TINTAS[m][1], TINTAS[m][2]); }).join(', ')), c.el('figcaption', { text: c.T('Modelo', 'Model') })]),
-          c.el('figure', {}, [lienzo, c.el('figcaption', { text: c.T('Tu galleta', 'La teua galeta') })])
+          c.el('figure', {}, [lienzo, c.el('figcaption', { text: c.T('Tu galleta', 'La teva galeta') })])
         ]), c.el('div', { 'class': 'botes' }, botes));
       }
 
