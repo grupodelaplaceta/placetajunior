@@ -1,6 +1,13 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-24 · Acabado común del reproductor
+
+- Mismo fondo, enunciado, botones y respuestas en todos los tipos (`public/css/player-premium.css`).
+- Sin parpadeos al tocar: la misma pantalla ya no repite animaciones ni pierde el desplazamiento.
+- «Continuar» queda discreto mientras no se ha respondido.
+- Una actividad sin ejercicios ya no muestra «¡Lo has conseguido!»; `construir_frase` y `verdadero_falso` se juegan con los motores nuevos.
+
 ## 2026-12-24 · Tipos de Lengua y dibujos
 
 - Cuatro tipos de actividad nuevos o rehechos: `letras`, `silabas` (contar, separar, ordenar; sigue leyendo el formato antiguo), `frases` y `lectura`, disponibles en Studio y DEVAI.

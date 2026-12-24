@@ -8,7 +8,7 @@ const FUENTES = [
   'css/actividades/primaria-nueva.css', 'css/actividades/creativas.css', 'css/actividades/lengua.css', 'css/actividades/inventivas.css',
   'css/ui-polish.css', 'code/responsive.css', 'code/visual.css', 'code/tablero.css', 'css/player-compacto.css',
   'css/ficha.css', 'css/pj-system.css', 'css/pj-pulido.css', 'css/fuentes.css', 'css/pj-iconos.css',
-  'css/pj-avatar.css', 'css/pj-tipografia.css', 'css/pj-pdf.css', 'css/pj-detalle.css', 'css/pj-tactil.css'
+  'css/pj-avatar.css', 'css/pj-tipografia.css', 'css/pj-pdf.css', 'css/pj-detalle.css', 'css/pj-tactil.css', 'css/player-premium.css',
 ];
 const salida = path.join(pub, 'css', 'jugar.bundle.css');
 let t = '/* GENERADO por tools/bundle-css.cjs. No editar: edita los ficheros de origen y vuelve a ejecutarlo. */\n';

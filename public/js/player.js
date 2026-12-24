@@ -322,6 +322,17 @@ function generarSopa(palabras, tamano) {
 }
 
 // ── Abrir el juego de una actividad publicada ────────────────────────
+// Tipos antiguos que repiten a otros: se juegan con el motor nuevo sin tocar las actividades publicadas
+function pjUnificarBloque(b) {
+  if (!b || typeof b !== 'object') return b;
+  const d = b.datos && typeof b.datos === 'object' ? { ...b, ...b.datos } : b;
+  if (b.tipo === 'construir_frase' && d.respuesta) return { ...b, tipo: 'frases', datos: { modo: 'ordena', frases: [String(d.respuesta)] } };
+  if (b.tipo === 'verdadero_falso') {
+    const lista = (d.afirmaciones || d.preguntas || []).map((p) => ({ texto: p.texto || p.pregunta || p.enunciado, verdadero: !!(p.verdadero ?? p.correcta), explicacion: p.explicacion })).filter((p) => p.texto);
+    return lista.length ? { ...b, tipo: 'vf_rapido', datos: { afirmaciones: lista, segundos: d.segundos || 30 } } : b;
+  }
+  return b;
+}
 function abrirJuego(act) {
   // Reconstruye las URLs de imagen guardadas partidas como enlace Markdown
   // (por el ':' de URLs como …/wiki/Special:Redirect/file/X.svg).
@@ -358,7 +369,7 @@ function abrirJuego(act) {
   }
   // Cobertura adicional para bloques reconstruidos desde contenido en string.
   if (!esCode) pjSaneaImagenes(bloquesJuego);
-  if (!esCode) bloquesJuego = pjCompactarTextos(bloquesJuego);
+  if (!esCode) bloquesJuego = pjCompactarTextos(bloquesJuego.map(pjUnificarBloque));
   if (!esCode && !bloquesJuego.length) { juniorAviso('Esta actividad aún no tiene contenido jugable.', 'error'); return; }
   pantallas = [];
   kpEstado = [];
@@ -575,6 +586,8 @@ function abrirJuego(act) {
     });
   }
 
+  // Sin ningún ejercicio no hay partida: antes se mostraba «¡Lo has conseguido!» con 0 puntos
+  if (!pantallas.some((s) => s.tipo !== 'portada')) { juniorAviso('Esta actividad no está disponible todavía.', 'error'); return; }
   pantallas.push({ tipo: 'final', tit, cat });
   kpEstado.push({});
   kpScore = { verdes: 0, rojos: 0 };
@@ -848,7 +861,13 @@ function renderPantalla() {
   else if (s.tipo === 'portada') etiqueta = 'Empieza';
   else if (s.nivelIndex != null) etiqueta = `Diapositiva ${s.nivelIndex + 1}`;
   else etiqueta = 'Pantalla ' + (pantallaIdx + 1) + ' de ' + total;
-  document.getElementById('player-content').innerHTML = `
+  const caja = document.getElementById('player-content');
+  const mismaPantalla = caja.__pantalla === s;
+  const scrollPrevio = mismaPantalla ? (caja.querySelector('.kp-stage') || {}).scrollTop || 0 : 0;
+  caja.__pantalla = s;
+  caja.classList.toggle('kp-mismo', mismaPantalla);
+  const sinResponder = est.respondida === false && s.tipo !== 'portada';
+  caja.innerHTML = `
     <div class="kp-top">
       <button type="button" class="kp-nav-btn kp-salir" onclick="cerrarPlayer()" title="Salir de la actividad"><span class="material-symbols-rounded">close</span><span class="kp-salir-txt">Salir</span></button>
       <div class="kp-progress" aria-label="Progreso: ${pct}%">
@@ -867,8 +886,9 @@ function renderPantalla() {
     ${s.tipo === 'final' ? '' : `<div class="kp-nav-row kp-pie-nav">
       <button type="button" class="kp-nav-btn kp-atras" onclick="pantallaPrev()" ${pantallaIdx === 0 ? 'disabled' : ''} aria-label="${pjNavTexto(0)}">${pjI('atras')}<b>${pjNavTexto(0)}</b></button>
       <span class="kp-dots" role="img" aria-label="Pantalla ${pantallaIdx + 1} de ${total}">${pantallas.map((_, i) => `<span class="kp-dot ${i === pantallaIdx ? 'on' : i < pantallaIdx ? 'hecho' : ''}" ${i === pantallaIdx ? 'aria-current="step"' : ''}></span>`).join('')}</span>
-      <button type="button" class="kp-nav-btn kp-continuar" onclick="pantallaNext()" ${pantallaIdx === pantallas.length - 1 ? 'disabled' : ''} aria-label="${pjNavTexto(1)}"><b>${pjNavTexto(1)}</b>${pjI('adelante')}</button>
+      <button type="button" class="kp-nav-btn kp-continuar${sinResponder ? ' kp-saltar' : ''}" onclick="pantallaNext()" ${pantallaIdx === pantallas.length - 1 ? 'disabled' : ''} aria-label="${pjNavTexto(1)}"><b>${pjNavTexto(1)}</b>${pjI('adelante')}</button>
     </div>`}`;
+  if (scrollPrevio) caja.querySelector('.kp-stage').scrollTop = scrollPrevio;
   clearInterval(calcTimer);
   if (s.tipo === 'calculo') iniciarTimerCalculo();
   if (s.tipo === 'juego_matematico') iniciarTimerJuegoMatematico(kpEstado[pantallaIdx]);
@@ -1576,7 +1596,7 @@ function screenInteractive(s, est) {
   else if(['construir_frase','clasificar_palabras','completar_palabra','cazador_errores','lectura_interactiva'].includes(tipo)) body += screenLengua(s, est);
   else if(tipo==='arrastrar') body+=`<p>Elige una categoría para colocar los elementos:</p><div class="kp-drop-zones">${(d.zonas||[]).map(z=>`<button class="kp-zone" onclick="kpResponderInteractivo(${s.bi},'${esc(z)}')">${esc(z)}</button>`).join('')}</div>`;
   else body+=`${(d.pistas||[]).map((p,i)=>`<div class="kp-hint">Pista ${i+1}: ${esc(p)}</div>`).join('')}<div class="kp-opts">${opts.map((o,i)=>`<button class="kp-opt" onclick="kpResponderInteractivo(${s.bi},'${esc(o)}',${i})">${esc(o)}</button>`).join('')}</div>`;
-  return body+((est.respondida)?`<div class="kp-msg ${est.acierto?'ok':'bad'}">${est.acierto?'¡Muy bien! 🎉':'Prueba otra vez 💪'}</div>`:'')+'</div>';
+  return body+((est.respondida)?`<div class="kp-msg ${est.acierto?'ok':'bad'}">${est.acierto?'¡Muy bien!':'Prueba otra vez'}</div>`:'')+'</div>';
 }
 function kpResponderInteractivo(bi,val,pos){const e=kpEstado[pantallaIdx],d=bloquesJuego[bi].datos||{};if(e.respondida)return;if(d.solucion){e.seleccion=e.seleccion||[];e.seleccion.push(val);if(e.seleccion.length<d.solucion.length){renderPantalla();return;}}const good=d.correcta!==undefined?(pos!==undefined?Number(pos)===Number(d.correcta):String(val).toLowerCase()===String(d.correcta).toLowerCase()):d.respuesta?String(val).toLowerCase()===String(d.respuesta).toLowerCase():d.respuestas?Object.values(d.respuestas).includes(val):(d.correctas||[]).includes(val)||((d.opciones||[])[pos]||'').split('|')[2]==='1';e.respondida=true;e.acierto=good;if(good)kpScore.verdes++;else kpScore.rojos++;renderPantalla();}
 function kpBuscarObjeto(bi,i){const e=kpEstado[pantallaIdx],d=bloquesJuego[bi].datos||{};e.seleccion=e.seleccion||[];if(!e.seleccion.includes(i))e.seleccion.push(i);if(e.seleccion.length>=Number(d.objetivo||1)){e.respondida=true;e.acierto=e.seleccion.filter(k=>String((d.objetos||[])[k]).split('|')[2]==='1').length>=Number(d.objetivo||1);if(e.acierto)kpScore.verdes++;else kpScore.rojos++;}renderPantalla();}
@@ -1601,7 +1621,7 @@ function datosClasificar(d){
   const cats=(Array.isArray(d?.categorias)?d.categorias:(Array.isArray(d?.categorias_palabras)?d.categorias_palabras:[])).map(x=>typeof x==='string'?x:(x?.nombre??x?.titulo??x?.texto??x?.id??'')).filter(Boolean);
   return {items,cats:[...new Set(cats.length?cats:items.map(x=>x.categoria).filter(Boolean))]};
 }
-function screenLengua(s,e){const b=bloquesJuego[s.bi],d=b.datos||b,t=s.tipo;if(t==='construir_frase')return `<div class="pj-language-card"><div class="pj-language-goal">🧩 Ordena las palabras</div><p class="pj-spelling">${(d.palabras||[]).map((w,i)=>`<button class="pj-word" onclick="kpLengua(${s.bi},${i})">${esc(w)}</button>`).join(' ')}</p><p>Construcción: ${esc((e.palabras||[]).join(' '))}</p><button class="kp-btn" onclick="kpLenguaCheck(${s.bi})">Comprobar</button></div>`;if(t==='completar_palabra')return `<div class="pj-language-card"><div class="pj-language-goal">✏️ Completa la palabra</div><p class="pj-spelling">${esc((d.ejercicios||[d])[0].texto||'')}</p><div class="pj-word-bank">${((d.ejercicios||[d])[0].opciones||[]).map(o=>`<button class="pj-word" onclick="kpLenguaValue(${s.bi},'${esc(o)}')">${esc(o)}</button>`).join('')}</div></div>`;if(t==='cazador_errores')return `<div class="pj-language-card"><div class="pj-language-goal">🔎 Encuentra el error</div><p class="pj-error-sentence">${String(d.texto||'').split(/(\s+)/).map(x=>/\w/.test(x)?`<button class="pj-error-word" onclick="kpLenguaValue(${s.bi},'${esc(x)}')">${esc(x)}</button>`:x).join('')}</p></div>`;if(t==='lectura_interactiva'){const sc=(d.escenas||[])[e.escena||0]||d;return `<div class="pj-language-card pj-reading"><div class="pj-language-goal">📖 ${esc(sc.titulo||'Historia')}</div><p>${esc(sc.texto||'')}</p><div class="kp-opts">${(sc.opciones||[]).map((o,i)=>`<button class="kp-opt" onclick="kpLectura(${s.bi},${i})">${esc(o.texto||o)}</button>`).join('')}</div></div>`;}if(t==='clasificar_palabras'){const c=datosClasificar(d),i=Math.min(e.clasificarIndice||0,Math.max(0,c.items.length-1)),item=c.items[i];return `<div class="pj-language-card pj-classify"><div class="pj-language-goal">🔤 Clasifica las palabras</div><p>Palabra <strong>${c.items.length?i+1:0}</strong> de ${c.items.length}</p><div class="pj-classify-word">${esc(item?.texto||'No hay palabras configuradas')}</div><p class="pj-classify-label">Elige su categoría:</p><div class="pj-classify-categories">${c.cats.map(x=>`<button class="kp-opt" onclick="kpClasificar(${s.bi},'${esc(x)}')">${esc(x)}</button>`).join('')}</div>${e.error?`<div class="kp-msg bad">${esc(e.error)}</div>`:''}${e.respondida?`<div class="kp-msg ok">¡Has clasificado todas las palabras! 🎉</div>`:''}</div>`;}return `<div class="pj-language-card"><div class="pj-language-goal">🎯 Completa este reto</div></div>`;}
+function screenLengua(s,e){const b=bloquesJuego[s.bi],d=b.datos||b,t=s.tipo;if(t==='construir_frase')return `<div class="pj-language-card"><div class="pj-language-goal">Ordena las palabras</div><p class="pj-spelling">${(d.palabras||[]).map((w,i)=>`<button class="pj-word" onclick="kpLengua(${s.bi},${i})">${esc(w)}</button>`).join(' ')}</p><p>Construcción: ${esc((e.palabras||[]).join(' '))}</p><button class="kp-btn" onclick="kpLenguaCheck(${s.bi})">Comprobar</button></div>`;if(t==='completar_palabra')return `<div class="pj-language-card"><div class="pj-language-goal">Completa la palabra</div><p class="pj-spelling">${esc((d.ejercicios||[d])[0].texto||'')}</p><div class="pj-word-bank">${((d.ejercicios||[d])[0].opciones||[]).map(o=>`<button class="pj-word" onclick="kpLenguaValue(${s.bi},'${esc(o)}')">${esc(o)}</button>`).join('')}</div></div>`;if(t==='cazador_errores')return `<div class="pj-language-card"><div class="pj-language-goal">🔎 Encuentra el error</div><p class="pj-error-sentence">${String(d.texto||'').split(/(\s+)/).map(x=>/\w/.test(x)?`<button class="pj-error-word" onclick="kpLenguaValue(${s.bi},'${esc(x)}')">${esc(x)}</button>`:x).join('')}</p></div>`;if(t==='lectura_interactiva'){const sc=(d.escenas||[])[e.escena||0]||d;return `<div class="pj-language-card pj-reading"><div class="pj-language-goal">📖 ${esc(sc.titulo||'Historia')}</div><p>${esc(sc.texto||'')}</p><div class="kp-opts">${(sc.opciones||[]).map((o,i)=>`<button class="kp-opt" onclick="kpLectura(${s.bi},${i})">${esc(o.texto||o)}</button>`).join('')}</div></div>`;}if(t==='clasificar_palabras'){const c=datosClasificar(d),i=Math.min(e.clasificarIndice||0,Math.max(0,c.items.length-1)),item=c.items[i];return `<div class="pj-language-card pj-classify"><div class="pj-language-goal">🔤 Clasifica las palabras</div><p>Palabra <strong>${c.items.length?i+1:0}</strong> de ${c.items.length}</p><div class="pj-classify-word">${esc(item?.texto||'No hay palabras configuradas')}</div><p class="pj-classify-label">Elige su categoría:</p><div class="pj-classify-categories">${c.cats.map(x=>`<button class="kp-opt" onclick="kpClasificar(${s.bi},'${esc(x)}')">${esc(x)}</button>`).join('')}</div>${e.error?`<div class="kp-msg bad">${esc(e.error)}</div>`:''}${e.respondida?`<div class="kp-msg ok">¡Has clasificado todas las palabras! 🎉</div>`:''}</div>`;}return `<div class="pj-language-card"><div class="pj-language-goal">🎯 Completa este reto</div></div>`;}
 function kpLengua(bi,i){const e=kpEstado[pantallaIdx],d=bloquesJuego[bi].datos||bloquesJuego[bi];e.palabras=e.palabras||[];if(!e.palabras.includes(d.palabras[i]))e.palabras.push(d.palabras[i]);renderPantalla();}function kpLenguaValue(bi,v){const e=kpEstado[pantallaIdx];e.valor=v;renderPantalla();}function kpLenguaCheck(bi){const d=bloquesJuego[bi].datos||bloquesJuego[bi],e=kpEstado[pantallaIdx];e.respondida=true;e.acierto=(e.palabras||[]).join(' ')===d.respuesta;if(e.acierto)kpScore.verdes++;else kpScore.rojos++;renderPantalla();}function kpClasificar(bi,categoria){const d=bloquesJuego[bi].datos||bloquesJuego[bi],e=kpEstado[pantallaIdx],c=datosClasificar(d),i=Number(e.clasificarIndice||0),item=c.items[i];if(e.respondida||!item)return;if(String(item.categoria).trim().toLowerCase()!==String(categoria).trim().toLowerCase()){e.error='Esa no es la categoría. ¡Prueba otra vez!';kpScore.rojos++;renderPantalla();return;}e.error='';e.clasificarRespuestas=e.clasificarRespuestas||{};e.clasificarRespuestas[i]=categoria;kpScore.verdes++;if(i+1>=c.items.length){e.respondida=true;e.acierto=true;}else{e.clasificarIndice=i+1;}renderPantalla();}function kpLectura(bi,i){const d=bloquesJuego[bi].datos||bloquesJuego[bi],e=kpEstado[pantallaIdx],sc=(d.escenas||[])[e.escena||0]||{},o=(sc.opciones||[])[i]||{};if(o.siguiente!=null){e.escena=Number(o.siguiente);renderPantalla();}else{e.respondida=true;e.acierto=true;kpScore.verdes++;renderPantalla();}}
 function kpTerminarInteractivo(){const e=kpEstado[pantallaIdx];if(e.respondida||e.autoAvanzando)return;e.respondida=true;e.acierto=true;kpScore.verdes++;const bi=pantallas[pantallaIdx]?.bi;renderPantalla();if(['presupuesto','dinero_euro'].includes(bloquesJuego[bi]?.tipo)){e.autoAvanzando=true;setTimeout(()=>{if(pantallas[pantallaIdx]?.bi===bi)pantallaNext();},900);}}
 function kpMemoriaJuego(bi,i){const e=kpEstado[pantallaIdx],cards=bloquesJuego[bi].datos?.tarjetas||[];e.reveladas=e.reveladas||[];if(!e.reveladas.includes(i))e.reveladas.push(i);if(e.reveladas.length>=2){const a=e.reveladas.slice(-2);e.respondida=true;e.acierto=cards[a[0]]===cards[a[1]];if(e.acierto)kpScore.verdes++;else kpScore.rojos++;}renderPantalla();}
@@ -1625,7 +1645,7 @@ function screenTexto(s, est) {
   if (imagenDePJ(b)) html += kpImg(imagenDePJ(b), b.fuente, b.imagen_alt || b.imagenAlt);
   html += `<div class="kp-explicacion">${formatearTextoJugador(obtenerContenidoTextoPJ(b))}`;
   html += `</div>`;
-  html += `<div class="kp-hint">📖 Lee y luego pulsa Continuar para responder</div></div>`;
+  html += `<div class="kp-hint">Lee y luego pulsa Continuar para responder</div></div>`;
   return html;
 }
 

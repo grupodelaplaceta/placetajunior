@@ -4491,7 +4491,7 @@ button.cal-dia:hover{transform:scale(1.08);background:#EDE6FF}
 .pn-screen .lg-ficha.usada { visibility: hidden; }
 .pn-screen .lg-puesta { background: #5b14c8; color: #fff; box-shadow: 0 5px 0 #33087a; }
 .pn-screen .lg-cortar { display: flex; align-items: center; justify-content: center; max-width: 100%; font: 700 clamp(22px, calc(62vw / var(--n)), 44px)/1 var(--pn-font); }
-.pn-screen .lg-corte { width: clamp(15px, calc(22vw / var(--n)), 30px); height: 66px; border: 0; background: transparent; padding: 0; position: relative; cursor: pointer; }
+.pn-screen .lg-corte { width: clamp(14px, calc(22vw / var(--n)), 30px) !important; min-width: 0 !important; flex: none; height: 66px; border: 0; background: transparent; padding: 0; position: relative; cursor: pointer; }
 .pn-screen .lg-corte::after { content: ''; position: absolute; left: 50%; top: 12px; bottom: 12px; border-left: 3px dashed #cfc7ee; transform: translateX(-50%); }
 .pn-screen .lg-corte[aria-pressed="true"]::after { border-left: 6px solid #ef4b6c; top: 2px; bottom: 2px; }
 .pn-screen .lg-linea { width: 100%; min-height: 58px; border: 0; border-bottom: 5px solid #0e8f6e; border-radius: 12px 12px 0 0; background: #f7f6fd; color: #1d1744; font: 700 21px var(--pn-font); text-align: center; text-transform: uppercase; padding: 6px 10px; }
@@ -6547,3 +6547,37 @@ body.pj-home .pjd .detail-units-list .detail-unit.is-locked b{background:#E7E4F0
   .skip,.pjs-skip{min-height:44px;display:inline-flex;align-items:center}
   a.logo,.pjs-logo{min-height:44px;display:inline-flex;align-items:center}
 }
+
+/* ==== css/player-premium.css ==== */
+/* Placeta Junior · acabado común del reproductor: mismo fondo, tarjetas y botones en todos los tipos.
+   Se carga al final del paquete de estilos. */
+body.pj-home #player-content .kp-stage { background: linear-gradient(180deg, #efeaff 0%, #f8f7fd 45%, #fdf6e8 100%); }
+
+/* Sin microcortes: al redibujar la misma pantalla (cada toque) no se repiten las animaciones de entrada */
+#player-content.kp-mismo .kp-screen, #player-content.kp-mismo .kp-screen::before, #player-content.kp-mismo .kp-qcard, #player-content.kp-mismo .kp-opt,
+#player-content.kp-mismo .pn-cab, #player-content.kp-mismo .lg-caja { animation: none !important; }
+
+/* Enunciado: compacto e igual en todos */
+body.pj-home #player-content .kp-stage .kp-qcard { padding: 14px 16px !important; border-radius: 24px !important; margin-bottom: 12px !important; }
+body.pj-home #player-content .kp-stage .kp-qcard .kp-q { font-size: clamp(19px, 5vw, 25px) !important; line-height: 1.22 !important; margin-top: 8px !important; }
+body.pj-home #player-content .kp-stage .kp-screen::before { display: none; }
+
+/* Acción principal: un solo botón naranja en todos los tipos */
+body.pj-home #player-content .kp-stage :is(.pn-btn.primary, .pp-check, .pp-btn.primary, .kp-btn:not(.kp-btn-next):not(.kp-btn-alt), .lg-hecho) {
+  background: #ff8a00; border: 0; border-radius: 999px; color: #231447; box-shadow: 0 5px 0 #b45f00; min-height: 52px; padding-inline: 28px; font-weight: 700; font-size: 17px; }
+body.pj-home #player-content .kp-stage :is(.pn-btn.primary, .pp-check, .pp-btn.primary, .kp-btn:not(.kp-btn-next):not(.kp-btn-alt), .lg-hecho):active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 #b45f00; }
+body.pj-home #player-content .kp-stage :is(.pn-btn.primary, .pp-check, .kp-btn, .lg-hecho):disabled { background: #e6e2f3; color: #6c6686; box-shadow: 0 5px 0 #d3cde8; }
+
+/* Secundarios */
+body.pj-home #player-content .kp-stage .pn-btn:not(.primary):not(.on) { background: #fff; border: 2px solid #ddd5f7; border-radius: 16px; color: #30205d; box-shadow: 0 4px 0 #ddd5f7; }
+
+/* Respuestas */
+body.pj-home #player-content .kp-stage :is(.pn-opt, .kp-opt) { background: #fff; border: 2px solid #e3ddf8; border-radius: 18px; box-shadow: 0 4px 0 #ddd5f7; min-height: 58px; font-weight: 700; }
+body.pj-home #player-content .kp-stage :is(.pn-opt, .kp-opt):active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #ddd5f7; }
+body.pj-home #player-content .kp-stage :is(.pn-opt, .kp-opt).ok { background: #e4f8e7; border-color: #22a447; box-shadow: 0 4px 0 #22a447; }
+body.pj-home #player-content .kp-stage :is(.pn-opt, .kp-opt).bad { background: #ffe9e9; border-color: #e0484d; box-shadow: none; }
+
+/* «Continuar»: discreto mientras la pantalla está sin responder */
+html body #player-content .kp-nav-row .kp-nav-btn.kp-continuar.kp-saltar { background: #fff !important; color: #4b3a8c !important; border: 2px solid #ddd5f7 !important; box-shadow: 0 4px 0 #ddd5f7 !important; }
+
+@media (prefers-reduced-motion: reduce) { #player-content * { animation: none !important; } }
