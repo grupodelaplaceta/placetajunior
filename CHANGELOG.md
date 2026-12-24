@@ -1,6 +1,11 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-24 · Lengua para jugar
+
+- Nueva sección `/lengua` (sin cuenta), a partir del material físico: Letras (explorar, vocales, con qué empieza, abecedario), Sílabas (contar, separar, ordenar), Frases (ordenar, copiar, escribir) y Lectura (6 cuentos con preguntas).
+- Las cuatro tarjetas aparecen en la portada. Contenidos en `public/js/lengua-datos.js` (castellano).
+
 ## Rosetas en el inicio y títulos en Fredoka
 
 - La roseta del Grupo de La Placeta enmarca los iconos de las puertas y de las filas del inicio. El carrusel de la portada se mantiene.

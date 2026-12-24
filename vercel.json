@@ -324,6 +324,10 @@
       "dest": "/api/pagina.js?ruta=/$1"
     },
     {
+      "src": "^/lengua(/(letras|silabas|frases|lectura)(/[a-z0-9]+)?)?/?$",
+      "dest": "/public/lengua.html"
+    },
+    {
       "src": "/",
       "dest": "/public/index.html"
     },
