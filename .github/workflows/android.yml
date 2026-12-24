@@ -24,3 +24,11 @@ jobs:
       - name: Compilar
         working-directory: repo/android
         run: JAVA_HOME="$JAVA_HOME_17_X64" ./gradlew --no-daemon assembleDebug
+      # Única acción externa: la oficial de GitHub (licencia MIT), fijada por SHA (v4.6.2)
+      - name: Guardar el APK de pruebas
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: placeta-junior-pruebas
+          path: repo/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
