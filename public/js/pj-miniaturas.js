@@ -36,16 +36,16 @@
   const ESTILOS = { portada: 'Portada', lupa: 'Lupa', diagonal: 'Diagonal', marco: 'Marco', clasica: 'Clásico' };
   // Paletas con los colores del logo, una por asignatura: fondo, título, subtítulo, pastilla y formas
   const NAVY = '#1D1744', ROSA = '#F0506E', NARANJA = '#FF8A00', AMARILLO = '#FFC400', VERDE = '#12C994', AZUL = '#2E8BFF', MORADO = '#7C3AED';
-  const clara = (n, f, t1, color, pt, b2, b3, edad) => Object.assign({ n, f, t1, t2: NAVY, sf: '#fff', st: NAVY, p: color, pt, b: color, b2, b3 }, edad);
+  const clara = (n, f, t1, color, pt, b2, b3, edad) => Object.assign({ n, f, t1, t2: NAVY, sf: '#ffffff', st: NAVY, p: color, pt, b: color, b2, b3 }, edad);
   const PALETAS = {
-    logica: clara('Lógica', '#FAEBC0', MORADO, MORADO, '#fff', '#45C4EC', ROSA, { b: AMARILLO }),
-    mates: clara('Matemáticas', '#E2F0FF', '#1668D8', AZUL, '#fff', AMARILLO, VERDE),
+    logica: clara('Lógica', '#FAEBC0', MORADO, MORADO, '#ffffff', '#45C4EC', ROSA, { b: AMARILLO }),
+    mates: clara('Matemáticas', '#E2F0FF', '#1668D8', AZUL, '#ffffff', AMARILLO, VERDE),
     ciencias: clara('Ciencias', '#DEF8EE', '#08855F', VERDE, NAVY, AMARILLO, AZUL),
     lengua: clara('Lengua', '#FFEFD9', '#C25E00', NARANJA, NAVY, AZUL, MORADO),
-    historia: clara('Geografía e historia', '#FFE6EB', '#D2294B', ROSA, '#fff', '#45C4EC', AMARILLO),
-    arte: clara('Arte y música', '#FFF5CC', '#8A6A00', AMARILLO, NAVY, MORADO, AZUL, { e: ROSA, en: '#fff', ep: NAVY, et: '#fff' }),
-    tecno: { n: 'Tecnología', oscura: true, f: NAVY, t1: '#fff', t2: AMARILLO, sf: NARANJA, st: NAVY, p: '#fff', pt: NAVY, b: AZUL, b2: MORADO, b3: ROSA },
-    uva: { n: 'Morado', oscura: true, f: '#4B17B8', t1: AMARILLO, t2: '#fff', sf: AMARILLO, st: NAVY, p: '#fff', pt: '#4B17B8', b: NARANJA, b2: '#45C4EC', b3: ROSA }
+    historia: clara('Geografía e historia', '#FFE6EB', '#D2294B', ROSA, '#ffffff', '#45C4EC', AMARILLO),
+    arte: clara('Arte y música', '#FFF5CC', '#8A6A00', AMARILLO, NAVY, MORADO, AZUL, { e: ROSA, en: '#ffffff', ep: NAVY, et: '#ffffff' }),
+    tecno: { n: 'Tecnología', oscura: true, f: NAVY, t1: '#ffffff', t2: AMARILLO, sf: NARANJA, st: NAVY, p: '#ffffff', pt: NAVY, b: AZUL, b2: MORADO, b3: ROSA },
+    uva: { n: 'Morado', oscura: true, f: '#4B17B8', t1: AMARILLO, t2: '#ffffff', sf: AMARILLO, st: NAVY, p: '#ffffff', pt: '#4B17B8', b: NARANJA, b2: '#45C4EC', b3: ROSA }
   };
   const paletaDe = (cat) => {
     const c = String(cat || '');
@@ -55,6 +55,23 @@
 
   const PASTEL = ['#FFF3C4', '#DCE6FF', '#DDF4FC', '#E3FBE6', '#FFE3EF', '#EFE7FF'];
   let LOGO_COLOR = null, LOGO_BLANCO = null;
+  // Icono de cada asignatura (los mismos de la web), dibujado en la pastilla
+  const ICONO_ASIG = { mates: 'mates', ciencias: 'ciencia', lengua: 'libro', historia: 'mundo', logica: 'puzle', tecno: 'code', arte: 'pincel', general: 'chispa' };
+  const ICONOS = {};
+  const claveAsig = (cat) => (/general/i.test(String(cat || '')) || !cat ? 'general' : paletaDe(cat));
+  async function cargarIconos() {
+    for (const n of Object.values(ICONO_ASIG)) {
+      if (ICONOS[n] || !window.PJIco) continue;
+      const svg = PJIco.svg(n).replace(/<svg/, '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"');
+      ICONOS[n] = await cargar('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg));
+    }
+  }
+  function iconoAsig(g, cat, x, y, lado, color) {
+    const im = ICONOS[ICONO_ASIG[claveAsig(cat)]]; if (!im) return estrella(g, x, y + 1, lado * .42, color, 0);
+    const t = document.createElement('canvas'), n = Math.ceil(lado * 2); t.width = t.height = n;
+    const tg = t.getContext('2d'); tg.drawImage(im, 0, 0, n, n); tg.globalCompositeOperation = 'source-in'; tg.fillStyle = color; tg.fillRect(0, 0, n, n);
+    g.drawImage(t, x - lado / 2, y - lado / 2, lado, lado);
+  }
 
   function mezclar(a, b, t) { const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); const x = p(a), y = p(b); return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join(''); }
   function circulos(g, c) { g.fillStyle = c; [[1100, 120, 180], [980, 640, 120], [300, 650, 90], [1240, 420, 70]].forEach(([x, y, r]) => { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }); }
@@ -79,7 +96,7 @@
   }
   async function pegatinaImg(nombre, color) {
     const svg = ico(nombre).replace(/<svg/, '<svg xmlns="http://www.w3.org/2000/svg"').replace(/currentColor/g, '#fff');
-    const cuerpo = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="${color}" stroke="#fff" stroke-width="10"/><g transform="translate(50 50) scale(4.1667)" fill="#fff" color="#fff">${svg.replace(/^<svg[^>]*>|<\/svg>$/g, '')}</g></svg>`;
+    const cuerpo = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="${color}" stroke="#fff" stroke-width="10"/><g transform="translate(50 50) scale(4.1667)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${svg.replace(/^<svg[^>]*>|<\/svg>$/g, '')}</g></svg>`;
     return cargar('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(cuerpo));
   }
   // Los dibujos propios (PJDibujos) también son pegatinas: se guardan como 'd:NOMBRE'
@@ -190,7 +207,7 @@
     g.setTransform(k, 0, 0, k, 0, 0); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
     colocar(D);
     fondoComposicion(g, D, P);
-    estrella(g, 734, 190, 22, P.t1 === '#fff' ? P.t2 : P.t1, -.2); estrella(g, 678, 602, 20, P.b2, .2);
+    estrella(g, 734, 190, 22, P.t1 === '#ffffff' ? P.t2 : P.t1, -.2); estrella(g, 678, 602, 20, P.b2, .2);
     const logo = noche ? LOGO_BLANCO : LOGO_COLOR;
     if (logo) { const h = 124, w = h * logo.width / logo.height; g.drawImage(logo, 44, 22, w, h); }
     // asignatura, en la pastilla superior
@@ -198,7 +215,7 @@
     if (asig) {
       g.font = '700 32px ' + FD; const ka = Math.min(1, 240 / Math.max(1, g.measureText(asig).width)), an = g.measureText(asig).width * ka + 120;
       pildora(g, 330, 44, an, 80, P.p);
-      g.fillStyle = mezclar(P.p, P.pt, .82); g.beginPath(); g.arc(371, 84, 28, 0, 7); g.fill(); estrella(g, 371, 85, 15, P.p, 0);
+      g.fillStyle = mezclar(P.p, P.pt, .82); g.beginPath(); g.arc(371, 84, 31, 0, 7); g.fill(); iconoAsig(g, D.categoria, 371, 84, 36, P.p);
       izquierda(g, asig, 414, 86, '700 ' + 32 * ka + 'px ' + FD, P.pt);
     }
     // título y subtítulo dentro de su zona, encima de las tarjetas
@@ -312,6 +329,8 @@
     if (!LOGO_COLOR) LOGO_COLOR = await cargar('/img/PJ-LOGO-COLOR.webp');
     if (!LOGO_BLANCO) LOGO_BLANCO = await cargar('/img/PJ-BLANCO-LOGO.png');
     if (!window.PJDibujos) await new Promise((r) => { const s = document.createElement('script'); s.src = '/js/pj-dibujos.js?v=1'; s.onload = s.onerror = r; document.head.appendChild(s); });
+    if (!window.PJIco) await new Promise((r) => { const s = document.createElement('script'); s.src = '/js/pj-iconos.js'; s.onload = s.onerror = r; document.head.appendChild(s); });
+    await cargarIconos();
     const prev = op.diseno || {};
     const D = {
       estilo: prev.estilo === 'noche' ? 'lupa' : prev.estilo || (prev.capas ? 'clasica' : 'portada'),
@@ -371,7 +390,7 @@
     document.body.appendChild(raiz); document.body.classList.add('pjm-abierto');
     raiz.querySelectorAll('[data-color]').forEach((n) => { n.style.background = n.dataset.color; });
     raiz.querySelectorAll('.pjm-colores button').forEach((b) => { b.style.background = b.dataset.v; });
-    raiz.querySelectorAll('.pjm-paletas button').forEach((b) => { const p = PALETAS[b.dataset.v]; [p.f, p.t1 === '#fff' ? p.t2 : p.t1, p.b].forEach((c, i) => { b.children[i].style.background = c; }); });
+    raiz.querySelectorAll('.pjm-paletas button').forEach((b) => { const p = PALETAS[b.dataset.v]; [p.f, p.t1 === '#ffffff' ? p.t2 : p.t1, p.b].forEach((c, i) => { b.children[i].style.background = c; }); });
     const $ = (q) => raiz.querySelector(q), cv = $('.pjm-lienzo > canvas'), g = cv.getContext('2d');
     const estado = (t, mal) => { const p = $('.pjm-estado'); p.textContent = t || ''; p.classList.toggle('mal', !!mal); };
 
