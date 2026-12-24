@@ -1,6 +1,12 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-24 · Biblioteca por libros y catálogo por asignaturas
+
+- Cada cuadernillo tiene su página, con sus colores y sus juegos.
+- El catálogo se ve por asignaturas cuando no se busca ni se filtra.
+- En /edu/contenidos se pueden publicar todas las miniaturas pendientes a la vez.
+
 ## 2026-12-24 · Detalles de la web
 
 - Miniatura del theremin (se veía en blanco).
