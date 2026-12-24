@@ -6,7 +6,7 @@
    ═══════════════════════════════════════════════════════════════════ */
 // Versionar la caché fuerza la actualización del reproductor y estilos en
 // dispositivos que ya visitaron la web.
-const CACHE = 'placetajunior-assets-v45';
+const CACHE = 'placetajunior-assets-v46';
 
 const ASSETS = [
   '/lengua.html',

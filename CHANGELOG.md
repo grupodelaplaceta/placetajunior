@@ -1,6 +1,11 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-24 · Misma cabecera y música en toda la web
+
+- `/lengua` usa la cabecera y la barra inferior de toda la web (idioma, sonido y accesibilidad).
+- La Villa de Navidad tiene la barra inferior y la música del resto de la web.
+
 ## 2026-12-24 · Cargas y editor de miniaturas
 
 - Una sola pantalla de carga al abrir una actividad, sin salto entre la web y el juego; los dibujos se descargan antes de llegar a su pantalla.
