@@ -4,6 +4,9 @@ Formato Keep a Changelog; versionado semantico.
 ## 2026-12-24 · Biblioteca por libros y catálogo por asignaturas
 
 - Cada cuadernillo tiene su página, con sus colores y sus juegos.
+- La ficha enseña actividades parecidas con su portada.
+- Al abrir una actividad por primera vez el idioma se pregunta una sola vez.
+- El título de las portadas automáticas ya no pisa el logo.
 - El catálogo se ve por asignaturas cuando no se busca ni se filtra.
 - En /edu/contenidos se pueden publicar todas las miniaturas pendientes a la vez.
 

@@ -404,7 +404,7 @@ function pjTextoUnidades(key, values = {}) {
 function pjRelacionadas(a) {
   const otras = TODAS.filter((x) => String(x.id) !== String(a.id) && x.categoria === a.categoria).slice(0, 6);
   if (!otras.length) return '';
-  return `<section class="pjd-mas"><h2>${escapeHtml(traducirFicha('Más actividades como esta'))}</h2><div>${otras.map((x) => `<button type="button" onclick="pjVerOtra('${x.id}')"><b>${escapeHtml(x.titulo)}</b><small>${escapeHtml((x.edad_recomendada || '6-12') + ' ' + traducirFicha('años'))}</small></button>`).join('')}</div></section>`;
+  return `<section class="pjd-mas"><h2>${escapeHtml(traducirFicha('Más actividades como esta'))}</h2><div>${otras.slice(0, 4).map((x) => `<button type="button" onclick="pjVerOtra('${x.id}')"><i class="pjd-img" data-portada="${x.id}" aria-hidden="true"></i><b>${escapeHtml(x.titulo)}</b><small>${escapeHtml((x.edad_recomendada || '6-12') + ' ' + traducirFicha('años'))}</small></button>`).join('')}</div></section>`;
 }
 function pjVerOtra(id) {
   if (window.parent !== window) window.parent.postMessage({ pjVer: id }, location.origin);
@@ -493,6 +493,10 @@ function verInfo(id) {
   window.scrollTo(0, 0);
   const coverEl = document.getElementById('detail-cover');
   if (window.PJPortada) PJPortada.de(a).then(url => { if (url) coverEl.style.backgroundImage = `url('${String(url).replace(/'/g, '%27')}')`; });
+  if (window.PJPortada) page.querySelectorAll('[data-portada]').forEach((el) => {
+    const otra = TODAS.find((x) => String(x.id) === el.dataset.portada);
+    if (otra) PJPortada.de(otra).then((url) => { if (url) el.style.backgroundImage = `url('${String(url).replace(/'/g, '%27')}')`; });
+  });
 }
 function cerrarDetalle() {
   document.body.classList.remove('mostrando-detalle');

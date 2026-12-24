@@ -44,7 +44,7 @@ async function generarCaratula(a) {
     ctx.stroke(new Path2D(icono)); ctx.restore();
     // Título (hasta 3 líneas) en Fredoka One
     const titulo = String(a.tit || 'Actividad').trim();
-    const x = fx + fs + 30, maxW = W - x - 36;
+    const x = fx + fs + 30, maxW = W - x - 118; // hueco para el logo de arriba a la derecha
     let tam = 44, lineas = [];
     for (; tam >= 22; tam -= 2) {
       ctx.font = `400 ${tam}px "Fredoka One","Fredoka","Plus Jakarta Sans",sans-serif`;

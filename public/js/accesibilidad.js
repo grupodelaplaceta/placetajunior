@@ -206,7 +206,7 @@
   }
   function abrirConfiguracionInicial() {
     const esHome = document.body.classList.contains('pj-home') || window.location.pathname === '/' || window.location.pathname.endsWith('/index.html');
-    if (!esHome) return;
+    if (!esHome || window.parent !== window) return; // dentro de la web ya lo pregunta la bienvenida
     const necesitaIdioma = !idiomaElegidoGuardado();
     if (!necesitaIdioma && guardado) return;
     if (!document.getElementById('pj-escritura-popup') && typeof window.mostrarSelectorEscritura === 'function') {
@@ -221,7 +221,7 @@
 
   window.__juniorEnsureHomeLanguagePopup = function () {
     const esHome = document.body.classList.contains('pj-home') || window.location.pathname === '/' || window.location.pathname.endsWith('/index.html');
-    if (!esHome) return;
+    if (!esHome || window.parent !== window) return; // dentro de la web ya lo pregunta la bienvenida
     const necesitaIdioma = !idiomaElegidoGuardado();
     if (!necesitaIdioma && guardado) return;
     if (!document.getElementById('pj-escritura-popup') && typeof window.mostrarSelectorEscritura === 'function') {
