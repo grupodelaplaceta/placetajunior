@@ -6355,6 +6355,10 @@ details[open]>*:not(summary){animation:pj-entra .25s var(--pj-curva) both}
 .pjs-top .pjs-wrap.pjs-bar{max-width:1180px;padding-inline:18px!important}
 .pjs-der .pjs-idiomas{order:1}.pjs-der .pjs-son{order:2}.pjs-der .pjs-pill{order:3}.pjs-der #juniorAccBtn{order:9}
 
+/* títulos largos en pantallas estrechas: se parten en vez de cortarse */
+a.card h3,.rowx h3,.gsec h3{overflow-wrap:break-word;hyphens:auto;min-width:0}
+.rowx .sh h3{flex:1 1 0}
+
 /* ==== css/fuentes.css ==== */
 /* Todas las tipografías, servidas desde esta web (sin conectar con terceros). Se carga la última. */
 @font-face{font-family:'Fredoka';src:url('/fonts/fredoka-latin-400-normal.woff2') format('woff2');font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2199,U+2212,U+2215}
@@ -6583,6 +6587,8 @@ body.pj-home .pjd .detail-units-list .detail-unit.is-locked b{background:#E7E4F0
   body.pj-home .pjd .detail-units-list .detail-unit .detail-unit-number{width:48px;height:48px}
   body.pj-home .pjd .detail-units-list .detail-unit b{grid-column:1/-1}
 }
+
+.pjd .pjd-ficha.grande{height:auto;padding:12px 18px;line-height:1.25;text-align:center;max-width:100%;box-sizing:border-box}
 
 /* ==== css/pj-tactil.css ==== */
 /* Objetivos táctiles de al menos 44 px en pantallas táctiles (WCAG 2.5.5 / uso en niñas y niños de 6 a 15 años).

@@ -63,3 +63,7 @@ body.pjs .pjc2-codigo input{color:#1D1744!important}
 .pjc2-sec{padding-top:14px}
 .pjc2-hero .pjs-wrap,.pjc2-sec.pjs-wrap,.pjc2-sec .pjs-wrap,.pjc2-hero-in{max-width:1180px}
 @media (max-width:420px){.pjc2-codigo{min-width:0;flex-basis:100%}.pjc2-hero .pjc2-codigo input{font-size:13px;padding:8px 10px}}
+
+.pjc2-card{min-width:0}
+.pjc2-card .pjc2-meta span{white-space:normal}
+.pjc2-card h3{overflow-wrap:break-word;hyphens:auto}

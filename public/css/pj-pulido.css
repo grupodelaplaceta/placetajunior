@@ -156,3 +156,8 @@ details[open]>*:not(summary){animation:pj-entra .25s var(--pj-curva) both}
 /* Cabecera idéntica a la de la portada: mismo ancho y mismo orden (idioma, sonido, código, accesibilidad) */
 .pjs-top .pjs-wrap.pjs-bar{max-width:1180px;padding-inline:18px!important}
 .pjs-der .pjs-idiomas{order:1}.pjs-der .pjs-son{order:2}.pjs-der .pjs-pill{order:3}.pjs-der #juniorAccBtn{order:9}
+
+/* títulos largos en pantallas estrechas: se parten en vez de cortarse */
+a.card h3,.rowx h3,.gsec h3{overflow-wrap:break-word;hyphens:auto;min-width:0}
+.rowx .sh h3{flex:1 1 0}
+@media (max-width:360px){.sec .aula{min-width:0}.sec .aula .btn{white-space:normal;max-width:100%}.sec .aula>*{min-width:0;max-width:100%}}

@@ -1,6 +1,12 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-24 · Detalles de la web
+
+- Miniatura del theremin (se veía en blanco).
+- Títulos y datos que se cortaban en pantallas estrechas; botón de la ficha PDF recortado en móvil.
+- «1 actividad» en singular.
+
 ## 2026-12-24 · Conexión del MCP en /edu/contenidos
 
 - Cada administrador crea y anula su clave del MCP desde el panel (30 días). Ya no hace falta configurar `MCP_TOKEN`.

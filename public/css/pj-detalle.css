@@ -103,3 +103,5 @@ body.pj-home .pjd .detail-units-list .detail-unit.is-locked b{background:#E7E4F0
   body.pj-home .pjd .detail-units-list .detail-unit .detail-unit-number{width:48px;height:48px}
   body.pj-home .pjd .detail-units-list .detail-unit b{grid-column:1/-1}
 }
+
+.pjd .pjd-ficha.grande{height:auto;padding:12px 18px;line-height:1.25;text-align:center;max-width:100%;box-sizing:border-box}
