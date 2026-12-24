@@ -10,6 +10,12 @@
   const cuantos = (d, def) => Math.max(1, Math.min(12, Math.floor(num(d.cantidad, def))));
   const oir = (texto, etiqueta) => `<button type="button" class="lg-oir" data-pn="lg_oir" data-v="${esc(texto)}">${window.PJIco ? window.PJIco.svg('sonido') : ''}<span>${esc(etiqueta || t('lg.listen'))}</span></button>`;
   const figura = (p) => { const i = dib(p); return i ? `<div class="lg-marco">${i}</div>` : ''; };
+  const precargados = new Set();
+  function precargar(palabras) {
+    if (typeof Image !== 'function' || !window.PJDibujos) return;
+    palabras.forEach((p) => { const src = window.PJDibujos.src(p); if (src && !precargados.has(src)) { precargados.add(src); new Image().src = src; } });
+  }
+  const conDibujos = (crear, palabra) => (d) => { const lista = crear(d); precargar(lista.map((x) => palabra(x.s))); return lista; };
   function decir(texto) {
     if (!('speechSynthesis' in window) || (window.pjSonido && window.pjSonido.isMuted())) return;
     window.speechSynthesis.cancel();
@@ -142,8 +148,8 @@
   };
   document.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' && ev.target && ev.target.classList && ev.target.classList.contains('lg-linea')) { ev.preventDefault(); const b = document.querySelector('[data-pn="lg_copia"]'); if (b) b.click(); } });
 
-  C.reg('letras', { crear: crearLetras, render: rLetras, texto: (s) => t('lg.q.' + s.modo), act });
-  C.reg('silabas', { crear: crearSilabas, render: rSilabas, texto: (s) => s.w });
-  C.reg('frases', { crear: crearFrases, render: rFrases, texto: (s) => s.f });
-  C.reg('lectura', { crear: crearLectura, render: rLectura, texto: (s) => s.lineas.join(' ') + ' ' + s.pregunta });
+  C.reg('letras', { crear: conDibujos(crearLetras, (s) => s.palabra), render: rLetras, texto: (s) => t('lg.q.' + s.modo), act });
+  C.reg('silabas', { crear: conDibujos(crearSilabas, (s) => s.w), render: rSilabas, texto: (s) => s.w });
+  C.reg('frases', { crear: conDibujos(crearFrases, (s) => s.dibujo), render: rFrases, texto: (s) => s.f });
+  C.reg('lectura', { crear: conDibujos(crearLectura, (s) => s.dibujo), render: rLectura, texto: (s) => s.lineas.join(' ') + ' ' + s.pregunta });
 })();
