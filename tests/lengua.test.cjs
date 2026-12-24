@@ -15,12 +15,11 @@ test('lengua: cada cuento tiene preguntas con respuesta y opciones distintas', (
   D.cuentos.forEach((c) => c.q.forEach(([q, ...ops]) => { assert.ok(q.endsWith('?')); assert.equal(new Set(ops).size, 3); }));
 });
 
-test('lengua: la ruta /lengua sirve la página y está en el service worker', () => {
-  const r = JSON.parse(fs.readFileSync('vercel.json', 'utf8')).routes.find((x) => x.dest === '/public/lengua.html');
-  const re = new RegExp(r.src);
-  ['/lengua', '/lengua/letras', '/lengua/lectura/3'].forEach((u) => assert.ok(re.test(u), u));
-  assert.ok(!re.test('/lenguaje'));
-  assert.match(fs.readFileSync('public/sw.js', 'utf8'), /\/js\/lengua\.js/);
+test('lengua: /lengua ya no es una página y redirige a las actividades', () => {
+  const r = JSON.parse(fs.readFileSync('vercel.json', 'utf8')).routes.find((x) => x.src.startsWith('^/lengua'));
+  assert.equal(r.status, 301);
+  assert.equal(r.headers.Location, '/actividades');
+  assert.ok(!fs.existsSync('public/lengua.html'));
 });
 
 test('lengua: los cuatro tipos de actividad generan pantallas y aceptan el formato antiguo de sílabas', () => {

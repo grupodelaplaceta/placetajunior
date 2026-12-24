@@ -130,6 +130,6 @@ Para crear o actualizar la base de datos de una vez, sin borrar nada, ejecuta `s
 
 El programa instalable vive en el repositorio `grupodelaplaceta/pjio` y usa la API `/api/dispositivo/*`. Desde el panel del centro se configura (`config.io`), se renombran los equipos, se ordenan actualizaciones y se puede activar que las presentaciones del alumnado se guarden en el centro (requiere la migración `supabase/migrations/0005_pj_io_trabajos.sql`). Antes de publicar una versión del programa hay que añadir su huella a `public/descargas/integridad.json`.
 
-## Lengua para jugar
+## Tipos de actividad de Lengua
 
-Página `/lengua` (`public/lengua.html`). Para añadir palabras, frases o cuentos, edita `public/js/lengua-datos.js`.
+`letras`, `silabas`, `frases` y `lectura` (`public/js/actividades/lengua.js`). Para añadir palabras, frases o cuentos, edita `public/js/lengua-datos.js`.

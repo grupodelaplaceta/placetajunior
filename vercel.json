@@ -325,7 +325,8 @@
     },
     {
       "src": "^/lengua(/(letras|silabas|frases|lectura)(/[a-z0-9]+)?)?/?$",
-      "dest": "/public/lengua.html"
+      "status": 301,
+      "headers": { "Location": "/actividades" }
     },
     {
       "src": "/",

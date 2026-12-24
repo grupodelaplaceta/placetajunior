@@ -1,6 +1,10 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-24 · Sin página «Lengua para jugar»
+
+- Letras, sílabas, frases y lectura son solo tipos de actividad: se quitan la sección de la portada y la página `/lengua`, que ahora redirige a `/actividades`.
+
 ## 2026-12-24 · Misma cabecera y música en toda la web
 
 - `/lengua` usa la cabecera y la barra inferior de toda la web (idioma, sonido y accesibilidad).
