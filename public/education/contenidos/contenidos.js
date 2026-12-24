@@ -79,6 +79,55 @@
     Object.keys(ajustes).forEach((id) => { if (!actividades.some((a) => String(a.id) === id)) actividades.push({ id, titulo: (ajustes[id].titulos || {}).es || id, categoria: ajustes[id].categoria || '' }); });
     $('#ct-cats').innerHTML = [...new Set(actividades.map((a) => a.categoria).filter(Boolean))].map((c) => `<option value="${esc(c)}">`).join('');
     pintar();
+    pintarPendientes();
+  }
+
+  // ── Miniaturas preparadas por el asistente (MCP) ──────────────────
+  const pendientes = () => actividades.filter((a) => { const d = (ajustes[a.id] || {}).miniaturaDiseno; return d && d.pendiente; });
+  function pintarPendientes() {
+    const n = pendientes().length;
+    $('#ct-pendientes').hidden = !n;
+    $('#ct-pendientes-txt').textContent = n === 1 ? 'Hay 1 miniatura preparada por el asistente.' : 'Hay ' + n + ' miniaturas preparadas por el asistente.';
+  }
+  const generar = (a, d) => new Promise((ok, mal) => {
+    PJMiniaturas.abrir({
+      auto: true, titulo: a.titulo || '', categoria: (ajustes[a.id] || {}).categoria || a.categoria, edad: (ajustes[a.id] || {}).edad || a.edad_recomendada,
+      diseno: { estilo: d.estilo, paleta: d.paleta, textos: partir(d.textos) }, receta: d.receta, onGuardar: ok
+    }).catch(mal);
+  });
+  // Reparte el título en renglones cortos, como hace el editor
+  function partir(textos) {
+    const out = {};
+    Object.entries(textos || {}).forEach(([l, t]) => {
+      const lineas = []; let linea = '';
+      String(t.titulo || '').split(/\s+/).forEach((w) => { if (linea && (linea + ' ' + w).length > 12) { lineas.push(linea); linea = w; } else linea = (linea + ' ' + w).trim(); });
+      if (linea) lineas.push(linea);
+      out[l] = { titulo: lineas.slice(0, 4).join('\n'), subtitulo: t.subtitulo || '' };
+    });
+    return out;
+  }
+  async function revisarPendientes() {
+    const caja = $('#ct-pendientes-lista'), b = $('#ct-pendientes-ver'); caja.textContent = 'Preparando las miniaturas…'; b.disabled = true;
+    const items = [];
+    for (const a of pendientes().slice(0, 12)) {
+      try { items.push([a, await generar(a, ajustes[a.id].miniaturaDiseno)]); } catch (e) { /* se deja pendiente */ }
+    }
+    caja.textContent = ''; b.disabled = false;
+    items.forEach(([a, r]) => {
+      const f = document.createElement('figure'), im = document.createElement('img'), t = document.createElement('figcaption'), pub = document.createElement('button');
+      im.src = r.miniaturas.es; im.alt = 'Miniatura preparada de ' + (a.titulo || a.id); t.textContent = a.titulo || a.id;
+      pub.type = 'button'; pub.className = 'ct-btn verde'; pub.textContent = 'Publicar';
+      pub.addEventListener('click', async () => {
+        pub.disabled = true;
+        const aj = ajustes[a.id] || {};
+        try {
+          const res = await api('/api/admin/contenido/guardar', { id: a.id, titulos: aj.titulos || {}, descripciones: aj.descripciones || {}, categoria: aj.categoria || '', edad: aj.edad || '', miniaturas: r.miniaturas, miniaturaDiseno: r.diseno });
+          ajustes[a.id] = { ...aj, ...res.ajuste, miniaturaDiseno: r.diseno };
+          pub.textContent = 'Publicada'; pintar(); pintarPendientes(); if (window.PJContenido) PJContenido.recargar();
+        } catch (e) { pub.disabled = false; aviso(mensaje(e.codigo), 'mal'); }
+      });
+      f.append(im, t, pub); caja.append(f);
+    });
   }
 
   // ── Lista ─────────────────────────────────────────────────────────
@@ -176,11 +225,13 @@
   function editarMiniatura() {
     if (!window.PJMiniaturas) return;
     guardarCampos();
+    const d = borrador.miniaturaDiseno, preparada = d && d.pendiente;
     PJMiniaturas.abrir({
+      receta: preparada ? d.receta : undefined,
       titulo: borrador.titulos.es || actual.titulo || '',
       titulos: Object.fromEntries(['ca', 'eu', 'en'].map((l) => [l, borrador.titulos[l] || borrador.originales.titulo[l] || ''])),
       categoria: $('#ct-cat').value || actual.categoria, edad: $('#ct-edad').value || actual.edad_recomendada,
-      diseno: borrador.miniaturaDiseno || undefined,
+      diseno: preparada ? { estilo: d.estilo, paleta: d.paleta, textos: partir(d.textos) } : d || undefined,
       onGuardar: (r) => { borrador.miniaturas = r.miniaturas; borrador.miniaturaDiseno = r.diseno || null; pintarPortada(); }
     });
   }
@@ -294,6 +345,7 @@
 
   document.addEventListener('click', (e) => {
     if (e.target.closest('#ct-premios-recargar')) return cargarPremios();
+    if (e.target.closest('#ct-pendientes-ver')) return revisarPendientes();
     const aj = e.target.closest('[data-ajuste]'); if (aj) return ajustarPremio(aj.closest('.ct-premio'), { delta: Number(aj.dataset.ajuste) });
     const fj = e.target.closest('[data-fijar]'); if (fj) { const t = fj.closest('.ct-premio'), n = Number(t.querySelector('input[name=libres]').value); if (!Number.isInteger(n) || n < 0) return avisoPremios('Escribe un número entero, 0 o más.', 'mal'); return ajustarPremio(t, { libres: n }); }
     const sec = e.target.closest('.ct-secciones button'); if (sec) return seccion(sec.dataset.s);

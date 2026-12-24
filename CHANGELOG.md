@@ -1,6 +1,11 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-24 · Placeta Junior MCP
+
+- Servidor MCP en `/api/mcp` (desactivado sin `MCP_TOKEN`) para consultar y editar el catálogo y preparar miniaturas. Ver `docs/MCP.md`.
+- `/edu/contenidos` muestra las miniaturas preparadas para revisarlas y publicarlas.
+
 ## 2026-12-24 · Miniaturas como las portadas
 
 - El editor de miniaturas tiene las composiciones «Portada», «Lupa», «Diagonal», «Marco» y «Clásico», con paletas por asignatura sacadas de los colores del logo.

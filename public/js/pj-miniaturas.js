@@ -400,7 +400,8 @@
       const im = c.tipo === 'candela' ? await cargar(CANDELAS[c.ci] || CANDELAS[0]) : c.peg ? await pegatina(c.peg, c.color) : c.ov ? await cargar('/api/imagenes?id=' + encodeURIComponent(c.ov)) : c.src ? await cargar(c.src) : null;
       if (im) D.capas.push(Object.assign({}, c, { id: ++uid, im }));
     }
-    if (!prev.capas) await ponerCandela(0);
+    const receta = op.receta || null; // diseño preparado por el asistente (MCP)
+    if (!prev.capas) await ponerCandela(receta ? receta.candela : 0);
 
     function partirTitulo(t) { const p = String(t).trim().split(/\s+/); if (p.length < 3) return p.join('\n'); const out = []; let linea = ''; p.forEach((w) => { if ((linea + ' ' + w).trim().length > 11 && linea) { out.push(linea); linea = w; } else linea = (linea + ' ' + w).trim(); }); out.push(linea); return out.slice(0, 4).join('\n'); }
     async function ponerCandela(i) {
@@ -412,6 +413,10 @@
       const nueva = D.estilo !== 'clasica', s = (nueva ? 476 : 440) / (y1 - y0 + 1), w = im.width * s, h = im.height * s, arbol = !nueva && x0 < 5;
       const c = { id: ++uid, tipo: 'candela', ci: i, im, w, h, base: s, x: nueva ? 1020 : (arbol ? 0 : 84.5) - x0 * s + w / 2, y: nueva ? 722 - (y1 + 1) * s + h / 2 : 290 - y0 * s + h / 2, rot: 0, sh: 0, arbol };
       const k = D.capas[0] && D.capas[0].tipo === 'fondo' ? 1 : 0; D.capas.splice(k, 0, c); sel = c.id; pintar();
+    }
+    function disenoActual() {
+        return { estilo: D.estilo, paleta: D.paleta, categoria: D.categoria, color: D.color, edad: D.edad, fondo: D.fondo, tamTitulo: D.tamTitulo, textos: D.textos, derechos: D.derechos, fuente: D.fuente,
+          capas: D.capas.map((c) => ({ tipo: c.tipo, ci: c.ci, peg: c.peg, color: c.color, x: Math.round(c.x), y: Math.round(c.y), w: Math.round(c.w), h: Math.round(c.h), rot: c.rot, sh: c.sh, inv: c.inv, arbol: c.arbol, base: c.base, tarjeta: c.tarjeta, libre: c.libre, ov: c.ov, subida: !!c.src })) };
     }
     function actual() { return D.capas.find((c) => c.id === sel); }
     function pintarPanel() {
@@ -572,8 +577,7 @@
         if (D.capas.some((c) => c.src) && !D.derechos) { estado('Confirma los derechos de las imágenes subidas.', true); return; }
         const out = {};
         for (const [l] of IDIOMAS) { dibujar(g, D, l); out[l] = codificar(cv); }
-        const diseno = { estilo: D.estilo, paleta: D.paleta, categoria: D.categoria, color: D.color, edad: D.edad, fondo: D.fondo, tamTitulo: D.tamTitulo, textos: D.textos, derechos: D.derechos, fuente: D.fuente,
-          capas: D.capas.map((c) => ({ tipo: c.tipo, ci: c.ci, peg: c.peg, color: c.color, x: Math.round(c.x), y: Math.round(c.y), w: Math.round(c.w), h: Math.round(c.h), rot: c.rot, sh: c.sh, inv: c.inv, arbol: c.arbol, base: c.base, tarjeta: c.tarjeta, libre: c.libre, ov: c.ov, subida: !!c.src })) };
+        const diseno = disenoActual();
         cerrar(); if (op.onGuardar) op.onGuardar({ miniaturas: out, diseno }); return;
       }
     });
@@ -625,6 +629,21 @@
     }
     document.addEventListener('keydown', teclas);
     function cerrar() { document.removeEventListener('keydown', teclas); raiz.remove(); document.body.classList.remove('pjm-abierto'); }
+    if (receta) {
+      for (const n of receta.dibujos || []) {
+        if (!window.PJDibujos || !PJDibujos.nombres.includes(n)) continue;
+        const im = await pegatina('d:' + n);
+        if (im) D.capas.push({ id: ++uid, tipo: 'pegatina', peg: 'd:' + n, im, tarjeta: true, x: 420, y: 470, w: 170, h: 170, rot: 0, sh: 0, base: 170 / (im.width || 170) });
+      }
+      if (receta.foto) { const im = await cargar('/api/imagenes?id=' + encodeURIComponent(receta.foto)); if (im) fondoDe(im, im.src, { ov: receta.foto }); }
+      sel = null;
+    }
+    if (op.auto) { // genera las cuatro miniaturas sin abrir el editor
+      const out = {};
+      for (const [l] of IDIOMAS) { dibujar(g, D, l); out[l] = codificar(cv); }
+      const diseno = disenoActual();
+      cerrar(); return op.onGuardar({ miniaturas: out, diseno });
+    }
     pintar(); apuntar(); if (window.matchMedia('(pointer:fine)').matches) $('[data-c=titulo]').focus();
   }
 

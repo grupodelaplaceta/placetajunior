@@ -94,3 +94,11 @@ body.ct-bloq #juniorAccBtn{display:none!important}
 #ct-premios-hora{font-size:.85rem;margin:6px 0}
 .ct-adorno{width:56px;height:56px;object-fit:contain}
 #ct-premios .ct-premio h3{flex:1}
+
+.ct-pendientes{background:#F1EAFF;border:2px solid #7C3AED;border-radius:18px;padding:14px;margin:0 0 14px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.ct-pendientes[hidden]{display:none}
+.ct-pendientes p{margin:0;font-weight:700;flex:1}
+.ct-pendientes-lista{width:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.ct-pendientes-lista:empty{display:none}
+.ct-pendientes-lista figure{margin:0;background:#fff;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.ct-pendientes-lista img{width:100%;border-radius:10px;display:block}

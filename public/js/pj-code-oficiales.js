@@ -16,5 +16,6 @@
   }
   function todas() { return MISIONES.concat(retosWeb()); }
   function get(id) { return todas().find((a) => a.id === String(id)) || null; }
-  window.PJCodeOficiales = { MISIONES, todas, get, retosWeb };
+  (typeof window !== 'undefined' ? window : module.exports).PJCodeOficiales = { MISIONES, todas, get, retosWeb };
+  if (typeof module !== 'undefined' && module.exports) Object.assign(module.exports, { todas, get });
 })();
