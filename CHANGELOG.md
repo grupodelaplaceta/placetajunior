@@ -1,6 +1,13 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-24 · Biblioteca de cuadernillos y entrada con el logo
+
+- Nueva sección `/biblioteca` con «Lógica y patrones» de 3, 4 y 5 años: 12 actividades del catálogo, con los colores del cuadernillo, miniaturas sin texto y aviso de compra (próximamente) en lugar de PDF.
+- Tipos nuevos: `series_dibujos`, `intruso`, `parejas` (iguales o contar), `cuadricula` y `laberinto`, disponibles en Studio y DEVAI.
+- Al entrar en la web se ve el logo mientras cargan los datos (una vez por visita).
+- La vista previa de Studio carga también los tipos de Lengua, que faltaban.
+
 ## 2026-12-24 · Sin página «Lengua para jugar»
 
 - Letras, sílabas, frases y lectura son solo tipos de actividad: se quitan la sección de la portada y la página `/lengua`, que ahora redirige a `/actividades`.

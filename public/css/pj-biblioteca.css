@@ -1,0 +1,31 @@
+/* Biblioteca de cuadernillos: pocas piezas, grandes y con aire */
+.bib .wrap{max-width:720px}
+.bib-coleccion{margin-top:18px;padding:28px 18px;border-radius:28px;background:#FAEBC0;color:#1D1744;text-align:center}
+.bib-coleccion h2{margin:0;color:#7C3AED;font-size:clamp(26px,7vw,38px)}
+.bib-coleccion p{margin:8px 0 22px}
+.bib-edades{display:flex;justify-content:center;gap:16px}
+.bib-edades a{width:88px;height:88px;border-radius:50%;background:var(--c);color:#1D1744;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.bib-edades b{font:700 38px/1 "Fredoka One",sans-serif}
+.bib-edades span{font-size:12px;font-weight:700}
+.bib-tema{background:var(--pjb-fondo);color:var(--pjb-tinta);flex:1;text-align:center}
+.bib-tema .crumb{float:left}
+.bib-tema h1{clear:both;margin:0 0 16px;color:var(--pjb-principal);font-size:clamp(28px,7.5vw,44px)}
+.bib-tema .bib-edades a{width:60px;height:60px;opacity:.5}
+.bib-tema .bib-edades b{font-size:26px}
+.bib-tema .bib-edades span{font-size:10px}
+.bib-tema .bib-edades a[aria-current]{opacity:1;box-shadow:0 0 0 4px #fff,0 0 0 7px var(--pjb-principal)}
+.bib-juegos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:26px 0}
+.bib-juegos a{display:block;padding:8px 8px 12px;border-radius:24px;background:#fff;color:var(--pjb-tinta);text-decoration:none;box-shadow:0 5px 0 rgba(29,23,68,.08)}
+.bib-juegos img{display:block;width:100%;height:auto;border-radius:18px}
+.bib-juegos b{display:block;margin-top:9px;font-size:17px}
+.bib-aviso{display:flex;align-items:center;gap:14px;max-width:520px;margin:6px 0 18px;padding:14px 18px;border-radius:22px;background:#FAEBC0;color:#1D1744;text-decoration:none}
+.bib-aviso>span:nth-child(2){flex:1;display:flex;flex-direction:column}
+.bib-aviso b{font-size:18px}
+.bib-aviso>svg{width:22px;height:22px}
+.bib-tema .pj-promo{background:#fff;max-width:420px;margin:0 auto}
+.pj-promo{background:#fff;max-width:420px;margin:22px auto 0}
+.bib-tema .pj-promo img{width:200px;height:200px}
+.pj-promo{margin:14px 0;padding:16px;border-radius:22px;background:var(--pjb-fondo,#faebc0);color:var(--pjb-tinta,#1e1845);text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.pj-promo img{width:150px;height:150px;object-fit:cover;border-radius:16px}
+.pj-promo p{margin:0;font-weight:700}
+.pj-promo :is(a,button){min-height:48px;padding:0 22px;border:0;border-radius:999px;background:var(--pjb-principal,#7c3aed);color:#fff;font:700 16px inherit;display:inline-flex;align-items:center;text-decoration:none}

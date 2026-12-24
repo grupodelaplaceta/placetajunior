@@ -320,7 +320,7 @@
       "dest": "/api/educacion.js?ruta=$1/$2"
     },
     {
-      "src": "^/(actividades|juegos|familias|info|para-centros(/[a-z]+)?|actividad/[^/]+(/(jugar|info))?|asignatura/[^/]+|juegos-de/[^/]+|juego/[0-9]+(/jugar)?)/?$",
+      "src": "^/(actividades|juegos|biblioteca(/[a-z0-9-]+)?|familias|info|para-centros(/[a-z]+)?|actividad/[^/]+(/(jugar|info))?|asignatura/[^/]+|juegos-de/[^/]+|juego/[0-9]+(/jugar)?)/?$",
       "dest": "/api/pagina.js?ruta=/$1"
     },
     {

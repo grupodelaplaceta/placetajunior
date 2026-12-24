@@ -6,12 +6,16 @@
    ═══════════════════════════════════════════════════════════════════ */
 // Versionar la caché fuerza la actualización del reproductor y estilos en
 // dispositivos que ya visitaron la web.
-const CACHE = 'placetajunior-assets-v47';
+const CACHE = 'placetajunior-assets-v48';
 
 const ASSETS = [
   '/js/lengua-datos.js',
   '/js/pj-dibujos.js',
   '/js/actividades/lengua.js',
+  '/js/actividades/logica.js',
+  '/js/pj-biblioteca.js',
+  '/img/PJ-LOGO-COLOR.webp',
+  '/css/pj-biblioteca.css',
   '/css/styles.css',
   '/css/pj-system.css',
   '/css/pj-tactil.css',

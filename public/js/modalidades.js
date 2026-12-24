@@ -7,7 +7,7 @@
       etiqueta: 'Infantil',
       edades: '3-5',
       tema: 'explora',
-      tipos: ['numero_bloques', 'memoria', 'secuencia_visual', 'trazo', 'relacionar']
+      tipos: ['numero_bloques', 'memoria', 'secuencia_visual', 'trazo', 'relacionar', 'series_dibujos', 'intruso', 'parejas', 'cuadricula', 'laberinto']
     },
     primaria: {
       etiqueta: 'Primaria',

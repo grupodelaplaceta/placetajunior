@@ -77,8 +77,8 @@
   }
 
   /* ---------- piezas de interfaz ---------- */
-  const ICONO = { letras: 'abc', silabas: 'content_cut', frases: 'notes', lectura: 'menu_book', geometria: 'category', dinero: 'euro', vertical: 'calculate', abaco: 'tune', calculo_mental: 'psychology', horas: 'schedule', dados: 'casino', tesoro: 'explore', simetria_dibujo: 'flip', patron_visual: 'pattern', batalla: 'sailing', tangram: 'extension' };
-  const TITULO = { letras: 'lg.letras', silabas: 'lg.silabas', frases: 'lg.frases', lectura: 'lg.lectura', geometria: 'geo.title', dinero: 'din.title', vertical: 'vert.title', abaco: 'aba.title', calculo_mental: 'cm.title', horas: 'hora.title', dados: 'dice.title', tesoro: 'tes.title', simetria_dibujo: 'sim.title', patron_visual: 'pat.title', batalla: 'bat.title', tangram: 'tan.title' };
+  const ICONO = { series_dibujos: 'repeat', intruso: 'search', parejas: 'style', contar: 'calculate', cuadricula: 'grid_view', laberinto: 'route', letras: 'abc', silabas: 'content_cut', frases: 'notes', lectura: 'menu_book', geometria: 'category', dinero: 'euro', vertical: 'calculate', abaco: 'tune', calculo_mental: 'psychology', horas: 'schedule', dados: 'casino', tesoro: 'explore', simetria_dibujo: 'flip', patron_visual: 'pattern', batalla: 'sailing', tangram: 'extension' };
+  const TITULO = { series_dibujos: 'lo.series', intruso: 'lo.intruso', parejas: 'lo.parejas', contar: 'lo.contar', cuadricula: 'lo.cuadricula', laberinto: 'lo.laberinto', letras: 'lg.letras', silabas: 'lg.silabas', frases: 'lg.frases', lectura: 'lg.lectura', geometria: 'geo.title', dinero: 'din.title', vertical: 'vert.title', abaco: 'aba.title', calculo_mental: 'cm.title', horas: 'hora.title', dados: 'dice.title', tesoro: 'tes.title', simetria_dibujo: 'sim.title', patron_visual: 'pat.title', batalla: 'bat.title', tangram: 'tan.title' };
 
   const cab = (k, pregunta) => `<div class="kp-qcard pn-cab"><span class="kp-orb" aria-hidden="true"></span><div class="kp-qt"><span class="material-symbols-rounded" aria-hidden="true">${ICONO[k]}</span> ${esc(t(TITULO[k]))}</div><div class="kp-q">${esc(pregunta)}</div></div>`;
 

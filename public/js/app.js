@@ -12,6 +12,8 @@ async function apiGet(path) {
   // Actividades oficiales de Placeta Junior Code (incluidas en la web, no dependen del servidor)
   const oficial = /^\/actividades\/(pjc-[\w-]+)/.exec(path);
   if (oficial && window.PJCodeOficiales) { const a = PJCodeOficiales.get(oficial[1]); if (a) return { success: true, actividad: JSON.parse(JSON.stringify(a)) }; }
+  const cuadernillo = /^\/actividades\/(pjb-[\w-]+)/.exec(path);
+  if (cuadernillo && window.PJBiblioteca) { const a = PJBiblioteca.get(cuadernillo[1]); if (a) return { success: true, actividad: JSON.parse(JSON.stringify(a)) }; }
   const res = await fetch(`${API_BASE}${path}`, {
     cache: 'no-store',
     headers: { 'Accept': 'application/json' }
@@ -463,13 +465,13 @@ function verInfo(id) {
           ${minutos ? dato('reloj', 'Duración', minutos + ' min') : ''}
         </ul>
         <div class="pjd-acciones">${jugarBtn}
-          <button class="pjd-ficha" type="button" onclick="mostrarSelectorPdf('${a.id}')">${dIco('imprimir')} ${L('Ficha para imprimir')}</button></div>
+          ${a.cuadernillo ? '' : `<button class="pjd-ficha" type="button" onclick="mostrarSelectorPdf('${a.id}')">${dIco('imprimir')} ${L('Ficha para imprimir')}</button>`}</div>
         <p class="pjd-autor">${dIco('persona')} ${L('Creado por')} <b>${escapeHtml(colaborador)}</b>${fecha ? ` · ${escapeHtml(fecha)}` : ''}${a.recompensa ? ` · <span class="pjd-pz">${dIco('trofeo')} +${a.recompensa} Pz</span>` : ''}</p>
       </div>
     </section>
     ${unidades.length ? `<nav class="detail-tabs pjd-oculto" role="tablist"><button id="detalle-unidades-tab" class="is-active" type="button" role="tab" aria-selected="true" onclick="cambiarPestanaDetalle(this, 'slides')">${pjTextoUnidades('tab')}</button></nav>${unidadesHtml}` : ''}
     ${pjRelacionadas(a)}
-    <section class="pjd-profes">
+    ${a.cuadernillo && window.PJBiblioteca ? PJBiblioteca.promo(a.cuadernillo) : `    <section class="pjd-profes">
       <div class="pjd-mini" aria-hidden="true"><i class="c"></i><i class="a"></i><i class="l"></i><i class="l"></i><i class="b"></i><i class="l"></i><i class="q"></i></div>
       <div>
         <span class="pjd-cat suave">${dIco('escuela')} ${L('Para el profesorado')}</span>
@@ -483,6 +485,7 @@ function verInfo(id) {
         <button class="pjd-ficha grande" type="button" onclick="mostrarSelectorPdf('${a.id}')">${dIco('descargar')} ${L(unidades.length > 1 ? 'Descargar todas las unidades (PDF)' : 'Descargar ficha (PDF)')}</button>
       </div>
     </section>
+    `}
   `;
   document.body.classList.add('mostrando-detalle');
   document.title = `${a.titulo} | Placeta Junior`;

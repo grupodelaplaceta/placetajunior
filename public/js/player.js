@@ -617,6 +617,7 @@ function abrirJuego(act) {
   const gamePage = document.getElementById('game-page');
   if (gamePage) {
     gamePage.innerHTML = '<div id="player-content"></div>';
+    pjAplicarTema(gamePage, act);
     // Si veníamos del detalle, lo cerramos para que el juego abra en su propia página
     window.__pjDesdeDetalle = document.body.classList.contains('mostrando-detalle');
     document.body.classList.remove('mostrando-detalle');
@@ -795,6 +796,16 @@ function pjAlternarMusica(boton) {
 }
 
 // Contenido de una pantalla (sin la barra superior)
+// Colores propios de una actividad (p. ej. los de su cuadernillo): contenido.tema = { fondo, principal, tinta, acento }
+function pjAplicarTema(el, act) {
+  const tema = act && act.contenido && act.contenido.tema;
+  el.classList.toggle('pj-tema', !!tema);
+  ['fondo', 'principal', 'tinta', 'acento'].forEach((k) => {
+    const v = tema && /^#[0-9a-f]{3,8}$/i.test(tema[k]) ? tema[k] : '';
+    if (v) el.style.setProperty('--pjb-' + k, v); else el.style.removeProperty('--pjb-' + k);
+  });
+}
+
 function pjCuerpoPantalla(s, est) {
   let cuerpo = '';
   if (s.tipo === 'portada') cuerpo = screenPortada(s);
@@ -2020,7 +2031,9 @@ function screenFinal(s) {
       </div>`;
   const io = puenteIO();
   let guardar = '';
-  if (!actividadActual?._preview) {
+  const cuadernillo = actividadActual?.cuadernillo || actividadActual?.contenido?.cuadernillo;
+  if (cuadernillo && window.PJBiblioteca) guardar = PJBiblioteca.promo(cuadernillo);
+  else if (!actividadActual?._preview) {
     if (!io) {
       guardar = `
       <div class="kp-save">
@@ -2053,7 +2066,7 @@ function screenFinal(s) {
         <div class="kp-score-item verdes"><span class="kp-score-num">🟢</span>${kpScore.verdes} <small>puntos verdes</small></div>
         <div class="kp-score-item rojos"><span class="kp-score-num">🔴</span>${kpScore.rojos} <small>puntos rojos</small></div>
       </div>
-      <div class="kp-reward"><span class="material-symbols-rounded kp-reward-ico" aria-hidden="true">redeem</span> <strong>${recompensa} Pz</strong> ${recompensaMax > 0 ? `de ${recompensaMax} Pz máximas` : ''}</div>
+      ${cuadernillo ? '' : `<div class="kp-reward"><span class="material-symbols-rounded kp-reward-ico" aria-hidden="true">redeem</span> <strong>${recompensa} Pz</strong> ${recompensaMax > 0 ? `de ${recompensaMax} Pz máximas` : ''}</div>`}
       ${guardar}
       ${acciones}
       <div class="kp-hint">💪 ¡Sigue así, campeón!</div>
