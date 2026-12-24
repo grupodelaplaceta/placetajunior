@@ -133,11 +133,13 @@ private fun Bienvenida(app: MainActivity) = Hoja {
 @Composable
 private fun DatosMenor(app: MainActivity) = Hoja {
     var nombre by rememberSaveable { mutableStateOf(app.menor) }
+    var apellidos by rememberSaveable { mutableStateOf(app.apellidos) }
     // La fecha se escribe como día/mes/año y se guarda como año-mes-día
     var fecha by rememberSaveable { mutableStateOf(app.nacimiento.split("-").reversed().joinToString("")) }
     val cifras = fecha.filter { it.isDigit() }.take(8)
     Titulo("Datos de la niña o el niño")
     OutlinedTextField(nombre, { nombre = it.take(40) }, Modifier.fillMaxWidth(), label = { Text("Nombre") }, singleLine = true)
+    OutlinedTextField(apellidos, { apellidos = it.take(60) }, Modifier.fillMaxWidth(), label = { Text("Apellidos") }, singleLine = true)
     OutlinedTextField(
         fecha, { fecha = it.filter { c -> c.isDigit() }.take(8) }, Modifier.fillMaxWidth(),
         label = { Text("Fecha de nacimiento (DDMMAAAA)") }, singleLine = true,
@@ -145,8 +147,8 @@ private fun DatosMenor(app: MainActivity) = Hoja {
         supportingText = { if (cifras.length == 8) Text("${cifras.take(2)}/${cifras.substring(2, 4)}/${cifras.drop(4)}") }
     )
     Text("Estos datos se quedan en este móvil hasta que la persona tutora confirme.")
-    Boton("Seguir", activo = nombre.isNotBlank() && cifras.length == 8) {
-        app.guardarMenor(nombre.trim(), "${cifras.drop(4)}-${cifras.substring(2, 4)}-${cifras.take(2)}")
+    Boton("Seguir", activo = nombre.isNotBlank() && apellidos.isNotBlank() && cifras.length == 8) {
+        app.guardarMenor(nombre.trim(), apellidos.trim(), "${cifras.drop(4)}-${cifras.substring(2, 4)}-${cifras.take(2)}")
     }
 }
 
@@ -184,7 +186,7 @@ private fun Confirmar(app: MainActivity) = Hoja {
     Card(colors = CardDefaults.cardColors(containerColor = Color.White), modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text("Persona tutora: ${app.sesion?.nombre.orEmpty()}", fontWeight = FontWeight.Bold)
-            Text("Menor: ${app.menor}")
+            Text("Menor: ${app.menor} ${app.apellidos}")
             Text("Nacimiento: $fecha")
         }
     }
@@ -200,7 +202,7 @@ private fun Confirmar(app: MainActivity) = Hoja {
 @Composable
 private fun Enviada(app: MainActivity) = Hoja {
     Titulo("Solicitud enviada")
-    Text("La vinculación queda pendiente de revisión. Cuando PlacetaID cree la identidad Junior, podrá entrar con ella.")
+    Text("Administración la revisará. Cuando la apruebe, recibirás el DIP del menor y un enlace para ponerle contraseña.")
     Boton("Volver al inicio") { app.pantalla = Pantalla.BIENVENIDA }
 }
 

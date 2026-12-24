@@ -26,6 +26,7 @@ class MainActivity : ComponentActivity() {
     var pantalla by mutableStateOf(Pantalla.BIENVENIDA)
     var sesion by mutableStateOf<Sesion?>(null)
     var menor by mutableStateOf("")
+    var apellidos by mutableStateOf("")
     var nacimiento by mutableStateOf("")
     var aviso by mutableStateOf<String?>(null)
     var ocupado by mutableStateOf(false)
@@ -35,6 +36,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         caja = Caja(this)
         menor = caja.leer("menor").orEmpty()
+        apellidos = caja.leer("apellidos").orEmpty()
         nacimiento = caja.leer("nacimiento").orEmpty()
         caja.leer("sesion")?.let {
             try {
@@ -77,7 +79,7 @@ class MainActivity : ComponentActivity() {
     private fun abrirSesion(nueva: Sesion) {
         sesion = nueva
         if (nueva.rol == "tutor") {
-            pantalla = if (menor.isBlank()) Pantalla.MENOR else Pantalla.CONFIRMAR
+            pantalla = if (menor.isBlank() || apellidos.isBlank()) Pantalla.MENOR else Pantalla.CONFIRMAR
         } else {
             pantalla = Pantalla.INICIO
             lanzar {
@@ -124,8 +126,10 @@ class MainActivity : ComponentActivity() {
         if (actual != null) abrirSesion(actual) else lanzar { catalogo = actividades() }
     }
 
-    fun guardarMenor(nombre: String, fecha: String) {
+    fun guardarMenor(nombre: String, sus: String, fecha: String) {
         menor = nombre
+        apellidos = sus
+        caja.guardar("apellidos", sus)
         nacimiento = fecha
         caja.guardar("menor", nombre)
         caja.guardar("nacimiento", fecha)
@@ -138,6 +142,7 @@ class MainActivity : ComponentActivity() {
         lanzar {
             val cuerpo = JSONObject()
                 .put("nombre", menor)
+                .put("apellidos", apellidos)
                 .put("nacimiento", nacimiento)
                 .put("aceptaTerminos", true)
                 .put("aceptaPrivacidad", true)
@@ -151,7 +156,9 @@ class MainActivity : ComponentActivity() {
 
     private fun olvidarMenor() {
         menor = ""
+        apellidos = ""
         nacimiento = ""
+        caja.guardar("apellidos", null)
         caja.guardar("menor", null)
         caja.guardar("nacimiento", null)
     }

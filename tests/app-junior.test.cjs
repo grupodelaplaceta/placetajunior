@@ -42,21 +42,22 @@ test('cada modo exige su edad', async () => {
   assert.equal((await entrar('entrar', claims({ dip: undefined }))).searchParams.get('error'), 'sin_identidad');
 });
 
-test('el alta exige tutor, edad Junior y aceptaciones, y queda pendiente', async () => {
+test('el alta exige tutor, edad Junior y aceptaciones, y va a Control Parental de PlacetaID', async () => {
   const c = app.config();
   const cabecera = (r) => ({ authorization: `Bearer ${app.sellar(c, 'sesion', { r, n: 'Marta', d: '87654321A' })}` });
-  const filas = [];
-  const db = { eq: (v) => `eq.${v}`, select: async () => filas, insert: async (_t, f) => filas.push({ ...f[0], estado: 'pendiente' }), auditar: async () => {} };
-  const ok = { nombre: 'Laia', nacimiento: `${new Date().getUTCFullYear() - 8}-01-01`, aceptaTerminos: true, aceptaPrivacidad: true, declaraTutela: true };
-  const pedir = (body, rol = 'tutor') => app.alta({ method: 'POST', headers: cabecera(rol), body }, res(), db);
+  const enviado = [];
+  const plid = async (url, o) => { enviado.push([url, JSON.parse(o.body)]); return { ok: true, json: async () => ({ ok: true }) }; };
+  const ok = { nombre: 'Laia', apellidos: 'Puig Vidal', nacimiento: `${new Date().getUTCFullYear() - 8}-01-01`, aceptaTerminos: true, aceptaPrivacidad: true, declaraTutela: true };
+  const pedir = (body, rol = 'tutor', f = plid) => app.alta({ method: 'POST', headers: cabecera(rol), body }, res(), f);
   await assert.rejects(pedir(ok, 'junior'), /sin_permiso/);
   await assert.rejects(pedir({ ...ok, declaraTutela: false }), /faltan_aceptaciones/);
   await assert.rejects(pedir({ ...ok, nacimiento: '2000-01-01' }), /ya_no_es_junior/);
-  await assert.rejects(pedir({ ...ok, nombre: '<b>' }), /nombre_no_valido/);
+  await assert.rejects(pedir({ ...ok, apellidos: '<b>' }), /nombre_no_valido/);
+  assert.equal(enviado.length, 0);
   await pedir(ok);
-  assert.equal(filas.length, 1);
-  assert.equal(filas[0].tutor_dip, '87654321A');
-  assert.equal('dip' in filas[0], false);
+  assert.match(enviado[0][0], /\/api\/public\/parental\/requests$/);
+  assert.equal(enviado[0][1].tutor_dip, '87654321A');
+  await assert.rejects(pedir(ok, 'tutor', async () => ({ ok: false, json: async () => ({ error: 'ALREADY_REQUESTED' }) })), /ya_solicitada/);
 });
 
 test('sin configuración la app queda cerrada', () => {
