@@ -23,25 +23,35 @@ done
 sleep 25
 "$ADB" install -r app/build/outputs/apk/debug/app-debug.apk
 mkdir -p capturas
-for m in intro bienvenida inicio actividades placetas enviar biblioteca perfil menor tutor confirmar enviada familia avisos error placetaid paso1 paso2 paso3 perfiles catala; do
-  "$ADB" shell am force-stop org.laplaceta.junior
-  "$ADB" shell am start -W -n org.laplaceta.junior/.MainActivity --es muestra "$m" >/dev/null
-  sleep 9
-  "$ADB" exec-out screencap -p > "capturas/$m.png"
-done
-"$ADB" logcat -d -s AndroidRuntime:E | tail -40 || true
+n=0
+foto() { n=$((n+1)); "$ADB" exec-out screencap -p > "capturas/$n.png"; }
+tocar() { "$ADB" shell input tap "$1" "$2"; sleep 2; foto; }
+abrir() {
+  "$ADB" shell am force-stop org.laplaceta.junior; "$ADB" logcat -c
+  "$ADB" shell am start -W -n org.laplaceta.junior/.MainActivity --es muestra "juego:$1" >/dev/null
+  for _ in $(seq 1 60); do sleep 1; "$ADB" logcat -d -s JUEGO:I | grep -qE "retos=|sin partida" && break; done
+  sleep 6; "$ADB" logcat -d -s AndroidRuntime:E | head -20; foto
+}
+abrir "0997f4b2-ff09-4ee8-ba1d-5b0caf12037a:Mapa"; tocar 540 1200; tocar 300 1500
+abrir "6db95a1b-d1e2-41b1-9ef1-c8b60ac915cb:Esquema"; tocar 540 900
+# Las cuatro formas de esquema y la recta
+abrir "a74e6bd4-5ff4-4cb0-aa69-138229d2ba94:Esquema"
+abrir "6db95a1b-d1e2-41b1-9ef1-c8b60ac915cb:Esquema1"
+abrir "6db95a1b-d1e2-41b1-9ef1-c8b60ac915cb:Esquema2"
+abrir "2c4ab6fd-9e62-4920-9bf9-5d3a0b144c55:Recta"; tocar 400 1150
 python3 -m pip install -q --break-system-packages pillow
 python3 - <<'PY'
 from PIL import Image, ImageDraw
-nombres = "intro bienvenida inicio actividades placetas enviar biblioteca perfil menor tutor confirmar enviada familia avisos error placetaid paso1 paso2 paso3 perfiles catala".split()
-w, h, m = 360, 800, 14
-hoja = Image.new("RGB", (7 * (w + m) + m, 3 * (h + 30 + m) + m), "#d9d6e8")
-d = ImageDraw.Draw(hoja)
-for i, n in enumerate(nombres):
-    x, y = m + i % 7 * (w + m), m + i // 7 * (h + 30 + m)
-    hoja.paste(Image.open(f"capturas/{n}.png").convert("RGB").resize((w, h), Image.LANCZOS), (x, y))
-    d.text((x + 4, y + h + 8), n, fill="#1d1744")
-hoja.save("capturas/hoja.jpg", quality=80)
+import glob
+ns = sorted(int(f.split('/')[1][:-4]) for f in glob.glob('capturas/*.png'))
+w, h, m = 360, 800, 10
+for k in range(0, len(ns), 5):
+    hoja = Image.new("RGB", (5 * (w + m) + m, h + 30 + 2 * m), "#d9d6e8")
+    d = ImageDraw.Draw(hoja)
+    for i, n in enumerate(ns[k:k+5]):
+        x = m + i * (w + m)
+        hoja.paste(Image.open(f"capturas/{n}.png").convert("RGB").resize((w, h), Image.LANCZOS), (x, m))
+        d.text((x + 4, h + m + 8), str(n), fill="#1d1744")
+    hoja.save(f"capturas/hoja{k//5}.jpg", quality=78)
 PY
-# La hoja también va al registro, para poder revisarla sin descargar nada
-echo "===HOJA==="; base64 -w 4000 capturas/hoja.jpg; echo "===FIN==="
+for f in capturas/hoja*.jpg; do echo "===IMG $(basename $f)"; base64 -w 4000 $f; echo "===ENDIMG"; done
