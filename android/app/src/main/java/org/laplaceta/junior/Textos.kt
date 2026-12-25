@@ -121,8 +121,6 @@ val TEXTOS: Map<String, Array<String>> = mapOf(
     "Movimientos" to arrayOf("Moviments", "Mugimenduak", "Activity"),
     "Aún no hay movimientos." to arrayOf("Encara no hi ha moviments.", "Oraindik ez dago mugimendurik.", "Nothing yet."),
     "¿A quién?" to arrayOf("A qui?", "Nori?", "Who to?"),
-    "¿Cuántas placetas?" to arrayOf("Quantes placetes?", "Zenbat plazeta?", "How many placetas?"),
-    "Otra cantidad" to arrayOf("Una altra quantitat", "Beste kopuru bat", "Other amount"),
     "Mensaje (si quieres)" to arrayOf("Missatge (si vols)", "Mezua (nahi baduzu)", "Message (optional)"),
     "Enviar %s Pz a %s" to arrayOf("Envia %s Pz a %s", "Bidali %s Pz %s-(r)i", "Send %s Pz to %s"),
     "Pídele su código, el que sale en sus placetas. A veces tu madre, padre o tutor tiene que aprobarlo." to arrayOf("Demana-li el codi que surt a les seves placetes. De vegades l'ha d'aprovar la mare, pare o tutor.", "Eskatu bere plazetetan agertzen den kodea. Batzuetan amak, aitak edo tutoreak onartu behar du.", "Ask for the code shown on their placetas. Sometimes your parent or guardian has to approve it."),
@@ -175,5 +173,11 @@ val TEXTOS: Map<String, Array<String>> = mapOf(
     "Jugará en este dispositivo" to arrayOf("Jugarà en aquest dispositiu", "Gailu honetan jolastuko du", "Will play on this device"),
     "Añadir a este dispositivo, con letras:" to arrayOf("Afegeix a aquest dispositiu, amb lletres:", "Gehitu gailu honetara, letra hauekin:", "Add to this device, with letters:"),
     "Letras en este dispositivo:" to arrayOf("Lletres en aquest dispositiu:", "Letrak gailu honetan:", "Letters on this device:"),
-    "Quitar de este dispositivo" to arrayOf("Treu d'aquest dispositiu", "Kendu gailu honetatik", "Remove from this device")
+    "Quitar de este dispositivo" to arrayOf("Treu d'aquest dispositiu", "Kendu gailu honetatik", "Remove from this device"),
+    "La hucha" to arrayOf("La guardiola", "Itsulapikoa", "The piggy bank"),
+    "La hucha de %s" to arrayOf("La guardiola de %s", "%s-(r)en itsulapikoa", "%s's piggy bank"),
+    "Toca o arrastra aquí tus monedas y billetes" to arrayOf("Toca o arrossega aquí les monedes i els bitllets", "Ukitu edo arrastatu hona zure txanponak eta billeteak", "Tap or drag your coins and notes here"),
+    "Vaciar la hucha" to arrayOf("Buida la guardiola", "Hustu itsulapikoa", "Empty the piggy bank"),
+    "Tu cartera" to arrayOf("La teva cartera", "Zure diru-zorroa", "Your wallet"),
+    "Te quedan %s Pz" to arrayOf("Et queden %s Pz", "%s Pz geratzen zaizkizu", "%s Pz left")
 )

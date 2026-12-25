@@ -23,7 +23,6 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -37,13 +36,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.json.JSONArray
 import org.json.JSONObject
-import java.math.BigDecimal
 
 data class Movimiento(val id: Long, val concepto: String, val fecha: String, val entra: Boolean, val importe: Double)
 data class Amigo(val id: String, val alias: String, val nombre: String, val estado: String)
@@ -65,13 +62,12 @@ fun leerMonedero(j: JSONObject): Monedero {
 /** 5.0 → "5", 2.5 → "2,50" */
 fun pz(n: Double): String = if (n == Math.floor(n)) n.toLong().toString() else "%.2f".format(java.util.Locale.ROOT, n).replace('.', ',')
 
-private fun cantidad(texto: String): Double? = texto.replace(',', '.').toBigDecimalOrNull()?.takeIf { it > BigDecimal.ZERO && it.scale() <= 2 && it <= BigDecimal(100000) }?.toDouble()
 
 private val Gris = Color(0xFF5E5A74)
 private fun colorDe(texto: String) = Paleta[Math.floorMod(texto.hashCode(), Paleta.size)]
 
 @Composable
-private fun Inicial(texto: String, tam: Int = 56) {
+fun Inicial(texto: String, tam: Int = 56) {
     Box(Modifier.size(tam.dp).clip(Roseta).background(colorDe(texto)), contentAlignment = Alignment.Center) {
         Text(texto.take(1).uppercase(), color = Color.White, fontSize = (tam / 2.4f).sp, fontWeight = FontWeight.Bold)
     }
@@ -127,7 +123,7 @@ private fun Cartera(app: MainActivity) {
         }
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Boton("Enviar", Modifier.weight(1f), activo = m.amigos.any { it.estado == "aprobado" }) { app.hoja = "enviar" }
+                Boton("Enviar", Modifier.weight(1f), activo = m.amigos.any { it.estado == "aprobado" }) { app.piezas = emptyList(); app.hoja = "enviar" }
                 Boton("Nuevo amigo", Modifier.weight(1f), color = Amarillo) { app.hoja = "amigo" }
             }
         }
@@ -158,51 +154,6 @@ private fun Cartera(app: MainActivity) {
                 Text("${if (x.entra) "+" else "−"}${pz(x.importe)} Pz", fontWeight = FontWeight.Bold, fontSize = 18.sp)
             }
         }
-    }
-}
-
-@Composable
-private fun Enviar(app: MainActivity) {
-    val amigos = app.monedero?.amigos.orEmpty().filter { it.estado == "aprobado" }
-    var elegido by rememberSaveable { mutableStateOf(amigos.singleOrNull()?.id.orEmpty()) }
-    var texto by rememberSaveable { mutableStateOf("") }
-    var concepto by rememberSaveable { mutableStateOf("") }
-    val importe = cantidad(texto)
-    LazyColumn(Modifier.fillMaxSize().imePadding(), contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        item { Text("¿A quién?", fontSize = 26.sp, fontWeight = FontWeight.Bold) }
-        item {
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                items(amigos, key = { it.id }) { a ->
-                    Column(
-                        Modifier.pulsable { elegido = a.id }.clip(RoundedCornerShape(20.dp)).background(if (elegido == a.id) Color.White else Color.Transparent).padding(10.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally
-                    ) {
-                        Inicial(a.alias, if (elegido == a.id) 70 else 56)
-                        Text(a.alias, fontWeight = FontWeight.SemiBold)
-                    }
-                }
-            }
-        }
-        item { Text("¿Cuántas placetas?", fontSize = 22.sp, fontWeight = FontWeight.SemiBold) }
-        item {
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                listOf("1", "2", "5", "10").forEach { n ->
-                    Box(Modifier.weight(1f).pulsable { texto = n }.clip(RoundedCornerShape(18.dp)).background(if (texto == n) Morado else Color.White).padding(vertical = 14.dp), contentAlignment = Alignment.Center) {
-                        Text(n, color = if (texto == n) Color.White else Tinta, fontSize = 22.sp, fontWeight = FontWeight.Bold)
-                    }
-                }
-            }
-        }
-        item { OutlinedTextField(texto, { texto = it.take(9) }, Modifier.fillMaxWidth(), label = { Text("Otra cantidad") }, singleLine = true, shape = RoundedCornerShape(18.dp), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal)) }
-        item { OutlinedTextField(concepto, { concepto = it.take(80) }, Modifier.fillMaxWidth(), label = { Text("Mensaje (si quieres)") }, singleLine = true, shape = RoundedCornerShape(18.dp)) }
-        item {
-            val nombre = amigos.firstOrNull { it.id == elegido }?.alias
-            Boton(
-                if (nombre != null && importe != null) tr("Enviar %s Pz a %s", pz(importe), nombre) else "Enviar",
-                activo = nombre != null && importe != null, ocupado = app.ocupado
-            ) { app.enviar(elegido, importe!!, concepto.trim()) }
-        }
-        item { Boton("Cancelar", color = Color.White) { app.hoja = null } }
     }
 }
 

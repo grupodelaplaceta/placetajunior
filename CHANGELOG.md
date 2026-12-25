@@ -11,6 +11,7 @@ Formato Keep a Changelog; versionado semantico.
 - Ajustes de lectura: mayúsculas o minúsculas e idioma (castellano, catalán, euskera e inglés), también en las actividades. Las traducciones están sin revisar por una persona nativa.
 - La primera vez se pregunta el idioma; la configuración completa, por pasos, está en «Yo» y en la entrada.
 - Dispositivo compartido: perfil por hermano (animal, letras e idioma); el tutor elige las letras al añadirlo. Para las placetas cada uno entra con su contraseña.
+- Enviar placetas con monedas y billetes: se tocan o se arrastran a la hucha del amigo.
 - Altas inmediatas; el control parental se lleva en PlacetaID, sección «Familia».
 - Roseta del grupo (la de public/img/roseta.png), dibujos propios, pantallas de error y avisos discretos.
 - Placetas para cuentas Junior: saldo, movimientos, amigos que aprueba el tutor y envíos. Las normas las aplica PlacetaONE.

@@ -52,6 +52,8 @@ class MainActivity : ComponentActivity() {
     var sinLeer by mutableStateOf(0)
     /** Paso de la configuración que se está viendo; 0, ninguno. */
     var paso by mutableStateOf(0)
+    /** Las monedas y billetes que hay en la hucha del envío. */
+    var piezas by mutableStateOf<List<Int>>(emptyList())
     var totalPasos by mutableStateOf(3)
     var perfiles by mutableStateOf<List<Perfil>>(emptyList())
     var perfil by mutableStateOf<String?>(null)
@@ -456,6 +458,7 @@ class MainActivity : ComponentActivity() {
             val cuerpo = JSONObject().put("accion", "enviar").put("amigo", amigo).put("importe", importe).put("concepto", concepto).put("clave", clave)
             pedir("/api/app/pz", cuerpo, actual.vale)
             claveEnvio = null
+            piezas = emptyList()
             hoja = "enviado"
             recibir(leerMonedero(pedir("/api/app/pz", sesion = actual.vale)))
         }
@@ -467,6 +470,7 @@ class MainActivity : ComponentActivity() {
         hoja = null
         falloSolicitudes = false
         claveEnvio = null
+        piezas = emptyList()
         if (sesion?.rol == "tutor") olvidarMenor()
         sesion = null
         soltarPerfil()
