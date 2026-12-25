@@ -241,12 +241,13 @@ private fun Cabeza(titulo: String, icono: String, color: Color, alVer: () -> Uni
 private fun Ficha(app: MainActivity, actividad: Actividad, modifier: Modifier) {
     val color = actividad.asignatura.color
     Column(
-        modifier.pulsable { app.abrirWeb("$WEB/app/android/actividades/${actividad.id}", actividad.titulo) }
+        modifier.pulsable { Sonido.efecto("abrir"); app.abrirWeb("$WEB/app/android/actividades/${actividad.id}", actividad.titulo) }
             .clip(RoundedCornerShape(22.dp)).background(Color.White)
     ) {
         val marco = Modifier.fillMaxWidth().aspectRatio(16f / 9f)
-        if (actividad.imagen.isEmpty()) Portadilla(actividad, marco)
-        else ImagenWeb(actividad.imagen, color, marco) { Portadilla(actividad, Modifier.fillMaxSize()) }
+        if (actividad.pendiente) Box(marco.background(color), contentAlignment = Alignment.Center) { Puntos(colores = listOf(Color.White, Color.White, Color.White)) }
+        else if (actividad.imagen.isEmpty()) Portadilla(actividad, marco)
+        else ImagenWeb(actividad.imagen, color, marco) { Puntos(colores = listOf(Color.White, Color.White, Color.White)) }
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(actividad.titulo, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, lineHeight = 20.sp, minLines = 2, maxLines = 2, overflow = TextOverflow.Ellipsis)
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -401,6 +402,8 @@ private fun Perfil(app: MainActivity) {
         item { Medalla(AVATARES[app.avatar % AVATARES.size], Paleta[app.fondoAvatar % Paleta.size], 180.dp, Modifier.entra(0)) }
         item { Text(app.jugador ?: "Juegas sin cuenta", fontSize = 28.sp, fontWeight = FontWeight.Bold) }
         item { Boton("Configuración", color = Amarillo) { app.abrirAjustes() } }
+        item { Boton(if (Sonido.musica) "Música: sí" else "Música: no", color = Color.White) { app.elegirMusica(!Sonido.musica) } }
+        item { Boton(if (Sonido.efectos) "Sonidos: sí" else "Sonidos: no", color = Color.White) { app.elegirEfectos(!Sonido.efectos) } }
         if (sesion == null) {
             item { Tarjeta { Text("Con tu cuenta Junior entras con tu DIP y tu contraseña. La crea una persona tutora.") } }
             item { Boton("Entrar con PlacetaID", ocupado = app.ocupado) { app.entrar(false) } }

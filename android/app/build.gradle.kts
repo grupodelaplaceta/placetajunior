@@ -14,6 +14,8 @@ android {
         versionCode = 270001
         versionName = "27.0.0-dev"
     }
+    // La música y los sonidos son los mismos archivos que usa la web
+    sourceSets { getByName("main") { assets.srcDir("../../public/sounds") } }
     buildFeatures {
         compose = true
         buildConfig = true

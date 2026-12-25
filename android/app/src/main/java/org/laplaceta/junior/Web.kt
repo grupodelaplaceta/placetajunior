@@ -32,6 +32,7 @@ private fun ajustesParaLaWeb(): String {
     val idioma = IDIOMAS.map { it.first }.firstOrNull { it == Ajustes.idioma } ?: "es"
     val mayus = Ajustes.mayusculas
     return """(function(){try{
+        localStorage.setItem('pj-musica','${if (Sonido.musica) "si" else "no"}');localStorage.setItem('pj_snd','${if (Sonido.efectos) "1" else "0"}');
         var a=JSON.parse(localStorage.getItem('junior_acc_web')||'{}')||{},p=JSON.parse(localStorage.getItem('pj2')||'null');
         var l='$idioma',m=$mayus,c=m?'uc':'lc';
         if(a.idioma===l&&a.mayus===m&&p&&p.l===l&&p.c===c)return;
@@ -51,7 +52,10 @@ fun VistaWeb(app: MainActivity) {
     var vista by remember { mutableStateOf<WebView?>(null) }
     var rota by remember { mutableStateOf(false) }
     BackHandler { val v = vista; if (v != null && v.canGoBack()) v.goBack() else app.atras() }
-    DisposableEffect(Unit) { onDispose { vista?.destroy(); vista = null } }
+    DisposableEffect(Unit) {
+        Sonido.web(true)
+        onDispose { vista?.destroy(); vista = null; Sonido.web(false) }
+    }
     Box(Modifier.fillMaxSize().background(Color.White)) {
         AndroidView(
             modifier = Modifier.fillMaxSize(),

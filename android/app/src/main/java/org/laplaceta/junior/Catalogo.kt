@@ -21,7 +21,8 @@ enum class Asignatura(val titulo: String, val color: Color, val patron: String, 
 fun asignatura(categoria: String): Asignatura =
     Asignatura.entries.firstOrNull { Regex(it.patron, RegexOption.IGNORE_CASE).containsMatchIn(categoria) } ?: Asignatura.OTRAS
 
-data class Actividad(val id: String, val titulo: String, val asignatura: Asignatura, val edad: String, val imagen: String)
+/** «respaldo» es la imagen que trae el catálogo: solo se usa si la web no llega a dar la publicada. */
+data class Actividad(val id: String, val titulo: String, val asignatura: Asignatura, val edad: String, val imagen: String, val respaldo: String = "", val pendiente: Boolean = false)
 
 data class Diapositiva(val imagen: String, val descripcion: String, val color: Color)
 
@@ -33,7 +34,7 @@ val LIBROS = listOf(
     Libro("logica-5", "Lógica y patrones · 5 años", R.drawable.libro_logica_5)
 )
 
-private fun direccionImagen(x: String): String = when {
+internal fun direccionImagen(x: String): String = when {
     x.isEmpty() || x.startsWith("data:") || x.startsWith("https://") -> x
     x.startsWith("http:") -> ""
     else -> "$WEB/" + x.trimStart('/')
@@ -42,9 +43,9 @@ private fun direccionImagen(x: String): String = when {
 private fun JSONObject.primera(vararg claves: String): String =
     claves.firstNotNullOfOrNull { k -> optString(k).takeIf { it.isNotBlank() && it != "null" } }.orEmpty()
 
-suspend fun actividades(): List<Actividad> {
-    val lista = pedir("/api/junior/actividades?solo_publicas=1").optJSONArray("actividades") ?: return emptyList()
-    return (0 until lista.length()).mapNotNull { i ->
+suspend fun actividades(): Pair<List<Actividad>, String> {
+    val lista = pedir("/api/junior/actividades?solo_publicas=1").optJSONArray("actividades") ?: return emptyList<Actividad>() to "[]"
+    val fichas = (0 until lista.length()).mapNotNull { i ->
         val a = lista.optJSONObject(i) ?: return@mapNotNull null
         val id = a.primera("id")
         // Como en la web: si la actividad está traducida, se usa su título y su portada
@@ -57,8 +58,9 @@ suspend fun actividades(): List<Actividad> {
             .ifEmpty { a.optJSONObject("contenido")?.primera("__rspPortadaUrl", "__rsp_portada_url").orEmpty() }
         val cifras = Regex("\\d+").findAll(a.primera("edad_recomendada")).map { it.value }.toList()
         val edad = when (cifras.size) { 0 -> ""; 1 -> "${cifras[0]}+ años"; else -> "${cifras[0]}-${cifras[1]} años" }
-        Actividad(id, titulo, asignatura(a.primera("categoria")), edad, direccionImagen(imagen))
+        Actividad(id, titulo, asignatura(a.primera("categoria")), edad, "", direccionImagen(imagen), pendiente = true)
     }
+    return fichas to lista.toString()
 }
 
 /** Las diapositivas de la web, respetando sus fechas y su puesto. */

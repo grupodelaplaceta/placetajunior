@@ -66,6 +66,7 @@ class MainActivity : ComponentActivity() {
     var fallo by mutableStateOf<String?>(null)
     var falloSolicitudes by mutableStateOf(false)
     private var visto: Visto? = null
+    private lateinit var portadas: Portadas
     /** Hoja abierta sobre el monedero: "enviar", "amigo" o ninguna. */
     var hoja by mutableStateOf<String?>(null)
     var avatar by mutableStateOf(0)
@@ -77,6 +78,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(0), navigationBarStyle = SystemBarStyle.light(0, 0))
         caja = Caja(this)
+        portadas = Portadas(this)
+        Sonido.preparar(this, musica = caja.leer("musica") != "0", efectos = caja.leer("efectos") != "0")
         Ajustes.idioma = caja.leer("idioma") ?: idiomaDelMovil()
         Ajustes.mayusculas = caja.leer("mayus") == "1"
         // La primera vez se pregunta paso a paso antes de empezar
@@ -128,13 +131,37 @@ class MainActivity : ComponentActivity() {
         cargando = true
         try {
             val lista = lifecycleScope.async { runCatching { diapositivas() }.getOrDefault(emptyList()) }
-            catalogo = actividades()
+            val (fichas, crudo) = actividades()
+            catalogo = fichas
+            pintarPortadas(crudo)
             diapos = lista.await()
         } catch (e: Exception) {
             catalogo = emptyList()
         } finally {
             cargando = false
         }
+    }
+
+    /** Cambia cada miniatura por la publicada en la web, según va llegando. */
+    private fun pintarPortadas(crudo: String) {
+        portadas.pintar(
+            crudo, Ajustes.idioma,
+            alPintar = { id, titulo, imagen ->
+                catalogo = catalogo.map { if (it.id == id) it.copy(titulo = titulo.ifBlank { it.titulo }, imagen = direccionImagen(imagen), pendiente = false) else it }
+            },
+            alQuitar = { id -> catalogo = catalogo.filter { it.id != id } },
+            alAcabar = { catalogo = catalogo.map { if (it.pendiente) it.copy(imagen = it.respaldo, pendiente = false) else it } }
+        )
+    }
+
+    fun elegirMusica(si: Boolean) {
+        caja.guardar("musica", if (si) "1" else "0")
+        Sonido.ponerMusica(si)
+    }
+
+    fun elegirEfectos(si: Boolean) {
+        caja.guardar("efectos", if (si) "1" else "0")
+        Sonido.efectos = si
     }
 
     /** Lo que se cambie en la web se ve al volver a la app, sin tener que cerrarla. */
@@ -407,8 +434,19 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    override fun onPause() {
+        Sonido.pausar()
+        super.onPause()
+    }
+
+    override fun onDestroy() {
+        portadas.cerrar()
+        super.onDestroy()
+    }
+
     override fun onResume() {
         super.onResume()
+        Sonido.alPrimerPlano()
         refrescar()
         sincronizarDiapositivas()
     }
@@ -460,6 +498,7 @@ class MainActivity : ComponentActivity() {
             claveEnvio = null
             piezas = emptyList()
             hoja = "enviado"
+            Sonido.efecto("victoria")
             recibir(leerMonedero(pedir("/api/app/pz", sesion = actual.vale)))
         }
     }

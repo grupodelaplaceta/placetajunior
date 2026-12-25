@@ -150,6 +150,7 @@ fun Enviar(app: MainActivity) {
     fun meter(valor: Int) {
         if (valor > queda || app.piezas.size >= 24) return
         app.piezas = app.piezas + valor
+        Sonido.efecto("pop")
         vibrar.performHapticFeedback(HapticFeedbackType.LongPress)
     }
     Column(Modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
