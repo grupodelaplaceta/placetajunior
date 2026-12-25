@@ -21,8 +21,7 @@ enum class Asignatura(val titulo: String, val color: Color, val patron: String, 
 fun asignatura(categoria: String): Asignatura =
     Asignatura.entries.firstOrNull { Regex(it.patron, RegexOption.IGNORE_CASE).containsMatchIn(categoria) } ?: Asignatura.OTRAS
 
-/** «respaldo» es la imagen que trae el catálogo: solo se usa si la web no llega a dar la publicada. */
-data class Actividad(val id: String, val titulo: String, val asignatura: Asignatura, val edad: String, val imagen: String, val respaldo: String = "", val pendiente: Boolean = false)
+data class Actividad(val id: String, val titulo: String, val asignatura: Asignatura, val edad: String, val imagen: String)
 
 data class Diapositiva(val imagen: String, val descripcion: String, val color: Color)
 
@@ -34,7 +33,7 @@ val LIBROS = listOf(
     Libro("logica-5", "Lógica y patrones · 5 años", R.drawable.libro_logica_5)
 )
 
-internal fun direccionImagen(x: String): String = when {
+private fun direccionImagen(x: String): String = when {
     x.isEmpty() || x.startsWith("data:") || x.startsWith("https://") -> x
     x.startsWith("http:") -> ""
     else -> "$WEB/" + x.trimStart('/')
@@ -43,24 +42,45 @@ internal fun direccionImagen(x: String): String = when {
 private fun JSONObject.primera(vararg claves: String): String =
     claves.firstNotNullOfOrNull { k -> optString(k).takeIf { it.isNotBlank() && it != "null" } }.orEmpty()
 
-suspend fun actividades(): Pair<List<Actividad>, String> {
-    val lista = pedir("/api/junior/actividades?solo_publicas=1").optJSONArray("actividades") ?: return emptyList<Actividad>() to "[]"
-    val fichas = (0 until lista.length()).mapNotNull { i ->
+/** Lo que el equipo publica en /edu/contenidos: miniaturas, textos y actividades retiradas. */
+private suspend fun ajustesPublicados(): Map<String, JSONObject> = runCatching {
+    val lista = pedir("/api/contenido/ajustes").getJSONArray("ajustes")
+    (0 until lista.length()).mapNotNull { lista.optJSONObject(it) }.associateBy { it.optString("id") }
+}.getOrDefault(emptyMap())
+
+/** La imagen publicada de ese idioma o, si no la hay, la castellana. La app no crea miniaturas. */
+private fun miniaturaPublicada(id: String, ajuste: JSONObject?): String {
+    val versiones = ajuste?.optJSONObject("miniaturas") ?: return ""
+    val idioma = listOf(Ajustes.idioma, "es").firstOrNull { versiones.has(it) }
+        ?: versiones.keys().asSequence().firstOrNull() ?: return ""
+    return "/api/contenido/miniatura?id=$id&l=$idioma&v=${versiones.optString(idioma)}"
+}
+
+suspend fun actividades(): List<Actividad> {
+    val lista = pedir("/api/junior/actividades?solo_publicas=1").optJSONArray("actividades") ?: return emptyList()
+    val ajustes = ajustesPublicados()
+    return (0 until lista.length()).mapNotNull { i ->
         val a = lista.optJSONObject(i) ?: return@mapNotNull null
         val id = a.primera("id")
-        // Como en la web: si la actividad está traducida, se usa su título y su portada
+        val ajuste = ajustes[id]
+        if (ajuste?.optBoolean("eliminada") == true) return@mapNotNull null
+        // Como en la web: manda lo publicado por el equipo y después la traducción de la actividad
         val traducciones = a.optJSONObject("traducciones") ?: a.optJSONObject("contenido")?.optJSONObject("traducciones")
         val traducida = traducciones?.optJSONObject(Ajustes.idioma)
-        val titulo = traducida?.primera("titulo").orEmpty().ifEmpty { a.primera("titulo") }
+        val titulo = ajuste?.optJSONObject("titulos")?.primera(Ajustes.idioma).orEmpty()
+            .ifEmpty { traducida?.primera("titulo").orEmpty() }
+            .ifEmpty { ajuste?.optJSONObject("titulos")?.primera("es").orEmpty() }
+            .ifEmpty { a.primera("titulo") }
         if (!Regex("[A-Za-z0-9_.-]{1,100}").matches(id) || titulo.isEmpty()) return@mapNotNull null
-        val imagen = traducida?.primera("miniaturaUrl", "miniatura_url", "portadaUrl", "portada_url").orEmpty()
+        val imagen = miniaturaPublicada(id, ajuste)
+            .ifEmpty { traducida?.primera("miniaturaUrl", "miniatura_url", "portadaUrl", "portada_url").orEmpty() }
             .ifEmpty { a.primera("miniatura_url", "miniaturaUrl", "portada_url", "portadaUrl") }
             .ifEmpty { a.optJSONObject("contenido")?.primera("__rspPortadaUrl", "__rsp_portada_url").orEmpty() }
-        val cifras = Regex("\\d+").findAll(a.primera("edad_recomendada")).map { it.value }.toList()
+        val categoria = ajuste?.primera("categoria").orEmpty().ifEmpty { a.primera("categoria") }
+        val cifras = Regex("\\d+").findAll(ajuste?.primera("edad").orEmpty().ifEmpty { a.primera("edad_recomendada") }).map { it.value }.toList()
         val edad = when (cifras.size) { 0 -> ""; 1 -> "${cifras[0]}+ años"; else -> "${cifras[0]}-${cifras[1]} años" }
-        Actividad(id, titulo, asignatura(a.primera("categoria")), edad, "", direccionImagen(imagen), pendiente = true)
+        Actividad(id, titulo, asignatura(categoria), edad, direccionImagen(imagen))
     }
-    return fichas to lista.toString()
 }
 
 /** Las diapositivas de la web, respetando sus fechas y su puesto. */

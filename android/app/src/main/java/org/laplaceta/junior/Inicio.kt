@@ -245,8 +245,7 @@ private fun Ficha(app: MainActivity, actividad: Actividad, modifier: Modifier) {
             .clip(RoundedCornerShape(22.dp)).background(Color.White)
     ) {
         val marco = Modifier.fillMaxWidth().aspectRatio(16f / 9f)
-        if (actividad.pendiente) Box(marco.background(color), contentAlignment = Alignment.Center) { Puntos(colores = listOf(Color.White, Color.White, Color.White)) }
-        else if (actividad.imagen.isEmpty()) Portadilla(actividad, marco)
+        if (actividad.imagen.isEmpty()) Box(marco.background(color), contentAlignment = Alignment.Center) { Icono(actividad.asignatura.icono, Color.White, 40.dp) }
         else ImagenWeb(actividad.imagen, color, marco) { Puntos(colores = listOf(Color.White, Color.White, Color.White)) }
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(actividad.titulo, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, lineHeight = 20.sp, minLines = 2, maxLines = 2, overflow = TextOverflow.Ellipsis)
@@ -255,32 +254,6 @@ private fun Ficha(app: MainActivity, actividad: Actividad, modifier: Modifier) {
                 Text("▶ Jugar", Modifier.clip(CircleShape).background(color).padding(horizontal = 12.dp, vertical = 5.dp), color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
             }
         }
-    }
-}
-
-/** Portada propia para las actividades sin miniatura: título grande, roseta e icono, cada una distinta. */
-@Composable
-private fun Portadilla(actividad: Actividad, modifier: Modifier) {
-    val color = actividad.asignatura.color
-    val semilla = actividad.id.hashCode()
-    val acento = Paleta[Math.floorMod(semilla, Paleta.size)]
-    val aLaIzquierda = Math.floorMod(semilla / 7, 2) == 0
-    BoxWithConstraints(modifier.background(color)) {
-        val lado = maxHeight
-        Box(
-            Modifier.size(lado * 0.8f).align(if (aLaIzquierda) Alignment.BottomStart else Alignment.BottomEnd)
-                .offset(x = if (aLaIzquierda) -lado * 0.34f else lado * 0.34f, y = lado * 0.34f)
-                .clip(Roseta).background(acento)
-        )
-        Box(Modifier.size(lado * 0.32f).align(if (aLaIzquierda) Alignment.TopEnd else Alignment.TopStart).padding(6.dp).clip(Roseta).background(Color.White), contentAlignment = Alignment.Center) {
-            Icono(actividad.asignatura.icono, color, lado * 0.15f)
-        }
-        Text(
-            actividad.titulo.substringBefore(":").trim(), Modifier.align(Alignment.Center).padding(horizontal = 18.dp),
-            color = Color.White, fontWeight = FontWeight.Bold, fontSize = (lado.value / 7.2f).sp, lineHeight = (lado.value / 6.2f).sp,
-            textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis,
-            style = TextStyle(shadow = Shadow(Color(0x66000000), Offset(0f, 2f), 6f))
-        )
     }
 }
 

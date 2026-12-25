@@ -17,7 +17,7 @@ Formato Keep a Changelog; versionado semantico.
 - Roseta del grupo (la de public/img/roseta.png), dibujos propios, pantallas de error y avisos discretos.
 - Placetas para cuentas Junior: saldo, movimientos, amigos que aprueba el tutor y envíos. Las normas las aplica PlacetaONE.
 - La comprobación automática vuelve a descargar el código.
-- App: miniaturas publicadas en la web (las mismas reglas y archivos), música y sonidos de la web, con botones para quitarlos.
+- App: descarga las miniaturas publicadas en la web (no crea ninguna), música y sonidos de la web, con botones para quitarlos.
 
 ## 2026-12-25 · Biblioteca como una sección más
 
