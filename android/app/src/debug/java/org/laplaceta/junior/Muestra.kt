@@ -1,6 +1,10 @@
 package org.laplaceta.junior
 
 import android.content.Intent
+import android.util.Log
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 /** Solo en la versión de pruebas: abre una pantalla con datos inventados para poder fotografiarla. */
 fun muestra(app: MainActivity, intent: Intent?) {
@@ -27,6 +31,7 @@ fun muestra(app: MainActivity, intent: Intent?) {
     app.perfiles = emptyList()
     if (app.pantalla == Pantalla.PERFILES) app.pantalla = Pantalla.BIENVENIDA
     if (cual == "intro") app.introFija = true else app.sinIntro = true
+    if (cual.startsWith("juego:")) { probarJuego(app, cual.split(':')[1], cual.split(':')[2]); return }
     when (cual) {
         "menor" -> app.pantalla = Pantalla.MENOR
         "tutor" -> app.pantalla = Pantalla.TUTOR
@@ -45,5 +50,22 @@ fun muestra(app: MainActivity, intent: Intent?) {
         "perfiles" -> { app.perfiles = listOf(Perfil("a", "Laia", 0, 3, false, "es"), Perfil("b", "Pol", 5, 1, true, "ca"), Perfil("c", "Nil", 3, 4, true, "es")); app.pantalla = Pantalla.PERFILES }
         "catala" -> { app.pantalla = Pantalla.INICIO; app.recargar() }
         "placetaid" -> app.abrirWeb("$PLACETAID/", "PlacetaID")
+    }
+}
+
+/** Abre una actividad publicada: "todo" recorre todas sus pantallas; si no, se queda en la primera que se juega. */
+private fun probarJuego(app: MainActivity, id: String, como: String) {
+    app.abrirJuego(id, "Prueba")
+    app.lifecycleScope.launch {
+        var vueltas = 0
+        while (app.partida == null && app.pantalla == Pantalla.JUEGO && vueltas++ < 80) delay(250)
+        val p = app.partida
+        if (p == null) { Log.i("JUEGO", "$id sin partida, pantalla=${app.pantalla} fallo=${app.fallo}"); return@launch }
+        app.tituloJuego = p.titulo
+        Log.i("JUEGO", "$id retos=${p.retos.size} ${p.retos.map { it.javaClass.simpleName }.distinct()}")
+        if (como == "todo") {
+            for (i in 0..p.retos.size) { p.indice = i; delay(250) }
+            Log.i("JUEGO", "$id recorrido")
+        } else p.indice = p.retos.indexOfFirst { !it.libre }.coerceAtLeast(0)
     }
 }

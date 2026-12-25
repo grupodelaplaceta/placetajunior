@@ -90,6 +90,10 @@ fun App(app: MainActivity) {
                         Pantalla.AVISOS -> Avisos(app)
                         Pantalla.PERFILES -> QuienJuega(app)
                         Pantalla.INICIO -> Principal(app)
+                        Pantalla.JUEGO -> Column(Modifier.fillMaxSize()) {
+                            Barra(app, app.tituloJuego)
+                            Box(Modifier.weight(1f).navigationBarsPadding()) { Jugando(app) }
+                        }
                         Pantalla.WEB -> Column(Modifier.fillMaxSize().imePadding()) {
                             Barra(app, app.tituloWeb)
                             Box(Modifier.weight(1f).navigationBarsPadding()) { VistaWeb(app) }

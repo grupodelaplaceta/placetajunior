@@ -19,7 +19,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import org.json.JSONObject
 
-enum class Pantalla { BIENVENIDA, MENOR, TUTOR, CONFIRMAR, ENVIADA, SOLICITUDES, AVISOS, PERFILES, INICIO, WEB }
+enum class Pantalla { BIENVENIDA, MENOR, TUTOR, CONFIRMAR, ENVIADA, SOLICITUDES, AVISOS, PERFILES, INICIO, WEB, JUEGO }
 
 data class Solicitud(val nombre: String, val estado: String, val dip: String, val perfil: String = "")
 
@@ -45,6 +45,11 @@ class MainActivity : ComponentActivity() {
     var direccionWeb = WEB
     var tituloWeb by mutableStateOf("")
     private var antesDeWeb = Pantalla.BIENVENIDA
+    /** La actividad que se está jugando; null mientras llega. */
+    var partida by mutableStateOf<Partida?>(null)
+    var tituloJuego by mutableStateOf("")
+    private var jugada: JSONObject? = null
+    private var pidiendo: kotlinx.coroutines.Job? = null
     var catalogo by mutableStateOf<List<Actividad>>(emptyList())
     var solicitudes by mutableStateOf<List<Solicitud>>(emptyList())
     var monedero by mutableStateOf<Monedero?>(null)
@@ -197,6 +202,32 @@ class MainActivity : ComponentActivity() {
         if (pantalla != Pantalla.WEB) antesDeWeb = pantalla
         aviso = null
         pantalla = Pantalla.WEB
+    }
+
+    /** Las actividades se juegan dentro de la app; solo lo que aún no sepa jugar se abre en la web. */
+    fun abrirJuego(id: String, titulo: String) {
+        aviso = null
+        partida = null
+        tituloJuego = titulo
+        pantalla = Pantalla.JUEGO
+        pidiendo?.cancel()
+        pidiendo = lifecycleScope.launch {
+            val web = { abrirWeb("$WEB/app/android/actividades/$id", titulo); antesDeWeb = Pantalla.INICIO }
+            try {
+                val actividad = pedir("/api/junior/actividades/$id", espera = 30000).getJSONObject("actividad")
+                val nueva = montarPartida(actividad)
+                if (nueva == null) web() else { jugada = actividad; partida = nueva }
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                pantalla = Pantalla.INICIO
+                fallo = mensaje("sin_conexion")
+            }
+        }
+    }
+
+    fun repetir() {
+        partida = jugada?.let { montarPartida(it) } ?: return
     }
 
     fun abrirLibro(libro: Libro) = abrirWeb("$WEB/biblioteca/${libro.id}", libro.titulo)
@@ -509,6 +540,7 @@ class MainActivity : ComponentActivity() {
         if (hoja != null) { hoja = null; return }
         pantalla = when (pantalla) {
             Pantalla.WEB -> antesDeWeb
+            Pantalla.JUEGO -> { pidiendo?.cancel(); partida = null; Pantalla.INICIO }
             Pantalla.TUTOR -> Pantalla.MENOR
             Pantalla.AVISOS -> Pantalla.INICIO
             Pantalla.CONFIRMAR -> Pantalla.MENOR

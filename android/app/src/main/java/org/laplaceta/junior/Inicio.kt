@@ -241,7 +241,7 @@ private fun Cabeza(titulo: String, icono: String, color: Color, alVer: () -> Uni
 private fun Ficha(app: MainActivity, actividad: Actividad, modifier: Modifier) {
     val color = actividad.asignatura.color
     Column(
-        modifier.pulsable { Sonido.efecto("abrir"); app.abrirWeb("$WEB/app/android/actividades/${actividad.id}", actividad.titulo) }
+        modifier.pulsable { Sonido.efecto("abrir"); app.abrirJuego(actividad.id, actividad.titulo) }
             .clip(RoundedCornerShape(22.dp)).background(Color.White)
     ) {
         val marco = Modifier.fillMaxWidth().aspectRatio(16f / 9f)
