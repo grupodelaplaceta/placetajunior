@@ -23,21 +23,19 @@ done
 sleep 25
 "$ADB" install -r app/build/outputs/apk/debug/app-debug.apk
 mkdir -p capturas
-CASOS="6db95a1b-d1e2-41b1-9ef1-c8b60ac915cb:Sopa 6db95a1b-d1e2-41b1-9ef1-c8b60ac915cb:Emparejar 6db95a1b-d1e2-41b1-9ef1-c8b60ac915cb:Escribir 6db95a1b-d1e2-41b1-9ef1-c8b60ac915cb:Ordenar 6db95a1b-d1e2-41b1-9ef1-c8b60ac915cb:Cazador 6db95a1b-d1e2-41b1-9ef1-c8b60ac915cb:Historia 6db95a1b-d1e2-41b1-9ef1-c8b60ac915cb:Esquema 0997f4b2-ff09-4ee8-ba1d-5b0caf12037a:Mapa 0997f4b2-ff09-4ee8-ba1d-5b0caf12037a:Buscar 2d963616-85e5-4e2c-89ee-b87d1026e251:Colocar 4cff2095-ae3e-4c36-884e-8fab25bd1242:Compra 5d39dce3-2abf-412c-8bb7-71d583e309a1:Ticket 43d212ee-debf-4ae9-9f39-b79a22eba44c:PonerHora a74e6bd4-5ff4-4cb0-aa69-138229d2ba94:Lectura act-1786221946302-a5f06d:Emparejar 0a0ac136-77e0-4015-b51a-56ac37e32660:Elegir d65b037e-516b-47e8-840e-892983c758ec:final"
 n=0
-foto() { "$ADB" exec-out screencap -p > "capturas/$1.png"; }
+foto() { n=$((n+1)); "$ADB" exec-out screencap -p > "capturas/$n.png"; }
 abrir() {
   "$ADB" shell am force-stop org.laplaceta.junior; "$ADB" logcat -c
   "$ADB" shell am start -W -n org.laplaceta.junior/.MainActivity --es muestra "juego:$1" >/dev/null
   for _ in $(seq 1 60); do sleep 1; "$ADB" logcat -d -s JUEGO:I | grep -qE "retos=|sin partida" && break; done
   sleep 5
 }
-for caso in $CASOS; do
-  n=$((n+1)); abrir "$caso"; echo "== $n $caso"; "$ADB" logcat -d -s AndroidRuntime:E | head -20; foto $n
-done
-# Contestar de verdad: tocar respuestas y ver el aviso
-abrir "eda91e3e-f3f5-438d-9c82-ee9eb3373b1e:Eleccion"; n=$((n+1)); "$ADB" shell input tap 540 640; sleep 2; foto $n
-n=$((n+1)); "$ADB" shell input tap 540 800; sleep 2; foto $n
+abrir "0997f4b2-ff09-4ee8-ba1d-5b0caf12037a:Mapa"; foto
+"$ADB" shell input tap 200 1350; sleep 2; foto
+abrir "2401fd4f-d3b1-4c8e-b0bd-94fb57565406:Eleccion"; "$ADB" shell input tap 540 800; sleep 2; foto
+"$ADB" shell input tap 540 1000; sleep 2; foto
+abrir "act-1786221946302-a5f06d:Sopa"; "$ADB" shell input swipe 120 1000 950 1000 600; sleep 2; foto
 "$ADB" logcat -d -s AndroidRuntime:E | head -20
 python3 -m pip install -q --break-system-packages pillow
 python3 - <<'PY'

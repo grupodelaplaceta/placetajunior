@@ -685,7 +685,12 @@ private fun leerMundo(texto: String): List<Pais> {
             "MultiPolygon" -> List(partes!!.length()) { partes.getJSONArray(it) }
             else -> emptyList()
         }
-        Pais(g.getJSONObject("properties").optString("name"), poligonos.map { anillo(it.getJSONArray(0)) })
+        val nombre = g.getJSONObject("properties").optString("name")
+        Pais(nombre, poligonos.map {
+            val puntos = anillo(it.getJSONArray(0))
+            // Rusia y Fiyi cruzan el borde del mapa: sin esto se pintan franjas de lado a lado
+            if (nombre != "Antarctica" && puntos.maxOf { p -> p.x } - puntos.minOf { p -> p.x } > 180f) puntos.map { p -> if (p.x < 0) p.copy(x = p.x + 360f) else p } else puntos
+        })
     }
 }
 

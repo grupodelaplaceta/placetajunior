@@ -275,7 +275,8 @@ private fun Marca(n: Int, color: Color) {
 private fun Final(app: MainActivity, partida: Partida) {
     val j = partida.juez
     val total = j.verdes + j.rojos
-    val estrellas = if (total == 0) 3 else if (j.verdes >= total * 0.85) 3 else if (j.verdes >= total * 0.5) 2 else 1
+    // Si se ha pasado todo de largo no se regalan las tres estrellas
+    val estrellas = if (total == 0) (if (partida.retos.all { it.libre }) 3 else 1) else if (j.verdes >= total * 0.85) 3 else if (j.verdes >= total * 0.5) 2 else 1
     LaunchedEffect(partida) { Sonido.efecto("victoria") }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Spacer(Modifier.height(24.dp))
