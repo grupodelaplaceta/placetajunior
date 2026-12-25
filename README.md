@@ -139,3 +139,5 @@ El programa instalable vive en el repositorio `grupodelaplaceta/pjio` y usa la A
 ## Tipos de actividad de Lengua
 
 `letras`, `silabas`, `frases` y `lectura` (`public/js/actividades/lengua.js`). Para añadir palabras, frases o cuentos, edita `public/js/lengua-datos.js`.
+
+Vigilante de la base de datos: `docs/VIGILANTE.md`.

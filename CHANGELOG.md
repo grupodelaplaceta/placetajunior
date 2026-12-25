@@ -1,6 +1,10 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-25 · Vigilante de Supabase
+
+- Tarea programada que reinicia la base de datos si deja de responder y avisa con una incidencia (`docs/VIGILANTE.md`).
+
 ## 2026-12-25 · Caída de los ajustes de contenido
 
 - Los listados ya no leen las miniaturas en base64: usan la columna `miniatura_idiomas` (migración `0007`); cada imagen se sigue pidiendo aparte cuando hace falta.
