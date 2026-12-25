@@ -400,7 +400,7 @@ private fun Perfil(app: MainActivity) {
     ) {
         item { Medalla(AVATARES[app.avatar % AVATARES.size], Paleta[app.fondoAvatar % Paleta.size], 180.dp, Modifier.entra(0)) }
         item { Text(sesion?.nombre ?: "Juegas sin cuenta", fontSize = 28.sp, fontWeight = FontWeight.Bold) }
-        item { PanelAjustes(app, Modifier.padding(horizontal = 20.dp)) }
+        item { PanelAjustes(app) }
         item {
             Tarjeta {
                 Text("Elige tu animal y tu color", fontWeight = FontWeight.Bold)

@@ -96,7 +96,7 @@ fun App(app: MainActivity) {
                     }
                 }
                 if (app.verAjustes) Column(
-                    Modifier.fillMaxSize().background(Fondo).statusBarsPadding().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(20.dp),
+                    Modifier.fillMaxSize().background(Morado).statusBarsPadding().background(Fondo).navigationBarsPadding().verticalScroll(rememberScrollState()).padding(20.dp),
                     verticalArrangement = Arrangement.spacedBy(14.dp)
                 ) {
                     Text("Idioma y letras", fontSize = 27.sp, fontWeight = FontWeight.Bold)
@@ -104,7 +104,7 @@ fun App(app: MainActivity) {
                     Boton("Listo") { app.verAjustes = false }
                 }
                 app.fallo?.let { texto ->
-                    Column(Modifier.fillMaxSize().background(Fondo).statusBarsPadding().navigationBarsPadding()) {
+                    Column(Modifier.fillMaxSize().background(Morado).statusBarsPadding().background(Fondo).navigationBarsPadding()) {
                         Fallo(R.drawable.d_llave, "No has podido entrar", texto, "Volver", Modifier.fillMaxSize()) { app.fallo = null }
                     }
                 }
