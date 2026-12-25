@@ -4,7 +4,9 @@ Formato Keep a Changelog; versionado semantico.
 ## 2026-12-25 · App Android (en desarrollo)
 
 - Acceso con PlacetaID y alta Junior confirmada por el tutor (`/api/app/*`, cerrado hasta configurarlo).
-- Primera app en `android/`.
+- Primera app en `android/`, con intro animada, inicio, actividades, biblioteca tipo estantería y perfil con foto y color.
+- PlacetaID se abre dentro de la app.
+- Placetas para cuentas Junior: saldo, movimientos, amigos que aprueba el tutor, envíos y control parental. Las normas las aplica PlacetaONE.
 - La comprobación automática vuelve a descargar el código.
 
 ## 2026-12-25 · Biblioteca como una sección más

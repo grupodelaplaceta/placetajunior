@@ -260,8 +260,8 @@ private fun Portadilla(actividad: Actividad, modifier: Modifier) {
     BoxWithConstraints(modifier.background(color)) {
         val lado = maxHeight
         Box(
-            Modifier.size(lado * 1.1f).align(if (aLaIzquierda) Alignment.BottomStart else Alignment.BottomEnd)
-                .offset(x = if (aLaIzquierda) -lado * 0.35f else lado * 0.35f, y = lado * 0.35f)
+            Modifier.size(lado * 0.8f).align(if (aLaIzquierda) Alignment.BottomStart else Alignment.BottomEnd)
+                .offset(x = if (aLaIzquierda) -lado * 0.34f else lado * 0.34f, y = lado * 0.34f)
                 .clip(Roseta).background(acento)
         )
         Box(Modifier.size(lado * 0.32f).align(if (aLaIzquierda) Alignment.TopEnd else Alignment.TopStart).padding(6.dp).clip(Roseta).background(Color.White), contentAlignment = Alignment.Center) {

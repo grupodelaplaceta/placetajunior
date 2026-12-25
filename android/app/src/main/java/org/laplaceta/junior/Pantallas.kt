@@ -162,7 +162,7 @@ private fun Bienvenida(app: MainActivity) {
 @Composable
 private fun Formulario(app: MainActivity, paso: Int, contenido: @Composable ColumnScope.() -> Unit) {
     Column(Modifier.fillMaxSize().imePadding()) {
-        Barra(app, if (paso == 0) "Mis solicitudes" else "Crear cuenta")
+        Barra(app, when { app.pantalla == Pantalla.CONTROL -> "Mi familia"; paso == 0 -> "Mis solicitudes"; else -> "Crear cuenta" })
         Column(
             Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp).navigationBarsPadding(),
             horizontalAlignment = Alignment.CenterHorizontally
@@ -324,8 +324,8 @@ private fun Enviada(app: MainActivity) {
             horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(18.dp)
         ) {
             CandelaEnRoseta(R.drawable.candela_hola, 220.dp, Amarillo, Modifier.entra(0))
-            Text("¡Solicitud enviada!", fontSize = 32.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, modifier = Modifier.entra(1))
             Tarjeta(Modifier.entra(2)) {
+                Text("¡Solicitud enviada!", Modifier.fillMaxWidth(), fontSize = 28.sp, lineHeight = 32.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
                 Text("Administración la revisará. Cuando la apruebe, tendrá su DIP y entrará con él y con la contraseña que has puesto. El DIP lo verás en «Ver mis solicitudes».")
             }
             Boton("Volver al inicio", Modifier.entra(3), color = Color.White) { app.pantalla = Pantalla.BIENVENIDA }
