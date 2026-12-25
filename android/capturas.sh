@@ -27,6 +27,10 @@ if true; then
   "$ADB" shell settings put global sysui_demo_allowed 1
   demo() { "$ADB" shell am broadcast -a com.android.systemui.demo -e command "$@" >/dev/null; }
   mkdir -p tienda
+  # Las miniaturas publicadas tardan en bajar la primera vez: se espera a tenerlas antes de fotografiar
+  "$ADB" shell am start -W -n org.laplaceta.junior/.MainActivity --es muestra inicio >/dev/null
+  for _ in $(seq 1 90); do "$ADB" shell run-as org.laplaceta.junior ls files/publicado.json >/dev/null 2>&1 && break; sleep 2; done
+  "$ADB" shell run-as org.laplaceta.junior ls -l files/publicado.json || { echo "No han llegado las miniaturas publicadas"; exit 1; }
   for equipo in "movil 1080x2400 420" "tablet7 1200x1920 320" "tablet10 1600x2560 320"; do
     read -r nombre tam ppp <<<"$equipo"
     "$ADB" shell wm size "$tam"
@@ -38,7 +42,7 @@ if true; then
       for m in inicio actividades mapa sopa pizza tangram placetas perfiles; do
         "$ADB" shell am force-stop org.laplaceta.junior
         "$ADB" shell am start -W -n org.laplaceta.junior/.MainActivity --es muestra "$m" --es idioma "$idioma" >/dev/null
-        sleep 12
+        case "$m" in inicio|actividades) sleep 30 ;; *) sleep 12 ;; esac
         "$ADB" exec-out screencap -p > "tienda/$nombre-$idioma-$m.png"
       done
     done

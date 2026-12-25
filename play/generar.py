@@ -15,8 +15,13 @@ RES = RAIZ / 'android/app/src/main/res'
 exec((RAIZ / 'play/textos.py').read_text(encoding='utf-8'))
 
 MORADO = '#6D28D9'
-PANTALLAS = ['inicio', 'actividades', 'biblioteca', 'placetas', 'enviar', 'perfiles']
-FONDOS = {'inicio': '#6D28D9', 'actividades': '#FF8A00', 'biblioteca': '#2E8BFF', 'placetas': '#F0506E', 'enviar': '#0E9F77', 'perfiles': '#1D1744'}
+PANTALLAS = ['inicio', 'mapa', 'sopa', 'pizza', 'tangram', 'actividades', 'placetas', 'perfiles']
+# Fondo, y los dos dibujos que acompañan al rótulo
+ESTILO = {
+    'inicio': ('#6D28D9', 'cometa', 'estrella'), 'mapa': ('#1D7FE8', 'globo', 'tortuga'), 'sopa': ('#E8590C', 'libro', 'zorro'),
+    'pizza': ('#E0385A', 'abeja', 'leon'), 'tangram': ('#0B9A73', 'buho', 'dinosaurio'), 'actividades': ('#7C3AED', 'unicornio', 'lapiz'),
+    'placetas': ('#D64A86', 'conejo', 'mariposa'), 'perfiles': ('#2B2360', 'ballena', 'sol'),
+}
 # Parte inferior de cada captura que ocupa la barra de tareas de Android
 BARRA = {'tablet7': 120 / 1920, 'tablet10': 120 / 2560}
 TAMANOS = {'movil': (1080, 1920), 'tablet7': (1200, 1920), 'tablet10': (1600, 2560)}
@@ -55,29 +60,36 @@ def pintar(pagina, html, w, h, destino):
     Image.open(destino).convert('RGB').save(destino, optimize=True)
 
 
-def captura(pagina, origen, titulo, pantalla, w, h, destino):
+def captura(pagina, origen, rotulo, pantalla, w, h, destino):
+    """Rótulo grande arriba, dos dibujos en roseta y el móvil asomando por abajo."""
     imagen = Image.open(origen).convert('RGB')
-    recorte = None
-    if destino.parent.name in BARRA:
-        # La barra de tareas de las tabletas enseña iconos de otras marcas: fuera de la captura
-        recorte = destino.parent / '_captura.png'
-        imagen = imagen.crop((0, 0, imagen.width, round(imagen.height * (1 - BARRA[destino.parent.name]))))
-        imagen.save(recorte)
-        origen = recorte
-    ancho, alto = imagen.size
-    cabeza = int(h * 0.17)
-    escala = min(w * 0.86 / ancho, (h - cabeza - h * 0.035) / alto)
-    mw, mh = int(ancho * escala), int(alto * escala)
-    borde = max(10, w // 90)
-    html = (f"<body style='width:{w}px;height:{h}px;background:{FONDOS[pantalla]};position:relative'>"
-            + manchas(w, h, [(-0.07, -0.02, 0.2, 'rgba(255,255,255,.14)'), (0.86, 0.09, 0.24, 'rgba(255,255,255,.12)'), (-0.09, 0.62, 0.22, 'rgba(255,255,255,.1)')])
-            + f"<div style='position:absolute;left:{w * 0.06}px;right:{w * 0.06}px;top:0;height:{cabeza}px;display:flex;align-items:center;justify-content:center;"
-              f"text-align:center;color:#fff;font-size:{w * 0.072}px;line-height:1.08'>{titulo}</div>"
-            + f"<img src='{url(origen)}' style='position:absolute;left:{(w - mw) / 2 - borde}px;top:{cabeza}px;width:{mw + 2 * borde}px;height:{mh + 2 * borde}px;"
-              f"border:{borde}px solid #fff;border-radius:{w * 0.05}px;box-shadow:0 {w * 0.02}px {w * 0.06}px rgba(0,0,0,.28)'></body>")
+    recorte = destino.parent / '_captura.png'
+    # La barra de tareas de las tabletas enseña iconos de otras marcas: fuera de la captura
+    imagen = imagen.crop((0, 0, imagen.width, round(imagen.height * (1 - BARRA.get(destino.parent.name, 0)))))
+    imagen.save(recorte)
+    (titulo, sub), (fondo, uno, dos) = rotulo, ESTILO[pantalla]
+    movil = destino.parent.name == 'movil'
+    u = w if movil else w * 0.86
+    cabeza = h * 0.205
+    ancho = w * (0.79 if movil else 0.82)
+    borde = w * 0.016
+    letra = min(u * 0.088, w * 0.9 / (len(titulo) * 0.53))
+    d = w * (0.19 if movil else 0.15)
+    html = (f"<body style='width:{w}px;height:{h}px;background:{fondo};position:relative'>"
+            + manchas(w, h, [(-0.12, 0.17, 0.3, 'rgba(255,255,255,.12)'), (0.8, 0.3, 0.34, 'rgba(255,255,255,.12)'), (-0.14, 0.7, 0.36, 'rgba(255,255,255,.1)'), (0.83, 0.82, 0.3, 'rgba(255,255,255,.1)')])
+            + manchas(w, h, [(0.2, 0.012, 0.03, '#FFC400'), (0.79, 0.008, 0.022, '#12C994'), (0.035, 0.125, 0.022, '#F0506E'), (0.945, 0.15, 0.028, '#FFC400')])
+            + f"<div style='position:absolute;left:0;width:{w}px;top:{h * 0.035}px;text-align:center;color:#fff;font-size:{letra}px;line-height:1.1;white-space:nowrap;"
+              f"text-shadow:0 {u * 0.007}px 0 rgba(0,0,0,.18)'>{titulo}</div>"
+            + f"<div style='position:absolute;left:0;width:{w}px;top:{h * 0.108}px;display:flex;justify-content:center'><span style='background:#FFC400;color:#1D1744;"
+              f"border-radius:99px;padding:{u * 0.014}px {u * 0.035}px;font-size:{u * 0.039}px;white-space:nowrap'>{sub}</span></div>"
+            + f"<div style='position:absolute;left:{(w - ancho) / 2 - borde}px;top:{cabeza}px;width:{ancho + 2 * borde}px;padding:{borde}px;background:#14102F;"
+              f"border-radius:{w * 0.075}px;box-shadow:0 {w * 0.025}px {w * 0.07}px rgba(0,0,0,.35)'>"
+              f"<img src='{url(recorte)}' style='width:{ancho}px;border-radius:{w * 0.06}px'></div>"
+            # Los dibujos asoman a los lados, donde la pantalla no tiene nada que tapar
+            + dibujo(uno, -d * 0.24, h * 0.114, d, -12) + dibujo(dos, w - d * 0.76, h * 0.114, d, 12, '#FFC400')
+            + "</body>")
     pintar(pagina, html, w, h, destino)
-    if recorte:
-        recorte.unlink()
+    recorte.unlink()
 
 
 def cabecera(pagina, lema, destino):
@@ -117,6 +129,8 @@ def main(capturas, salida):
             cabecera(pagina, ficha['cabecera'], carpeta / 'cabecera-1024x500.png')
             for equipo, (w, h) in TAMANOS.items():
                 (carpeta / equipo).mkdir(exist_ok=True)
+                for vieja in (carpeta / equipo).glob('*.png'):
+                    vieja.unlink()
                 for n, pantalla in enumerate(PANTALLAS, 1):
                     origen = capturas / f'{equipo}-{idioma}-{pantalla}.jpg'
                     if origen.exists():
