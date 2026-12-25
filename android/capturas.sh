@@ -45,18 +45,3 @@ hoja.save("capturas/hoja.jpg", quality=80)
 PY
 # La hoja también va al registro, para poder revisarla sin descargar nada
 echo "===HOJA==="; base64 -w 4000 capturas/hoja.jpg; echo "===FIN==="
-
-# Para revisar las miniaturas desde el registro (temporal)
-for m in inicio actividades; do
-  "$ADB" shell am force-stop org.laplaceta.junior
-  "$ADB" shell am start -W -n org.laplaceta.junior/.MainActivity --es muestra "$m" >/dev/null
-  sleep 45
-  "$ADB" exec-out screencap -p > "capturas/$m.png"
-done
-python3 - <<'PY'
-import base64, io
-from PIL import Image
-for n in ("inicio", "actividades"):
-    b = io.BytesIO(); Image.open(f"capturas/{n}.png").convert("RGB").resize((540, 1200)).save(b, "JPEG", quality=80)
-    print(f"===IMG {n}"); print(base64.encodebytes(b.getvalue()).decode()); print("===ENDIMG")
-PY
