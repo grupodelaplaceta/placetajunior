@@ -497,7 +497,10 @@ private fun PiezaSuelta(trozo: Trozo) {
         val y0 = trozo.puntos.minOf { it.second }
         val ancho = maxOf(trozo.puntos.maxOf { it.first } - x0, trozo.puntos.maxOf { it.second } - y0)
         val e = size.width / ancho
-        val p = Path().apply { trozo.puntos.forEachIndexed { n, (x, y) -> if (n == 0) moveTo((x - x0) * e, (y - y0) * e) else lineTo((x - x0) * e, (y - y0) * e) }; close() }
+        // Centrada en su tarjeta
+        val dx = (size.width - (trozo.puntos.maxOf { it.first } - x0) * e) / 2 - x0 * e
+        val dy = (size.height - (trozo.puntos.maxOf { it.second } - y0) * e) / 2 - y0 * e
+        val p = Path().apply { trozo.puntos.forEachIndexed { n, (x, y) -> if (n == 0) moveTo(x * e + dx, y * e + dy) else lineTo(x * e + dx, y * e + dy) }; close() }
         drawPath(p, color)
     }
 }

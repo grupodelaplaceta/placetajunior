@@ -66,6 +66,7 @@ private fun probarJuego(app: MainActivity, id: String, como: String) {
         if (como == "todo") {
             for (i in 0..p.retos.size) { p.indice = i; delay(250) }
             Log.i("JUEGO", "$id recorrido")
-        } else p.indice = p.retos.indexOfFirst { !it.libre }.coerceAtLeast(0)
+        } else if (como == "final") p.indice = p.retos.size
+        else p.indice = p.retos.indexOfFirst { it.javaClass.simpleName == como }.coerceAtLeast(0)
     }
 }

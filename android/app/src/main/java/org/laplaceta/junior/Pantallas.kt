@@ -144,7 +144,8 @@ fun Barra(app: MainActivity, titulo: String = "") {
             Modifier.size(42.dp).pulsable { app.atras() }.clip(CircleShape).background(Color.White.copy(alpha = 0.18f)),
             contentAlignment = Alignment.Center
         ) { Text("←", color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold) }
-        Text(titulo, Modifier.weight(1f).padding(horizontal = 14.dp), color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
+        Text(titulo, Modifier.weight(1f).padding(horizontal = 14.dp), color = Color.White, fontSize = if (titulo.length > 32) 16.sp else 20.sp, lineHeight = if (titulo.length > 32) 19.sp else 23.sp,
+            fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
         Image(painterResource(R.drawable.logo), "Placeta Junior", Modifier.height(40.dp))
     }
 }

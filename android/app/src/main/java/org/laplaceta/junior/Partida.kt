@@ -46,7 +46,10 @@ private fun test(rotulo: String, p: JSONObject, imagen: String, reintentar: Bool
     val opciones = p.optJSONArray("opciones").textos()
     if (opciones.isEmpty()) return null
     val correcta = p.opt("correcta").let { c -> (c as? Number)?.toInt() ?: opciones.indexOf(c?.toString()).coerceAtLeast(0) }
-    return Eleccion(rotulo, p.texto("pregunta", "enunciado"), opciones, correcta, imagenDe(p).ifEmpty { imagen }, reintentar)
+    // Alguna pregunta trae una respuesta repetida: se enseña una sola vez
+    val unicas = opciones.distinct()
+    val buena = unicas.indexOf(opciones.getOrElse(correcta) { opciones[0] })
+    return Eleccion(rotulo, p.texto("pregunta", "enunciado"), unicas, buena, imagenDe(p).ifEmpty { imagen }, reintentar)
 }
 
 private fun calculos(b: JSONObject, d: JSONObject): List<Reto> {
@@ -103,8 +106,8 @@ private fun retosDe(b: JSONObject): List<Reto>? {
         "relacionar" -> {
             val pares = d.optJSONArray("pares").objetos()
             if (d.optString("modo") == "escribir") pares.map { p ->
-                Escribir("Escribe la palabra", p.texto("izq"), p.texto("der"), imagen = p.texto("izq_img", "izqImg").takeIf { it.startsWith("https://") }.orEmpty())
-            } else listOf(Emparejar(pares.map { it.texto("izq") to it.texto("der") }, pares.map { it.texto("izq_img", "izqImg") }, imagen))
+                Escribir("Escribe la palabra", p.texto("izq"), p.texto("der"), imagen = p.texto("izq_imagen_url", "izq_img", "izqImg").takeIf { it.startsWith("https://") }.orEmpty())
+            } else listOf(Emparejar(pares.map { it.texto("izq") to it.texto("der") }, pares.map { it.texto("izq_imagen_url", "izq_img", "izqImg") }, imagen))
         }
         "completar" -> d.optJSONArray("frases").objetos().map { f ->
             val opciones = f.optJSONArray("opciones").textos()
