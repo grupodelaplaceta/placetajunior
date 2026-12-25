@@ -19,6 +19,7 @@ Formato Keep a Changelog; versionado semantico.
 - La comprobación automática vuelve a descargar el código.
 - App: descarga las miniaturas publicadas en la web (no crea ninguna), música y sonidos de la web, con botones para quitarlos.
 - App: las actividades se juegan de forma nativa (preguntas, sopa de letras, tangram, hundir la flota, mapa, tienda, reloj y demás), sin página web. Code y la biblioteca siguen en la web.
+- App: mapas de colores con zoom, pistas y países pequeños fáciles de tocar; esquemas como tarjetas grandes que se abren al tocar; recta numérica con chincheta.
 
 ## 2026-12-25 · Biblioteca como una sección más
 

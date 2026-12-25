@@ -67,6 +67,11 @@ private fun probarJuego(app: MainActivity, id: String, como: String) {
             for (i in 0..p.retos.size) { p.indice = i; delay(250) }
             Log.i("JUEGO", "$id recorrido")
         } else if (como == "final") p.indice = p.retos.size
-        else p.indice = p.retos.indexOfFirst { it.javaClass.simpleName == como }.coerceAtLeast(0)
+        else {
+            // "Esquema2": la tercera pantalla de ese tipo
+            val tipo = como.trimEnd { it.isDigit() }
+            val cual = como.removePrefix(tipo).toIntOrNull() ?: 0
+            p.indice = p.retos.indices.filter { p.retos[it].javaClass.simpleName == tipo }.getOrElse(cual) { 0 }
+        }
     }
 }

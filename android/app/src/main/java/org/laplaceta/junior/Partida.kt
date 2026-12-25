@@ -167,9 +167,16 @@ private fun retosDe(b: JSONObject): List<Reto>? {
         }
         "buscar" -> {
             val objetos = d.optJSONArray("objetos").textos().map { it.split('|') }
-            listOf(Buscar(titulo, instrucciones, objetos.map { o -> o.getOrElse(1) { o[0] } to (o.getOrNull(2) == "1") }, d.optInt("objetivo", 1)))
+            val cosas = objetos.map { o -> o.getOrElse(1) { o[0] } to (o.getOrNull(2) == "1") }
+            val buscados = cosas.filter { it.second }.map { it.first }
+            // Si lo que se busca son países, se buscan en el mapa y no en una lista
+            if (buscados.isNotEmpty() && buscados.all { it in PAISES }) buscados.shuffled().let { ps ->
+                val hallados = Hallados()
+                ps.mapIndexed { i, pais -> Mapa(tr("País %s de %s", i + 1, ps.size), pais, ps, hallados) }
+            } else listOf(Buscar(titulo, instrucciones, cosas, d.optInt("objetivo", 1)))
         }
-        "mapa_mundi" -> d.optJSONArray("paises").textos().shuffled().let { ps -> ps.mapIndexed { i, pais -> Mapa(tr("País %s de %s", i + 1, ps.size), pais, ps) } }
+        "mapa_mundi" -> d.optJSONArray("paises").textos().shuffled().let { ps -> val hallados = Hallados()
+            ps.mapIndexed { i, pais -> Mapa(tr("País %s de %s", i + 1, ps.size), pais, ps, hallados) } }
         "esquema" -> listOf(Esquema(titulo, b.optJSONObject("esquema") ?: b))
         else -> null
     }
