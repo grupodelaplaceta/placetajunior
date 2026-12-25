@@ -1,7 +1,11 @@
 package org.laplaceta.junior
 
 import androidx.compose.ui.graphics.Color
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import org.json.JSONArray
 import org.json.JSONObject
+import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -42,11 +46,25 @@ private fun direccionImagen(x: String): String = when {
 private fun JSONObject.primera(vararg claves: String): String =
     claves.firstNotNullOfOrNull { k -> optString(k).takeIf { it.isNotBlank() && it != "null" } }.orEmpty()
 
-/** Lo que el equipo publica en /edu/contenidos: miniaturas, textos y actividades retiradas. */
-private suspend fun ajustesPublicados(): Map<String, JSONObject> = runCatching {
-    val lista = pedir("/api/contenido/ajustes").getJSONArray("ajustes")
-    (0 until lista.length()).mapNotNull { lista.optJSONObject(it) }.associateBy { it.optString("id") }
-}.getOrDefault(emptyMap())
+/**
+ * Lo que el equipo publica en /edu/contenidos: miniaturas, textos y actividades retiradas. La primera
+ * respuesta puede tardar bastante, así que se guarda en el móvil. Devuelve si ha cambiado algo.
+ */
+suspend fun refrescarAjustes(copia: File): Boolean = runCatching {
+    val nuevo = pedir("/api/contenido/ajustes", espera = 60000).getJSONArray("ajustes").toString()
+    withContext(Dispatchers.IO) {
+        val cambia = !copia.exists() || copia.readText() != nuevo
+        if (cambia) copia.writeText(nuevo)
+        cambia
+    }
+}.getOrDefault(false)
+
+private suspend fun ajustesGuardados(copia: File): Map<String, JSONObject> = withContext(Dispatchers.IO) {
+    runCatching {
+        val lista = JSONArray(copia.readText())
+        (0 until lista.length()).mapNotNull { lista.optJSONObject(it) }.associateBy { it.optString("id") }
+    }.getOrDefault(emptyMap())
+}
 
 /** La imagen publicada de ese idioma o, si no la hay, la castellana. La app no crea miniaturas. */
 private fun miniaturaPublicada(id: String, ajuste: JSONObject?): String {
@@ -56,9 +74,10 @@ private fun miniaturaPublicada(id: String, ajuste: JSONObject?): String {
     return "/api/contenido/miniatura?id=$id&l=$idioma&v=${versiones.optString(idioma)}"
 }
 
-suspend fun actividades(): List<Actividad> {
+suspend fun actividades(copia: File): List<Actividad> {
     val lista = pedir("/api/junior/actividades?solo_publicas=1").optJSONArray("actividades") ?: return emptyList()
-    val ajustes = ajustesPublicados()
+    if (!copia.exists()) refrescarAjustes(copia)
+    val ajustes = ajustesGuardados(copia)
     return (0 until lista.length()).mapNotNull { i ->
         val a = lista.optJSONObject(i) ?: return@mapNotNull null
         val id = a.primera("id")

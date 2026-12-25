@@ -47,6 +47,12 @@ PY
 echo "===HOJA==="; base64 -w 4000 capturas/hoja.jpg; echo "===FIN==="
 
 # Para revisar las miniaturas desde el registro (temporal)
+for m in inicio actividades; do
+  "$ADB" shell am force-stop org.laplaceta.junior
+  "$ADB" shell am start -W -n org.laplaceta.junior/.MainActivity --es muestra "$m" >/dev/null
+  sleep 45
+  "$ADB" exec-out screencap -p > "capturas/$m.png"
+done
 python3 - <<'PY'
 import base64, io
 from PIL import Image

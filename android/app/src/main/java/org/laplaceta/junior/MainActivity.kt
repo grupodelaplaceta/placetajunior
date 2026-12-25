@@ -129,8 +129,12 @@ class MainActivity : ComponentActivity() {
         cargando = true
         try {
             val lista = lifecycleScope.async { runCatching { diapositivas() }.getOrDefault(emptyList()) }
-            catalogo = actividades()
-            diapos = lista.await()
+            val copia = java.io.File(filesDir, "publicado.json")
+            val habia = copia.exists()
+            lifecycleScope.launch { diapos = lista.await() }
+            catalogo = actividades(copia)
+            // Con la copia ya se ve todo; si el equipo ha publicado algo nuevo, se pone al llegar
+            if (habia) lifecycleScope.launch { if (refrescarAjustes(copia)) catalogo = actividades(copia) }
         } catch (e: Exception) {
             catalogo = emptyList()
         } finally {
