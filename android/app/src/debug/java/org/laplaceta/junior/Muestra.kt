@@ -24,14 +24,14 @@ fun muestra(app: MainActivity, intent: Intent?) {
         "menor" -> app.pantalla = Pantalla.MENOR
         "tutor" -> app.pantalla = Pantalla.TUTOR
         "confirmar" -> { tutor(); app.pantalla = Pantalla.CONFIRMAR }
-        "enviada" -> { app.dipNuevo = "48213907V"; app.pantalla = Pantalla.ENVIADA }
+        "enviada" -> { app.dipNuevo = "48213907V"; app.nombreNuevo = "Laia"; app.pantalla = Pantalla.ENVIADA }
         "inicio", "actividades", "placetas", "biblioteca", "perfil" -> {
             app.pantalla = Pantalla.INICIO
             app.pestana = listOf("inicio", "actividades", "placetas", "biblioteca", "perfil").indexOf(cual)
             if (cual == "placetas") junior()
         }
         "enviar" -> { junior(); app.pantalla = Pantalla.INICIO; app.pestana = 2; app.hoja = "enviar" }
-        "familia" -> { tutor(); app.pantalla = Pantalla.SOLICITUDES; app.solicitudes = listOf(Solicitud("Laia", "approved", "48213907V")) }
+        "familia" -> { tutor(); app.pantalla = Pantalla.SOLICITUDES; app.solicitudes = listOf(Solicitud("Laia", "approved", "48213907V"), Solicitud("Pol", "approved", "51937264K")) }
         "avisos" -> { junior(); app.avisos = listOf(Aviso("placetas", "Te han llegado 20 Pz: Por tu cumple"), Aviso("amigo", "Pau ya es tu amigo")); app.pantalla = Pantalla.AVISOS }
         "error" -> { app.pantalla = Pantalla.BIENVENIDA; app.fallo = mensaje("sin_conexion") }
         "placetaid" -> app.abrirWeb("$PLACETAID/", "PlacetaID")

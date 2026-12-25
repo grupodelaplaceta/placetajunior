@@ -51,6 +51,7 @@ class MainActivity : ComponentActivity() {
     var avisos by mutableStateOf<List<Aviso>>(emptyList())
     var sinLeer by mutableStateOf(0)
     var dipNuevo by mutableStateOf("")
+    var nombreNuevo by mutableStateOf("")
     /** Error de acceso que merece pantalla propia. */
     var fallo by mutableStateOf<String?>(null)
     var falloSolicitudes by mutableStateOf(false)
@@ -141,7 +142,7 @@ class MainActivity : ComponentActivity() {
         lanzar {
             val j = pedir("/api/app/sesion", JSONObject().put("vale", vale).put("secreto", secreto))
             val nueva = Sesion(j.getString("sesion"), j.getString("rol"), j.optString("nombre"))
-            caja.guardar("sesion", j.toString())
+            caja.guardar("sesion", j.toString().takeIf { nueva.rol == "junior" })
             abrirSesion(nueva)
         }
     }
@@ -154,6 +155,7 @@ class MainActivity : ComponentActivity() {
         } else if (nueva.rol == "tutor") {
             pantalla = if (menor.isBlank() || apellidos.isBlank()) Pantalla.MENOR else Pantalla.CONFIRMAR
         } else {
+            cargarAvatar()
             pantalla = Pantalla.INICIO
             pestana = 0
             lanzar { pedir("/api/app/yo", sesion = nueva.vale) }
@@ -228,10 +230,27 @@ class MainActivity : ComponentActivity() {
                 .put("declaraTutela", true)
             val hecho = pedir("/api/app/alta", cuerpo, actual.vale)
             dipNuevo = hecho.optString("dip")
+            nombreNuevo = menor
+            val familia = apellidos
             olvidarMenor()
-            cerrarSesion()
+            // Los hermanos suelen compartir apellidos: quedan escritos solo en memoria
+            apellidos = familia
             pantalla = Pantalla.ENVIADA
         }
+    }
+
+    /** Con el tutor ya dentro, se puede dar de alta a otro hijo sin volver a entrar. */
+    fun otroMenor() {
+        menor = ""
+        nacimiento = ""
+        dipNuevo = ""
+        aviso = null
+        pantalla = Pantalla.MENOR
+    }
+
+    fun verFamilia() {
+        pantalla = Pantalla.SOLICITUDES
+        cargarSolicitudes()
     }
 
     private fun olvidarMenor() {
@@ -246,8 +265,15 @@ class MainActivity : ComponentActivity() {
     fun elegirAvatar(foto: Int, fondo: Int) {
         avatar = foto
         fondoAvatar = fondo
-        caja.guardar("avatar", foto.toString())
-        caja.guardar("fondoAvatar", fondo.toString())
+        caja.guardar(claveAvatar("avatar"), foto.toString())
+        caja.guardar(claveAvatar("fondoAvatar"), fondo.toString())
+    }
+
+    private fun claveAvatar(base: String) = sesion?.takeIf { it.rol == "junior" }?.let { "$base:${it.nombre}" } ?: base
+
+    private fun cargarAvatar() {
+        avatar = caja.leer(claveAvatar("avatar"))?.toIntOrNull() ?: 0
+        fondoAvatar = caja.leer(claveAvatar("fondoAvatar"))?.toIntOrNull() ?: 3
     }
 
     fun cargarMonedero() {
@@ -325,7 +351,9 @@ class MainActivity : ComponentActivity() {
         hoja = null
         falloSolicitudes = false
         claveEnvio = null
+        if (sesion?.rol == "tutor") olvidarMenor()
         sesion = null
+        cargarAvatar()
         solicitudes = emptyList()
         caja.guardar("sesion", null)
         pantalla = Pantalla.BIENVENIDA
@@ -339,7 +367,8 @@ class MainActivity : ComponentActivity() {
             Pantalla.WEB -> antesDeWeb
             Pantalla.TUTOR -> Pantalla.MENOR
             Pantalla.AVISOS -> Pantalla.INICIO
-            Pantalla.CONFIRMAR -> { cerrarSesion(); Pantalla.MENOR }
+            Pantalla.CONFIRMAR -> Pantalla.MENOR
+            Pantalla.MENOR -> if (sesion?.rol == "tutor") { verFamilia(); Pantalla.SOLICITUDES } else Pantalla.BIENVENIDA
             else -> { if (sesion?.rol == "tutor") cerrarSesion(); Pantalla.BIENVENIDA }
         }
     }

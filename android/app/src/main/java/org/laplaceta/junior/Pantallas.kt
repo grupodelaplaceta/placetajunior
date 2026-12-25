@@ -340,11 +340,13 @@ private fun Enviada(app: MainActivity) {
         ) {
             Escena(R.drawable.d_unicornio, Amarillo, 180.dp, Modifier.entra(0), R.drawable.d_globo, R.drawable.d_estrella)
             Tarjeta(Modifier.entra(2)) {
-                Text("¡Cuenta creada!", Modifier.fillMaxWidth(), fontSize = 28.sp, lineHeight = 32.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+                Text("¡Cuenta de ${app.nombreNuevo} creada!", Modifier.fillMaxWidth(), fontSize = 28.sp, lineHeight = 32.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
                 if (app.dipNuevo.isNotBlank()) Text("DIP ${app.dipNuevo}", Modifier.fillMaxWidth(), fontSize = 26.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
                 Text("Ya puede entrar con su DIP y la contraseña que has puesto. El control parental lo tienes en PlacetaID, en «Familia».")
             }
-            Boton("Volver al inicio", Modifier.entra(3), color = Color.White) { app.pantalla = Pantalla.BIENVENIDA }
+            Boton("Añadir otro hijo o hija", Modifier.entra(3), color = Amarillo) { app.otroMenor() }
+            Boton("Ver mi familia", Modifier.entra(4), color = Color.White) { app.verFamilia() }
+            Boton("Terminar", Modifier.entra(5), color = Color.White) { app.cerrarSesion() }
         }
     }
 }
@@ -365,6 +367,7 @@ private fun Solicitudes(app: MainActivity) {
             }
         }
     }
+    if (!app.ocupado && !app.falloSolicitudes && app.solicitudes.size < 6) Boton("Añadir hijo o hija") { app.otroMenor() }
     Boton("Control parental en PlacetaID", color = Naranja) { app.abrirWeb("$PLACETAID/#familia", "Control parental") }
     Boton("Salir", color = Color.White) { app.cerrarSesion() }
 }

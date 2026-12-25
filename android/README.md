@@ -3,9 +3,12 @@
 Primera versión en desarrollo. Kotlin y Jetpack Compose; solo dependencias AndroidX (Apache 2.0).
 
 ## Qué hace
-- **Entrar**: solo por la pasarela de PlacetaID, en el navegador. El servidor de Junior no puede leer contraseñas.
-- **Crear cuenta**: nombre, apellidos y fecha de nacimiento (sin DNI hasta los 16) → ¿la persona tutora tiene PlacetaID? (si no, la crea en laplaceta.org) → entra → pone la contraseña del menor y confirma. La contraseña viaja cifrada con la clave pública de PlacetaID.
-- **Mis solicitudes**: el tutor ve el estado y el DIP.
+- **Entrar**: solo por la pasarela de PlacetaID, dentro de la app. El servidor de Junior no puede leer contraseñas.
+- **Crear cuenta**: nombre, apellidos y fecha de nacimiento (sin DNI hasta los 16) → la persona tutora entra con PlacetaID → pone la contraseña y confirma. El alta es inmediata y la contraseña viaja cifrada.
+- **Varios hijos**: se dan de alta seguidos (máximo 6, lo controla PlacetaID). La sesión del tutor no se guarda al cerrar la app.
+- **Mi familia**: nombres y DIP. El control parental está en PlacetaID, sección «Familia».
+- **Placetas**: saldo, amigos y envíos entre cuentas Junior, con las normas de PlacetaONE.
+- **Avisos**: dentro de la app, al llegar placetas o aprobarse un amigo. No hay notificaciones push.
 - **Inicio**: actividades por asignatura; se juegan en la web.
 
 ## Qué falta para que funcione de verdad
@@ -16,7 +19,7 @@ Primera versión en desarrollo. Kotlin y Jetpack Compose; solo dependencias Andr
 5. Términos y privacidad propios de la app (ahora enlaza los de la versión web, `web-2026-10`).
 6. Firma de publicación.
 
-Placeta Junior no guarda datos del menor: la solicitud va a PlacetaID, que la conserva y asigna el DIP al aprobarla.
+Placeta Junior no guarda datos del menor: el alta va a PlacetaID, que la conserva y asigna el DIP al momento.
 
 ## Normativa aplicada (Código interno del Grupo)
 Menores de 16: solo identificación por la pasarela y alta mediante su tutor mayor de edad; se piden los datos mínimos; las
