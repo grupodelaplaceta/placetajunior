@@ -95,14 +95,7 @@ fun App(app: MainActivity) {
                         }
                     }
                 }
-                if (app.verAjustes) Column(
-                    Modifier.fillMaxSize().background(Morado).statusBarsPadding().background(Fondo).navigationBarsPadding().verticalScroll(rememberScrollState()).padding(20.dp),
-                    verticalArrangement = Arrangement.spacedBy(14.dp)
-                ) {
-                    Text("Idioma y letras", fontSize = 27.sp, fontWeight = FontWeight.Bold)
-                    PanelAjustes(app)
-                    Boton("Listo") { app.verAjustes = false }
-                }
+                if (app.paso > 0) Configuracion(app)
                 app.fallo?.let { texto ->
                     Column(Modifier.fillMaxSize().background(Morado).statusBarsPadding().background(Fondo).navigationBarsPadding()) {
                         Fallo(R.drawable.d_llave, "No has podido entrar", texto, "Volver", Modifier.fillMaxSize()) { app.fallo = null }
@@ -183,7 +176,7 @@ private fun Bienvenida(app: MainActivity) {
                 Boton("Crear cuenta", Modifier.entra(4), color = Amarillo) { app.aviso = null; app.pantalla = Pantalla.MENOR }
                 Boton("Jugar sin cuenta", Modifier.entra(5), color = Verde) { app.jugarSinCuenta() }
                 TextButton(onClick = { app.entrar(true, verSolicitudes = true) }) { Text("Soy madre, padre o tutor", fontSize = 16.sp) }
-                TextButton(onClick = { app.verAjustes = true }) { Text("Idioma y letras", fontSize = 16.sp, color = Tinta) }
+                TextButton(onClick = { app.abrirAjustes() }) { Text("Configuración", fontSize = 16.sp, color = Tinta) }
             }
         }
     }
@@ -207,9 +200,9 @@ private fun Formulario(app: MainActivity, paso: Int, contenido: @Composable Colu
 }
 
 @Composable
-private fun Pasos(paso: Int) {
+fun Pasos(paso: Int, nombres: List<String> = listOf("Menor", "Tutor", "Confirmar")) {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        listOf("Menor", "Tutor", "Confirmar").forEachIndexed { i, nombre ->
+        nombres.forEachIndexed { i, nombre ->
             val hecho = i < paso
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Box(Modifier.fillMaxWidth().height(9.dp).clip(CircleShape).background(if (hecho) Paleta[i * 2] else Color(0xFFE3DEF5)))

@@ -50,7 +50,8 @@ class MainActivity : ComponentActivity() {
     var monedero by mutableStateOf<Monedero?>(null)
     var avisos by mutableStateOf<List<Aviso>>(emptyList())
     var sinLeer by mutableStateOf(0)
-    var verAjustes by mutableStateOf(false)
+    /** Paso de la configuración que se está viendo; 0, ninguno. */
+    var paso by mutableStateOf(0)
     var dipNuevo by mutableStateOf("")
     var nombreNuevo by mutableStateOf("")
     /** Error de acceso que merece pantalla propia. */
@@ -70,6 +71,8 @@ class MainActivity : ComponentActivity() {
         caja = Caja(this)
         Ajustes.idioma = caja.leer("idioma") ?: idiomaDelMovil()
         Ajustes.mayusculas = caja.leer("mayus") == "1"
+        // La primera vez se pregunta paso a paso antes de empezar
+        if (caja.leer("configurado") == null) paso = 1
         avisos = avisosDeTexto(caja.leer("avisos"))
         sinLeer = caja.leer("sinLeer")?.toIntOrNull() ?: 0
         visto = caja.leer("visto")?.let { t -> runCatching { JSONObject(t).let { j -> Visto(j.getLong("m"), j.getString("a").split(",").filter { it.isNotEmpty() }.toSet()) } }.getOrNull() }
@@ -87,7 +90,7 @@ class MainActivity : ComponentActivity() {
             }
         }
         setContent {
-            BackHandler(enabled = verAjustes || fallo != null || hoja != null || pantalla != Pantalla.BIENVENIDA && !(pantalla == Pantalla.INICIO && sesion != null)) { atras() }
+            BackHandler(enabled = paso > 0 || fallo != null || hoja != null || pantalla != Pantalla.BIENVENIDA && !(pantalla == Pantalla.INICIO && sesion != null)) { atras() }
             App(this)
         }
         muestra(this, intent)
@@ -125,6 +128,20 @@ class MainActivity : ComponentActivity() {
         lifecycleScope.launch {
             runCatching { diapositivas() }.onSuccess { if (it.isNotEmpty()) diapos = it }
         }
+    }
+
+    fun abrirAjustes() {
+        aviso = null
+        paso = 1
+    }
+
+    fun pasoSiguiente() {
+        if (paso < PASOS) paso++ else cerrarAjustes()
+    }
+
+    private fun cerrarAjustes() {
+        paso = 0
+        caja.guardar("configurado", "1")
     }
 
     fun elegirIdioma(codigo: String) {
@@ -385,7 +402,8 @@ class MainActivity : ComponentActivity() {
 
     fun atras() {
         aviso = null
-        if (verAjustes) { verAjustes = false; return }
+        if (paso > 1) { paso--; return }
+        if (paso == 1) { cerrarAjustes(); return }
         if (fallo != null) { fallo = null; return }
         if (hoja != null) { hoja = null; return }
         pantalla = when (pantalla) {

@@ -400,27 +400,7 @@ private fun Perfil(app: MainActivity) {
     ) {
         item { Medalla(AVATARES[app.avatar % AVATARES.size], Paleta[app.fondoAvatar % Paleta.size], 180.dp, Modifier.entra(0)) }
         item { Text(sesion?.nombre ?: "Juegas sin cuenta", fontSize = 28.sp, fontWeight = FontWeight.Bold) }
-        item { PanelAjustes(app) }
-        item {
-            Tarjeta {
-                Text("Elige tu animal y tu color", fontWeight = FontWeight.Bold)
-                AVATARES.chunked(4).forEachIndexed { fila, animales ->
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-                        animales.forEachIndexed { columna, dibujo ->
-                            val i = fila * 4 + columna
-                            Box(Modifier.size(62.dp).pulsable { app.elegirAvatar(i, app.fondoAvatar) }.clip(Roseta).background(if (i == app.avatar) Morado else Fondo), contentAlignment = Alignment.Center) {
-                                Box(Modifier.size(50.dp).clip(Roseta).background(Color.White), contentAlignment = Alignment.Center) { Image(painterResource(dibujo), null, Modifier.size(34.dp)) }
-                            }
-                        }
-                    }
-                }
-                Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
-                    Paleta.forEachIndexed { i, color ->
-                        Box(Modifier.size(if (i == app.fondoAvatar) 40.dp else 30.dp).pulsable { app.elegirAvatar(app.avatar, i) }.clip(Roseta).background(color))
-                    }
-                }
-            }
-        }
+        item { Boton("Configuración", color = Amarillo) { app.abrirAjustes() } }
         if (sesion == null) {
             item { Tarjeta { Text("Con tu cuenta Junior entras con tu DIP y tu contraseña. La crea una persona tutora.") } }
             item { Boton("Entrar con PlacetaID", ocupado = app.ocupado) { app.entrar(false) } }

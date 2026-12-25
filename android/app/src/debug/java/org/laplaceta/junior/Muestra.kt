@@ -22,6 +22,7 @@ fun muestra(app: MainActivity, intent: Intent?) {
     // Sin guardar: cada captura decide cómo se lee
     Ajustes.idioma = if (cual == "catala") "ca" else "es"
     Ajustes.mayusculas = cual == "catala"
+    app.paso = 0
     if (cual == "intro") app.introFija = true else app.sinIntro = true
     when (cual) {
         "menor" -> app.pantalla = Pantalla.MENOR
@@ -37,7 +38,7 @@ fun muestra(app: MainActivity, intent: Intent?) {
         "familia" -> { tutor(); app.pantalla = Pantalla.SOLICITUDES; app.solicitudes = listOf(Solicitud("Laia", "approved", "48213907V"), Solicitud("Pol", "approved", "51937264K")) }
         "avisos" -> { junior(); app.avisos = listOf(Aviso("placetas", "Te han llegado 20 Pz: Por tu cumple"), Aviso("amigo", "Pau ya es tu amigo")); app.pantalla = Pantalla.AVISOS }
         "error" -> { app.pantalla = Pantalla.BIENVENIDA; app.fallo = mensaje("sin_conexion") }
-        "ajustes" -> app.verAjustes = true
+        "paso1", "paso2", "paso3" -> app.paso = cual.last().digitToInt()
         "catala" -> { app.pantalla = Pantalla.INICIO; app.recargar() }
         "placetaid" -> app.abrirWeb("$PLACETAID/", "PlacetaID")
     }

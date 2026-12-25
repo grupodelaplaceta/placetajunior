@@ -1,5 +1,16 @@
 package org.laplaceta.junior
 
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -68,29 +79,78 @@ fun Text(
     )
 }
 
-/** Idioma y tipo de letra, para la pestaña «Yo» y la pantalla de entrada. */
+/** La configuración, una cosa cada vez: idioma, letras y animal. */
 @Composable
-fun PanelAjustes(app: MainActivity, modifier: Modifier = Modifier) {
-    Column(modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(Color.White).padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text("Idioma", fontWeight = FontWeight.Bold)
-        IDIOMAS.chunked(2).forEach { fila ->
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                fila.forEach { (codigo, nombre) ->
-                    Opcion(Ajustes.idioma == codigo, Modifier.weight(1f), { app.elegirIdioma(codigo) }) { Text(nombre, color = it, fontWeight = FontWeight.SemiBold) }
+fun Configuracion(app: MainActivity) {
+    val paso = app.paso
+    Column(
+        // Tapa del todo lo que hay debajo: un toque en un hueco no llega a los botones de atrás
+        Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { } }.background(Morado).statusBarsPadding()
+            .background(Fondo).navigationBarsPadding().verticalScroll(rememberScrollState()).padding(20.dp),
+        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        Column(Modifier.widthIn(max = 520.dp).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            Pasos(paso, listOf("Idioma", "Letras", "Tu animal"))
+            when (paso) {
+                1 -> {
+                    Escena(R.drawable.d_globo, Azul, 140.dp, izquierda = R.drawable.d_libro, derecha = R.drawable.d_estrella)
+                    Titulo("¿En qué idioma?")
+                    IDIOMAS.forEach { (codigo, nombre) ->
+                        Opcion(Ajustes.idioma == codigo, Modifier.fillMaxWidth(), { app.elegirIdioma(codigo) }) {
+                            Text(nombre, color = it, fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
+                        }
+                    }
+                }
+                2 -> {
+                    Escena(R.drawable.d_lapiz, Naranja, 140.dp, izquierda = R.drawable.d_carta, derecha = R.drawable.d_estrella)
+                    Titulo("¿Cómo quieres las letras?")
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        // La muestra se ve siempre tal como quedará, sin pasar por el ajuste actual
+                        listOf(true, false).forEach { mayus ->
+                            Opcion(Ajustes.mayusculas == mayus, Modifier.weight(1f), { app.elegirMayusculas(mayus) }) {
+                                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                    androidx.compose.material3.Text(if (mayus) "ABC" else "abc", color = it, fontSize = 38.sp, fontWeight = FontWeight.Bold)
+                                    val nombre = tr(if (mayus) "Mayúsculas" else "Minúsculas")
+                                    androidx.compose.material3.Text(if (mayus) nombre.uppercase() else nombre.lowercase(), color = it, fontSize = 14.sp)
+                                }
+                            }
+                        }
+                    }
+                    Text("Así se leerán los textos.", color = Color(0xFF5E5A74), textAlign = TextAlign.Center)
+                }
+                else -> {
+                    Medalla(AVATARES[app.avatar % AVATARES.size], Paleta[app.fondoAvatar % Paleta.size], 150.dp)
+                    Titulo("Elige tu animal y tu color")
+                    ElegirAnimal(app)
+                }
+            }
+            Boton(if (paso < PASOS) "Seguir" else "Listo") { app.pasoSiguiente() }
+            if (paso > 1) Boton("Atrás", color = Color.White) { app.atras() }
+        }
+    }
+}
+
+const val PASOS = 3
+
+@Composable
+private fun Titulo(texto: String) = Text(texto, fontSize = 27.sp, lineHeight = 31.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+
+@Composable
+private fun ElegirAnimal(app: MainActivity) {
+    Tarjeta {
+        AVATARES.chunked(4).forEachIndexed { fila, animales ->
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                animales.forEachIndexed { columna, dibujo ->
+                    val i = fila * 4 + columna
+                    Box(Modifier.size(62.dp).pulsable { app.elegirAvatar(i, app.fondoAvatar) }.clip(Roseta).background(if (i == app.avatar) Morado else Fondo), contentAlignment = Alignment.Center) {
+                        Box(Modifier.size(50.dp).clip(Roseta).background(Color.White), contentAlignment = Alignment.Center) { Image(painterResource(dibujo), null, Modifier.size(34.dp)) }
+                    }
                 }
             }
         }
-        Text("Letras", fontWeight = FontWeight.Bold)
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            // La muestra se ve siempre tal como quedará, sin pasar por el ajuste actual
-            listOf(true, false).forEach { mayus ->
-                Opcion(Ajustes.mayusculas == mayus, Modifier.weight(1f), { app.elegirMayusculas(mayus) }) {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        androidx.compose.material3.Text(if (mayus) "ABC" else "abc", color = it, fontSize = 24.sp, fontWeight = FontWeight.Bold)
-                        val nombre = tr(if (mayus) "Mayúsculas" else "Minúsculas")
-                        androidx.compose.material3.Text(if (mayus) nombre.uppercase() else nombre.lowercase(), color = it, fontSize = 12.sp)
-                    }
-                }
+        Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
+            Paleta.forEachIndexed { i, color ->
+                Box(Modifier.size(if (i == app.fondoAvatar) 40.dp else 30.dp).pulsable { app.elegirAvatar(app.avatar, i) }.clip(Roseta).background(color))
             }
         }
     }

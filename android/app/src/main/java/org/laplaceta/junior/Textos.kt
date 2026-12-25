@@ -157,11 +157,15 @@ val TEXTOS: Map<String, Array<String>> = mapOf(
     "Revisa la cantidad." to arrayOf("Revisa la quantitat.", "Egiaztatu kopurua.", "Check the amount."),
     "Demasiados intentos. Espera un poco." to arrayOf("Massa intents. Espera una mica.", "Saiakera gehiegi. Itxaron pixka bat.", "Too many attempts. Wait a bit."),
     "No se ha podido conectar. Inténtalo de nuevo." to arrayOf("No s'ha pogut connectar. Torna-ho a provar.", "Ezin izan da konektatu. Saiatu berriro.", "Could not connect. Try again."),
-    "Ajustes" to arrayOf("Ajustos", "Ezarpenak", "Settings"),
-    "Idioma y letras" to arrayOf("Idioma i lletres", "Hizkuntza eta letrak", "Language and letters"),
     "Idioma" to arrayOf("Idioma", "Hizkuntza", "Language"),
     "Letras" to arrayOf("Lletres", "Letrak", "Letters"),
     "Mayúsculas" to arrayOf("Majúscules", "Letra larriak", "Uppercase"),
     "Minúsculas" to arrayOf("Minúscules", "Letra xeheak", "Lowercase"),
-    "Listo" to arrayOf("Fet", "Prest", "Done")
+    "Listo" to arrayOf("Fet", "Prest", "Done"),
+    "¿En qué idioma?" to arrayOf("En quin idioma?", "Zein hizkuntzatan?", "Which language?"),
+    "¿Cómo quieres las letras?" to arrayOf("Com vols les lletres?", "Nola nahi dituzu letrak?", "How do you want the letters?"),
+    "Así se leerán los textos." to arrayOf("Així es llegiran els textos.", "Horrela irakurriko dira testuak.", "This is how text will look."),
+    "Tu animal" to arrayOf("El teu animal", "Zure animalia", "Your animal"),
+    "Atrás" to arrayOf("Enrere", "Atzera", "Back"),
+    "Configuración" to arrayOf("Configuració", "Konfigurazioa", "Setup")
 )
