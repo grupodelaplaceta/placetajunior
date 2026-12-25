@@ -19,7 +19,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import org.json.JSONObject
 
-enum class Pantalla { BIENVENIDA, MENOR, TUTOR, CONFIRMAR, ENVIADA, SOLICITUDES, INICIO, WEB }
+enum class Pantalla { BIENVENIDA, MENOR, TUTOR, CONFIRMAR, ENVIADA, SOLICITUDES, CONTROL, INICIO, WEB }
 
 data class Solicitud(val nombre: String, val estado: String, val dip: String)
 
@@ -47,11 +47,21 @@ class MainActivity : ComponentActivity() {
     private var antesDeWeb = Pantalla.BIENVENIDA
     var catalogo by mutableStateOf<List<Actividad>>(emptyList())
     var solicitudes by mutableStateOf<List<Solicitud>>(emptyList())
+    var monedero by mutableStateOf<Monedero?>(null)
+    var cuentas by mutableStateOf<List<CuentaTutelada>?>(null)
+    /** Hoja abierta sobre el monedero: "enviar", "amigo" o ninguna. */
+    var hoja by mutableStateOf<String?>(null)
+    var avatar by mutableStateOf(0)
+    var fondoAvatar by mutableStateOf(3)
+    /** Se repite si hay que reintentar el mismo envío, para no cobrar dos veces. */
+    private var claveEnvio: Pair<String, String>? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(0), navigationBarStyle = SystemBarStyle.light(0, 0))
         caja = Caja(this)
+        avatar = caja.leer("avatar")?.toIntOrNull() ?: 0
+        fondoAvatar = caja.leer("fondoAvatar")?.toIntOrNull() ?: 3
         menor = caja.leer("menor").orEmpty()
         apellidos = caja.leer("apellidos").orEmpty()
         nacimiento = caja.leer("nacimiento").orEmpty()
@@ -64,7 +74,7 @@ class MainActivity : ComponentActivity() {
             }
         }
         setContent {
-            BackHandler(enabled = pantalla != Pantalla.BIENVENIDA && !(pantalla == Pantalla.INICIO && sesion != null)) { atras() }
+            BackHandler(enabled = hoja != null || pantalla != Pantalla.BIENVENIDA && !(pantalla == Pantalla.INICIO && sesion != null)) { atras() }
             App(this)
         }
         muestra(this, intent)
@@ -149,7 +159,7 @@ class MainActivity : ComponentActivity() {
                 tarea()
             } catch (e: ErrorApi) {
                 if (e.estado == 401) cerrarSesion()
-                aviso = mensaje(e.codigo)
+                aviso = e.aviso.ifBlank { mensaje(e.codigo) }
             } catch (e: Exception) {
                 aviso = mensaje("sin_conexion")
             } finally {
@@ -222,7 +232,68 @@ class MainActivity : ComponentActivity() {
         caja.guardar("nacimiento", null)
     }
 
+    fun elegirAvatar(foto: Int, fondo: Int) {
+        avatar = foto
+        fondoAvatar = fondo
+        caja.guardar("avatar", foto.toString())
+        caja.guardar("fondoAvatar", fondo.toString())
+    }
+
+    fun cargarMonedero() {
+        val actual = sesion?.takeIf { it.rol == "junior" } ?: return
+        if (actual.vale == "muestra") return
+        lanzar { monedero = leerMonedero(pedir("/api/app/pz", sesion = actual.vale)) }
+    }
+
+    fun pedirAmigo(codigo: String, alias: String) {
+        val actual = sesion ?: return
+        lanzar {
+            pedir("/api/app/pz", JSONObject().put("accion", "amigo").put("codigo", codigo).put("alias", alias), actual.vale)
+            hoja = null
+            monedero = leerMonedero(pedir("/api/app/pz", sesion = actual.vale))
+            aviso = "Pedido. Tu madre, padre o tutor tiene que aprobarlo."
+        }
+    }
+
+    fun enviar(amigo: String, importe: Double, concepto: String) {
+        val actual = sesion ?: return
+        val envio = "$amigo|$importe|$concepto"
+        val clave = claveEnvio?.takeIf { it.first == envio }?.second ?: java.util.UUID.randomUUID().toString()
+        claveEnvio = envio to clave
+        lanzar {
+            val cuerpo = JSONObject().put("accion", "enviar").put("amigo", amigo).put("importe", importe).put("concepto", concepto).put("clave", clave)
+            pedir("/api/app/pz", cuerpo, actual.vale)
+            claveEnvio = null
+            hoja = "enviado"
+            monedero = leerMonedero(pedir("/api/app/pz", sesion = actual.vale))
+        }
+    }
+
+    fun abrirControl() {
+        pantalla = Pantalla.CONTROL
+        cargarControl()
+    }
+
+    fun cargarControl() {
+        val actual = sesion?.takeIf { it.rol == "tutor" } ?: return
+        if (actual.vale == "muestra") return
+        lanzar { cuentas = leerCuentas(pedir("/api/app/pz", sesion = actual.vale)) }
+    }
+
+    fun ordenar(orden: JSONObject, hecho: String) {
+        val actual = sesion ?: return
+        lanzar {
+            pedir("/api/app/pz", orden, actual.vale)
+            cuentas = leerCuentas(pedir("/api/app/pz", sesion = actual.vale))
+            aviso = hecho
+        }
+    }
+
     fun cerrarSesion() {
+        monedero = null
+        cuentas = null
+        hoja = null
+        claveEnvio = null
         sesion = null
         solicitudes = emptyList()
         caja.guardar("sesion", null)
@@ -231,9 +302,11 @@ class MainActivity : ComponentActivity() {
 
     fun atras() {
         aviso = null
+        if (hoja != null) { hoja = null; return }
         pantalla = when (pantalla) {
             Pantalla.WEB -> antesDeWeb
             Pantalla.TUTOR -> Pantalla.MENOR
+            Pantalla.CONTROL -> Pantalla.SOLICITUDES
             Pantalla.CONFIRMAR -> { cerrarSesion(); Pantalla.MENOR }
             else -> { if (sesion?.rol == "tutor") cerrarSesion(); Pantalla.BIENVENIDA }
         }

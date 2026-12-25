@@ -55,7 +55,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
@@ -76,9 +75,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 
+val AVATARES = listOf(R.drawable.candela_hola, R.drawable.candela_piensa, R.drawable.candela_asoma, R.drawable.candela_navidad)
+
 private val PESTANAS = listOf(
     Triple("Inicio", "M3 11l9-8l9 8 M5 10v10h5v-6h4v6h5V10", Rosa),
     Triple("Actividades", "M7 4v16l13-8z", Naranja),
+    Triple("Placetas", "M12 3l2.2 2.1 3-.3.9 2.9 2.6 1.6-1.2 2.7 1.2 2.7-2.6 1.6-.9 2.9-3-.3-2.200 2.100-2.200-2.100-3 .3-.9-2.900-2.600-1.600 1.200-2.700-1.200-2.700 2.600-1.600.9-2.900 3 .3z M9.500 15V9h3a2 2 0 0 1 0 4h-3", Amarillo),
     Triple("Biblioteca", "M12 6.5C10 5 6.5 4.5 3 5.5v13c3.5-1 7-.5 9 1c2-1.5 5.5-2 9-1v-13c-3.500-1-7-.500-9 1z M12 6.5v13", Verde),
     Triple("Yo", "M12 3a4.500 4.500 0 1 0 0 9a4.500 4.500 0 1 0 0-9z M4 21c0-4 4-6 8-6s8 2 8 6", Violeta)
 )
@@ -105,9 +107,9 @@ fun Principal(app: MainActivity) {
             Image(painterResource(R.drawable.logo), "Placeta Junior", Modifier.height(48.dp))
             Spacer(Modifier.weight(1f))
             Box(
-                Modifier.size(48.dp).pulsable { app.pestana = 3 }.clip(Roseta).background(Color.White),
+                Modifier.size(48.dp).pulsable { app.pestana = 4 }.clip(Roseta).background(Color.White),
                 contentAlignment = Alignment.BottomCenter
-            ) { Image(painterResource(R.drawable.candela_hola), "Mi perfil", Modifier.size(46.dp), contentScale = ContentScale.Crop) }
+            ) { Image(painterResource(AVATARES[app.avatar % AVATARES.size]), "Mi perfil", Modifier.size(46.dp), contentScale = ContentScale.Crop) }
         }
         AnimatedContent(
             app.pestana,
@@ -118,7 +120,8 @@ fun Principal(app: MainActivity) {
             when (pestana) {
                 0 -> Portada(app)
                 1 -> Catalogo(app)
-                2 -> Biblioteca(app)
+                2 -> Placetas(app)
+                3 -> Biblioteca(app)
                 else -> Perfil(app)
             }
         }
@@ -170,7 +173,7 @@ private fun Portada(app: MainActivity) {
         // La biblioteca va siempre al final
         item {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Cabeza("Biblioteca", PESTANAS[2].second, Violeta) { app.pestana = 2 }
+                Cabeza("Biblioteca", PESTANAS[3].second, Violeta) { app.pestana = 3 }
                 LazyRow(contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                     items(LIBROS) { libro ->
                         Image(
@@ -320,35 +323,61 @@ private fun Chip(texto: String, color: Color, activo: Boolean, alPulsar: () -> U
     )
 }
 
-/** Una tarjeta grande por cuadernillo, con sus colores. */
+/** Estantería: se pasa de cuadernillo deslizando y el fondo toma su color. */
 @Composable
 private fun Biblioteca(app: MainActivity) {
     val tintes = listOf(Amarillo, Naranja, Verde)
-    val tipos = listOf("Patrones · Intruso · Parejas · Laberintos", "Patrones · Intruso · Cuadrículas · Laberintos", "Patrones · Intruso · Contar · Laberintos")
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    val juegos = listOf(
+        listOf("Patrones" to Violeta, "Intruso" to Rosa, "Parejas" to Azul, "Laberintos" to Verde),
+        listOf("Patrones" to Violeta, "Intruso" to Rosa, "Cuadrículas" to Azul, "Laberintos" to Verde),
+        listOf("Patrones" to Violeta, "Intruso" to Rosa, "Contar" to Azul, "Laberintos" to Verde)
+    )
+    val pagina = rememberPagerState(pageCount = { LIBROS.size })
+    val actual = pagina.currentPage.coerceIn(0, LIBROS.lastIndex)
+    val fondo by animateColorAsState(tintes[actual], tween(450), label = "tinte")
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         item {
-            Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(Violeta)) {
-                Row(Modifier.padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f)) {
-                        Text("Biblioteca", color = Color.White, fontSize = 30.sp, fontWeight = FontWeight.Bold)
-                        Text("Juega con lo que hay en tus cuadernillos.", color = Color.White)
+            Column(
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(bottomStart = 36.dp, bottomEnd = 36.dp)).background(fondo).padding(vertical = 18.dp),
+                horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Text("Biblioteca", color = Tinta, fontSize = 30.sp, fontWeight = FontWeight.Bold)
+                Text("Desliza y elige tu cuadernillo", color = Tinta)
+                HorizontalPager(pagina, contentPadding = PaddingValues(horizontal = 56.dp), pageSpacing = 8.dp) { i ->
+                    val lejos = kotlin.math.abs(pagina.currentPage - i + pagina.currentPageOffsetFraction).coerceIn(0f, 1f)
+                    Image(
+                        painterResource(LIBROS[i].portada), LIBROS[i].titulo,
+                        Modifier.fillMaxWidth().aspectRatio(1f).graphicsLayer {
+                            scaleX = 1f - 0.12f * lejos
+                            scaleY = 1f - 0.12f * lejos
+                            rotationZ = (if (i < pagina.currentPage) -4f else 4f) * lejos
+                        }.pulsable { app.abrirLibro(LIBROS[i]) }.clip(RoundedCornerShape(24.dp)),
+                        contentScale = ContentScale.Crop
+                    )
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+                    LIBROS.indices.forEach { i ->
+                        val ancho by animateDpAsState(if (i == actual) 26.dp else 9.dp, label = "punto")
+                        Box(Modifier.width(ancho).height(9.dp).clip(CircleShape).background(Color.White.copy(alpha = if (i == actual) 1f else 0.55f)))
                     }
-                    CandelaEnRoseta(R.drawable.candela_piensa, 104.dp, Amarillo)
                 }
             }
         }
-        items(LIBROS.size) { i ->
-            val libro = LIBROS[i]
-            Column(
-                Modifier.fillMaxWidth().entra(i).pulsable { app.abrirLibro(libro) }.clip(RoundedCornerShape(28.dp))
-                    .background(Brush.verticalGradient(listOf(tintes[i], tintes[i], Color.White, Color.White)))
-                    .padding(14.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                Image(painterResource(libro.portada), libro.titulo, Modifier.fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(20.dp)), contentScale = ContentScale.Crop)
-                Text(libro.titulo, fontSize = 21.sp, fontWeight = FontWeight.Bold)
-                Text(tipos[i], color = Color(0xFF5E5A74), fontSize = 14.sp)
-                Boton("Abrir el cuadernillo") { app.abrirLibro(libro) }
+        item {
+            Column(Modifier.padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                Text(LIBROS[actual].titulo, fontSize = 23.sp, lineHeight = 27.sp, fontWeight = FontWeight.Bold)
+                Row(Modifier.fillMaxWidth()) {
+                    juegos[actual].forEach { (nombre, color) ->
+                        Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                            Box(Modifier.size(52.dp).clip(Roseta).background(color), contentAlignment = Alignment.Center) {
+                                Text(nombre.take(1), color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                            }
+                            Text(nombre, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
+                        }
+                    }
+                }
+                Boton("Jugar con este cuadernillo") { app.abrirLibro(LIBROS[actual]) }
+                Tarjeta { Text("El cuadernillo en papel", fontWeight = FontWeight.Bold); Text("Próximamente a la venta.", color = Color(0xFF5E5A74)) }
             }
         }
     }
@@ -361,8 +390,25 @@ private fun Perfil(app: MainActivity) {
         Modifier.fillMaxSize(), contentPadding = PaddingValues(20.dp),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        item { CandelaEnRoseta(R.drawable.candela_hola, 200.dp, if (sesion == null) Azul else Verde, Modifier.entra(0)) }
+        item { CandelaEnRoseta(AVATARES[app.avatar % AVATARES.size], 196.dp, Paleta[app.fondoAvatar % Paleta.size], Modifier.entra(0)) }
         item { Text(sesion?.nombre ?: "Juegas sin cuenta", fontSize = 28.sp, fontWeight = FontWeight.Bold) }
+        item {
+            Tarjeta {
+                Text("Elige tu foto y tu color", fontWeight = FontWeight.Bold)
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                    AVATARES.forEachIndexed { i, foto ->
+                        Box(Modifier.size(62.dp).pulsable { app.elegirAvatar(i, app.fondoAvatar) }.clip(Roseta).background(if (i == app.avatar) Morado else Fondo), contentAlignment = Alignment.Center) {
+                            Image(painterResource(foto), null, Modifier.size(52.dp).clip(Roseta).background(Color.White), contentScale = ContentScale.Crop, alignment = Alignment.TopCenter)
+                        }
+                    }
+                }
+                Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
+                    Paleta.forEachIndexed { i, color ->
+                        Box(Modifier.size(if (i == app.fondoAvatar) 40.dp else 30.dp).pulsable { app.elegirAvatar(app.avatar, i) }.clip(Roseta).background(color))
+                    }
+                }
+            }
+        }
         if (sesion == null) {
             item { Tarjeta { Text("Con tu cuenta Junior entras con tu DIP y tu contraseña. La crea una persona tutora.") } }
             item { Boton("Entrar con PlacetaID", ocupado = app.ocupado) { app.entrar(false) } }

@@ -85,6 +85,7 @@ fun App(app: MainActivity) {
                         Pantalla.CONFIRMAR -> Formulario(app, 3) { Confirmar(app) }
                         Pantalla.ENVIADA -> Enviada(app)
                         Pantalla.SOLICITUDES -> Formulario(app, 0) { Solicitudes(app) }
+                        Pantalla.CONTROL -> Formulario(app, 0) { Control(app) }
                         Pantalla.INICIO -> Principal(app)
                         Pantalla.WEB -> Column(Modifier.fillMaxSize().imePadding()) {
                             Barra(app, app.tituloWeb)
@@ -348,5 +349,6 @@ private fun Solicitudes(app: MainActivity) {
             if (solicitud.dip.isNotBlank()) Text("DIP: ${solicitud.dip}", fontSize = 22.sp, fontWeight = FontWeight.Bold)
         }
     }
+    Boton("Placetas y control parental", color = Naranja) { app.abrirControl() }
     Boton("Salir") { app.cerrarSesion() }
 }

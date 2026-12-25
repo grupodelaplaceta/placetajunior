@@ -175,7 +175,7 @@ fun Boton(
     ocupado: Boolean = false,
     alPulsar: () -> Unit
 ) {
-    val tinta = if (color == Amarillo || color == Naranja || color == Color.White) Tinta else Color.White
+    val tinta = if (color == Amarillo || color == Naranja || color == Color.White || color == Fondo) Tinta else Color.White
     Box(
         modifier.fillMaxWidth().heightIn(min = 58.dp)
             .pulsable(activo && !ocupado, alPulsar)

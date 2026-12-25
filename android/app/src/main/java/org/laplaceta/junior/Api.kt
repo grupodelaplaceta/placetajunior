@@ -19,7 +19,7 @@ const val WEB = "https://junior.laplaceta.org"
 const val PLACETAID = "https://placetaid-web-plan2027.vercel.app"
 const val ALTA_PLACETAID = "https://www.laplaceta.org/placetaid.html#alta"
 
-class ErrorApi(val estado: Int, val codigo: String) : Exception(codigo)
+class ErrorApi(val estado: Int, val codigo: String, val aviso: String = "") : Exception(codigo)
 
 private const val BASE64 = Base64.URL_SAFE or Base64.NO_WRAP or Base64.NO_PADDING
 
@@ -46,7 +46,7 @@ suspend fun pedir(ruta: String, cuerpo: JSONObject? = null, sesion: String? = nu
             val flujo = if (estado < 400) conexion.inputStream else conexion.errorStream
             val texto = flujo?.bufferedReader()?.use { it.readText() }.orEmpty()
             val json = try { JSONObject(texto) } catch (e: Exception) { JSONObject() }
-            if (estado >= 400) throw ErrorApi(estado, json.optString("error", "error_interno"))
+            if (estado >= 400) throw ErrorApi(estado, json.optString("error", "error_interno"), json.optString("aviso"))
             json
         } finally {
             conexion.disconnect()
@@ -80,6 +80,9 @@ fun mensaje(codigo: String): String = when (codigo) {
     "fecha_no_valida" -> "Revisa la fecha de nacimiento."
     "ya_no_es_junior" -> "Con 16 años o más ya no es una cuenta Junior."
     "ya_solicitada" -> "Esta vinculación ya se había pedido."
+    "placetas_no_configuradas" -> "Las placetas todavía no están abiertas."
+    "codigo_no_valido" -> "El código es como PZ-0000-0000."
+    "importe_no_valido" -> "Revisa la cantidad."
     "demasiadas_solicitudes", "demasiadas_peticiones" -> "Demasiados intentos. Espera un poco."
     else -> "No se ha podido conectar. Inténtalo de nuevo."
 }
