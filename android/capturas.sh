@@ -7,10 +7,19 @@ IMG="system-images;android-34;google_apis;x86_64"
 echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules >/dev/null
 sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
 yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" "emulator" "platform-tools" "$IMG" >/dev/null || true
+mkdir -p "$ANDROID_AVD_HOME"
 echo no | "$SDK/cmdline-tools/latest/bin/avdmanager" create avd -f -n movil -k "$IMG" -d pixel_6
+"$SDK/emulator/emulator" -accel-check || true
 "$SDK/emulator/emulator" -avd movil -no-window -gpu swiftshader_indirect -no-audio -no-boot-anim -no-snapshot >/tmp/emulador.log 2>&1 &
 ADB="$SDK/platform-tools/adb"
-timeout 600 "$ADB" wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 3; done'
+PID=$!
+listo=
+for _ in $(seq 1 120); do
+  [ "$("$ADB" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && { listo=1; break; }
+  kill -0 $PID 2>/dev/null || break
+  sleep 5
+done
+[ -n "$listo" ] || { echo "El móvil virtual no ha arrancado:"; tail -60 /tmp/emulador.log; exit 1; }
 sleep 25
 "$ADB" install -r app/build/outputs/apk/debug/app-debug.apk
 mkdir -p capturas
