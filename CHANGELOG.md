@@ -17,6 +17,7 @@ Formato Keep a Changelog; versionado semantico.
 - Roseta del grupo (la de public/img/roseta.png), dibujos propios, pantallas de error y avisos discretos.
 - Placetas para cuentas Junior: saldo, movimientos, amigos que aprueba el tutor y envíos. Las normas las aplica PlacetaONE.
 - La comprobación automática vuelve a descargar el código.
+- `play/`: textos, icono, cabecera y capturas para Google Play en cuatro idiomas, y borradores de formularios, privacidad y borrado de cuenta.
 
 ## 2026-12-25 · Biblioteca como una sección más
 
