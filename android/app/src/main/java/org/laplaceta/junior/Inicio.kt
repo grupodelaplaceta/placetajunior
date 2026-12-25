@@ -75,7 +75,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 
-val AVATARES = listOf(R.drawable.candela_hola, R.drawable.candela_piensa, R.drawable.candela_asoma, R.drawable.candela_navidad)
+val AVATARES = listOf(
+    R.drawable.d_zorro, R.drawable.d_buho, R.drawable.d_conejo, R.drawable.d_dinosaurio,
+    R.drawable.d_unicornio, R.drawable.d_rana, R.drawable.d_leon, R.drawable.d_ballena
+)
 
 private val PESTANAS = listOf(
     Triple("Inicio", "M3 11l9-8l9 8 M5 10v10h5v-6h4v6h5V10", Rosa),
@@ -106,10 +109,16 @@ fun Principal(app: MainActivity) {
         ) {
             Image(painterResource(R.drawable.logo), "Placeta Junior", Modifier.height(48.dp))
             Spacer(Modifier.weight(1f))
+            if (app.sesion?.rol == "junior") Box(Modifier.padding(end = 10.dp).size(48.dp).pulsable { app.pantalla = Pantalla.AVISOS }) {
+                Box(Modifier.size(42.dp).align(Alignment.Center).clip(Roseta).background(Color.White.copy(alpha = 0.18f)), contentAlignment = Alignment.Center) {
+                    Icono("M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z M10 21h4", Color.White, 22.dp)
+                }
+                if (app.sinLeer > 0) Box(Modifier.size(14.dp).align(Alignment.TopEnd).clip(CircleShape).background(Rosa))
+            }
             Box(
                 Modifier.size(48.dp).pulsable { app.pestana = 4 }.clip(Roseta).background(Color.White),
                 contentAlignment = Alignment.BottomCenter
-            ) { Image(painterResource(AVATARES[app.avatar % AVATARES.size]), "Mi perfil", Modifier.size(46.dp), contentScale = ContentScale.Crop) }
+            ) { Image(painterResource(AVATARES[app.avatar % AVATARES.size]), "Mi perfil", Modifier.size(32.dp).align(Alignment.Center)) }
         }
         AnimatedContent(
             app.pestana,
@@ -157,10 +166,7 @@ private fun Portada(app: MainActivity) {
         }
         if (app.cargando && grupos.isEmpty()) items(2) { Esqueleto() }
         if (!app.cargando && grupos.isEmpty()) item {
-            Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text("No se han podido cargar las actividades.")
-                Boton("Probar otra vez") { app.recargar() }
-            }
+            Fallo(R.drawable.d_nube, "No llegan las actividades", "Revisa la conexión y vuelve a probar.", "Probar otra vez") { app.recargar() }
         }
         items(grupos, key = { it.first.name }) { (asignatura, lista) ->
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -193,7 +199,7 @@ private fun Cartel(app: MainActivity) {
     val diapos = app.diapos
     if (diapos.isEmpty()) {
         Box(Modifier.fillMaxWidth().background(MoradoOscuro).padding(16.dp)) {
-            CandelaEnRoseta(R.drawable.candela_asoma, 190.dp, Amarillo, Modifier.align(Alignment.Center))
+            Escena(R.drawable.d_estrella, Amarillo, 130.dp, Modifier.align(Alignment.Center))
         }
         return
     }
@@ -307,7 +313,8 @@ private fun Catalogo(app: MainActivity) {
                     items(presentes) { Chip(it.titulo, it.color, app.filtro == it) { app.filtro = it } }
                 }
                 if (app.cargando) Box(Modifier.fillMaxWidth().padding(20.dp), contentAlignment = Alignment.Center) { Puntos() }
-                else if (lista.isEmpty()) Text("No hay actividades con ese filtro.", Modifier.fillMaxWidth().padding(20.dp), textAlign = TextAlign.Center)
+                else if (app.catalogo.isEmpty()) Fallo(R.drawable.d_nube, "No llegan las actividades", "Revisa la conexión y vuelve a probar.", "Probar otra vez") { app.recargar() }
+                else if (lista.isEmpty()) Fallo(R.drawable.d_buho, "Aquí no hay nada", "Prueba con otra palabra u otra asignatura.", "Ver todas") { busca = ""; app.filtro = null }
             }
         }
         items(lista, key = { it.id }) { Ficha(app, it, Modifier) }
@@ -390,15 +397,18 @@ private fun Perfil(app: MainActivity) {
         Modifier.fillMaxSize(), contentPadding = PaddingValues(20.dp),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        item { CandelaEnRoseta(AVATARES[app.avatar % AVATARES.size], 196.dp, Paleta[app.fondoAvatar % Paleta.size], Modifier.entra(0)) }
+        item { Medalla(AVATARES[app.avatar % AVATARES.size], Paleta[app.fondoAvatar % Paleta.size], 180.dp, Modifier.entra(0)) }
         item { Text(sesion?.nombre ?: "Juegas sin cuenta", fontSize = 28.sp, fontWeight = FontWeight.Bold) }
         item {
             Tarjeta {
-                Text("Elige tu foto y tu color", fontWeight = FontWeight.Bold)
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-                    AVATARES.forEachIndexed { i, foto ->
-                        Box(Modifier.size(62.dp).pulsable { app.elegirAvatar(i, app.fondoAvatar) }.clip(Roseta).background(if (i == app.avatar) Morado else Fondo), contentAlignment = Alignment.Center) {
-                            Image(painterResource(foto), null, Modifier.size(52.dp).clip(Roseta).background(Color.White), contentScale = ContentScale.Crop, alignment = Alignment.TopCenter)
+                Text("Elige tu animal y tu color", fontWeight = FontWeight.Bold)
+                AVATARES.chunked(4).forEachIndexed { fila, animales ->
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                        animales.forEachIndexed { columna, dibujo ->
+                            val i = fila * 4 + columna
+                            Box(Modifier.size(62.dp).pulsable { app.elegirAvatar(i, app.fondoAvatar) }.clip(Roseta).background(if (i == app.avatar) Morado else Fondo), contentAlignment = Alignment.Center) {
+                                Box(Modifier.size(50.dp).clip(Roseta).background(Color.White), contentAlignment = Alignment.Center) { Image(painterResource(dibujo), null, Modifier.size(34.dp)) }
+                            }
                         }
                     }
                 }

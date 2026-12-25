@@ -51,15 +51,10 @@ test('enviar exige amigo, importe y clave; el rechazo de las normas llega a la a
   assert.equal(llamadas[1].headers['Idempotency-Key'], ID);
 });
 
-test('el tutor usa su propio DIP y no puede colar acciones ni otro DIP', async () => {
-  const tutor = { r: 'tutor', d: '87654321A' };
-  const { f, llamadas } = falso({ 'bk/junior/tutor': [200, { resultado: [] }] });
-  await placetas({ method: 'POST', body: { accion: 'control', codigo: 'PZ-0002-0001', bloqueada: true, limiteOperacion: 10, tutor_dip: 'OTRO0001' } }, res(), tutor, f);
-  assert.equal(llamadas[0].body.tutor_dip, '87654321A');
-  assert.equal(llamadas[0].body.limiteDia, null);
-  await placetas({ method: 'POST', body: { accion: 'modo', codigo: 'PZ-0002-0001', aprobar: false } }, res(), tutor, f);
-  assert.deepEqual(llamadas[1].body, { accion: 'modo', iban: 'PZ-0002-0001', aprobar: false, tutor_dip: '87654321A' });
-  await assert.rejects(placetas({ method: 'POST', body: { accion: 'panel2' } }, res(), tutor, f), /accion_no_valida/);
+test('el control parental no se ordena desde la app Junior', async () => {
+  const { f, llamadas } = falso();
+  await assert.rejects(placetas({ method: 'GET' }, res(), { r: 'tutor', d: '87654321A' }, f), /sin_permiso/);
+  assert.equal(llamadas.length, 0);
 });
 
 test('sin configuración no hay placetas', () => {

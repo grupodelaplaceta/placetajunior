@@ -15,7 +15,7 @@ fun muestra(app: MainActivity, intent: Intent?) {
         app.sesion = Sesion("muestra", "junior", "Laia")
         app.monedero = Monedero(
             "PZ-0002-0001", 35.0,
-            listOf(Movimiento("Placetas para ti", "24/12/2026", false, 5.0), Movimiento("Por tu cumple", "20/12/2026", true, 20.0)),
+            listOf(Movimiento(2, "Placetas para ti", "24/12/2026", false, 5.0), Movimiento(1, "Por tu cumple", "20/12/2026", true, 20.0)),
             listOf(Amigo("1", "Pau", "Pa***", "aprobado"), Amigo("2", "Jan", "Ja***", "pendiente"))
         )
     }
@@ -24,16 +24,16 @@ fun muestra(app: MainActivity, intent: Intent?) {
         "menor" -> app.pantalla = Pantalla.MENOR
         "tutor" -> app.pantalla = Pantalla.TUTOR
         "confirmar" -> { tutor(); app.pantalla = Pantalla.CONFIRMAR }
-        "enviada" -> app.pantalla = Pantalla.ENVIADA
+        "enviada" -> { app.dipNuevo = "48213907V"; app.pantalla = Pantalla.ENVIADA }
         "inicio", "actividades", "placetas", "biblioteca", "perfil" -> {
             app.pantalla = Pantalla.INICIO
             app.pestana = listOf("inicio", "actividades", "placetas", "biblioteca", "perfil").indexOf(cual)
             if (cual == "placetas") junior()
         }
         "enviar" -> { junior(); app.pantalla = Pantalla.INICIO; app.pestana = 2; app.hoja = "enviar" }
-        "control" -> { tutor(); app.pantalla = Pantalla.CONTROL; app.cuentas = listOf(
-            CuentaTutelada("PZ-0002-0001", "Laia Puig Vidal", 35.0, false, 10.0, 15.0, null, 0.0, "active", listOf(Amigo("2", "Jan", "Ja***", "pendiente")))
-        ) }
+        "familia" -> { tutor(); app.pantalla = Pantalla.SOLICITUDES; app.solicitudes = listOf(Solicitud("Laia", "approved", "48213907V")) }
+        "avisos" -> { junior(); app.avisos = listOf(Aviso("placetas", "Te han llegado 20 Pz: Por tu cumple"), Aviso("amigo", "Pau ya es tu amigo")); app.pantalla = Pantalla.AVISOS }
+        "error" -> { app.pantalla = Pantalla.BIENVENIDA; app.fallo = mensaje("sin_conexion") }
         "placetaid" -> app.abrirWeb("$PLACETAID/", "PlacetaID")
     }
 }

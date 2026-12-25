@@ -39,6 +39,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Matrix
+import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
@@ -59,19 +61,16 @@ import kotlin.math.min
 import kotlin.math.sin
 import kotlin.random.Random
 
-/** La roseta de diez puntas del Grupo de La Placeta. */
+private val contorno by lazy { PathParser().parsePathString(FORMA).toPath() }
+
+/** La roseta oficial del Grupo de La Placeta, centrada en el hueco que se le dé. */
 fun caminoRoseta(size: Size): Path {
-    val radio = min(size.width, size.height) / 2f
-    val path = Path()
-    for (i in 0..240) {
-        val a = i / 240f * 2f * PI.toFloat()
-        val r = radio * (0.928f + 0.072f * cos(10f * a))
-        val x = size.width / 2f + r * cos(a)
-        val y = size.height / 2f + r * sin(a)
-        if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
-    }
-    path.close()
-    return path
+    val escala = min(size.width / FORMA_ANCHO, size.height / FORMA_ALTO)
+    val matriz = Matrix()
+    matriz.translate((size.width - FORMA_ANCHO * escala) / 2f, (size.height - FORMA_ALTO * escala) / 2f)
+    matriz.scale(escala, escala)
+    matriz.translate(-FORMA_X, -FORMA_Y)
+    return Path().apply { addPath(contorno); transform(matriz) }
 }
 
 object Roseta : Shape {

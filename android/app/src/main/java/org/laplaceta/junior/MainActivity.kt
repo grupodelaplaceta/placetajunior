@@ -19,7 +19,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import org.json.JSONObject
 
-enum class Pantalla { BIENVENIDA, MENOR, TUTOR, CONFIRMAR, ENVIADA, SOLICITUDES, CONTROL, INICIO, WEB }
+enum class Pantalla { BIENVENIDA, MENOR, TUTOR, CONFIRMAR, ENVIADA, SOLICITUDES, AVISOS, INICIO, WEB }
 
 data class Solicitud(val nombre: String, val estado: String, val dip: String)
 
@@ -48,7 +48,13 @@ class MainActivity : ComponentActivity() {
     var catalogo by mutableStateOf<List<Actividad>>(emptyList())
     var solicitudes by mutableStateOf<List<Solicitud>>(emptyList())
     var monedero by mutableStateOf<Monedero?>(null)
-    var cuentas by mutableStateOf<List<CuentaTutelada>?>(null)
+    var avisos by mutableStateOf<List<Aviso>>(emptyList())
+    var sinLeer by mutableStateOf(0)
+    var dipNuevo by mutableStateOf("")
+    /** Error de acceso que merece pantalla propia. */
+    var fallo by mutableStateOf<String?>(null)
+    var falloSolicitudes by mutableStateOf(false)
+    private var visto: Visto? = null
     /** Hoja abierta sobre el monedero: "enviar", "amigo" o ninguna. */
     var hoja by mutableStateOf<String?>(null)
     var avatar by mutableStateOf(0)
@@ -60,6 +66,9 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(0), navigationBarStyle = SystemBarStyle.light(0, 0))
         caja = Caja(this)
+        avisos = avisosDeTexto(caja.leer("avisos"))
+        sinLeer = caja.leer("sinLeer")?.toIntOrNull() ?: 0
+        visto = caja.leer("visto")?.let { t -> runCatching { JSONObject(t).let { j -> Visto(j.getLong("m"), j.getString("a").split(",").filter { it.isNotEmpty() }.toSet()) } }.getOrNull() }
         avatar = caja.leer("avatar")?.toIntOrNull() ?: 0
         fondoAvatar = caja.leer("fondoAvatar")?.toIntOrNull() ?: 3
         menor = caja.leer("menor").orEmpty()
@@ -74,7 +83,7 @@ class MainActivity : ComponentActivity() {
             }
         }
         setContent {
-            BackHandler(enabled = hoja != null || pantalla != Pantalla.BIENVENIDA && !(pantalla == Pantalla.INICIO && sesion != null)) { atras() }
+            BackHandler(enabled = fallo != null || hoja != null || pantalla != Pantalla.BIENVENIDA && !(pantalla == Pantalla.INICIO && sesion != null)) { atras() }
             App(this)
         }
         muestra(this, intent)
@@ -124,7 +133,7 @@ class MainActivity : ComponentActivity() {
     fun volverDePlacetaID(datos: Uri) {
         if (datos.scheme != "placetajunior" || datos.host != "acceso") return
         pantalla = antesDeWeb
-        datos.getQueryParameter("error")?.let { aviso = mensaje(it); return }
+        datos.getQueryParameter("error")?.let { fallo = mensaje(it); return }
         val vale = datos.getQueryParameter("vale") ?: return
         // Sin secreto propio pendiente, el enlace no lo ha pedido esta app: se ignora.
         val secreto = caja.leer("secreto") ?: return
@@ -197,8 +206,9 @@ class MainActivity : ComponentActivity() {
 
     fun cargarSolicitudes() {
         val actual = sesion ?: return
+        falloSolicitudes = false
         lanzar {
-            val lista = pedir("/api/app/alta", sesion = actual.vale).optJSONArray("altas")
+            val lista = runCatching { pedir("/api/app/alta", sesion = actual.vale) }.onFailure { falloSolicitudes = true }.getOrThrow().optJSONArray("altas")
             solicitudes = (0 until (lista?.length() ?: 0)).mapNotNull { lista?.optJSONObject(it) }
                 .map { Solicitud(it.optString("name"), it.optString("status"), it.optString("dip")) }
         }
@@ -216,7 +226,8 @@ class MainActivity : ComponentActivity() {
                 .put("aceptaTerminos", true)
                 .put("aceptaPrivacidad", true)
                 .put("declaraTutela", true)
-            pedir("/api/app/alta", cuerpo, actual.vale)
+            val hecho = pedir("/api/app/alta", cuerpo, actual.vale)
+            dipNuevo = hecho.optString("dip")
             olvidarMenor()
             cerrarSesion()
             pantalla = Pantalla.ENVIADA
@@ -242,7 +253,46 @@ class MainActivity : ComponentActivity() {
     fun cargarMonedero() {
         val actual = sesion?.takeIf { it.rol == "junior" } ?: return
         if (actual.vale == "muestra") return
-        lanzar { monedero = leerMonedero(pedir("/api/app/pz", sesion = actual.vale)) }
+        lanzar { recibir(leerMonedero(pedir("/api/app/pz", sesion = actual.vale))) }
+    }
+
+    /** Mira si hay novedades sin molestar: si falla, se deja para la próxima vez. */
+    private fun refrescar() {
+        val actual = sesion?.takeIf { it.rol == "junior" && it.vale != "muestra" } ?: return
+        lifecycleScope.launch {
+            runCatching { leerMonedero(pedir("/api/app/pz", sesion = actual.vale)) }.onSuccess { if (sesion == actual) recibir(it) }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        refrescar()
+    }
+
+    private fun recibir(m: Monedero) {
+        monedero = m
+        val (nuevos, ahora) = novedades(visto, m)
+        visto = ahora
+        caja.guardar("visto", JSONObject().put("m", ahora.movimiento).put("a", ahora.amigos.joinToString(",")).toString())
+        if (nuevos.isEmpty()) return
+        avisos = (nuevos + avisos).take(20)
+        sinLeer += nuevos.size
+        caja.guardar("avisos", avisosATexto(avisos))
+        caja.guardar("sinLeer", sinLeer.toString())
+        aviso = if (nuevos.size == 1) nuevos[0].texto else "Tienes ${nuevos.size} avisos nuevos"
+    }
+
+    fun avisosLeidos() {
+        sinLeer = 0
+        caja.guardar("sinLeer", null)
+    }
+
+    /** En un móvil compartido no puede quedar nada de la cuenta anterior. */
+    private fun olvidarAvisos() {
+        avisos = emptyList()
+        sinLeer = 0
+        visto = null
+        listOf("avisos", "sinLeer", "visto").forEach { caja.guardar(it, null) }
     }
 
     fun pedirAmigo(codigo: String, alias: String) {
@@ -250,7 +300,7 @@ class MainActivity : ComponentActivity() {
         lanzar {
             val j = pedir("/api/app/pz", JSONObject().put("accion", "amigo").put("codigo", codigo).put("alias", alias), actual.vale)
             hoja = null
-            monedero = leerMonedero(pedir("/api/app/pz", sesion = actual.vale))
+            recibir(leerMonedero(pedir("/api/app/pz", sesion = actual.vale)))
             aviso = if (j.optString("estado") == "aprobado") "¡Ya es tu amigo!" else "Pedido. Tu madre, padre o tutor tiene que aprobarlo."
         }
     }
@@ -265,34 +315,15 @@ class MainActivity : ComponentActivity() {
             pedir("/api/app/pz", cuerpo, actual.vale)
             claveEnvio = null
             hoja = "enviado"
-            monedero = leerMonedero(pedir("/api/app/pz", sesion = actual.vale))
-        }
-    }
-
-    fun abrirControl() {
-        pantalla = Pantalla.CONTROL
-        cargarControl()
-    }
-
-    fun cargarControl() {
-        val actual = sesion?.takeIf { it.rol == "tutor" } ?: return
-        if (actual.vale == "muestra") return
-        lanzar { cuentas = leerCuentas(pedir("/api/app/pz", sesion = actual.vale)) }
-    }
-
-    fun ordenar(orden: JSONObject, hecho: String) {
-        val actual = sesion ?: return
-        lanzar {
-            pedir("/api/app/pz", orden, actual.vale)
-            cuentas = leerCuentas(pedir("/api/app/pz", sesion = actual.vale))
-            aviso = hecho
+            recibir(leerMonedero(pedir("/api/app/pz", sesion = actual.vale)))
         }
     }
 
     fun cerrarSesion() {
         monedero = null
-        cuentas = null
+        if (sesion?.rol == "junior") olvidarAvisos()
         hoja = null
+        falloSolicitudes = false
         claveEnvio = null
         sesion = null
         solicitudes = emptyList()
@@ -302,11 +333,12 @@ class MainActivity : ComponentActivity() {
 
     fun atras() {
         aviso = null
+        if (fallo != null) { fallo = null; return }
         if (hoja != null) { hoja = null; return }
         pantalla = when (pantalla) {
             Pantalla.WEB -> antesDeWeb
             Pantalla.TUTOR -> Pantalla.MENOR
-            Pantalla.CONTROL -> Pantalla.SOLICITUDES
+            Pantalla.AVISOS -> Pantalla.INICIO
             Pantalla.CONFIRMAR -> { cerrarSesion(); Pantalla.MENOR }
             else -> { if (sesion?.rol == "tutor") cerrarSesion(); Pantalla.BIENVENIDA }
         }

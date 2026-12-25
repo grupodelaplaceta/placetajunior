@@ -25,7 +25,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -47,15 +46,9 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.math.BigDecimal
 
-data class Movimiento(val concepto: String, val fecha: String, val entra: Boolean, val importe: Double)
+data class Movimiento(val id: Long, val concepto: String, val fecha: String, val entra: Boolean, val importe: Double)
 data class Amigo(val id: String, val alias: String, val nombre: String, val estado: String)
 data class Monedero(val codigo: String, val disponible: Double, val movimientos: List<Movimiento>, val amigos: List<Amigo>)
-data class CuentaTutelada(
-    val codigo: String, val nombre: String, val saldo: Double, val bloqueada: Boolean,
-    val operacion: Double?, val dia: Double?, val mes: Double?,
-    val cuota: Double, val membresia: String, val amigos: List<Amigo>, val apruebaAmigos: Boolean = true
-)
-
 private fun <T> JSONArray?.lista(de: (JSONObject) -> T): List<T> = (0 until (this?.length() ?: 0)).mapNotNull { this?.optJSONObject(it)?.let(de) }
 private fun amigo(j: JSONObject) = Amigo(j.optString("id"), j.optString("alias"), j.optString("nombre"), j.optString("estado"))
 
@@ -64,19 +57,9 @@ fun leerMonedero(j: JSONObject): Monedero {
     return Monedero(
         c?.optString("codigo").orEmpty(), c?.optDouble("disponible", 0.0) ?: 0.0,
         j.optJSONArray("movimientos").lista {
-            Movimiento(it.optString("concepto"), it.optString("fecha").take(10).split("-").reversed().joinToString("/"), it.optBoolean("entra"), it.optDouble("importe", 0.0))
+            Movimiento(it.optLong("id"), it.optString("concepto"), it.optString("fecha").take(10).split("-").reversed().joinToString("/"), it.optBoolean("entra"), it.optDouble("importe", 0.0))
         },
         j.optJSONArray("amigos").lista(::amigo)
-    )
-}
-
-fun leerCuentas(j: JSONObject): List<CuentaTutelada> = j.optJSONArray("cuentas").lista {
-    fun limite(n: String) = if (it.isNull(n)) null else it.optDouble(n)
-    val m = it.optJSONObject("membresia")
-    CuentaTutelada(
-        it.optString("iban"), it.optString("nombre"), it.optDouble("saldo", 0.0), it.optBoolean("bloqueada"),
-        limite("limiteOperacion"), limite("limiteDia"), limite("limiteMes"),
-        m?.optDouble("cuota", 0.0) ?: 0.0, m?.optString("estado").orEmpty(), it.optJSONArray("amigos").lista(::amigo), it.optBoolean("aprobarAmigos", true)
     )
 }
 
@@ -103,7 +86,7 @@ fun Placetas(app: MainActivity) {
             Modifier.fillMaxSize().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically)
         ) {
-            CandelaEnRoseta(R.drawable.candela_piensa, 180.dp, Amarillo, Modifier.entra(0))
+            Escena(R.drawable.d_cofre, Amarillo, 160.dp, Modifier.entra(0))
             Text("Tus placetas", fontSize = 28.sp, fontWeight = FontWeight.Bold)
             Text("Con tu cuenta Junior guardas placetas y las envías a tus amigos.", textAlign = TextAlign.Center, color = Gris)
             Boton("Entrar con PlacetaID", ocupado = app.ocupado) { app.entrar(false) }
@@ -126,13 +109,9 @@ fun Placetas(app: MainActivity) {
 private fun Cartera(app: MainActivity) {
     val m = app.monedero
     if (m == null || m.codigo.isEmpty()) {
-        Column(Modifier.fillMaxSize().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically)) {
-            if (app.ocupado) Puntos()
-            else {
-                Text(if (m == null) "No se han podido cargar tus placetas." else "Tu cuenta de placetas todavía no está abierta.", textAlign = TextAlign.Center)
-                Boton("Probar otra vez") { app.cargarMonedero() }
-            }
-        }
+        if (app.ocupado) Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Puntos() }
+        else if (m == null) Fallo(R.drawable.d_nube, "No llegan tus placetas", "Están a salvo. Revisa la conexión y vuelve a probar.", "Probar otra vez", Modifier.fillMaxSize()) { app.cargarMonedero() }
+        else Fallo(R.drawable.d_cofre, "Tu cofre aún no está abierto", "Pide a tu madre, padre o tutor que lo mire en PlacetaID.", "Probar otra vez", Modifier.fillMaxSize()) { app.cargarMonedero() }
         return
     }
     val saldo by animateFloatAsState(m.disponible.toFloat(), tween(900), label = "saldo")
@@ -247,80 +226,9 @@ private fun Enviado(app: MainActivity) {
     Box(Modifier.fillMaxSize().background(Verde)) {
         Confeti(Modifier.fillMaxSize(), cuantas = 30, semilla = 11)
         Column(Modifier.fillMaxSize().padding(28.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(18.dp, Alignment.CenterVertically)) {
-            CandelaEnRoseta(R.drawable.candela_hola, 200.dp, Amarillo, Modifier.entra(0))
+            Escena(R.drawable.d_carta, Amarillo, 170.dp, Modifier.entra(0), R.drawable.d_cofre, R.drawable.d_estrella)
             Text("¡Enviadas!", fontSize = 34.sp, fontWeight = FontWeight.Bold)
             Boton("Volver a mis placetas", color = Color.White) { app.hoja = null }
-        }
-    }
-}
-
-/** Control parental: una ficha por cada menor a cargo. */
-@Composable
-fun Control(app: MainActivity) {
-    val cuentas = app.cuentas
-    Text("Placetas y control parental", fontSize = 24.sp, lineHeight = 28.sp, fontWeight = FontWeight.Bold)
-    if (app.ocupado && cuentas == null) Box(Modifier.fillMaxWidth().padding(30.dp), contentAlignment = Alignment.Center) { Puntos() }
-    if (!app.ocupado && cuentas == null) Boton("Probar otra vez") { app.cargarControl() }
-    if (cuentas?.isEmpty() == true) Tarjeta { Text("Todavía no hay ninguna cuenta Junior a tu cargo. Aparece cuando se aprueba la solicitud.") }
-    cuentas?.forEach { Ficha(app, it) }
-}
-
-@Composable
-private fun Ficha(app: MainActivity, c: CuentaTutelada) {
-    var operacion by remember(c) { mutableStateOf(c.operacion?.let(::pz).orEmpty()) }
-    var dia by remember(c) { mutableStateOf(c.dia?.let(::pz).orEmpty()) }
-    var mes by remember(c) { mutableStateOf(c.mes?.let(::pz).orEmpty()) }
-    fun orden(bloqueada: Boolean) = JSONObject().put("accion", "control").put("codigo", c.codigo).put("bloqueada", bloqueada)
-        .put("limiteOperacion", cantidad(operacion) ?: JSONObject.NULL).put("limiteDia", cantidad(dia) ?: JSONObject.NULL).put("limiteMes", cantidad(mes) ?: JSONObject.NULL)
-    Tarjeta {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Inicial(c.nombre)
-            Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
-                Text(c.nombre, fontSize = 19.sp, lineHeight = 22.sp, fontWeight = FontWeight.Bold)
-                Text("${pz(c.saldo)} Pz · ${c.codigo}", color = Gris)
-            }
-        }
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Bloquear la cuenta", Modifier.weight(1f), fontWeight = FontWeight.SemiBold)
-            Switch(c.bloqueada, { app.ordenar(orden(it), if (it) "Cuenta bloqueada." else "Cuenta desbloqueada.") }, enabled = !app.ocupado)
-        }
-        Text("Límites en Pz (vacío: el que marcan las normas)", color = Gris, fontSize = 13.sp)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            val teclado = KeyboardOptions(keyboardType = KeyboardType.Decimal)
-            OutlinedTextField(operacion, { operacion = it.take(9) }, Modifier.weight(1f), label = { Text("Cada vez") }, singleLine = true, keyboardOptions = teclado)
-            OutlinedTextField(dia, { dia = it.take(9) }, Modifier.weight(1f), label = { Text("Al día") }, singleLine = true, keyboardOptions = teclado)
-            OutlinedTextField(mes, { mes = it.take(9) }, Modifier.weight(1f), label = { Text("Al mes") }, singleLine = true, keyboardOptions = teclado)
-        }
-        val validos = listOf(operacion, dia, mes).all { it.isBlank() || cantidad(it) != null }
-        Boton("Guardar límites", activo = validos, ocupado = app.ocupado) { app.ordenar(orden(c.bloqueada), "Límites guardados.") }
-        if (c.membresia.isNotEmpty() && c.membresia != "active") {
-            Text("La cuota Junior está pendiente: sin ella puede recibir, pero no enviar.", fontWeight = FontWeight.SemiBold)
-            Boton(if (c.cuota > 0) "Pagar cuota (${pz(c.cuota)} Pz de su cuenta)" else "Activar", color = Naranja, ocupado = app.ocupado) {
-                app.ordenar(JSONObject().put("accion", "cuota").put("codigo", c.codigo), "Cuota al día.")
-            }
-        }
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
-                Text("Yo apruebo sus amigos", fontWeight = FontWeight.SemiBold)
-                Text("Activado de entrada con menos de 7 años.", color = Gris, fontSize = 13.sp)
-            }
-            Switch(c.apruebaAmigos, {
-                app.ordenar(JSONObject().put("accion", "modo").put("codigo", c.codigo).put("aprobar", it), if (it) "Aprobarás sus amigos nuevos." else "Puede añadir amigos sin tu aprobación.")
-            }, enabled = !app.ocupado)
-        }
-        c.amigos.filter { it.estado != "rechazado" }.forEach { a ->
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Inicial(a.alias, 40)
-                Column(Modifier.weight(1f).padding(horizontal = 10.dp)) {
-                    Text(a.alias, fontWeight = FontWeight.SemiBold)
-                    Text(if (a.estado == "pendiente") "Quiere ser su amigo: ${a.nombre}" else a.nombre, fontSize = 13.sp, color = Gris)
-                }
-            }
-            val decidir = { si: Boolean -> app.ordenar(JSONObject().put("accion", "amigo").put("id", a.id).put("aprobar", si), if (si) "Amigo aprobado." else "Amigo quitado.") }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (a.estado == "pendiente") Boton("Aprobar", Modifier.weight(1f), color = Verde, ocupado = app.ocupado) { decidir(true) }
-                Boton(if (a.estado == "pendiente") "Rechazar" else "Quitar", Modifier.weight(1f), color = Fondo, ocupado = app.ocupado) { decidir(false) }
-            }
         }
     }
 }

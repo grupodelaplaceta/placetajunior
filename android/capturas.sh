@@ -23,7 +23,7 @@ done
 sleep 25
 "$ADB" install -r app/build/outputs/apk/debug/app-debug.apk
 mkdir -p capturas
-for m in intro bienvenida inicio actividades placetas enviar biblioteca perfil menor tutor confirmar enviada control placetaid; do
+for m in intro bienvenida inicio actividades placetas enviar biblioteca perfil menor tutor confirmar enviada familia avisos error placetaid; do
   "$ADB" shell am force-stop org.laplaceta.junior
   "$ADB" shell am start -W -n org.laplaceta.junior/.MainActivity --es muestra "$m" >/dev/null
   sleep 9
@@ -33,12 +33,12 @@ done
 python3 -m pip install -q --break-system-packages pillow
 python3 - <<'PY'
 from PIL import Image, ImageDraw
-nombres = "intro bienvenida inicio actividades placetas enviar biblioteca perfil menor tutor confirmar enviada control placetaid".split()
+nombres = "intro bienvenida inicio actividades placetas enviar biblioteca perfil menor tutor confirmar enviada familia avisos error placetaid".split()
 w, h, m = 360, 800, 14
-hoja = Image.new("RGB", (7 * (w + m) + m, 2 * (h + 30 + m) + m), "#d9d6e8")
+hoja = Image.new("RGB", (6 * (w + m) + m, 3 * (h + 30 + m) + m), "#d9d6e8")
 d = ImageDraw.Draw(hoja)
 for i, n in enumerate(nombres):
-    x, y = m + i % 7 * (w + m), m + i // 7 * (h + 30 + m)
+    x, y = m + i % 6 * (w + m), m + i // 6 * (h + 30 + m)
     hoja.paste(Image.open(f"capturas/{n}.png").convert("RGB").resize((w, h), Image.LANCZOS), (x, y))
     d.text((x + 4, y + h + 8), n, fill="#1d1744")
 hoja.save("capturas/hoja.jpg", quality=80)

@@ -3,6 +3,8 @@ package org.laplaceta.junior
 import android.annotation.SuppressLint
 import android.net.Uri
 import android.webkit.WebChromeClient
+import android.webkit.WebResourceError
+import android.webkit.WebResourceResponse
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -31,6 +33,7 @@ private val DOMINIOS = listOf("laplaceta.org", "junior.laplaceta.org", "www.lapl
 fun VistaWeb(app: MainActivity) {
     var cargando by remember { mutableStateOf(true) }
     var vista by remember { mutableStateOf<WebView?>(null) }
+    var rota by remember { mutableStateOf(false) }
     BackHandler { val v = vista; if (v != null && v.canGoBack()) v.goBack() else app.atras() }
     DisposableEffect(Unit) { onDispose { vista?.destroy(); vista = null } }
     Box(Modifier.fillMaxSize().background(Color.White)) {
@@ -51,6 +54,12 @@ fun VistaWeb(app: MainActivity) {
                             if (destino.scheme == "placetajunior") { app.volverDePlacetaID(destino); return true }
                             return destino.scheme != "https" || destino.host !in DOMINIOS
                         }
+                        override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
+                            if (request.isForMainFrame) rota = true
+                        }
+                        override fun onReceivedHttpError(view: WebView, request: WebResourceRequest, respuesta: WebResourceResponse) {
+                            if (request.isForMainFrame && respuesta.statusCode >= 400) rota = true
+                        }
                         override fun onPageFinished(view: WebView, url: String) { cargando = false }
                     }
                     vista = this
@@ -58,6 +67,11 @@ fun VistaWeb(app: MainActivity) {
                 }
             }
         )
-        if (cargando) Box(Modifier.fillMaxSize().background(Color.White), contentAlignment = Alignment.Center) { Puntos(tam = 14.dp) }
+        if (rota) Fallo(R.drawable.d_nube, "La página no responde", "Revisa la conexión y vuelve a probar.", "Probar otra vez", Modifier.fillMaxSize().background(Fondo)) {
+            rota = false
+            cargando = true
+            vista?.reload()
+        }
+        else if (cargando) Box(Modifier.fillMaxSize().background(Color.White), contentAlignment = Alignment.Center) { Puntos(tam = 14.dp) }
     }
 }
