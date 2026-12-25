@@ -1,22 +1,25 @@
 package org.laplaceta.junior
 
-import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
-import android.widget.Toast
+import android.webkit.CookieManager
+import androidx.activity.SystemBarStyle
+import androidx.activity.enableEdgeToEdge
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
-import androidx.browser.customtabs.CustomTabsIntent
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.async
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import org.json.JSONObject
 
-enum class Pantalla { BIENVENIDA, MENOR, TUTOR, CONFIRMAR, ENVIADA, SOLICITUDES, INICIO }
+enum class Pantalla { BIENVENIDA, MENOR, TUTOR, CONFIRMAR, ENVIADA, SOLICITUDES, INICIO, WEB }
 
 data class Solicitud(val nombre: String, val estado: String, val dip: String)
 
@@ -32,11 +35,22 @@ class MainActivity : ComponentActivity() {
     var nacimiento by mutableStateOf("")
     var aviso by mutableStateOf<String?>(null)
     var ocupado by mutableStateOf(false)
+    var intro by mutableStateOf(true)
+    var sinIntro = false
+    var introFija = false
+    var cargando by mutableStateOf(false)
+    var diapos by mutableStateOf<List<Diapositiva>>(emptyList())
+    var pestana by mutableStateOf(0)
+    var filtro by mutableStateOf<Asignatura?>(null)
+    var direccionWeb = WEB
+    var tituloWeb by mutableStateOf("")
+    private var antesDeWeb = Pantalla.BIENVENIDA
     var catalogo by mutableStateOf<List<Actividad>>(emptyList())
     var solicitudes by mutableStateOf<List<Solicitud>>(emptyList())
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(0), navigationBarStyle = SystemBarStyle.light(0, 0))
         caja = Caja(this)
         menor = caja.leer("menor").orEmpty()
         apellidos = caja.leer("apellidos").orEmpty()
@@ -50,22 +64,56 @@ class MainActivity : ComponentActivity() {
             }
         }
         setContent {
-            BackHandler(enabled = pantalla != Pantalla.BIENVENIDA && pantalla != Pantalla.INICIO) { atras() }
+            BackHandler(enabled = pantalla != Pantalla.BIENVENIDA && !(pantalla == Pantalla.INICIO && sesion != null)) { atras() }
             App(this)
         }
-        recibir(intent)
+        muestra(this, intent)
+        arrancar()
     }
 
-    override fun onNewIntent(intent: Intent) {
-        super.onNewIntent(intent)
-        recibir(intent)
+    /** La intro dura lo que tarden en llegar las actividades: al menos 1,4 s y como mucho 4,5 s. */
+    private fun arrancar() {
+        val datos = lifecycleScope.async { cargarCatalogo() }
+        lifecycleScope.launch {
+            if (!sinIntro) {
+                delay(1400)
+                withTimeoutOrNull(3100) { datos.join() }
+            }
+            intro = introFija
+        }
     }
+
+    private suspend fun cargarCatalogo() {
+        cargando = true
+        try {
+            val lista = lifecycleScope.async { runCatching { diapositivas() }.getOrDefault(emptyList()) }
+            catalogo = actividades()
+            diapos = lista.await()
+        } catch (e: Exception) {
+            catalogo = emptyList()
+        } finally {
+            cargando = false
+        }
+    }
+
+    fun recargar() {
+        lifecycleScope.launch { cargarCatalogo() }
+    }
+
+    fun abrirWeb(direccion: String, titulo: String = "") {
+        direccionWeb = direccion
+        tituloWeb = titulo
+        if (pantalla != Pantalla.WEB) antesDeWeb = pantalla
+        aviso = null
+        pantalla = Pantalla.WEB
+    }
+
+    fun abrirLibro(libro: Libro) = abrirWeb("$WEB/biblioteca/${libro.id}", libro.titulo)
 
     /** Vuelta desde PlacetaID: placetajunior://acceso?vale=… (o ?error=…). */
-    private fun recibir(intent: Intent?) {
-        val datos = intent?.data ?: return
-        intent.data = null
+    fun volverDePlacetaID(datos: Uri) {
         if (datos.scheme != "placetajunior" || datos.host != "acceso") return
+        pantalla = antesDeWeb
         datos.getQueryParameter("error")?.let { aviso = mensaje(it); return }
         val vale = datos.getQueryParameter("vale") ?: return
         // Sin secreto propio pendiente, el enlace no lo ha pedido esta app: se ignora.
@@ -88,10 +136,8 @@ class MainActivity : ComponentActivity() {
             pantalla = if (menor.isBlank() || apellidos.isBlank()) Pantalla.MENOR else Pantalla.CONFIRMAR
         } else {
             pantalla = Pantalla.INICIO
-            lanzar {
-                pedir("/api/app/yo", sesion = nueva.vale)
-                catalogo = actividades()
-            }
+            pestana = 0
+            lanzar { pedir("/api/app/yo", sesion = nueva.vale) }
         }
     }
 
@@ -117,20 +163,15 @@ class MainActivity : ComponentActivity() {
         val secreto = nuevoSecreto()
         caja.guardar("secreto", secreto)
         val modo = if (comoTutor) "tutor" else "entrar"
-        abrirWeb("$WEB/api/app/acceso?modo=$modo&reto=${retoDe(secreto)}")
+        // Cada acceso empieza de cero: en un móvil compartido no queda nadie dentro
+        CookieManager.getInstance().removeAllCookies(null)
+        abrirWeb("$WEB/api/app/acceso?modo=$modo&reto=${retoDe(secreto)}", "PlacetaID")
     }
 
-    fun abrirWeb(direccion: String) {
-        try {
-            CustomTabsIntent.Builder().build().launchUrl(this, Uri.parse(direccion))
-        } catch (e: ActivityNotFoundException) {
-            Toast.makeText(this, "Hace falta un navegador.", Toast.LENGTH_LONG).show()
-        }
-    }
-
-    fun recargar() {
-        val actual = sesion
-        if (actual != null) abrirSesion(actual) else lanzar { catalogo = actividades() }
+    fun jugarSinCuenta() {
+        aviso = null
+        pantalla = Pantalla.INICIO
+        if (catalogo.isEmpty()) recargar()
     }
 
     fun guardarMenor(nombre: String, sus: String, fecha: String) {
@@ -183,7 +224,6 @@ class MainActivity : ComponentActivity() {
 
     fun cerrarSesion() {
         sesion = null
-        catalogo = emptyList()
         solicitudes = emptyList()
         caja.guardar("sesion", null)
         pantalla = Pantalla.BIENVENIDA
@@ -192,6 +232,7 @@ class MainActivity : ComponentActivity() {
     fun atras() {
         aviso = null
         pantalla = when (pantalla) {
+            Pantalla.WEB -> antesDeWeb
             Pantalla.TUTOR -> Pantalla.MENOR
             Pantalla.CONFIRMAR -> { cerrarSesion(); Pantalla.MENOR }
             else -> { if (sesion?.rol == "tutor") cerrarSesion(); Pantalla.BIENVENIDA }

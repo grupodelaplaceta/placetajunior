@@ -21,8 +21,6 @@ const val ALTA_PLACETAID = "https://www.laplaceta.org/placetaid.html#alta"
 
 class ErrorApi(val estado: Int, val codigo: String) : Exception(codigo)
 
-data class Actividad(val id: String, val titulo: String, val categoria: String)
-
 private const val BASE64 = Base64.URL_SAFE or Base64.NO_WRAP or Base64.NO_PADDING
 
 /** Secreto de un solo acceso: solo su huella viaja por el navegador. */
@@ -68,16 +66,6 @@ suspend fun cifrarParaPlacetaID(clave: String): String {
     // MGF1 también con SHA-256: el valor por defecto de Android (SHA-1) no coincide con el servidor
     cifrador.init(Cipher.ENCRYPT_MODE, llave, OAEPParameterSpec("SHA-256", "MGF1", MGF1ParameterSpec.SHA256, PSource.PSpecified.DEFAULT))
     return Base64.encodeToString(cifrador.doFinal(clave.toByteArray()), Base64.NO_WRAP)
-}
-
-suspend fun actividades(): List<Actividad> {
-    val lista = pedir("/api/junior/actividades?solo_publicas=1").optJSONArray("actividades") ?: return emptyList()
-    return (0 until lista.length()).mapNotNull { i ->
-        val a = lista.optJSONObject(i) ?: return@mapNotNull null
-        val id = a.optString("id")
-        val titulo = a.optString("titulo")
-        if (id.isEmpty() || titulo.isEmpty()) null else Actividad(id, titulo, a.optString("categoria", "Actividades"))
-    }
 }
 
 fun mensaje(codigo: String): String = when (codigo) {

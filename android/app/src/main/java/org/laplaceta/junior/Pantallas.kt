@@ -1,38 +1,46 @@
 package org.laplaceta.junior
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -41,135 +49,226 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.OffsetMapping
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.TransformedText
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-// Colores planos de la paleta del logotipo
-private val Morado = Color(0xFF5B21B6)
-private val Tinta = Color(0xFF1D1744)
-private val Naranja = Color(0xFFFF8A00)
-private val Amarillo = Color(0xFFFFC400)
-private val Fondo = Color(0xFFF7F6FD)
-
 @Composable
 fun App(app: MainActivity) {
-    MaterialTheme(colorScheme = lightColorScheme(primary = Morado, secondary = Naranja, background = Fondo, surface = Color.White)) {
+    TemaJunior {
         Surface(Modifier.fillMaxSize(), color = Fondo, contentColor = Tinta) {
-            Column(Modifier.fillMaxSize().imePadding()) {
-                Cabecera(app)
-                app.aviso?.let {
-                    Text(it, Modifier.fillMaxWidth().background(Amarillo).padding(16.dp), color = Tinta, fontWeight = FontWeight.Bold)
+            Box {
+                AnimatedContent(
+                    targetState = app.pantalla,
+                    transitionSpec = {
+                        val sentido = if (targetState.ordinal >= initialState.ordinal) 1 else -1
+                        (slideInHorizontally(tween(320)) { sentido * it / 5 } + fadeIn(tween(320))) togetherWith
+                            (slideOutHorizontally(tween(220)) { -sentido * it / 8 } + fadeOut(tween(160)))
+                    },
+                    label = "pantallas"
+                ) { pantalla ->
+                    when (pantalla) {
+                        Pantalla.BIENVENIDA -> Bienvenida(app)
+                        Pantalla.MENOR -> Formulario(app, 1) { DatosMenor(app) }
+                        Pantalla.TUTOR -> Formulario(app, 2) { Tutor(app) }
+                        Pantalla.CONFIRMAR -> Formulario(app, 3) { Confirmar(app) }
+                        Pantalla.ENVIADA -> Enviada(app)
+                        Pantalla.SOLICITUDES -> Formulario(app, 0) { Solicitudes(app) }
+                        Pantalla.INICIO -> Principal(app)
+                        Pantalla.WEB -> Column(Modifier.fillMaxSize().imePadding()) {
+                            Barra(app, app.tituloWeb)
+                            Box(Modifier.weight(1f).navigationBarsPadding()) { VistaWeb(app) }
+                        }
+                    }
                 }
-                when (app.pantalla) {
-                    Pantalla.BIENVENIDA -> Bienvenida(app)
-                    Pantalla.MENOR -> DatosMenor(app)
-                    Pantalla.TUTOR -> Tutor(app)
-                    Pantalla.CONFIRMAR -> Confirmar(app)
-                    Pantalla.ENVIADA -> Enviada(app)
-                    Pantalla.SOLICITUDES -> Solicitudes(app)
-                    Pantalla.INICIO -> Inicio(app)
+                // Avisos que bajan desde arriba
+                AnimatedVisibility(
+                    visible = app.aviso != null,
+                    enter = slideInVertically(spring(dampingRatio = Spring.DampingRatioLowBouncy)) { -it * 2 } + fadeIn(),
+                    exit = fadeOut()
+                ) {
+                    Text(
+                        app.aviso.orEmpty(),
+                        Modifier.statusBarsPadding().padding(12.dp).fillMaxWidth().clip(RoundedCornerShape(18.dp))
+                            .background(Amarillo).pulsable { app.aviso = null }.padding(16.dp),
+                        color = Tinta, fontWeight = FontWeight.SemiBold
+                    )
                 }
+                AnimatedVisibility(visible = app.intro, enter = fadeIn(tween(0)), exit = fadeOut(tween(450))) { Intro() }
+            }
+        }
+    }
+}
+
+/** Barra morada con el logotipo (o un título) y la flecha de volver. */
+@Composable
+fun Barra(app: MainActivity, titulo: String = "") {
+    Row(
+        Modifier.fillMaxWidth().background(Morado).statusBarsPadding().height(64.dp).padding(horizontal = 14.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Box(
+            Modifier.size(42.dp).pulsable { app.atras() }.clip(CircleShape).background(Color.White.copy(alpha = 0.18f)),
+            contentAlignment = Alignment.Center
+        ) { Text("←", color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold) }
+        Text(titulo, Modifier.weight(1f).padding(horizontal = 14.dp), color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
+        Image(painterResource(R.drawable.logo), "Placeta Junior", Modifier.height(40.dp))
+    }
+}
+
+@Composable
+private fun Bienvenida(app: MainActivity) {
+    BoxWithConstraints(Modifier.fillMaxSize().background(Morado)) {
+        val alto = maxHeight
+        Confeti(Modifier.fillMaxSize(), cuantas = 16)
+        Column(
+            Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Image(painterResource(R.drawable.logo), "Placeta Junior", Modifier.padding(top = 18.dp).height(84.dp).entra(0))
+            Spacer(Modifier.height(14.dp))
+            CandelaEnRoseta(R.drawable.candela_navidad, minOf(maxWidth * 0.72f, alto * 0.34f, 340.dp), Color(0xFFE28F78), Modifier.entra(1))
+            Spacer(Modifier.height(18.dp))
+            Column(
+                Modifier.widthIn(max = 560.dp).fillMaxWidth().clip(RoundedCornerShape(topStart = 34.dp, topEnd = 34.dp))
+                    .background(Color.White).padding(horizontal = 24.dp, vertical = 22.dp).navigationBarsPadding(),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Text("¡Hola! ¿Jugamos?", fontSize = 30.sp, fontWeight = FontWeight.Bold, modifier = Modifier.entra(2))
+                Boton("Entrar con PlacetaID", Modifier.entra(3), ocupado = app.ocupado) { app.entrar(false) }
+                Boton("Crear cuenta", Modifier.entra(4), color = Amarillo) { app.aviso = null; app.pantalla = Pantalla.MENOR }
+                Boton("Jugar sin cuenta", Modifier.entra(5), color = Verde) { app.jugarSinCuenta() }
+                TextButton(onClick = { app.entrar(true, verSolicitudes = true) }) { Text("Soy tutor: ver mis solicitudes", fontSize = 16.sp) }
+            }
+        }
+    }
+}
+
+/** Pantallas del alta: barra, paso en el que estás y contenido centrado. */
+@Composable
+private fun Formulario(app: MainActivity, paso: Int, contenido: @Composable ColumnScope.() -> Unit) {
+    Column(Modifier.fillMaxSize().imePadding()) {
+        Barra(app, if (paso == 0) "Mis solicitudes" else "Crear cuenta")
+        Column(
+            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp).navigationBarsPadding(),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Column(Modifier.widthIn(max = 520.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                if (paso > 0) Pasos(paso)
+                contenido()
             }
         }
     }
 }
 
 @Composable
-private fun Cabecera(app: MainActivity) {
-    Row(
-        Modifier.fillMaxWidth().background(Morado).padding(horizontal = 16.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Image(painterResource(R.drawable.logo), "Placeta Junior", Modifier.width(120.dp).heightIn(max = 56.dp))
-        Column(Modifier.weight(1f), horizontalAlignment = Alignment.End) {
-            if (app.ocupado) CircularProgressIndicator(Modifier.size(28.dp), color = Color.White)
-            else if (app.pantalla == Pantalla.INICIO) TextButton(onClick = { app.cerrarSesion() }) { Text("Salir", color = Color.White) }
-            else if (app.pantalla != Pantalla.BIENVENIDA) TextButton(onClick = { app.atras() }) { Text("Atrás", color = Color.White) }
+private fun Pasos(paso: Int) {
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        listOf("Menor", "Tutor", "Confirmar").forEachIndexed { i, nombre ->
+            val hecho = i < paso
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Box(Modifier.fillMaxWidth().height(9.dp).clip(CircleShape).background(if (hecho) Paleta[i * 2] else Color(0xFFE3DEF5)))
+                Text(nombre, fontSize = 13.sp, color = if (hecho) Tinta else Color(0xFF777487), fontWeight = FontWeight.SemiBold)
+            }
         }
     }
 }
 
 @Composable
-private fun Hoja(contenido: @Composable ColumnScope.() -> Unit) {
-    Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Column(
-            Modifier.widthIn(max = 520.dp).fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-            content = contenido
-        )
+private fun Saludo(titulo: String, foto: Int, color: Color) {
+    Row(Modifier.fillMaxWidth().entra(0), verticalAlignment = Alignment.CenterVertically) {
+        Text(titulo, Modifier.weight(1f).padding(end = 12.dp), fontSize = 27.sp, lineHeight = 31.sp, fontWeight = FontWeight.Bold)
+        CandelaEnRoseta(foto, 112.dp, color)
     }
 }
 
 @Composable
-private fun Titulo(texto: String) = Text(texto, fontSize = 28.sp, lineHeight = 34.sp, fontWeight = FontWeight.ExtraBold)
+private fun Campo(
+    valor: String, etiqueta: String, alCambiar: (String) -> Unit, orden: Int,
+    teclado: KeyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words),
+    forma: VisualTransformation = VisualTransformation.None, ayuda: String? = null, error: Boolean = false
+) {
+    OutlinedTextField(
+        valor, alCambiar, Modifier.fillMaxWidth().entra(orden), label = { Text(etiqueta) }, singleLine = true,
+        shape = RoundedCornerShape(18.dp), keyboardOptions = teclado, visualTransformation = forma, isError = error,
+        supportingText = ayuda?.let { { Text(it) } }
+    )
+}
 
-@Composable
-private fun Boton(texto: String, activo: Boolean = true, color: Color = Morado, alPulsar: () -> Unit) {
-    Button(
-        onClick = alPulsar,
-        enabled = activo,
-        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
-        shape = RoundedCornerShape(18.dp),
-        colors = ButtonDefaults.buttonColors(containerColor = color, contentColor = if (color == Naranja) Tinta else Color.White)
-    ) { Text(texto, fontSize = 18.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center) }
+/** Enseña 12032018 como 12/03/2018 mientras se escribe. */
+private val Barras = VisualTransformation { texto ->
+    val t = texto.text
+    val salida = buildString { t.forEachIndexed { i, c -> if (i == 2 || i == 4) append('/'); append(c) } }
+    TransformedText(AnnotatedString(salida), object : OffsetMapping {
+        override fun originalToTransformed(offset: Int) = offset + (if (offset > 2) 1 else 0) + (if (offset > 4) 1 else 0)
+        override fun transformedToOriginal(offset: Int) = (offset - (if (offset > 2) 1 else 0) - (if (offset > 5) 1 else 0)).coerceIn(0, t.length)
+    })
 }
 
 @Composable
-private fun Bienvenida(app: MainActivity) = Hoja {
-    Titulo("¡Hola! ¿Jugamos?")
-    Boton("Entrar con PlacetaID", activo = !app.ocupado) { app.entrar(false) }
-    Boton("Crear cuenta", activo = !app.ocupado, color = Naranja) { app.aviso = null; app.pantalla = Pantalla.MENOR }
-    TextButton(onClick = { app.abrirWeb("$WEB/app/android/actividades") }, Modifier.fillMaxWidth()) { Text("Jugar sin cuenta") }
-    TextButton(onClick = { app.entrar(true, verSolicitudes = true) }, Modifier.fillMaxWidth()) { Text("Soy tutor: ver mis solicitudes") }
-}
-
-@Composable
-private fun DatosMenor(app: MainActivity) = Hoja {
+private fun DatosMenor(app: MainActivity) {
     var nombre by rememberSaveable { mutableStateOf(app.menor) }
     var apellidos by rememberSaveable { mutableStateOf(app.apellidos) }
     // La fecha se escribe como día/mes/año y se guarda como año-mes-día
     var fecha by rememberSaveable { mutableStateOf(app.nacimiento.split("-").reversed().joinToString("")) }
-    val cifras = fecha.filter { it.isDigit() }.take(8)
-    Titulo("Datos de la niña o el niño")
-    OutlinedTextField(nombre, { nombre = it.take(40) }, Modifier.fillMaxWidth(), label = { Text("Nombre") }, singleLine = true)
-    OutlinedTextField(apellidos, { apellidos = it.take(60) }, Modifier.fillMaxWidth(), label = { Text("Apellidos") }, singleLine = true)
-    OutlinedTextField(
-        fecha, { fecha = it.filter { c -> c.isDigit() }.take(8) }, Modifier.fillMaxWidth(),
-        label = { Text("Fecha de nacimiento (DDMMAAAA)") }, singleLine = true,
-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-        supportingText = { if (cifras.length == 8) Text("${cifras.take(2)}/${cifras.substring(2, 4)}/${cifras.drop(4)}") }
+    Saludo("¿Quién va a jugar?", R.drawable.candela_hola, Amarillo)
+    Campo(nombre, "Nombre", { nombre = it.take(40) }, 1)
+    Campo(apellidos, "Apellidos", { apellidos = it.take(60) }, 2)
+    Campo(
+        fecha, "Fecha de nacimiento", { fecha = it.filter { c -> c.isDigit() }.take(8) }, 3,
+        teclado = KeyboardOptions(keyboardType = KeyboardType.Number), forma = Barras, ayuda = "Día, mes y año. No hace falta DNI."
     )
-    Text("Estos datos se quedan en este móvil hasta que la persona tutora confirme.")
-    Boton("Seguir", activo = nombre.isNotBlank() && apellidos.isNotBlank() && cifras.length == 8) {
-        app.guardarMenor(nombre.trim(), apellidos.trim(), "${cifras.drop(4)}-${cifras.substring(2, 4)}-${cifras.take(2)}")
+    Boton("Seguir", Modifier.entra(4), activo = nombre.isNotBlank() && apellidos.isNotBlank() && fecha.length == 8) {
+        app.guardarMenor(nombre.trim(), apellidos.trim(), "${fecha.drop(4)}-${fecha.substring(2, 4)}-${fecha.take(2)}")
     }
 }
 
 @Composable
-private fun Tutor(app: MainActivity) = Hoja {
+private fun Tutor(app: MainActivity) {
     var sinCuenta by rememberSaveable { mutableStateOf(false) }
-    Titulo("Ahora, tu madre, padre o tutor")
-    Text("¿Ya tiene PlacetaID?", fontSize = 20.sp, fontWeight = FontWeight.Bold)
+    Saludo("Ahora, tu madre, padre o tutor", R.drawable.candela_piensa, Azul)
+    Text("¿Ya tiene PlacetaID?", fontSize = 21.sp, fontWeight = FontWeight.SemiBold)
     if (!sinCuenta) {
-        Boton("Sí, entrar", activo = !app.ocupado) { app.entrar(true) }
-        Boton("No, todavía no", color = Naranja) { sinCuenta = true }
+        Boton("Sí, entrar", Modifier.entra(1), ocupado = app.ocupado) { app.entrar(true) }
+        Boton("No, todavía no", Modifier.entra(2), color = Amarillo) { sinCuenta = true }
     } else {
-        Text("1. Crea tu PlacetaID como persona tutora. Hay que ser mayor de edad.")
-        Boton("Crear mi PlacetaID", color = Naranja) { app.abrirWeb(ALTA_PLACETAID) }
-        Text("2. Cuando tengas tu DIP y tu contraseña, vuelve aquí y entra.")
-        Boton("Ya la tengo, entrar", activo = !app.ocupado) { app.entrar(true) }
+        Paso("1", "Crea tu PlacetaID como persona tutora. Hay que ser mayor de edad.", Rosa)
+        Boton("Crear mi PlacetaID", color = Amarillo) { app.abrirWeb(ALTA_PLACETAID, "Crear PlacetaID") }
+        Paso("2", "Con tu DIP y tu contraseña, entra para vincular.", Verde)
+        Boton("Ya la tengo, entrar", ocupado = app.ocupado) { app.entrar(true) }
     }
+}
+
+@Composable
+private fun Paso(numero: String, texto: String, color: Color) {
+    Tarjeta {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(44.dp).clip(Roseta).background(color), contentAlignment = Alignment.Center) {
+                Text(numero, color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+            }
+            Text(texto, Modifier.padding(start = 14.dp))
+        }
+    }
+}
+
+@Composable
+fun Tarjeta(modifier: Modifier = Modifier, contenido: @Composable ColumnScope.() -> Unit) {
+    Column(
+        modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Color.White).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp), content = contenido
+    )
 }
 
 @Composable
@@ -181,92 +280,72 @@ private fun Aceptar(texto: String, marcado: Boolean, alCambiar: (Boolean) -> Uni
 }
 
 @Composable
-private fun Confirmar(app: MainActivity) = Hoja {
+private fun Confirmar(app: MainActivity) {
     var terminos by rememberSaveable { mutableStateOf(false) }
     var privacidad by rememberSaveable { mutableStateOf(false) }
     var tutela by rememberSaveable { mutableStateOf(false) }
+    // La contraseña no se guarda en disco ni en el estado restaurable
     var clave by remember { mutableStateOf("") }
     var repetida by remember { mutableStateOf("") }
     var ver by remember { mutableStateOf(false) }
     val tapado = if (ver) VisualTransformation.None else PasswordVisualTransformation()
     val teclado = KeyboardOptions(keyboardType = KeyboardType.Password)
-    val claveLista = claveValida(clave) && clave == repetida
     val fecha = remember(app.nacimiento) { app.nacimiento.split("-").reversed().joinToString("/") }
-    Titulo("Confirma la vinculación")
-    Card(colors = CardDefaults.cardColors(containerColor = Color.White), modifier = Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text("Persona tutora: ${app.sesion?.nombre.orEmpty()}", fontWeight = FontWeight.Bold)
-            Text("Menor: ${app.menor} ${app.apellidos}")
-            Text("Nacimiento: $fecha")
-        }
+    Saludo("Confirma la vinculación", R.drawable.candela_hola, Verde)
+    Tarjeta {
+        Text("${app.menor} ${app.apellidos}", fontSize = 21.sp, fontWeight = FontWeight.Bold)
+        Text("Nacimiento: $fecha")
+        Text("Persona tutora: ${app.sesion?.nombre.orEmpty()}", color = Color(0xFF5E5A74))
     }
-    Text("Pon una contraseña para ${app.menor}", fontSize = 20.sp, fontWeight = FontWeight.Bold)
-    OutlinedTextField(
-        clave, { clave = it.take(64) }, Modifier.fillMaxWidth(), label = { Text("Contraseña") }, singleLine = true,
-        visualTransformation = tapado, keyboardOptions = teclado,
-        supportingText = { Text("8 o más, con letras y números, sin símbolos") }
-    )
-    OutlinedTextField(
-        repetida, { repetida = it.take(64) }, Modifier.fillMaxWidth(), label = { Text("Repite la contraseña") }, singleLine = true,
-        visualTransformation = tapado, keyboardOptions = teclado, isError = repetida.isNotEmpty() && clave != repetida
-    )
+    Text("Pon una contraseña para ${app.menor}", fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
+    Campo(clave, "Contraseña", { clave = it.take(64) }, 1, teclado, tapado, "8 o más, con letras y números, sin símbolos")
+    Campo(repetida, "Repite la contraseña", { repetida = it.take(64) }, 2, teclado, tapado, error = repetida.isNotEmpty() && clave != repetida)
     Aceptar("Mostrar la contraseña", ver) { ver = it }
-    TextButton(onClick = { app.abrirWeb("$WEB/terminos") }) { Text("Leer los términos") }
+    TextButton(onClick = { app.abrirWeb("$WEB/terminos", "Términos") }) { Text("Leer los términos") }
     Aceptar("Acepto los términos de Placeta Junior", terminos) { terminos = it }
-    TextButton(onClick = { app.abrirWeb("$WEB/privacidad") }) { Text("Leer la política de privacidad") }
+    TextButton(onClick = { app.abrirWeb("$WEB/privacidad", "Privacidad") }) { Text("Leer la política de privacidad") }
     Aceptar("Acepto la política de privacidad y el tratamiento de los datos del menor", privacidad) { privacidad = it }
     Aceptar("Declaro que soy su madre, padre o tutor legal", tutela) { tutela = it }
-    Boton("Confirmar vinculación", activo = claveLista && terminos && privacidad && tutela && !app.ocupado) { app.vincular(clave) }
+    Boton(
+        "Confirmar vinculación",
+        activo = claveValida(clave) && clave == repetida && terminos && privacidad && tutela, ocupado = app.ocupado
+    ) { app.vincular(clave) }
     TextButton(onClick = { app.pantalla = Pantalla.MENOR }) { Text("Cambiar los datos del menor") }
 }
 
 @Composable
-private fun Enviada(app: MainActivity) = Hoja {
-    Titulo("Solicitud enviada")
-    Text("Administración la revisará. Cuando la apruebe, tendrá su DIP y entrará con él y con la contraseña que has puesto. El DIP lo verás en «Ver mis solicitudes».")
-    Boton("Volver al inicio") { app.pantalla = Pantalla.BIENVENIDA }
+private fun Enviada(app: MainActivity) {
+    Box(Modifier.fillMaxSize().background(Verde)) {
+        Confeti(Modifier.fillMaxSize(), cuantas = 34, semilla = 3)
+        Column(
+            Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().padding(28.dp).verticalScroll(rememberScrollState()),
+            horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(18.dp)
+        ) {
+            CandelaEnRoseta(R.drawable.candela_hola, 220.dp, Amarillo, Modifier.entra(0))
+            Text("¡Solicitud enviada!", fontSize = 32.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, modifier = Modifier.entra(1))
+            Tarjeta(Modifier.entra(2)) {
+                Text("Administración la revisará. Cuando la apruebe, tendrá su DIP y entrará con él y con la contraseña que has puesto. El DIP lo verás en «Ver mis solicitudes».")
+            }
+            Boton("Volver al inicio", Modifier.entra(3), color = Color.White) { app.pantalla = Pantalla.BIENVENIDA }
+        }
+    }
 }
 
 @Composable
-private fun Solicitudes(app: MainActivity) = Hoja {
-    Titulo("Mis solicitudes")
-    if (app.solicitudes.isEmpty() && !app.ocupado) Text("No hay solicitudes.")
-    app.solicitudes.forEach { solicitud ->
-        Card(colors = CardDefaults.cardColors(containerColor = Color.White), modifier = Modifier.fillMaxWidth()) {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(solicitud.nombre.ifBlank { "Solicitud rechazada" }, fontWeight = FontWeight.Bold)
-                Text(when (solicitud.estado) { "approved" -> "Aprobada"; "rejected" -> "Rechazada"; else -> "Pendiente de revisión" })
-                if (solicitud.dip.isNotBlank()) Text("DIP: ${solicitud.dip}", fontSize = 20.sp, fontWeight = FontWeight.ExtraBold)
-            }
+private fun Solicitudes(app: MainActivity) {
+    if (app.ocupado) Box(Modifier.fillMaxWidth().heightIn(min = 120.dp), contentAlignment = Alignment.Center) { Puntos() }
+    else if (app.solicitudes.isEmpty()) Saludo("Todavía no hay solicitudes", R.drawable.candela_piensa, Violeta)
+    app.solicitudes.forEachIndexed { i, solicitud ->
+        val (estado, color) = when (solicitud.estado) {
+            "approved" -> "Aprobada" to Verde
+            "rejected" -> "Rechazada" to Rosa
+            else -> "Pendiente de revisión" to Amarillo
+        }
+        Tarjeta(Modifier.entra(i)) {
+            Text(solicitud.nombre.ifBlank { "Solicitud rechazada" }, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+            Text(estado, Modifier.clip(CircleShape).background(color).padding(horizontal = 12.dp, vertical = 4.dp), fontWeight = FontWeight.SemiBold)
+            if (solicitud.dip.isNotBlank()) Text("DIP: ${solicitud.dip}", fontSize = 22.sp, fontWeight = FontWeight.Bold)
         }
     }
     Boton("Salir") { app.cerrarSesion() }
-}
-
-@Composable
-private fun Inicio(app: MainActivity) {
-    val grupos = app.catalogo.groupBy { it.categoria }.toList()
-    LazyColumn(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        item { Column(Modifier.padding(start = 20.dp, top = 20.dp, end = 20.dp)) { Titulo("¡Hola, ${app.sesion?.nombre.orEmpty()}!") } }
-        if (grupos.isEmpty() && !app.ocupado) item {
-            Column(Modifier.padding(20.dp)) { Boton("Cargar actividades") { app.recargar() } }
-        }
-        items(grupos) { (categoria, lista) ->
-            Text(categoria, Modifier.padding(horizontal = 20.dp), fontSize = 20.sp, fontWeight = FontWeight.Bold)
-            LazyRow(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                items(lista) { actividad ->
-                    Card(
-                        onClick = { app.abrirWeb("$WEB/app/android/actividades/${actividad.id}") },
-                        colors = CardDefaults.cardColors(containerColor = Color.White),
-                        modifier = Modifier.padding(start = 4.dp).width(180.dp).heightIn(min = 120.dp)
-                    ) {
-                        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                            Text(actividad.titulo, fontWeight = FontWeight.Bold, maxLines = 3)
-                            Text("Jugar", color = Morado, fontWeight = FontWeight.ExtraBold)
-                        }
-                    }
-                }
-            }
-        }
-    }
 }
