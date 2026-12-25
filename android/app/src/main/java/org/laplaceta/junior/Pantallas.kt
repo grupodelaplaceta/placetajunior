@@ -1,5 +1,6 @@
 package org.laplaceta.junior
 
+import androidx.compose.animation.animateColorAsState
 import kotlinx.coroutines.delay
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.animation.AnimatedContent
@@ -145,7 +146,10 @@ fun Barra(app: MainActivity, titulo: String = "") {
 
 @Composable
 private fun Bienvenida(app: MainActivity) {
-    BoxWithConstraints(Modifier.fillMaxSize().background(Morado).statusBarsPadding()) {
+    // Como en la web: el fondo toma el color de la diapositiva que se ve
+    var color by remember { mutableStateOf(Morado) }
+    val fondo by animateColorAsState(color, tween(600), label = "entrada")
+    BoxWithConstraints(Modifier.fillMaxSize().background(fondo).statusBarsPadding()) {
         val alto = maxHeight
         val ancho = maxWidth
         Confeti(Modifier.fillMaxSize(), cuantas = 16)
@@ -154,9 +158,13 @@ private fun Bienvenida(app: MainActivity) {
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Image(painterResource(R.drawable.logo), "Placeta Junior", Modifier.padding(top = 18.dp).height(84.dp).entra(0))
-            Spacer(Modifier.height(14.dp))
-            CandelaEnRoseta(R.drawable.candela_navidad, minOf(ancho * 0.72f, alto * 0.34f, 340.dp), Color(0xFFE28F78), Modifier.entra(1), Alignment.TopCenter)
-            Spacer(Modifier.height(18.dp))
+            Spacer(Modifier.height(10.dp))
+            // Las diapositivas de la web; si aún no han llegado, Candela
+            if (app.diapos.isNotEmpty()) Box(Modifier.widthIn(max = minOf(560.dp, alto * 0.7f)).entra(1)) {
+                Cartel(app, conFondo = false) { color = it }
+            }
+            else CandelaEnRoseta(R.drawable.candela_navidad, minOf(ancho * 0.72f, alto * 0.34f, 340.dp), Color(0xFFE28F78), Modifier.entra(1), Alignment.TopCenter)
+            Spacer(Modifier.height(10.dp))
             Column(
                 Modifier.weight(1f).widthIn(max = 560.dp).fillMaxWidth().clip(RoundedCornerShape(topStart = 34.dp, topEnd = 34.dp))
                     .background(Color.White).padding(horizontal = 24.dp, vertical = 22.dp).navigationBarsPadding(),

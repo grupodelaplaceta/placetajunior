@@ -116,6 +116,14 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    /** Lo que se cambie en la web se ve al volver a la app, sin tener que cerrarla. */
+    private fun sincronizarDiapositivas() {
+        if (cargando) return
+        lifecycleScope.launch {
+            runCatching { diapositivas() }.onSuccess { if (it.isNotEmpty()) diapos = it }
+        }
+    }
+
     fun recargar() {
         lifecycleScope.launch { cargarCatalogo() }
     }
@@ -293,6 +301,7 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         refrescar()
+        sincronizarDiapositivas()
     }
 
     private fun recibir(m: Monedero) {

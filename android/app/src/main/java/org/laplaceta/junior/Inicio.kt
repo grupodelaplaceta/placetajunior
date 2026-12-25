@@ -195,7 +195,7 @@ private fun Portada(app: MainActivity) {
 
 /** Las diapositivas de la web: el fondo toma el color de cada imagen. */
 @Composable
-private fun Cartel(app: MainActivity) {
+fun Cartel(app: MainActivity, conFondo: Boolean = true, alCambiar: (Color) -> Unit = {}) {
     val diapos = app.diapos
     if (diapos.isEmpty()) {
         Box(Modifier.fillMaxWidth().background(MoradoOscuro).padding(16.dp)) {
@@ -210,8 +210,10 @@ private fun Cartel(app: MainActivity) {
             pagina.animateScrollToPage((pagina.currentPage + 1) % diapos.size, animationSpec = tween(700))
         }
     }
-    val fondo by animateColorAsState(diapos[pagina.currentPage.coerceIn(0, diapos.lastIndex)].color, tween(600), label = "fondo")
-    Column(Modifier.fillMaxWidth().background(fondo).padding(vertical = 14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    val color = diapos[pagina.currentPage.coerceIn(0, diapos.lastIndex)].color
+    LaunchedEffect(color) { alCambiar(color) }
+    val fondo by animateColorAsState(color, tween(600), label = "fondo")
+    Column(Modifier.fillMaxWidth().background(if (conFondo) fondo else Color.Transparent).padding(vertical = 14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         HorizontalPager(pagina, contentPadding = PaddingValues(horizontal = 18.dp), pageSpacing = 10.dp) { i ->
             ImagenWeb(diapos[i].imagen, diapos[i].color, Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(RoundedCornerShape(22.dp))) { Puntos(tam = 9.dp) }
         }
