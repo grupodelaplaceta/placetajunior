@@ -30,3 +30,14 @@ condiciones de Placeta Junior se aceptan aparte; el DIP lo asigna PlacetaID, nun
 
 ## Compilar
 `./gradlew assembleDebug` (JDK 17 y Android SDK 35). GitHub Actions lo compila en cada cambio de `android/`.
+
+## Activar en producción
+
+Lo ejecuta una persona administradora, en su ordenador (Node 18 o posterior):
+
+```sh
+npx vercel@latest login
+node tools/activar-app.mjs
+```
+
+Pide la clave de servicio de Supabase. Registra «Placeta Junior» en PlacetaID (DIP obligatorio, cuentas de menores admitidas), crea los dos clientes API de PlacetaONE y guarda las variables en Vercel sin mostrar ninguna clave. Se puede repetir para renovarlas. Después hay que volver a desplegar `placetaid-web-2027` y `placetajunior`.
