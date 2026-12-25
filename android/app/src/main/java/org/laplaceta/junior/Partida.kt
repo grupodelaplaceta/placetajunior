@@ -164,7 +164,7 @@ private fun retosDe(b: JSONObject): List<Reto>? {
         }
         "buscar" -> {
             val objetos = d.optJSONArray("objetos").textos().map { it.split('|') }
-            listOf(Buscar(titulo, instrucciones, objetos.map { it.getOrElse(1) { it[0] } to (it.getOrNull(2) == "1") }, d.optInt("objetivo", 1)))
+            listOf(Buscar(titulo, instrucciones, objetos.map { o -> o.getOrElse(1) { o[0] } to (o.getOrNull(2) == "1") }, d.optInt("objetivo", 1)))
         }
         "mapa_mundi" -> d.optJSONArray("paises").textos().shuffled().let { ps -> ps.mapIndexed { i, pais -> Mapa(tr("País %s de %s", i + 1, ps.size), pais, ps) } }
         "esquema" -> listOf(Esquema(titulo, b.optJSONObject("esquema") ?: b))
@@ -212,7 +212,7 @@ data class Producto(val nombre: String, val precio: Double)
 private fun productos(a: JSONArray?): List<Producto> = (0 until (a?.length() ?: 0)).map { i ->
     val o = a!!.optJSONObject(i)
     if (o != null) Producto(o.texto("nombre"), o.optDouble("precio", 0.0))
-    else a.optString(i).split('|').let { Producto(it.getOrElse(1) { it[0] }, it.getOrNull(2)?.toDoubleOrNull() ?: 0.0) }
+    else a.optString(i).split('|').let { t -> Producto(t.getOrElse(1) { t[0] }, t.getOrNull(2)?.toDoubleOrNull() ?: 0.0) }
 }
 
 /** Monta la partida. Devuelve null si la actividad tiene algo que solo se puede jugar en la web. */
