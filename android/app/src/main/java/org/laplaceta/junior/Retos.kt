@@ -114,15 +114,15 @@ class Ordenar(rotulo: String, private val titulo: String, private val piezas: Li
     }
 }
 
-private data class Casilla2(val f: Int, val c: Int)
+internal data class Casilla2(val f: Int, val c: Int)
 
 /** Sopa de letras: se arrastra el dedo o se tocan la primera y la última letra. */
 class Sopa(palabras: List<String>, tamano: Int, private val pistas: List<String>, private val imagen: String) : Reto("Sopa de letras") {
-    private val validas = palabras.map { it.uppercase(Locale.ROOT).replace(Regex("[^A-ZÑÁÉÍÓÚÜÇ]"), "") }
+    internal val validas = palabras.map { it.uppercase(Locale.ROOT).replace(Regex("[^A-ZÑÁÉÍÓÚÜÇ]"), "") }
         .map { p -> p.replace('Á', 'A').replace('É', 'E').replace('Í', 'I').replace('Ó', 'O').replace('Ú', 'U').replace('Ü', 'U') }.filter { it.length >= 2 }
-    private val rejilla: List<CharArray>
+    internal val rejilla: List<CharArray>
     private val lado: Int
-    private var halladas by mutableStateOf(emptyMap<Int, List<Casilla2>>())
+    internal var halladas by mutableStateOf(emptyMap<Int, List<Casilla2>>())
     private var trazo by mutableStateOf(emptyList<Casilla2>())
     private var primera: Casilla2? = null
 
@@ -383,8 +383,8 @@ class Ticket(private val compra: List<Pair<Producto, Int>>, private val pago: Do
 }
 
 /** Servir en la pizza la fracción que pide el cliente. */
-class Pizza(private val mesa: String, private val pedido: String, private val numerador: Int, private val porciones: Int) : Reto("La pizzería") {
-    private var servidas by mutableStateOf(emptySet<Int>())
+class Pizza(private val mesa: String, private val pedido: String, internal val numerador: Int, private val porciones: Int) : Reto("La pizzería") {
+    internal var servidas by mutableStateOf(emptySet<Int>())
     private var mal by mutableStateOf(false)
 
     @Composable

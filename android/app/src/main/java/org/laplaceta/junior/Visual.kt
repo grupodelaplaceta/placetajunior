@@ -175,7 +175,7 @@ class Hallados {
 }
 
 /** Buscar un país: mapa de colores que se amplía con los dedos, con pistas si no sale. */
-class Mapa(rotulo: String, private val pais: String, private val todos: List<String>, private val hallados: Hallados) : Reto(rotulo) {
+class Mapa(rotulo: String, internal val pais: String, private val todos: List<String>, internal val hallados: Hallados) : Reto(rotulo) {
     private var tocado by mutableStateOf<String?>(null)
     private var fallos by mutableStateOf(0)
     private var pista by mutableStateOf("")
@@ -233,10 +233,10 @@ class Mapa(rotulo: String, private val pais: String, private val todos: List<Str
                                 fallos++
                                 j.fallo()
                                 val meta = paises.firstOrNull { it.nombre == buscado }?.centro ?: centro
-                                val arriba = if (meta.y < cual.centro.y - 2) "arriba" else if (meta.y > cual.centro.y + 2) "abajo" else ""
-                                val lado = if (meta.x < cual.centro.x - 2) "a la izquierda" else if (meta.x > cual.centro.x + 2) "a la derecha" else ""
-                                pista = tr("Eso es %s.", enCastellano(cual.nombre)) + " " +
-                                    if (fallos >= 2) "Fíjate en el que parpadea." else tr("Busca más %s.", listOf(arriba, lado).filter { it.isNotEmpty() }.joinToString(" y ").ifEmpty { "cerca" })
+                                val arriba = if (meta.y < cual.centro.y - 2) tr("arriba") else if (meta.y > cual.centro.y + 2) tr("abajo") else ""
+                                val lado = if (meta.x < cual.centro.x - 2) tr("a la izquierda") else if (meta.x > cual.centro.x + 2) tr("a la derecha") else ""
+                                pista = tr("Eso es %s.", tr(enCastellano(cual.nombre))) + " " +
+                                    if (fallos >= 2) tr("Fíjate en el que parpadea.") else tr("Busca más %s.", listOf(arriba, lado).filter { it.isNotEmpty() }.joinToString(tr(" y ")).ifEmpty { tr("cerca") })
                             }
                         }
                     }
@@ -264,8 +264,8 @@ class Mapa(rotulo: String, private val pais: String, private val todos: List<Str
                         drawPath(p.contorno, Color(0xFF4B3A8F), style = Stroke(1.4.dp.toPx() / s, join = StrokeJoin.Round))
                     }
                 }
-                paises.filter { it.nombre in hallados.nombres }.forEach { rotular(enCastellano(it.nombre), aqui(it.centro), 15.dp.toPx()) }
-                tocado?.takeIf { it != buscado }?.let { n -> paises.firstOrNull { it.nombre == n }?.let { rotular(enCastellano(n), aqui(it.centro), 15.dp.toPx(), Rojo) } }
+                paises.filter { it.nombre in hallados.nombres }.forEach { rotular(tr(enCastellano(it.nombre)), aqui(it.centro), 15.dp.toPx()) }
+                tocado?.takeIf { it != buscado }?.let { n -> paises.firstOrNull { it.nombre == n }?.let { rotular(tr(enCastellano(n)), aqui(it.centro), 15.dp.toPx(), Rojo) } }
                 // Rosa de los vientos
                 val r = Offset(30.dp.toPx(), size.height - 36.dp.toPx())
                 drawCircle(Color.White, 22.dp.toPx(), r)
@@ -280,7 +280,7 @@ class Mapa(rotulo: String, private val pais: String, private val todos: List<Str
             }
         }
         when {
-            hecho -> Text(tr("¡Has encontrado %s!", pais), color = Verde, fontWeight = FontWeight.Bold, fontSize = 20.sp)
+            hecho -> Text(tr("¡Has encontrado %s!", tr(pais)), color = Verde, fontWeight = FontWeight.Bold, fontSize = 20.sp)
             pista.isNotEmpty() -> Text(pista, color = Rojo, fontWeight = FontWeight.SemiBold, fontSize = 18.sp, textAlign = TextAlign.Center)
             else -> Text("Toca el país. Con dos dedos puedes acercar el mapa.", fontSize = 15.sp, textAlign = TextAlign.Center)
         }

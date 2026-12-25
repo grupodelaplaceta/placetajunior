@@ -1,6 +1,10 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 26.12.1 · App Android
+
+- Primera versión para Google Play: apunta a Android 16 (API 36), juegos nativos traducidos y `tools/firmar-app.mjs` para firmar el paquete sin que la clave salga del ordenador.
+
 ## 2026-12-25 · App Android (en desarrollo)
 
 - Acceso con PlacetaID y alta Junior confirmada por el tutor (`/api/app/*`, cerrado hasta configurarlo).

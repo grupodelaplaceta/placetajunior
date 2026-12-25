@@ -59,10 +59,10 @@ if [[ "${GITHUB_HEAD_REF:-}" == *play* ]]; then
     demo enter; demo clock -e hhmm 1000; demo battery -e level 100 -e plugged false
     demo network -e wifi show -e level 4 -e mobile hide; demo notifications -e visible false
     for idioma in es ca eu en; do
-      for m in inicio actividades biblioteca placetas enviar perfiles; do
+      for m in inicio actividades mapa sopa pizza tangram placetas perfiles; do
         "$ADB" shell am force-stop org.laplaceta.junior
         "$ADB" shell am start -W -n org.laplaceta.junior/.MainActivity --es muestra "$m" --es idioma "$idioma" >/dev/null
-        sleep 10
+        sleep 12
         "$ADB" exec-out screencap -p > "tienda/$nombre-$idioma-$m.png"
       done
     done

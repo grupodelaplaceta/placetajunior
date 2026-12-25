@@ -34,6 +34,13 @@ fun muestra(app: MainActivity, intent: Intent?) {
     if (app.pantalla == Pantalla.PERFILES) app.pantalla = Pantalla.BIENVENIDA
     if (cual == "intro") app.introFija = true else app.sinIntro = true
     if (cual.startsWith("juego:")) { probarJuego(app, cual.split(':')[1], cual.split(':')[2]); return }
+    val juego = mapOf(
+        "mapa" to ("0997f4b2-ff09-4ee8-ba1d-5b0caf12037a" to "Mapa"),
+        "sopa" to ("act-1786221946302-a5f06d" to "Sopa"),
+        "pizza" to ("d65b037e-516b-47e8-840e-892983c758ec" to "Pizza"),
+        "tangram" to ("0a0ac136-77e0-4015-b51a-56ac37e32660" to "Elegir")
+    )[cual]
+    if (juego != null) { posar(app, juego.first, juego.second); return }
     when (cual) {
         "menor" -> app.pantalla = Pantalla.MENOR
         "tutor" -> app.pantalla = Pantalla.TUTOR
@@ -77,5 +84,38 @@ private fun probarJuego(app: MainActivity, id: String, como: String) {
             val cual = como.removePrefix(tipo).toIntOrNull() ?: 0
             p.indice = p.retos.indices.filter { p.retos[it].javaClass.simpleName == tipo }.getOrElse(cual) { 0 }
         }
+    }
+}
+
+/** Para las capturas de la tienda: una partida a medias, como la vería quien está jugando. */
+private fun posar(app: MainActivity, id: String, tipo: String) {
+    app.abrirJuego(id, "")
+    app.lifecycleScope.launch {
+        var vueltas = 0
+        while (app.partida == null && vueltas++ < 120) delay(250)
+        val p = app.partida ?: return@launch
+        app.tituloJuego = p.titulo
+        var cual = p.retos.indexOfFirst { it.javaClass.simpleName == tipo }.coerceAtLeast(0)
+        when (val reto = p.retos[cual]) {
+            is Mapa -> {
+                val ya = listOf("Francia" to "France", "Italia" to "Italy", "España" to "Spain")
+                cual = p.retos.indexOfFirst { r -> r is Mapa && ya.none { it.first == r.pais } }
+                reto.hallados.nombres = ya.map { it.second }.toSet()
+            }
+            is Sopa -> {
+                val n = reto.rejilla.size
+                val lineas = (0 until n).map { f -> (0 until n).map { c -> Casilla2(f, c) } } + (0 until n).map { c -> (0 until n).map { f -> Casilla2(f, c) } }
+                reto.halladas = reto.validas.take(3).mapIndexedNotNull { i, palabra ->
+                    lineas.firstNotNullOfOrNull { l ->
+                        val desde = l.joinToString("") { reto.rejilla[it.f][it.c].toString() }.indexOf(palabra)
+                        if (desde < 0) null else i to l.subList(desde, desde + palabra.length)
+                    }
+                }.toMap()
+            }
+            is Pizza -> reto.servidas = (0 until reto.numerador).toSet()
+            else -> {}
+        }
+        p.juez.verdes = 3
+        p.indice = cual
     }
 }
