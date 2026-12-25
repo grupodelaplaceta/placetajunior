@@ -23,33 +23,25 @@ done
 sleep 25
 "$ADB" install -r app/build/outputs/apk/debug/app-debug.apk
 mkdir -p capturas
-n=0
-foto() { n=$((n+1)); "$ADB" exec-out screencap -p > "capturas/$n.png"; }
-abrir() {
-  "$ADB" shell am force-stop org.laplaceta.junior; "$ADB" logcat -c
-  "$ADB" shell am start -W -n org.laplaceta.junior/.MainActivity --es muestra "juego:$1" >/dev/null
-  for _ in $(seq 1 60); do sleep 1; "$ADB" logcat -d -s JUEGO:I | grep -qE "retos=|sin partida" && break; done
-  sleep 5
-}
-abrir "0997f4b2-ff09-4ee8-ba1d-5b0caf12037a:Mapa"; foto
-"$ADB" shell input tap 200 1350; sleep 2; foto
-abrir "2401fd4f-d3b1-4c8e-b0bd-94fb57565406:Eleccion"; "$ADB" shell input tap 540 800; sleep 2; foto
-"$ADB" shell input tap 540 1000; sleep 2; foto
-abrir "act-1786221946302-a5f06d:Sopa"; "$ADB" shell input swipe 120 1000 950 1000 600; sleep 2; foto
-"$ADB" logcat -d -s AndroidRuntime:E | head -20
+for m in intro bienvenida inicio actividades placetas enviar biblioteca perfil menor tutor confirmar enviada familia avisos error placetaid paso1 paso2 paso3 perfiles catala; do
+  "$ADB" shell am force-stop org.laplaceta.junior
+  "$ADB" shell am start -W -n org.laplaceta.junior/.MainActivity --es muestra "$m" >/dev/null
+  sleep 9
+  "$ADB" exec-out screencap -p > "capturas/$m.png"
+done
+"$ADB" logcat -d -s AndroidRuntime:E | tail -40 || true
 python3 -m pip install -q --break-system-packages pillow
 python3 - <<'PY'
 from PIL import Image, ImageDraw
-import glob
-ns = sorted(int(f.split('/')[1][:-4]) for f in glob.glob('capturas/*.png'))
-w, h, m = 270, 600, 10
-for k in range(0, len(ns), 9):
-    hoja = Image.new("RGB", (9 * (w + m) + m, h + 30 + 2 * m), "#d9d6e8")
-    d = ImageDraw.Draw(hoja)
-    for i, n in enumerate(ns[k:k+9]):
-        x = m + i * (w + m)
-        hoja.paste(Image.open(f"capturas/{n}.png").convert("RGB").resize((w, h), Image.LANCZOS), (x, m))
-        d.text((x + 4, h + m + 8), str(n), fill="#1d1744")
-    hoja.save(f"capturas/hoja{k//9}.jpg", quality=75)
+nombres = "intro bienvenida inicio actividades placetas enviar biblioteca perfil menor tutor confirmar enviada familia avisos error placetaid paso1 paso2 paso3 perfiles catala".split()
+w, h, m = 360, 800, 14
+hoja = Image.new("RGB", (7 * (w + m) + m, 3 * (h + 30 + m) + m), "#d9d6e8")
+d = ImageDraw.Draw(hoja)
+for i, n in enumerate(nombres):
+    x, y = m + i % 7 * (w + m), m + i // 7 * (h + 30 + m)
+    hoja.paste(Image.open(f"capturas/{n}.png").convert("RGB").resize((w, h), Image.LANCZOS), (x, y))
+    d.text((x + 4, y + h + 8), n, fill="#1d1744")
+hoja.save("capturas/hoja.jpg", quality=80)
 PY
-for f in capturas/hoja*.jpg; do echo "===IMG $(basename $f)"; base64 -w 4000 $f; echo "===ENDIMG"; done
+# La hoja también va al registro, para poder revisarla sin descargar nada
+echo "===HOJA==="; base64 -w 4000 capturas/hoja.jpg; echo "===FIN==="

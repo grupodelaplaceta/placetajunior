@@ -18,6 +18,7 @@ Formato Keep a Changelog; versionado semantico.
 - Placetas para cuentas Junior: saldo, movimientos, amigos que aprueba el tutor y envíos. Las normas las aplica PlacetaONE.
 - La comprobación automática vuelve a descargar el código.
 - App: descarga las miniaturas publicadas en la web (no crea ninguna), música y sonidos de la web, con botones para quitarlos.
+- App: las actividades se juegan de forma nativa (preguntas, sopa de letras, tangram, hundir la flota, mapa, tienda, reloj y demás), sin página web. Code y la biblioteca siguen en la web.
 
 ## 2026-12-25 · Biblioteca como una sección más
 
