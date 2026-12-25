@@ -23,6 +23,9 @@ fun muestra(app: MainActivity, intent: Intent?) {
     Ajustes.idioma = if (cual == "catala") "ca" else "es"
     Ajustes.mayusculas = cual == "catala"
     app.paso = 0
+    app.totalPasos = 3
+    app.perfiles = emptyList()
+    if (app.pantalla == Pantalla.PERFILES) app.pantalla = Pantalla.BIENVENIDA
     if (cual == "intro") app.introFija = true else app.sinIntro = true
     when (cual) {
         "menor" -> app.pantalla = Pantalla.MENOR
@@ -35,10 +38,11 @@ fun muestra(app: MainActivity, intent: Intent?) {
             if (cual == "placetas") junior()
         }
         "enviar" -> { junior(); app.pantalla = Pantalla.INICIO; app.pestana = 2; app.hoja = "enviar" }
-        "familia" -> { tutor(); app.pantalla = Pantalla.SOLICITUDES; app.solicitudes = listOf(Solicitud("Laia", "approved", "48213907V"), Solicitud("Pol", "approved", "51937264K")) }
+        "familia" -> { tutor(); app.pantalla = Pantalla.SOLICITUDES; app.solicitudes = listOf(Solicitud("Laia", "approved", "48213907V", "a"), Solicitud("Pol", "approved", "51937264K", "b")) }
         "avisos" -> { junior(); app.avisos = listOf(Aviso("placetas", "Te han llegado 20 Pz: Por tu cumple"), Aviso("amigo", "Pau ya es tu amigo")); app.pantalla = Pantalla.AVISOS }
         "error" -> { app.pantalla = Pantalla.BIENVENIDA; app.fallo = mensaje("sin_conexion") }
         "paso1", "paso2", "paso3" -> app.paso = cual.last().digitToInt()
+        "perfiles" -> { app.perfiles = listOf(Perfil("a", "Laia", 0, 3, false, "es"), Perfil("b", "Pol", 5, 1, true, "ca"), Perfil("c", "Nil", 3, 4, true, "es")); app.pantalla = Pantalla.PERFILES }
         "catala" -> { app.pantalla = Pantalla.INICIO; app.recargar() }
         "placetaid" -> app.abrirWeb("$PLACETAID/", "PlacetaID")
     }

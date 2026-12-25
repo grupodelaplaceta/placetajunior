@@ -9,7 +9,8 @@ Primera versión en desarrollo. Kotlin y Jetpack Compose; solo dependencias Andr
 - **Mi familia**: nombres y DIP. El control parental está en PlacetaID, sección «Familia».
 - **Placetas**: saldo, amigos y envíos entre cuentas Junior, con las normas de PlacetaONE.
 - **Avisos**: dentro de la app, al llegar placetas o aprobarse un amigo. No hay notificaciones push.
-- **Configuración por pasos**: idioma, letras y animal; sale la primera vez.
+- **Primera vez**: se pregunta el idioma. La configuración por pasos (idioma, letras, animal) está en «Yo» y en la entrada.
+- **Dispositivo compartido**: un perfil por hermano (hasta 6) con su animal, letras e idioma; el tutor elige las letras al añadirlo. El dispositivo guarda el nombre de pila y un identificador opaco, nunca el DIP. Al cambiar de jugador se cierra la sesión: las placetas piden la contraseña de cada uno.
 - **Idioma y letras**: castellano, catalán, euskera e inglés; mayúsculas o minúsculas. Los textos fijos están en `Textos.kt` (la clave es el texto en castellano) y la app pasa el ajuste a las actividades web.
 - **Inicio**: actividades por asignatura; se juegan en la web.
 

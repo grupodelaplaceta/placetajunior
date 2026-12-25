@@ -23,7 +23,7 @@ done
 sleep 25
 "$ADB" install -r app/build/outputs/apk/debug/app-debug.apk
 mkdir -p capturas
-for m in intro bienvenida inicio actividades placetas enviar biblioteca perfil menor tutor confirmar enviada familia avisos error placetaid paso1 paso2 paso3 catala; do
+for m in intro bienvenida inicio actividades placetas enviar biblioteca perfil menor tutor confirmar enviada familia avisos error placetaid paso1 paso2 paso3 perfiles catala; do
   "$ADB" shell am force-stop org.laplaceta.junior
   "$ADB" shell am start -W -n org.laplaceta.junior/.MainActivity --es muestra "$m" >/dev/null
   sleep 9
@@ -33,7 +33,7 @@ done
 python3 -m pip install -q --break-system-packages pillow
 python3 - <<'PY'
 from PIL import Image, ImageDraw
-nombres = "intro bienvenida inicio actividades placetas enviar biblioteca perfil menor tutor confirmar enviada familia avisos error placetaid ajustes catala".split()
+nombres = "intro bienvenida inicio actividades placetas enviar biblioteca perfil menor tutor confirmar enviada familia avisos error placetaid paso1 paso2 paso3 perfiles catala".split()
 w, h, m = 360, 800, 14
 hoja = Image.new("RGB", (7 * (w + m) + m, 3 * (h + 30 + m) + m), "#d9d6e8")
 d = ImageDraw.Draw(hoja)

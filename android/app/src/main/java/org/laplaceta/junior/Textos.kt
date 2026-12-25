@@ -167,5 +167,13 @@ val TEXTOS: Map<String, Array<String>> = mapOf(
     "Así se leerán los textos." to arrayOf("Així es llegiran els textos.", "Horrela irakurriko dira testuak.", "This is how text will look."),
     "Tu animal" to arrayOf("El teu animal", "Zure animalia", "Your animal"),
     "Atrás" to arrayOf("Enrere", "Atzera", "Back"),
-    "Configuración" to arrayOf("Configuració", "Konfigurazioa", "Setup")
+    "Configuración" to arrayOf("Configuració", "Konfigurazioa", "Setup"),
+    "¿Quién juega?" to arrayOf("Qui juga?", "Nor ari da jolasten?", "Who is playing?"),
+    "Entrar con otra cuenta" to arrayOf("Entra amb un altre compte", "Sartu beste kontu batekin", "Sign in with another account"),
+    "Cambiar de jugador" to arrayOf("Canvia de jugador", "Aldatu jokalaria", "Switch player"),
+    "¿Cómo verá las letras?" to arrayOf("Com veurà les lletres?", "Nola ikusiko ditu letrak?", "How will they see letters?"),
+    "Jugará en este dispositivo" to arrayOf("Jugarà en aquest dispositiu", "Gailu honetan jolastuko du", "Will play on this device"),
+    "Añadir a este dispositivo, con letras:" to arrayOf("Afegeix a aquest dispositiu, amb lletres:", "Gehitu gailu honetara, letra hauekin:", "Add to this device, with letters:"),
+    "Letras en este dispositivo:" to arrayOf("Lletres en aquest dispositiu:", "Letrak gailu honetan:", "Letters on this device:"),
+    "Quitar de este dispositivo" to arrayOf("Treu d'aquest dispositiu", "Kendu gailu honetatik", "Remove from this device")
 )

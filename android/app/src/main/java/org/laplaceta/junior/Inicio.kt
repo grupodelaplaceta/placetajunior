@@ -157,7 +157,7 @@ private fun Portada(app: MainActivity) {
         item {
             Column(Modifier.padding(horizontal = 20.dp).entra(1)) {
                 Text(
-                    app.sesion?.let { tr("¡Hola, %s!", it.nombre) } ?: "¿Qué aprenderás hoy?",
+                    app.jugador?.let { tr("¡Hola, %s!", it) } ?: "¿Qué aprenderás hoy?",
                     fontSize = 28.sp, lineHeight = 32.sp, fontWeight = FontWeight.Bold
                 )
                 Text("Elige y juega. Si te equivocas no pasa nada.", color = Color(0xFF5E5A74))
@@ -399,15 +399,16 @@ private fun Perfil(app: MainActivity) {
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         item { Medalla(AVATARES[app.avatar % AVATARES.size], Paleta[app.fondoAvatar % Paleta.size], 180.dp, Modifier.entra(0)) }
-        item { Text(sesion?.nombre ?: "Juegas sin cuenta", fontSize = 28.sp, fontWeight = FontWeight.Bold) }
+        item { Text(app.jugador ?: "Juegas sin cuenta", fontSize = 28.sp, fontWeight = FontWeight.Bold) }
         item { Boton("Configuración", color = Amarillo) { app.abrirAjustes() } }
         if (sesion == null) {
             item { Tarjeta { Text("Con tu cuenta Junior entras con tu DIP y tu contraseña. La crea una persona tutora.") } }
             item { Boton("Entrar con PlacetaID", ocupado = app.ocupado) { app.entrar(false) } }
             item { Boton("Crear cuenta", color = Amarillo) { app.pantalla = Pantalla.MENOR } }
+            if (app.perfiles.isNotEmpty()) item { Boton("Cambiar de jugador", color = Verde) { app.cerrarSesion() } }
         } else {
             item { Tarjeta { Text("Cuenta Junior", fontWeight = FontWeight.Bold); Text("La supervisa tu madre, padre o tutor.") } }
-            item { Boton("Salir", color = Rosa) { app.cerrarSesion() } }
+            item { Boton("Cambiar de jugador", color = Verde) { app.cerrarSesion() } }
         }
         item { Boton("Privacidad", color = Color.White) { app.abrirWeb("$WEB/privacidad", "Privacidad") } }
         item { Boton("Términos", color = Color.White) { app.abrirWeb("$WEB/terminos", "Términos") } }

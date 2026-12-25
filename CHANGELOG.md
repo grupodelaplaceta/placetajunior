@@ -6,10 +6,11 @@ Formato Keep a Changelog; versionado semantico.
 - Acceso con PlacetaID y alta Junior confirmada por el tutor (`/api/app/*`, cerrado hasta configurarlo).
 - Primera app en `android/`, con intro animada, inicio, actividades, biblioteca tipo estantería y perfil con foto y color.
 - PlacetaID se abre dentro de la app.
-- Varios hijos: se dan de alta seguidos con la misma sesión del tutor, que no se guarda al cerrar la app; cada hermano conserva su animal.
+- Varios hijos: se dan de alta seguidos con la misma sesión del tutor, que no se guarda al cerrar la app; cada hermano tiene su perfil.
 - Las diapositivas de la web (carousel.json) también en la pantalla de entrada; se actualizan al volver a la app.
 - Ajustes de lectura: mayúsculas o minúsculas e idioma (castellano, catalán, euskera e inglés), también en las actividades. Las traducciones están sin revisar por una persona nativa.
-- Configuración por pasos (idioma, letras y animal) la primera vez que se abre la app, y desde «Yo» o la entrada.
+- La primera vez se pregunta el idioma; la configuración completa, por pasos, está en «Yo» y en la entrada.
+- Dispositivo compartido: perfil por hermano (animal, letras e idioma); el tutor elige las letras al añadirlo. Para las placetas cada uno entra con su contraseña.
 - Altas inmediatas; el control parental se lleva en PlacetaID, sección «Familia».
 - Roseta del grupo (la de public/img/roseta.png), dibujos propios, pantallas de error y avisos discretos.
 - Placetas para cuentas Junior: saldo, movimientos, amigos que aprueba el tutor y envíos. Las normas las aplica PlacetaONE.

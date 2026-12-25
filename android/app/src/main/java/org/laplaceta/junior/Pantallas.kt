@@ -88,6 +88,7 @@ fun App(app: MainActivity) {
                         Pantalla.ENVIADA -> Enviada(app)
                         Pantalla.SOLICITUDES -> Formulario(app, 0) { Solicitudes(app) }
                         Pantalla.AVISOS -> Avisos(app)
+                        Pantalla.PERFILES -> QuienJuega(app)
                         Pantalla.INICIO -> Principal(app)
                         Pantalla.WEB -> Column(Modifier.fillMaxSize().imePadding()) {
                             Barra(app, app.tituloWeb)
@@ -327,6 +328,11 @@ private fun Confirmar(app: MainActivity) {
     Campo(clave, "Contraseña", { clave = it.take(64) }, 1, teclado, tapado, "8 o más, con letras y números, sin símbolos")
     Campo(repetida, "Repite la contraseña", { repetida = it.take(64) }, 2, teclado, tapado, error = repetida.isNotEmpty() && clave != repetida)
     Aceptar("Mostrar la contraseña", ver) { ver = it }
+    Tarjeta {
+        Text("¿Cómo verá las letras?", fontWeight = FontWeight.Bold)
+        ElegirLetras(app.letrasNuevo) { app.letrasNuevo = it }
+    }
+    Aceptar("Jugará en este dispositivo", app.jugaraAqui) { app.jugaraAqui = it }
     TextButton(onClick = { app.abrirWeb("$WEB/terminos", "Términos") }) { Text("Leer los términos") }
     Aceptar("Acepto los términos de Placeta Junior", terminos) { terminos = it }
     TextButton(onClick = { app.abrirWeb("$WEB/privacidad", "Privacidad") }) { Text("Leer la política de privacidad") }
@@ -373,6 +379,12 @@ private fun Solicitudes(app: MainActivity) {
                     Text(solicitud.nombre.ifBlank { "Solicitud rechazada" }, fontSize = 20.sp, fontWeight = FontWeight.Bold)
                     Text(if (solicitud.dip.isNotBlank()) "DIP ${solicitud.dip}" else "Sin DIP")
                 }
+            }
+            if (solicitud.perfil.isNotBlank()) {
+                val aqui = app.perfiles.firstOrNull { it.id == solicitud.perfil }
+                Text(if (aqui == null) "Añadir a este dispositivo, con letras:" else "Letras en este dispositivo:", fontSize = 14.sp, color = Color(0xFF5E5A74))
+                ElegirLetras(aqui?.mayusculas) { app.letrasDe(solicitud, it) }
+                if (aqui != null) TextButton(onClick = { app.quitarPerfil(aqui.id) }) { Text("Quitar de este dispositivo") }
             }
         }
     }

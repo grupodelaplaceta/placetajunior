@@ -90,7 +90,7 @@ fun Configuracion(app: MainActivity) {
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Column(Modifier.widthIn(max = 520.dp).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            Pasos(paso, listOf("Idioma", "Letras", "Tu animal"))
+            if (app.totalPasos > 1) Pasos(paso, listOf("Idioma", "Letras", "Tu animal"))
             when (paso) {
                 1 -> {
                     Escena(R.drawable.d_globo, Azul, 140.dp, izquierda = R.drawable.d_libro, derecha = R.drawable.d_estrella)
@@ -124,13 +124,11 @@ fun Configuracion(app: MainActivity) {
                     ElegirAnimal(app)
                 }
             }
-            Boton(if (paso < PASOS) "Seguir" else "Listo") { app.pasoSiguiente() }
+            Boton(if (paso < app.totalPasos) "Seguir" else "Listo") { app.pasoSiguiente() }
             if (paso > 1) Boton("Atrás", color = Color.White) { app.atras() }
         }
     }
 }
-
-const val PASOS = 3
 
 @Composable
 private fun Titulo(texto: String) = Text(texto, fontSize = 27.sp, lineHeight = 31.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)

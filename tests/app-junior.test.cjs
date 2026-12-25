@@ -65,3 +65,17 @@ test('el alta exige tutor, edad Junior y aceptaciones, y va a Control Parental d
 test('sin configuración la app queda cerrada', () => {
   assert.throws(() => app.config({}), /app_no_configurada/);
 });
+
+test('cada menor tiene un identificador de perfil estable que no revela su DIP', () => {
+  Object.assign(process.env, { PLACETAID_CLIENT_ID: 'c', PLACETAID_CLIENT_SECRET: 's', APP_JUNIOR_SECRET: 'x'.repeat(40) });
+  const c = app.config();
+  const entra = (d, r = 'junior') => {
+    const salida = { setHeader() {}, status() { return this; }, json(j) { this.cuerpo = j; return this; } };
+    app.sesion({ body: { vale: app.sellar(c, 'vale', { reto: app.retoDe('z'), r, n: 'Laia', d }), secreto: 'z' } }, salida);
+    return salida.cuerpo.perfil;
+  };
+  assert.equal(entra('48213907V'), entra('48213907v'));
+  assert.notEqual(entra('48213907V'), entra('51937264K'));
+  assert.ok(!entra('48213907V').includes('48213907'));
+  assert.equal(entra('48213907V', 'tutor'), '');
+});
