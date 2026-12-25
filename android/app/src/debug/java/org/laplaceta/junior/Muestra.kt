@@ -9,6 +9,8 @@ import kotlinx.coroutines.launch
 /** Solo en la versión de pruebas: abre una pantalla con datos inventados para poder fotografiarla. */
 fun muestra(app: MainActivity, intent: Intent?) {
     val cual = intent?.getStringExtra("muestra") ?: return
+    val idioma = intent.getStringExtra("idioma")
+    fun texto(es: String, ca: String, eu: String, en: String) = when (idioma) { "ca" -> ca; "eu" -> eu; "en" -> en; else -> es }
     fun tutor() {
         app.menor = "Laia"
         app.apellidos = "Puig Vidal"
@@ -19,12 +21,12 @@ fun muestra(app: MainActivity, intent: Intent?) {
         app.sesion = Sesion("muestra", "junior", "Laia")
         app.monedero = Monedero(
             "PZ-0002-0001", 35.0,
-            listOf(Movimiento(2, "Placetas para ti", "24/12/2026", false, 5.0), Movimiento(1, "Por tu cumple", "20/12/2026", true, 20.0)),
+            listOf(Movimiento(2, texto("Placetas para ti", "Placetes per a tu", "Zuretzako placetak", "Placetas for you"), "24/12/2026", false, 5.0), Movimiento(1, texto("Por tu cumple", "Pel teu aniversari", "Zure urtebetetzeagatik", "For your birthday"), "20/12/2026", true, 20.0)),
             listOf(Amigo("1", "Pau", "Pa***", "aprobado"), Amigo("2", "Jan", "Ja***", "pendiente"))
         )
     }
     // Sin guardar: cada captura decide cómo se lee
-    Ajustes.idioma = if (cual == "catala") "ca" else "es"
+    Ajustes.idioma = idioma ?: if (cual == "catala") "ca" else "es"
     Ajustes.mayusculas = cual == "catala"
     app.paso = 0
     app.totalPasos = 3
@@ -51,6 +53,8 @@ fun muestra(app: MainActivity, intent: Intent?) {
         "catala" -> { app.pantalla = Pantalla.INICIO; app.recargar() }
         "placetaid" -> app.abrirWeb("$PLACETAID/", "PlacetaID")
     }
+    // El catálogo trae los títulos en el idioma elegido
+    if (idioma != null) app.recargar()
 }
 
 /** Abre una actividad publicada: "todo" recorre todas sus pantallas; si no, se queda en la primera que se juega. */

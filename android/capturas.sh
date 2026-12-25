@@ -45,3 +45,41 @@ hoja.save("capturas/hoja.jpg", quality=80)
 PY
 # La hoja también va al registro, para poder revisarla sin descargar nada
 echo "===HOJA==="; base64 -w 4000 capturas/hoja.jpg; echo "===FIN==="
+
+# Capturas para Google Play: móvil y dos tabletas, en los cuatro idiomas. Solo en ramas de la ficha.
+if [[ "${GITHUB_HEAD_REF:-}" == *play* ]]; then
+  "$ADB" shell settings put global sysui_demo_allowed 1
+  demo() { "$ADB" shell am broadcast -a com.android.systemui.demo -e command "$@" >/dev/null; }
+  mkdir -p tienda
+  for equipo in "movil 1080x2400 420" "tablet7 1200x1920 320" "tablet10 1600x2560 320"; do
+    read -r nombre tam ppp <<<"$equipo"
+    "$ADB" shell wm size "$tam"
+    "$ADB" shell wm density "$ppp"
+    sleep 8
+    demo enter; demo clock -e hhmm 1000; demo battery -e level 100 -e plugged false
+    demo network -e wifi show -e level 4 -e mobile hide; demo notifications -e visible false
+    for idioma in es ca eu en; do
+      for m in inicio actividades biblioteca placetas enviar perfiles; do
+        "$ADB" shell am force-stop org.laplaceta.junior
+        "$ADB" shell am start -W -n org.laplaceta.junior/.MainActivity --es muestra "$m" --es idioma "$idioma" >/dev/null
+        sleep 10
+        "$ADB" exec-out screencap -p > "tienda/$nombre-$idioma-$m.png"
+      done
+    done
+  done
+  python3 - <<'PY'
+import base64, glob, io
+from PIL import Image
+anchos = {"movil": 900, "tablet7": 1000, "tablet10": 1300}
+for f in sorted(glob.glob("tienda/*.png")):
+    im = Image.open(f).convert("RGB")
+    w = anchos[f.split("/")[1].split("-")[0]]
+    b = io.BytesIO()
+    im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(b, "JPEG", quality=90)
+    t = base64.b64encode(b.getvalue()).decode()
+    print("===IMG " + f.split("/")[1][:-4])
+    for i in range(0, len(t), 4000):
+        print(t[i:i + 4000])
+    print("===ENDIMG")
+PY
+fi
