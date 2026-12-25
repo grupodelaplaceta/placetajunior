@@ -129,20 +129,20 @@ fun Barra(app: MainActivity, titulo: String = "") {
 
 @Composable
 private fun Bienvenida(app: MainActivity) {
-    BoxWithConstraints(Modifier.fillMaxSize().background(Morado)) {
+    BoxWithConstraints(Modifier.fillMaxSize().background(Morado).statusBarsPadding()) {
         val alto = maxHeight
         val ancho = maxWidth
         Confeti(Modifier.fillMaxSize(), cuantas = 16)
         Column(
-            Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()),
+            Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).heightIn(min = alto),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Image(painterResource(R.drawable.logo), "Placeta Junior", Modifier.padding(top = 18.dp).height(84.dp).entra(0))
             Spacer(Modifier.height(14.dp))
-            CandelaEnRoseta(R.drawable.candela_navidad, minOf(ancho * 0.72f, alto * 0.34f, 340.dp), Color(0xFFE28F78), Modifier.entra(1))
+            CandelaEnRoseta(R.drawable.candela_navidad, minOf(ancho * 0.72f, alto * 0.34f, 340.dp), Color(0xFFE28F78), Modifier.entra(1), Alignment.TopCenter)
             Spacer(Modifier.height(18.dp))
             Column(
-                Modifier.widthIn(max = 560.dp).fillMaxWidth().clip(RoundedCornerShape(topStart = 34.dp, topEnd = 34.dp))
+                Modifier.weight(1f).widthIn(max = 560.dp).fillMaxWidth().clip(RoundedCornerShape(topStart = 34.dp, topEnd = 34.dp))
                     .background(Color.White).padding(horizontal = 24.dp, vertical = 22.dp).navigationBarsPadding(),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
                 horizontalAlignment = Alignment.CenterHorizontally

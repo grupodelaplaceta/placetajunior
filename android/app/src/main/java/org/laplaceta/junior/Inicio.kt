@@ -17,6 +17,8 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -54,7 +56,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -229,12 +234,9 @@ private fun Ficha(app: MainActivity, actividad: Actividad, modifier: Modifier) {
         modifier.pulsable { app.abrirWeb("$WEB/app/android/actividades/${actividad.id}", actividad.titulo) }
             .clip(RoundedCornerShape(22.dp)).background(Color.White)
     ) {
-        ImagenWeb(actividad.imagen, color, Modifier.fillMaxWidth().aspectRatio(16f / 9f)) {
-            // Sin miniatura: la roseta con el icono de la asignatura
-            Box(Modifier.size(72.dp).clip(Roseta).background(Color.White), contentAlignment = Alignment.Center) {
-                Icono(actividad.asignatura.icono, color, 36.dp)
-            }
-        }
+        val marco = Modifier.fillMaxWidth().aspectRatio(16f / 9f)
+        if (actividad.imagen.isEmpty()) Portadilla(actividad, marco)
+        else ImagenWeb(actividad.imagen, color, marco) { Portadilla(actividad, Modifier.fillMaxSize()) }
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(actividad.titulo, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, lineHeight = 20.sp, minLines = 2, maxLines = 2, overflow = TextOverflow.Ellipsis)
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -242,6 +244,32 @@ private fun Ficha(app: MainActivity, actividad: Actividad, modifier: Modifier) {
                 Text("▶ Jugar", Modifier.clip(CircleShape).background(color).padding(horizontal = 12.dp, vertical = 5.dp), color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
             }
         }
+    }
+}
+
+/** Portada propia para las actividades sin miniatura: título grande, roseta e icono, cada una distinta. */
+@Composable
+private fun Portadilla(actividad: Actividad, modifier: Modifier) {
+    val color = actividad.asignatura.color
+    val semilla = actividad.id.hashCode()
+    val acento = Paleta[Math.floorMod(semilla, Paleta.size)]
+    val aLaIzquierda = Math.floorMod(semilla / 7, 2) == 0
+    BoxWithConstraints(modifier.background(color)) {
+        val lado = maxHeight
+        Box(
+            Modifier.size(lado * 1.1f).align(if (aLaIzquierda) Alignment.BottomStart else Alignment.BottomEnd)
+                .offset(x = if (aLaIzquierda) -lado * 0.35f else lado * 0.35f, y = lado * 0.35f)
+                .clip(Roseta).background(acento)
+        )
+        Box(Modifier.size(lado * 0.32f).align(if (aLaIzquierda) Alignment.TopEnd else Alignment.TopStart).padding(6.dp).clip(Roseta).background(Color.White), contentAlignment = Alignment.Center) {
+            Icono(actividad.asignatura.icono, color, lado * 0.15f)
+        }
+        Text(
+            actividad.titulo.substringBefore(":").trim(), Modifier.align(Alignment.Center).padding(horizontal = 18.dp),
+            color = Color.White, fontWeight = FontWeight.Bold, fontSize = (lado.value / 7.2f).sp, lineHeight = (lado.value / 6.2f).sp,
+            textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis,
+            style = TextStyle(shadow = Shadow(Color(0x66000000), Offset(0f, 2f), 6f))
+        )
     }
 }
 
@@ -300,7 +328,6 @@ private fun Biblioteca(app: MainActivity) {
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         item {
             Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(Violeta)) {
-                Confeti(Modifier.matchParentSize(), cuantas = 9, semilla = 11)
                 Row(Modifier.padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text("Biblioteca", color = Color.White, fontSize = 30.sp, fontWeight = FontWeight.Bold)
@@ -334,7 +361,7 @@ private fun Perfil(app: MainActivity) {
         Modifier.fillMaxSize(), contentPadding = PaddingValues(20.dp),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        item { CandelaEnRoseta(if (sesion == null) R.drawable.candela_asoma else R.drawable.candela_hola, 200.dp, Azul, Modifier.entra(0)) }
+        item { CandelaEnRoseta(R.drawable.candela_hola, 200.dp, if (sesion == null) Azul else Verde, Modifier.entra(0)) }
         item { Text(sesion?.nombre ?: "Juegas sin cuenta", fontSize = 28.sp, fontWeight = FontWeight.Bold) }
         if (sesion == null) {
             item { Tarjeta { Text("Con tu cuenta Junior entras con tu DIP y tu contraseña. La crea una persona tutora.") } }

@@ -95,11 +95,11 @@ fun RosetaGiratoria(color: Color, modifier: Modifier, segundos: Int = 30) {
 
 /** Candela recortada con la forma de la roseta, sobre una sola roseta que gira despacio. */
 @Composable
-fun CandelaEnRoseta(foto: Int, tam: Dp, color: Color, modifier: Modifier = Modifier) {
+fun CandelaEnRoseta(foto: Int, tam: Dp, color: Color, modifier: Modifier = Modifier, encuadre: Alignment = Alignment.BottomCenter) {
     Box(modifier.size(tam), contentAlignment = Alignment.Center) {
         RosetaGiratoria(Color.White, Modifier.fillMaxSize(), 40)
         Box(Modifier.size(tam * 0.88f).clip(Roseta).background(color), contentAlignment = Alignment.BottomCenter) {
-            Image(painterResource(foto), null, Modifier.fillMaxSize().padding(top = tam * 0.04f), contentScale = ContentScale.Crop, alignment = Alignment.BottomCenter)
+            Image(painterResource(foto), null, Modifier.fillMaxSize().padding(top = tam * 0.04f), contentScale = ContentScale.Crop, alignment = encuadre)
         }
     }
 }
