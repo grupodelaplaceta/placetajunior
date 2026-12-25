@@ -53,7 +53,7 @@ data class Monedero(val codigo: String, val disponible: Double, val movimientos:
 data class CuentaTutelada(
     val codigo: String, val nombre: String, val saldo: Double, val bloqueada: Boolean,
     val operacion: Double?, val dia: Double?, val mes: Double?,
-    val cuota: Double, val membresia: String, val amigos: List<Amigo>
+    val cuota: Double, val membresia: String, val amigos: List<Amigo>, val apruebaAmigos: Boolean = true
 )
 
 private fun <T> JSONArray?.lista(de: (JSONObject) -> T): List<T> = (0 until (this?.length() ?: 0)).mapNotNull { this?.optJSONObject(it)?.let(de) }
@@ -76,7 +76,7 @@ fun leerCuentas(j: JSONObject): List<CuentaTutelada> = j.optJSONArray("cuentas")
     CuentaTutelada(
         it.optString("iban"), it.optString("nombre"), it.optDouble("saldo", 0.0), it.optBoolean("bloqueada"),
         limite("limiteOperacion"), limite("limiteDia"), limite("limiteMes"),
-        m?.optDouble("cuota", 0.0) ?: 0.0, m?.optString("estado").orEmpty(), it.optJSONArray("amigos").lista(::amigo)
+        m?.optDouble("cuota", 0.0) ?: 0.0, m?.optString("estado").orEmpty(), it.optJSONArray("amigos").lista(::amigo), it.optBoolean("aprobarAmigos", true)
     )
 }
 
@@ -234,7 +234,7 @@ private fun NuevoAmigo(app: MainActivity) {
     var alias by rememberSaveable { mutableStateOf("") }
     LazyColumn(Modifier.fillMaxSize().imePadding(), contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         item { Text("Nuevo amigo", fontSize = 26.sp, fontWeight = FontWeight.Bold) }
-        item { Text("Pídele su código, el que sale en sus placetas. Tu madre, padre o tutor tendrá que aprobarlo.", color = Gris) }
+        item { Text("Pídele su código, el que sale en sus placetas. A veces tu madre, padre o tutor tiene que aprobarlo.", color = Gris) }
         item { OutlinedTextField(codigo, { codigo = it.uppercase().take(12) }, Modifier.fillMaxWidth(), label = { Text("Su código (PZ-0000-0000)") }, singleLine = true, shape = RoundedCornerShape(18.dp)) }
         item { OutlinedTextField(alias, { alias = it.take(40) }, Modifier.fillMaxWidth(), label = { Text("¿Cómo le llamas?") }, singleLine = true, shape = RoundedCornerShape(18.dp)) }
         item { Boton("Pedir amistad", activo = codigo.length == 12 && alias.isNotBlank(), ocupado = app.ocupado) { app.pedirAmigo(codigo, alias.trim()) } }
@@ -298,6 +298,15 @@ private fun Ficha(app: MainActivity, c: CuentaTutelada) {
             Boton(if (c.cuota > 0) "Pagar cuota (${pz(c.cuota)} Pz de su cuenta)" else "Activar", color = Naranja, ocupado = app.ocupado) {
                 app.ordenar(JSONObject().put("accion", "cuota").put("codigo", c.codigo), "Cuota al día.")
             }
+        }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text("Yo apruebo sus amigos", fontWeight = FontWeight.SemiBold)
+                Text("Activado de entrada con menos de 7 años.", color = Gris, fontSize = 13.sp)
+            }
+            Switch(c.apruebaAmigos, {
+                app.ordenar(JSONObject().put("accion", "modo").put("codigo", c.codigo).put("aprobar", it), if (it) "Aprobarás sus amigos nuevos." else "Puede añadir amigos sin tu aprobación.")
+            }, enabled = !app.ocupado)
         }
         c.amigos.filter { it.estado != "rechazado" }.forEach { a ->
             Row(verticalAlignment = Alignment.CenterVertically) {

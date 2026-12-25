@@ -248,10 +248,10 @@ class MainActivity : ComponentActivity() {
     fun pedirAmigo(codigo: String, alias: String) {
         val actual = sesion ?: return
         lanzar {
-            pedir("/api/app/pz", JSONObject().put("accion", "amigo").put("codigo", codigo).put("alias", alias), actual.vale)
+            val j = pedir("/api/app/pz", JSONObject().put("accion", "amigo").put("codigo", codigo).put("alias", alias), actual.vale)
             hoja = null
             monedero = leerMonedero(pedir("/api/app/pz", sesion = actual.vale))
-            aviso = "Pedido. Tu madre, padre o tutor tiene que aprobarlo."
+            aviso = if (j.optString("estado") == "aprobado") "¡Ya es tu amigo!" else "Pedido. Tu madre, padre o tutor tiene que aprobarlo."
         }
     }
 

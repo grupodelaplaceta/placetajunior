@@ -57,6 +57,8 @@ test('el tutor usa su propio DIP y no puede colar acciones ni otro DIP', async (
   await placetas({ method: 'POST', body: { accion: 'control', codigo: 'PZ-0002-0001', bloqueada: true, limiteOperacion: 10, tutor_dip: 'OTRO0001' } }, res(), tutor, f);
   assert.equal(llamadas[0].body.tutor_dip, '87654321A');
   assert.equal(llamadas[0].body.limiteDia, null);
+  await placetas({ method: 'POST', body: { accion: 'modo', codigo: 'PZ-0002-0001', aprobar: false } }, res(), tutor, f);
+  assert.deepEqual(llamadas[1].body, { accion: 'modo', iban: 'PZ-0002-0001', aprobar: false, tutor_dip: '87654321A' });
   await assert.rejects(placetas({ method: 'POST', body: { accion: 'panel2' } }, res(), tutor, f), /accion_no_valida/);
 });
 
