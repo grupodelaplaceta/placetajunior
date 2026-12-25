@@ -84,6 +84,13 @@ class Recta(private val minimo: Int, private val maximo: Int, private val paso: 
             val y = size.height * 0.55f
             fun x(i: Float) = margen + (size.width - 2 * margen) * i / tramos
             drawLine(Violeta, Offset(margen / 2, y), Offset(size.width - margen / 2, y), 10.dp.toPx(), StrokeCap.Round)
+            tocado?.let { v ->
+                val p = Offset(x((v - minimo).toFloat() / paso), y)
+                drawLine(Tinta, p, Offset(p.x, p.y - 46.dp.toPx()), 4.dp.toPx(), StrokeCap.Round)
+                drawCircle(if (hecho) Verde else Rosa, 15.dp.toPx(), Offset(p.x, p.y - 50.dp.toPx()))
+                drawCircle(Color.White, 5.dp.toPx(), Offset(p.x, p.y - 50.dp.toPx()))
+                drawCircle(Tinta, 7.dp.toPx(), p)
+            }
             // Todos los números se leen: uno arriba y el siguiente abajo cuando son muchos
             val juntos = tramos > 10
             val cada = if (tramos > 30) tramos / 10 else 1
@@ -93,13 +100,6 @@ class Recta(private val minimo: Int, private val maximo: Int, private val paso: 
                     val arriba = juntos && (i / cada) % 2 == 1
                     rotular("${minimo + i * paso}", Offset(x(i.toFloat()), if (arriba) y - 16.dp.toPx() else y + 30.dp.toPx()), 15.dp.toPx())
                 }
-            }
-            tocado?.let { v ->
-                val p = Offset(x((v - minimo).toFloat() / paso), y)
-                drawLine(Tinta, p, Offset(p.x, p.y - 46.dp.toPx()), 4.dp.toPx(), StrokeCap.Round)
-                drawCircle(if (hecho) Verde else Rosa, 15.dp.toPx(), Offset(p.x, p.y - 50.dp.toPx()))
-                drawCircle(Color.White, 5.dp.toPx(), Offset(p.x, p.y - 50.dp.toPx()))
-                drawCircle(Tinta, 7.dp.toPx(), p)
             }
         }
         if (!hecho) Boton("Comprobar", activo = tocado != null) { j.resolver(this, tocado == valor, "$valor") }
