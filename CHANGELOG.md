@@ -1,6 +1,11 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-25 · Caída de los ajustes de contenido
+
+- Los listados ya no leen las miniaturas en base64: usan la columna `miniatura_idiomas` (migración `0007`); cada imagen se sigue pidiendo aparte cuando hace falta.
+- El límite de consulta del servidor (`service_role`) pasa de 8 a 15 s.
+
 ## 2026-12-25 · App Android (en desarrollo)
 
 - Acceso con PlacetaID y alta Junior confirmada por el tutor (`/api/app/*`, cerrado hasta configurarlo).
