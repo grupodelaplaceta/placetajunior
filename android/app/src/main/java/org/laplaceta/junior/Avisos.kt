@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
@@ -35,8 +34,8 @@ fun novedades(antes: Visto?, m: Monedero): Pair<List<Aviso>, Visto> {
     val aprobados = m.amigos.filter { it.estado == "aprobado" }
     val ahora = Visto(maxOf(antes?.movimiento ?: 0L, m.movimientos.maxOfOrNull { it.id } ?: 0L), aprobados.map { it.id }.toSet())
     if (antes == null) return emptyList<Aviso>() to ahora
-    val llegadas = m.movimientos.filter { it.entra && it.id > antes.movimiento }.map { Aviso("placetas", "Te han llegado ${pz(it.importe)} Pz: ${it.concepto}") }
-    val amigos = aprobados.filter { it.id !in antes.amigos }.map { Aviso("amigo", "${it.alias} ya es tu amigo") }
+    val llegadas = m.movimientos.filter { it.entra && it.id > antes.movimiento }.map { Aviso("placetas", tr("Te han llegado %s Pz: %s", pz(it.importe), it.concepto)) }
+    val amigos = aprobados.filter { it.id !in antes.amigos }.map { Aviso("amigo", tr("%s ya es tu amigo", it.alias)) }
     return (llegadas + amigos) to ahora
 }
 

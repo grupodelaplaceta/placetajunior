@@ -44,7 +44,6 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -158,7 +157,7 @@ private fun Portada(app: MainActivity) {
         item {
             Column(Modifier.padding(horizontal = 20.dp).entra(1)) {
                 Text(
-                    app.sesion?.let { "¡Hola, ${it.nombre}!" } ?: "¿Qué aprenderás hoy?",
+                    app.sesion?.let { tr("¡Hola, %s!", it.nombre) } ?: "¿Qué aprenderás hoy?",
                     fontSize = 28.sp, lineHeight = 32.sp, fontWeight = FontWeight.Bold
                 )
                 Text("Elige y juega. Si te equivocas no pasa nada.", color = Color(0xFF5E5A74))
@@ -379,7 +378,7 @@ private fun Biblioteca(app: MainActivity) {
                     juegos[actual].forEach { (nombre, color) ->
                         Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                             Box(Modifier.size(52.dp).clip(Roseta).background(color), contentAlignment = Alignment.Center) {
-                                Text(nombre.take(1), color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                                Text(tr(nombre).take(1), color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold)
                             }
                             Text(nombre, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
                         }
@@ -401,6 +400,7 @@ private fun Perfil(app: MainActivity) {
     ) {
         item { Medalla(AVATARES[app.avatar % AVATARES.size], Paleta[app.fondoAvatar % Paleta.size], 180.dp, Modifier.entra(0)) }
         item { Text(sesion?.nombre ?: "Juegas sin cuenta", fontSize = 28.sp, fontWeight = FontWeight.Bold) }
+        item { PanelAjustes(app, Modifier.padding(horizontal = 20.dp)) }
         item {
             Tarjeta {
                 Text("Elige tu animal y tu color", fontWeight = FontWeight.Bold)

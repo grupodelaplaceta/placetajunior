@@ -9,6 +9,7 @@ Primera versión en desarrollo. Kotlin y Jetpack Compose; solo dependencias Andr
 - **Mi familia**: nombres y DIP. El control parental está en PlacetaID, sección «Familia».
 - **Placetas**: saldo, amigos y envíos entre cuentas Junior, con las normas de PlacetaONE.
 - **Avisos**: dentro de la app, al llegar placetas o aprobarse un amigo. No hay notificaciones push.
+- **Idioma y letras**: castellano, catalán, euskera e inglés; mayúsculas o minúsculas. Los textos fijos están en `Textos.kt` (la clave es el texto en castellano) y la app pasa el ajuste a las actividades web.
 - **Inicio**: actividades por asignatura; se juegan en la web.
 
 ## Qué falta para que funcione de verdad

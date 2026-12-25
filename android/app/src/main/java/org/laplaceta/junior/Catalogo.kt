@@ -47,9 +47,13 @@ suspend fun actividades(): List<Actividad> {
     return (0 until lista.length()).mapNotNull { i ->
         val a = lista.optJSONObject(i) ?: return@mapNotNull null
         val id = a.primera("id")
-        val titulo = a.primera("titulo")
+        // Como en la web: si la actividad está traducida, se usa su título y su portada
+        val traducciones = a.optJSONObject("traducciones") ?: a.optJSONObject("contenido")?.optJSONObject("traducciones")
+        val traducida = traducciones?.optJSONObject(Ajustes.idioma)
+        val titulo = traducida?.primera("titulo").orEmpty().ifEmpty { a.primera("titulo") }
         if (!Regex("[A-Za-z0-9_.-]{1,100}").matches(id) || titulo.isEmpty()) return@mapNotNull null
-        val imagen = a.primera("miniatura_url", "miniaturaUrl", "portada_url", "portadaUrl")
+        val imagen = traducida?.primera("miniaturaUrl", "miniatura_url", "portadaUrl", "portada_url").orEmpty()
+            .ifEmpty { a.primera("miniatura_url", "miniaturaUrl", "portada_url", "portadaUrl") }
             .ifEmpty { a.optJSONObject("contenido")?.primera("__rspPortadaUrl", "__rsp_portada_url").orEmpty() }
         val cifras = Regex("\\d+").findAll(a.primera("edad_recomendada")).map { it.value }.toList()
         val edad = when (cifras.size) { 0 -> ""; 1 -> "${cifras[0]}+ años"; else -> "${cifras[0]}-${cifras[1]} años" }

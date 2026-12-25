@@ -50,6 +50,7 @@ class MainActivity : ComponentActivity() {
     var monedero by mutableStateOf<Monedero?>(null)
     var avisos by mutableStateOf<List<Aviso>>(emptyList())
     var sinLeer by mutableStateOf(0)
+    var verAjustes by mutableStateOf(false)
     var dipNuevo by mutableStateOf("")
     var nombreNuevo by mutableStateOf("")
     /** Error de acceso que merece pantalla propia. */
@@ -67,6 +68,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(0), navigationBarStyle = SystemBarStyle.light(0, 0))
         caja = Caja(this)
+        Ajustes.idioma = caja.leer("idioma") ?: idiomaDelMovil()
+        Ajustes.mayusculas = caja.leer("mayus") == "1"
         avisos = avisosDeTexto(caja.leer("avisos"))
         sinLeer = caja.leer("sinLeer")?.toIntOrNull() ?: 0
         visto = caja.leer("visto")?.let { t -> runCatching { JSONObject(t).let { j -> Visto(j.getLong("m"), j.getString("a").split(",").filter { it.isNotEmpty() }.toSet()) } }.getOrNull() }
@@ -84,7 +87,7 @@ class MainActivity : ComponentActivity() {
             }
         }
         setContent {
-            BackHandler(enabled = fallo != null || hoja != null || pantalla != Pantalla.BIENVENIDA && !(pantalla == Pantalla.INICIO && sesion != null)) { atras() }
+            BackHandler(enabled = verAjustes || fallo != null || hoja != null || pantalla != Pantalla.BIENVENIDA && !(pantalla == Pantalla.INICIO && sesion != null)) { atras() }
             App(this)
         }
         muestra(this, intent)
@@ -122,6 +125,18 @@ class MainActivity : ComponentActivity() {
         lifecycleScope.launch {
             runCatching { diapositivas() }.onSuccess { if (it.isNotEmpty()) diapos = it }
         }
+    }
+
+    fun elegirIdioma(codigo: String) {
+        if (codigo == Ajustes.idioma) return
+        Ajustes.idioma = codigo
+        caja.guardar("idioma", codigo)
+        recargar() // los títulos de las actividades vienen traducidos del catálogo
+    }
+
+    fun elegirMayusculas(si: Boolean) {
+        Ajustes.mayusculas = si
+        caja.guardar("mayus", if (si) "1" else "0")
     }
 
     fun recargar() {
@@ -314,7 +329,7 @@ class MainActivity : ComponentActivity() {
         sinLeer += nuevos.size
         caja.guardar("avisos", avisosATexto(avisos))
         caja.guardar("sinLeer", sinLeer.toString())
-        aviso = if (nuevos.size == 1) nuevos[0].texto else "Tienes ${nuevos.size} avisos nuevos"
+        aviso = if (nuevos.size == 1) nuevos[0].texto else tr("Tienes %s avisos nuevos", nuevos.size)
     }
 
     fun avisosLeidos() {
@@ -370,6 +385,7 @@ class MainActivity : ComponentActivity() {
 
     fun atras() {
         aviso = null
+        if (verAjustes) { verAjustes = false; return }
         if (fallo != null) { fallo = null; return }
         if (hoja != null) { hoja = null; return }
         pantalla = when (pantalla) {

@@ -27,6 +27,22 @@ import androidx.compose.ui.viewinterop.AndroidView
 /** Solo se navega por las páginas del Grupo; cualquier otro destino se queda sin abrir. */
 private val DOMINIOS = listOf("laplaceta.org", "junior.laplaceta.org", "www.laplaceta.org", "rsp.laplaceta.org", "id.laplaceta.org", Uri.parse(PLACETAID).host)
 
+/** Deja en la web el idioma y las letras elegidos en la app; recarga una sola vez si no coincidían. */
+private fun ajustesParaLaWeb(): String {
+    val idioma = IDIOMAS.map { it.first }.firstOrNull { it == Ajustes.idioma } ?: "es"
+    val mayus = Ajustes.mayusculas
+    return """(function(){try{
+        var a=JSON.parse(localStorage.getItem('junior_acc_web')||'{}')||{},p=JSON.parse(localStorage.getItem('pj2')||'null');
+        var l='$idioma',m=$mayus,c=m?'uc':'lc';
+        if(a.idioma===l&&a.mayus===m&&p&&p.l===l&&p.c===c)return;
+        if(sessionStorage.getItem('pj-app-ajustes')===l+c)return;
+        sessionStorage.setItem('pj-app-ajustes',l+c);
+        a.idioma=l;a.mayus=m;p=p||{s:1};p.l=l;p.c=c;
+        localStorage.setItem('junior_acc_web',JSON.stringify(a));localStorage.setItem('pj2',JSON.stringify(p));
+        location.reload();
+    }catch(e){}})()"""
+}
+
 /** PlacetaID, el registro del tutor, las actividades y los textos legales, siempre dentro de la app. */
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
@@ -60,7 +76,10 @@ fun VistaWeb(app: MainActivity) {
                         override fun onReceivedHttpError(view: WebView, request: WebResourceRequest, respuesta: WebResourceResponse) {
                             if (request.isForMainFrame && respuesta.statusCode >= 400) rota = true
                         }
-                        override fun onPageFinished(view: WebView, url: String) { cargando = false }
+                        override fun onPageFinished(view: WebView, url: String) {
+                            cargando = false
+                            if (Uri.parse(url).host == Uri.parse(WEB).host) view.evaluateJavascript(ajustesParaLaWeb(), null)
+                        }
                     }
                     vista = this
                     loadUrl(app.direccionWeb)

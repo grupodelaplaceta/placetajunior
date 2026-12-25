@@ -42,7 +42,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -95,6 +94,14 @@ fun App(app: MainActivity) {
                             Box(Modifier.weight(1f).navigationBarsPadding()) { VistaWeb(app) }
                         }
                     }
+                }
+                if (app.verAjustes) Column(
+                    Modifier.fillMaxSize().background(Fondo).statusBarsPadding().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(20.dp),
+                    verticalArrangement = Arrangement.spacedBy(14.dp)
+                ) {
+                    Text("Idioma y letras", fontSize = 27.sp, fontWeight = FontWeight.Bold)
+                    PanelAjustes(app)
+                    Boton("Listo") { app.verAjustes = false }
                 }
                 app.fallo?.let { texto ->
                     Column(Modifier.fillMaxSize().background(Fondo).statusBarsPadding().navigationBarsPadding()) {
@@ -176,6 +183,7 @@ private fun Bienvenida(app: MainActivity) {
                 Boton("Crear cuenta", Modifier.entra(4), color = Amarillo) { app.aviso = null; app.pantalla = Pantalla.MENOR }
                 Boton("Jugar sin cuenta", Modifier.entra(5), color = Verde) { app.jugarSinCuenta() }
                 TextButton(onClick = { app.entrar(true, verSolicitudes = true) }) { Text("Soy madre, padre o tutor", fontSize = 16.sp) }
+                TextButton(onClick = { app.verAjustes = true }) { Text("Idioma y letras", fontSize = 16.sp, color = Tinta) }
             }
         }
     }
@@ -319,10 +327,10 @@ private fun Confirmar(app: MainActivity) {
     Saludo("Confirma la vinculación", R.drawable.d_llave, Verde)
     Tarjeta {
         Text("${app.menor} ${app.apellidos}", fontSize = 21.sp, fontWeight = FontWeight.Bold)
-        Text("Nacimiento: $fecha")
-        Text("Persona tutora: ${app.sesion?.nombre.orEmpty()}", color = Color(0xFF5E5A74))
+        Text(tr("Nacimiento: %s", fecha))
+        Text(tr("Persona tutora: %s", app.sesion?.nombre.orEmpty()), color = Color(0xFF5E5A74))
     }
-    Text("Pon una contraseña para ${app.menor}", fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
+    Text(tr("Pon una contraseña para %s", app.menor), fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
     Campo(clave, "Contraseña", { clave = it.take(64) }, 1, teclado, tapado, "8 o más, con letras y números, sin símbolos")
     Campo(repetida, "Repite la contraseña", { repetida = it.take(64) }, 2, teclado, tapado, error = repetida.isNotEmpty() && clave != repetida)
     Aceptar("Mostrar la contraseña", ver) { ver = it }
@@ -348,7 +356,7 @@ private fun Enviada(app: MainActivity) {
         ) {
             Escena(R.drawable.d_unicornio, Amarillo, 180.dp, Modifier.entra(0), R.drawable.d_globo, R.drawable.d_estrella)
             Tarjeta(Modifier.entra(2)) {
-                Text("¡Cuenta de ${app.nombreNuevo} creada!", Modifier.fillMaxWidth(), fontSize = 28.sp, lineHeight = 32.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+                Text(tr("¡Cuenta de %s creada!", app.nombreNuevo), Modifier.fillMaxWidth(), fontSize = 28.sp, lineHeight = 32.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
                 if (app.dipNuevo.isNotBlank()) Text("DIP ${app.dipNuevo}", Modifier.fillMaxWidth(), fontSize = 26.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
                 Text("Ya puede entrar con su DIP y la contraseña que has puesto. El control parental lo tienes en PlacetaID, en «Familia».")
             }

@@ -25,7 +25,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -122,7 +121,7 @@ private fun Cartera(app: MainActivity) {
                 Column(Modifier.padding(22.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text("Tienes", color = Color.White)
                     Text("${pz(if (saldo == m.disponible.toFloat()) m.disponible else Math.floor(saldo.toDouble()))} Pz", color = Color.White, fontSize = 52.sp, fontWeight = FontWeight.Bold)
-                    Text("Tu código: ${m.codigo}", Modifier.clip(CircleShape).background(Color.White).padding(horizontal = 14.dp, vertical = 6.dp), color = Tinta, fontWeight = FontWeight.SemiBold)
+                    Text(tr("Tu código: %s", m.codigo), Modifier.clip(CircleShape).background(Color.White).padding(horizontal = 14.dp, vertical = 6.dp), color = Tinta, fontWeight = FontWeight.SemiBold)
                 }
             }
         }
@@ -199,7 +198,7 @@ private fun Enviar(app: MainActivity) {
         item {
             val nombre = amigos.firstOrNull { it.id == elegido }?.alias
             Boton(
-                if (nombre != null && importe != null) "Enviar ${pz(importe)} Pz a $nombre" else "Enviar",
+                if (nombre != null && importe != null) tr("Enviar %s Pz a %s", pz(importe), nombre) else "Enviar",
                 activo = nombre != null && importe != null, ocupado = app.ocupado
             ) { app.enviar(elegido, importe!!, concepto.trim()) }
         }
