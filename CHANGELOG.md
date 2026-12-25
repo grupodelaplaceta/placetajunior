@@ -9,7 +9,7 @@ Formato Keep a Changelog; versionado semantico.
 - Varios hijos: se dan de alta seguidos con la misma sesión del tutor, que no se guarda al cerrar la app; cada hermano conserva su animal.
 - Las diapositivas de la web (carousel.json) también en la pantalla de entrada; se actualizan al volver a la app.
 - Altas inmediatas; el control parental se lleva en PlacetaID, sección «Familia».
-- Roseta oficial del grupo, dibujos propios, pantallas de error y avisos discretos.
+- Roseta del grupo (la de public/img/roseta.png), dibujos propios, pantallas de error y avisos discretos.
 - Placetas para cuentas Junior: saldo, movimientos, amigos que aprueba el tutor y envíos. Las normas las aplica PlacetaONE.
 - La comprobación automática vuelve a descargar el código.
 
