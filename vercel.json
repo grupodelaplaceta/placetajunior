@@ -208,6 +208,10 @@
       "dest": "/public/education/contenidos/index.html"
     },
     {
+      "src": "/api/app/(acceso|callback|sesion|yo|alta|pz)",
+      "dest": "/api/centros.js?ruta=app&accion=$1"
+    },
+    {
       "src": "/api/admin/mcp",
       "dest": "/api/centros.js?ruta=mcp-clave"
     },

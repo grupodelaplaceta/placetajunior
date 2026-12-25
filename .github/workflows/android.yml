@@ -1,0 +1,43 @@
+# Compila la app Android. Sin acciones de terceros y con permisos de solo lectura.
+name: android
+on:
+  pull_request:
+    paths: ['android/**', '.github/workflows/android.yml']
+permissions:
+  contents: read
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Obtener el código de este commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git init -q repo && cd repo
+          git remote add origin "https://github.com/${{ github.repository }}"
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" fetch --depth 1 origin "${{ github.sha }}"
+          git checkout -q --detach FETCH_HEAD
+      - name: Compilar
+        working-directory: repo/android
+        run: JAVA_HOME="$JAVA_HOME_17_X64" ./gradlew --no-daemon assembleDebug
+      # Única acción externa: la oficial de GitHub (licencia MIT), fijada por SHA (v4.6.2)
+      - name: Guardar el APK de pruebas
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: placeta-junior-pruebas
+          path: repo/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
+      - name: Fotografiar las pantallas en un móvil virtual
+        working-directory: repo/android
+        run: ./capturas.sh
+      - name: Guardar las capturas
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: placeta-junior-capturas
+          path: repo/android/capturas
+          retention-days: 30

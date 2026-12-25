@@ -1,0 +1,416 @@
+package org.laplaceta.junior
+
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.PathParser
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.delay
+
+val AVATARES = listOf(
+    R.drawable.d_zorro, R.drawable.d_buho, R.drawable.d_conejo, R.drawable.d_dinosaurio,
+    R.drawable.d_unicornio, R.drawable.d_rana, R.drawable.d_leon, R.drawable.d_ballena
+)
+
+private val PESTANAS = listOf(
+    Triple("Inicio", "M3 11l9-8l9 8 M5 10v10h5v-6h4v6h5V10", Rosa),
+    Triple("Actividades", "M7 4v16l13-8z", Naranja),
+    Triple("Placetas", "M12 3l2.2 2.1 3-.3.9 2.9 2.6 1.6-1.2 2.7 1.2 2.7-2.6 1.6-.9 2.9-3-.3-2.200 2.100-2.200-2.100-3 .3-.9-2.900-2.600-1.600 1.200-2.700-1.200-2.700 2.600-1.600.9-2.900 3 .3z M9.500 15V9h3a2 2 0 0 1 0 4h-3", Amarillo),
+    Triple("Biblioteca", "M12 6.5C10 5 6.5 4.5 3 5.5v13c3.5-1 7-.5 9 1c2-1.5 5.5-2 9-1v-13c-3.500-1-7-.500-9 1z M12 6.5v13", Verde),
+    Triple("Yo", "M12 3a4.500 4.500 0 1 0 0 9a4.500 4.500 0 1 0 0-9z M4 21c0-4 4-6 8-6s8 2 8 6", Violeta)
+)
+
+@Composable
+fun Icono(trazo: String, color: Color, tam: Dp) {
+    val camino = remember(trazo) { PathParser().parsePathString(trazo).toPath() }
+    Canvas(Modifier.size(tam)) {
+        val s = size.width / 24f
+        scale(s, s, pivot = androidx.compose.ui.geometry.Offset.Zero) {
+            drawPath(camino, color, style = Stroke(2.2f, cap = StrokeCap.Round, join = StrokeJoin.Round))
+        }
+    }
+}
+
+/** Las cuatro secciones con la barra de abajo. */
+@Composable
+fun Principal(app: MainActivity) {
+    Column(Modifier.fillMaxSize().background(Fondo)) {
+        Row(
+            Modifier.fillMaxWidth().background(Morado).statusBarsPadding().height(70.dp).padding(horizontal = 16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Image(painterResource(R.drawable.logo), "Placeta Junior", Modifier.height(48.dp))
+            Spacer(Modifier.weight(1f))
+            if (app.sesion?.rol == "junior") Box(Modifier.padding(end = 10.dp).size(48.dp).pulsable { app.pantalla = Pantalla.AVISOS }) {
+                Box(Modifier.size(42.dp).align(Alignment.Center).clip(Roseta).background(Color.White.copy(alpha = 0.18f)), contentAlignment = Alignment.Center) {
+                    Icono("M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z M10 21h4", Color.White, 22.dp)
+                }
+                if (app.sinLeer > 0) Box(Modifier.size(14.dp).align(Alignment.TopEnd).clip(CircleShape).background(Rosa))
+            }
+            Box(
+                Modifier.size(48.dp).pulsable { app.pestana = 4 }.clip(Roseta).background(Color.White),
+                contentAlignment = Alignment.BottomCenter
+            ) { Image(painterResource(AVATARES[app.avatar % AVATARES.size]), "Mi perfil", Modifier.size(32.dp).align(Alignment.Center)) }
+        }
+        AnimatedContent(
+            app.pestana,
+            Modifier.weight(1f),
+            transitionSpec = { (fadeIn(tween(260)) + scaleIn(tween(260), initialScale = 0.97f)) togetherWith fadeOut(tween(140)) },
+            label = "pestañas"
+        ) { pestana ->
+            when (pestana) {
+                0 -> Portada(app)
+                1 -> Catalogo(app)
+                2 -> Placetas(app)
+                3 -> Biblioteca(app)
+                else -> Perfil(app)
+            }
+        }
+        Row(Modifier.fillMaxWidth().background(Color.White).navigationBarsPadding().padding(vertical = 8.dp)) {
+            PESTANAS.forEachIndexed { i, (nombre, trazo, color) ->
+                val activa = app.pestana == i
+                val alto by animateDpAsState(if (activa) 40.dp else 34.dp, label = "alto")
+                Column(Modifier.weight(1f).pulsable { app.pestana = i }, horizontalAlignment = Alignment.CenterHorizontally) {
+                    Box(
+                        Modifier.size(alto).clip(Roseta).background(if (activa) color else Color.Transparent),
+                        contentAlignment = Alignment.Center
+                    ) { Icono(trazo, if (activa) Color.White else Color(0xFF8A86A0), 22.dp) }
+                    Text(nombre, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = if (activa) Tinta else Color(0xFF8A86A0))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Portada(app: MainActivity) {
+    val grupos = app.catalogo.groupBy { it.asignatura }.toList().sortedBy { it.first.ordinal }
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
+        item { Cartel(app) }
+        item {
+            Column(Modifier.padding(horizontal = 20.dp).entra(1)) {
+                Text(
+                    app.jugador?.let { tr("¡Hola, %s!", it) } ?: "¿Qué aprenderás hoy?",
+                    fontSize = 28.sp, lineHeight = 32.sp, fontWeight = FontWeight.Bold
+                )
+                Text("Elige y juega. Si te equivocas no pasa nada.", color = Color(0xFF5E5A74))
+            }
+        }
+        if (app.cargando && grupos.isEmpty()) items(2) { Esqueleto() }
+        if (!app.cargando && grupos.isEmpty()) item {
+            Fallo(R.drawable.d_nube, "No llegan las actividades", "Revisa la conexión y vuelve a probar.", "Probar otra vez") { app.recargar() }
+        }
+        items(grupos, key = { it.first.name }) { (asignatura, lista) ->
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Cabeza(asignatura.titulo, asignatura.icono, asignatura.color) { app.filtro = asignatura; app.pestana = 1 }
+                LazyRow(contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                    items(lista.take(10), key = { it.id }) { Ficha(app, it, Modifier.width(228.dp)) }
+                }
+            }
+        }
+        // La biblioteca va siempre al final
+        item {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Cabeza("Biblioteca", PESTANAS[3].second, Violeta) { app.pestana = 3 }
+                LazyRow(contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                    items(LIBROS) { libro ->
+                        Image(
+                            painterResource(libro.portada), libro.titulo,
+                            Modifier.width(190.dp).aspectRatio(1f).pulsable { app.abrirLibro(libro) }.clip(RoundedCornerShape(20.dp))
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** Las diapositivas de la web: el fondo toma el color de cada imagen. */
+@Composable
+fun Cartel(app: MainActivity, conFondo: Boolean = true, alCambiar: (Color) -> Unit = {}) {
+    val diapos = app.diapos
+    if (diapos.isEmpty()) {
+        Box(Modifier.fillMaxWidth().background(MoradoOscuro).padding(16.dp)) {
+            Escena(R.drawable.d_estrella, Amarillo, 130.dp, Modifier.align(Alignment.Center))
+        }
+        return
+    }
+    val pagina = rememberPagerState(pageCount = { diapos.size })
+    LaunchedEffect(diapos.size) {
+        while (diapos.size > 1) {
+            delay(5000)
+            pagina.animateScrollToPage((pagina.currentPage + 1) % diapos.size, animationSpec = tween(700))
+        }
+    }
+    val color = diapos[pagina.currentPage.coerceIn(0, diapos.lastIndex)].color
+    LaunchedEffect(color) { alCambiar(color) }
+    val fondo by animateColorAsState(color, tween(600), label = "fondo")
+    Column(Modifier.fillMaxWidth().background(if (conFondo) fondo else Color.Transparent).padding(vertical = 14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        HorizontalPager(pagina, contentPadding = PaddingValues(horizontal = 18.dp), pageSpacing = 10.dp) { i ->
+            ImagenWeb(diapos[i].imagen, diapos[i].color, Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(RoundedCornerShape(22.dp))) { Puntos(tam = 9.dp) }
+        }
+        Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+            diapos.indices.forEach { i ->
+                val ancho by animateDpAsState(if (i == pagina.currentPage) 26.dp else 9.dp, label = "punto")
+                Box(Modifier.width(ancho).height(9.dp).clip(CircleShape).background(Color.White.copy(alpha = if (i == pagina.currentPage) 1f else 0.5f)))
+            }
+        }
+    }
+}
+
+@Composable
+private fun Cabeza(titulo: String, icono: String, color: Color, alVer: () -> Unit) {
+    Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.size(42.dp).clip(Roseta).background(color), contentAlignment = Alignment.Center) { Icono(icono, Color.White, 23.dp) }
+        Text(titulo, Modifier.weight(1f).padding(horizontal = 12.dp), fontSize = 21.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold)
+        Text(
+            "Ver todo", Modifier.pulsable(alPulsar = alVer).clip(CircleShape).background(Color.White).padding(horizontal = 14.dp, vertical = 8.dp),
+            color = color, fontWeight = FontWeight.SemiBold, fontSize = 14.sp
+        )
+    }
+}
+
+@Composable
+private fun Ficha(app: MainActivity, actividad: Actividad, modifier: Modifier) {
+    val color = actividad.asignatura.color
+    Column(
+        modifier.pulsable { app.abrirWeb("$WEB/app/android/actividades/${actividad.id}", actividad.titulo) }
+            .clip(RoundedCornerShape(22.dp)).background(Color.White)
+    ) {
+        val marco = Modifier.fillMaxWidth().aspectRatio(16f / 9f)
+        if (actividad.imagen.isEmpty()) Portadilla(actividad, marco)
+        else ImagenWeb(actividad.imagen, color, marco) { Portadilla(actividad, Modifier.fillMaxSize()) }
+        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(actividad.titulo, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, lineHeight = 20.sp, minLines = 2, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(actividad.edad, Modifier.weight(1f), fontSize = 13.sp, color = Color(0xFF777487))
+                Text("▶ Jugar", Modifier.clip(CircleShape).background(color).padding(horizontal = 12.dp, vertical = 5.dp), color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+            }
+        }
+    }
+}
+
+/** Portada propia para las actividades sin miniatura: título grande, roseta e icono, cada una distinta. */
+@Composable
+private fun Portadilla(actividad: Actividad, modifier: Modifier) {
+    val color = actividad.asignatura.color
+    val semilla = actividad.id.hashCode()
+    val acento = Paleta[Math.floorMod(semilla, Paleta.size)]
+    val aLaIzquierda = Math.floorMod(semilla / 7, 2) == 0
+    BoxWithConstraints(modifier.background(color)) {
+        val lado = maxHeight
+        Box(
+            Modifier.size(lado * 0.8f).align(if (aLaIzquierda) Alignment.BottomStart else Alignment.BottomEnd)
+                .offset(x = if (aLaIzquierda) -lado * 0.34f else lado * 0.34f, y = lado * 0.34f)
+                .clip(Roseta).background(acento)
+        )
+        Box(Modifier.size(lado * 0.32f).align(if (aLaIzquierda) Alignment.TopEnd else Alignment.TopStart).padding(6.dp).clip(Roseta).background(Color.White), contentAlignment = Alignment.Center) {
+            Icono(actividad.asignatura.icono, color, lado * 0.15f)
+        }
+        Text(
+            actividad.titulo.substringBefore(":").trim(), Modifier.align(Alignment.Center).padding(horizontal = 18.dp),
+            color = Color.White, fontWeight = FontWeight.Bold, fontSize = (lado.value / 7.2f).sp, lineHeight = (lado.value / 6.2f).sp,
+            textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis,
+            style = TextStyle(shadow = Shadow(Color(0x66000000), Offset(0f, 2f), 6f))
+        )
+    }
+}
+
+/** Huecos que laten mientras llegan las actividades. */
+@Composable
+private fun Esqueleto() {
+    val a by rememberInfiniteTransition(label = "latido").animateFloat(0.35f, 1f, infiniteRepeatable(tween(800), RepeatMode.Reverse), label = "alfa")
+    Row(Modifier.padding(start = 20.dp).graphicsLayer { alpha = a }, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+        repeat(2) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Box(Modifier.width(228.dp).height(128.dp).clip(RoundedCornerShape(22.dp)).background(Color(0xFFE3DEF5)))
+                Box(Modifier.width(160.dp).height(16.dp).clip(CircleShape).background(Color(0xFFE3DEF5)))
+            }
+        }
+    }
+}
+
+@Composable
+private fun Catalogo(app: MainActivity) {
+    var busca by rememberSaveable { mutableStateOf("") }
+    val presentes = app.catalogo.map { it.asignatura }.distinct().sortedBy { it.ordinal }
+    val lista = app.catalogo.filter { (app.filtro == null || it.asignatura == app.filtro) && it.titulo.contains(busca.trim(), ignoreCase = true) }
+    LazyVerticalGrid(
+        GridCells.Adaptive(164.dp), Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        item(span = { GridItemSpan(maxLineSpan) }) {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                OutlinedTextField(busca, { busca = it }, Modifier.fillMaxWidth(), placeholder = { Text("Busca una actividad") }, singleLine = true, shape = CircleShape)
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    item { Chip("Todas", Morado, app.filtro == null) { app.filtro = null } }
+                    items(presentes) { Chip(it.titulo, it.color, app.filtro == it) { app.filtro = it } }
+                }
+                if (app.cargando) Box(Modifier.fillMaxWidth().padding(20.dp), contentAlignment = Alignment.Center) { Puntos() }
+                else if (app.catalogo.isEmpty()) Fallo(R.drawable.d_nube, "No llegan las actividades", "Revisa la conexión y vuelve a probar.", "Probar otra vez") { app.recargar() }
+                else if (lista.isEmpty()) Fallo(R.drawable.d_buho, "Aquí no hay nada", "Prueba con otra palabra u otra asignatura.", "Ver todas") { busca = ""; app.filtro = null }
+            }
+        }
+        items(lista, key = { it.id }) { Ficha(app, it, Modifier) }
+    }
+}
+
+@Composable
+private fun Chip(texto: String, color: Color, activo: Boolean, alPulsar: () -> Unit) {
+    val fondo by animateColorAsState(if (activo) color else Color.White, label = "chip")
+    Text(
+        texto, Modifier.pulsable(alPulsar = alPulsar).clip(CircleShape).background(fondo).padding(horizontal = 16.dp, vertical = 10.dp),
+        color = if (activo) Color.White else Tinta, fontWeight = FontWeight.SemiBold
+    )
+}
+
+/** Estantería: se pasa de cuadernillo deslizando y el fondo toma su color. */
+@Composable
+private fun Biblioteca(app: MainActivity) {
+    val tintes = listOf(Amarillo, Naranja, Verde)
+    val juegos = listOf(
+        listOf("Patrones" to Violeta, "Intruso" to Rosa, "Parejas" to Azul, "Laberintos" to Verde),
+        listOf("Patrones" to Violeta, "Intruso" to Rosa, "Cuadrículas" to Azul, "Laberintos" to Verde),
+        listOf("Patrones" to Violeta, "Intruso" to Rosa, "Contar" to Azul, "Laberintos" to Verde)
+    )
+    val pagina = rememberPagerState(pageCount = { LIBROS.size })
+    val actual = pagina.currentPage.coerceIn(0, LIBROS.lastIndex)
+    val fondo by animateColorAsState(tintes[actual], tween(450), label = "tinte")
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        item {
+            Column(
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(bottomStart = 36.dp, bottomEnd = 36.dp)).background(fondo).padding(vertical = 18.dp),
+                horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Text("Biblioteca", color = Tinta, fontSize = 30.sp, fontWeight = FontWeight.Bold)
+                Text("Desliza y elige tu cuadernillo", color = Tinta)
+                HorizontalPager(pagina, contentPadding = PaddingValues(horizontal = 56.dp), pageSpacing = 8.dp) { i ->
+                    val lejos = kotlin.math.abs(pagina.currentPage - i + pagina.currentPageOffsetFraction).coerceIn(0f, 1f)
+                    Image(
+                        painterResource(LIBROS[i].portada), LIBROS[i].titulo,
+                        Modifier.fillMaxWidth().aspectRatio(1f).graphicsLayer {
+                            scaleX = 1f - 0.12f * lejos
+                            scaleY = 1f - 0.12f * lejos
+                            rotationZ = (if (i < pagina.currentPage) -4f else 4f) * lejos
+                        }.pulsable { app.abrirLibro(LIBROS[i]) }.clip(RoundedCornerShape(24.dp)),
+                        contentScale = ContentScale.Crop
+                    )
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+                    LIBROS.indices.forEach { i ->
+                        val ancho by animateDpAsState(if (i == actual) 26.dp else 9.dp, label = "punto")
+                        Box(Modifier.width(ancho).height(9.dp).clip(CircleShape).background(Color.White.copy(alpha = if (i == actual) 1f else 0.55f)))
+                    }
+                }
+            }
+        }
+        item {
+            Column(Modifier.padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                Text(LIBROS[actual].titulo, fontSize = 23.sp, lineHeight = 27.sp, fontWeight = FontWeight.Bold)
+                Row(Modifier.fillMaxWidth()) {
+                    juegos[actual].forEach { (nombre, color) ->
+                        Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                            Box(Modifier.size(52.dp).clip(Roseta).background(color), contentAlignment = Alignment.Center) {
+                                Text(tr(nombre).take(1), color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                            }
+                            Text(nombre, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
+                        }
+                    }
+                }
+                Boton("Jugar con este cuadernillo") { app.abrirLibro(LIBROS[actual]) }
+                Tarjeta { Text("El cuadernillo en papel", fontWeight = FontWeight.Bold); Text("Próximamente a la venta.", color = Color(0xFF5E5A74)) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Perfil(app: MainActivity) {
+    val sesion = app.sesion
+    LazyColumn(
+        Modifier.fillMaxSize(), contentPadding = PaddingValues(20.dp),
+        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)
+    ) {
+        item { Medalla(AVATARES[app.avatar % AVATARES.size], Paleta[app.fondoAvatar % Paleta.size], 180.dp, Modifier.entra(0)) }
+        item { Text(app.jugador ?: "Juegas sin cuenta", fontSize = 28.sp, fontWeight = FontWeight.Bold) }
+        item { Boton("Configuración", color = Amarillo) { app.abrirAjustes() } }
+        if (sesion == null) {
+            item { Tarjeta { Text("Con tu cuenta Junior entras con tu DIP y tu contraseña. La crea una persona tutora.") } }
+            item { Boton("Entrar con PlacetaID", ocupado = app.ocupado) { app.entrar(false) } }
+            item { Boton("Crear cuenta", color = Amarillo) { app.pantalla = Pantalla.MENOR } }
+            if (app.perfiles.isNotEmpty()) item { Boton("Cambiar de jugador", color = Verde) { app.cerrarSesion() } }
+        } else {
+            item { Tarjeta { Text("Cuenta Junior", fontWeight = FontWeight.Bold); Text("La supervisa tu madre, padre o tutor.") } }
+            item { Boton("Cambiar de jugador", color = Verde) { app.cerrarSesion() } }
+        }
+        item { Boton("Privacidad", color = Color.White) { app.abrirWeb("$WEB/privacidad", "Privacidad") } }
+        item { Boton("Términos", color = Color.White) { app.abrirWeb("$WEB/terminos", "Términos") } }
+    }
+}
