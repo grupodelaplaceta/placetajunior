@@ -62,6 +62,9 @@ class MainActivity : ComponentActivity() {
     var paso by mutableStateOf(0)
     /** Las monedas y billetes que hay en la hucha del envío. */
     var piezas by mutableStateOf<List<Int>>(emptyList())
+    /** A quién se le está enviando. Vacío: todavía no se ha elegido. */
+    var destino by mutableStateOf("")
+    var confirmando by mutableStateOf(false)
     var totalPasos by mutableStateOf(3)
     var perfiles by mutableStateOf<List<Perfil>>(emptyList())
     var perfil by mutableStateOf<String?>(null)

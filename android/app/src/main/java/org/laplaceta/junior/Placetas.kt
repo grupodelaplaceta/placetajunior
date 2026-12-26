@@ -100,6 +100,14 @@ fun Placetas(app: MainActivity) {
     }
 }
 
+/** Abre el envío, ya con el amigo elegido si se ha tocado su cara. */
+private fun MainActivity.enviarA(amigo: String) {
+    piezas = emptyList()
+    confirmando = false
+    destino = amigo.ifEmpty { monedero?.amigos.orEmpty().filter { it.estado == "aprobado" }.singleOrNull()?.id.orEmpty() }
+    hoja = "enviar"
+}
+
 @Composable
 private fun Cartera(app: MainActivity) {
     val m = app.monedero
@@ -117,22 +125,20 @@ private fun Cartera(app: MainActivity) {
                 Column(Modifier.padding(22.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text("Tienes", color = Color.White)
                     Text("${pz(if (saldo == m.disponible.toFloat()) m.disponible else Math.floor(saldo.toDouble()))} Pz", color = Color.White, fontSize = 52.sp, fontWeight = FontWeight.Bold)
-                    Text(tr("Tu código: %s", m.codigo), Modifier.clip(CircleShape).background(Color.White).padding(horizontal = 14.dp, vertical = 6.dp), color = Tinta, fontWeight = FontWeight.SemiBold)
                 }
             }
         }
         item {
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Boton("Enviar", Modifier.weight(1f), activo = m.amigos.any { it.estado == "aprobado" }) { app.piezas = emptyList(); app.hoja = "enviar" }
-                Boton("Nuevo amigo", Modifier.weight(1f), color = Amarillo) { app.hoja = "amigo" }
-            }
+            val puede = m.amigos.any { it.estado == "aprobado" }
+            Boton("Enviar placetas", activo = puede) { app.enviarA("") }
         }
         item { Text("Mis amigos", fontSize = 22.sp, fontWeight = FontWeight.SemiBold) }
+        if (m.amigos.any { it.estado == "aprobado" }) item { Text("Toca a un amigo para enviarle placetas", color = Gris) }
         if (m.amigos.isEmpty()) item { Tarjeta { Text("Todavía no tienes amigos aquí. Pídele a alguien su código.") } }
         else item {
             LazyRow(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                 items(m.amigos, key = { it.id }) { a ->
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Column(Modifier.pulsable(a.estado == "aprobado") { app.enviarA(a.id) }, horizontalAlignment = Alignment.CenterHorizontally) {
                         Inicial(a.alias, 66)
                         Text(a.alias, fontWeight = FontWeight.SemiBold)
                         if (a.estado != "aprobado") Text(if (a.estado == "pendiente") "Por aprobar" else "No aprobado", fontSize = 12.sp, color = Gris)
@@ -140,7 +146,14 @@ private fun Cartera(app: MainActivity) {
                 }
             }
         }
-        item { Text("Movimientos", fontSize = 22.sp, fontWeight = FontWeight.SemiBold) }
+        item { Boton("Añadir un amigo", color = Amarillo) { app.hoja = "amigo" } }
+        item {
+            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Color.White).padding(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                Text("Mi código, para que me añadan", color = Gris)
+                androidx.compose.material3.Text(m.codigo, fontSize = 24.sp, fontWeight = FontWeight.Bold, color = Tinta)
+            }
+        }
+        item { Text("Lo que ha pasado", fontSize = 22.sp, fontWeight = FontWeight.SemiBold) }
         if (m.movimientos.isEmpty()) item { Tarjeta { Text("Aún no hay movimientos.") } }
         items(m.movimientos) { x ->
             Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Color.White).padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -149,6 +162,7 @@ private fun Cartera(app: MainActivity) {
                 }
                 Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
                     Text(x.concepto, fontWeight = FontWeight.SemiBold)
+                    Text(if (x.entra) "Has recibido" else "Has enviado", fontSize = 13.sp, color = Gris)
                     Text(x.fecha, fontSize = 13.sp, color = Gris)
                 }
                 Text("${if (x.entra) "+" else "−"}${pz(x.importe)} Pz", fontWeight = FontWeight.Bold, fontSize = 18.sp)

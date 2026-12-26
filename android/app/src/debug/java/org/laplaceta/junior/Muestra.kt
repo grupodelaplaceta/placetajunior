@@ -51,7 +51,8 @@ fun muestra(app: MainActivity, intent: Intent?) {
             app.pestana = listOf("inicio", "actividades", "placetas", "biblioteca", "perfil").indexOf(cual)
             if (cual == "placetas") junior()
         }
-        "enviar" -> { junior(); app.pantalla = Pantalla.INICIO; app.pestana = 2; app.hoja = "enviar"; app.piezas = listOf(10, 5, 2, 1) }
+        "enviar" -> { junior(); app.pantalla = Pantalla.INICIO; app.pestana = 2; app.hoja = "enviar" }
+        "cuantas", "confirma" -> { junior(); app.pantalla = Pantalla.INICIO; app.pestana = 2; app.hoja = "enviar"; app.destino = app.monedero?.amigos?.firstOrNull { it.estado == "aprobado" }?.id.orEmpty(); app.piezas = listOf(5, 2, 1); app.confirmando = cual == "confirma" }
         "familia" -> { tutor(); app.pantalla = Pantalla.SOLICITUDES; app.solicitudes = listOf(Solicitud("Laia", "approved", "48213907V", "a"), Solicitud("Pol", "approved", "51937264K", "b")) }
         "avisos" -> { junior(); app.avisos = listOf(Aviso("placetas", "Te han llegado 20 Pz: Por tu cumple"), Aviso("amigo", "Pau ya es tu amigo")); app.pantalla = Pantalla.AVISOS }
         "error" -> { app.pantalla = Pantalla.BIENVENIDA; app.fallo = mensaje("sin_conexion") }
