@@ -5,6 +5,19 @@ Formato Keep a Changelog; versionado semantico.
 
 - Primera versión para Google Play: apunta a Android 16 (API 36), juegos nativos traducidos y `tools/firmar-app.mjs` para firmar el paquete sin que la clave salga del ordenador.
 
+## 2026-12-26 · Términos y privacidad de la app
+
+- `/terminos` y `/privacidad` cubren ya la app para Android además de la web, incluida la petición de baja de cuenta.
+
+## 2026-12-25 · Vigilante de Supabase
+
+- Tarea programada que reinicia la base de datos si deja de responder y avisa con una incidencia (`docs/VIGILANTE.md`).
+
+## 2026-12-25 · Caída de los ajustes de contenido
+
+- Los listados ya no leen las miniaturas en base64: usan la columna `miniatura_idiomas` (migración `0007`); cada imagen se sigue pidiendo aparte cuando hace falta.
+- El límite de consulta del servidor (`service_role`) pasa de 8 a 15 s.
+
 ## 2026-12-25 · App Android (en desarrollo)
 
 - Acceso con PlacetaID y alta Junior confirmada por el tutor (`/api/app/*`, cerrado hasta configurarlo).
