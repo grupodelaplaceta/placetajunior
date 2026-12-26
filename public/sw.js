@@ -6,7 +6,7 @@
    ═══════════════════════════════════════════════════════════════════ */
 // Versionar la caché fuerza la actualización del reproductor y estilos en
 // dispositivos que ya visitaron la web.
-const CACHE = 'placetajunior-assets-v68';
+const CACHE = 'placetajunior-assets-v71';
 
 const ASSETS = [
   '/js/lengua-datos.js',
@@ -15,6 +15,7 @@ const ASSETS = [
   '/js/actividades/logica.js',
   '/js/pj-biblioteca.js',
   '/img/PJ-LOGO-COLOR.webp',
+  '/css/pj.css',
   '/css/pj-biblioteca.css',
   '/css/styles.css',
   '/css/pj-system.css',
@@ -151,6 +152,9 @@ self.addEventListener('fetch', function (e) {
   // peticiones cross-origin no deben quedar envueltas por el SW: un fallo de
   // red o CORS dentro de respondWith() se convierte en un error del worker.
   if (url.origin !== self.location.origin || url.pathname.indexOf('/api/') === 0) return;
+
+  // La música se pide por trozos: la lleva el navegador con su caché (una semana)
+  if (/\.mp3$/.test(url.pathname)) return;
 
   // HTML siempre desde red: los cambios de la web no esperan a una caché.
   if (url.origin === self.location.origin && req.mode === 'navigate') {

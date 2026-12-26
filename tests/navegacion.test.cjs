@@ -135,10 +135,20 @@ test('todas las páginas HTML cargan el botón global de accesibilidad y sus est
   assert.ok(pages.length > 0);
   for (const page of pages) {
     const html = fs.readFileSync(page, 'utf8');
-    assert.match(html, /accesibilidad\.css|jugar\.bundle\.css/, `${path.relative(raiz, page)} debe cargar los estilos`);
+    assert.match(html, /accesibilidad\.css|jugar\.bundle\.css|\/css\/pj\.css/, `${path.relative(raiz, page)} debe cargar los estilos`);
     assert.match(html, /accesibilidad\.js/, `${path.relative(raiz, page)} debe cargar el panel`);
   }
+  assert.match(leer('public/css/pj.css'), /#juniorAccPanel/);
   const accessibility = leer('public/js/accesibilidad.js');
   assert.match(accessibility, /TEXTOS/);
   assert.match(accessibility, /junior:idioma/);
+});
+
+test('las páginas de contenido usan una sola hoja de estilos', () => {
+  const paginas = ['404', 'aviso-legal', 'calidad', 'cookies', 'privacidad', 'terminos', 'info', 'familias-docentes/index', 'familias-docentes/como-funciona', 'familias-docentes/docentes', 'familias-docentes/seguridad'];
+  for (const p of paginas) {
+    const hojas = leer(`public/${p}.html`).match(/<link[^>]*rel="stylesheet"[^>]*>/g) || [];
+    assert.equal(hojas.length, 1, p);
+    assert.match(hojas[0], /\/css\/pj\.css/, p);
+  }
 });

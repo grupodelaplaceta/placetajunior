@@ -33,3 +33,14 @@ test('las secciones tienen metadatos propios y una ruta desconocida deja la port
   assert.ok((await pedir('/api/pagina.js?ruta=/juegos')).body.includes('<title>Juegos para Infantil · Placeta Junior</title>'));
   assert.ok((await pedir('/api/pagina.js?ruta=/otra')).body.includes('<title>Placeta Junior · Actividades y juegos educativos</title>'));
 });
+
+test('las páginas de buscadores tienen descripción y dirección canónica, y las privadas no se indexan', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const leer = (f) => fs.readFileSync(path.join(__dirname, '..', 'public', f), 'utf8');
+  for (const f of ['index.html', 'code/index.html', 'code/info.html', 'education/index.html', 'education/centers/index.html', 'calidad.html', 'privacidad.html', 'terminos.html']) {
+    assert.match(leer(f), /<meta name="description"[^>]* content="[^"]{20,}"/, f);
+    assert.match(leer(f), /<link rel="canonical" href="https:\/\/junior\.laplaceta\.org\//, f);
+  }
+  for (const f of ['404.html', 'preview.html', 'education/admin/index.html', 'education/centers/panel.html', 'education/centers/rsp.html']) assert.match(leer(f), /name="robots" content="noindex/, f);
+});
