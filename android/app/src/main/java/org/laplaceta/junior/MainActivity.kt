@@ -19,7 +19,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import org.json.JSONObject
 
-enum class Pantalla { BIENVENIDA, MENOR, TUTOR, CONFIRMAR, ENVIADA, SOLICITUDES, AVISOS, PERFILES, INICIO, WEB, JUEGO }
+enum class Pantalla { BIENVENIDA, JUNIOR, MENOR, TUTOR, CONFIRMAR, ENVIADA, SOLICITUDES, AVISOS, PERFILES, INICIO, WEB, JUEGO }
 
 data class Solicitud(val nombre: String, val estado: String, val dip: String, val perfil: String = "")
 
@@ -62,6 +62,9 @@ class MainActivity : ComponentActivity() {
     var paso by mutableStateOf(0)
     /** Las monedas y billetes que hay en la hucha del envío. */
     var piezas by mutableStateOf<List<Int>>(emptyList())
+    /** A quién se le está enviando. Vacío: todavía no se ha elegido. */
+    var destino by mutableStateOf("")
+    var confirmando by mutableStateOf(false)
     var totalPasos by mutableStateOf(3)
     var perfiles by mutableStateOf<List<Perfil>>(emptyList())
     var perfil by mutableStateOf<String?>(null)
@@ -318,14 +321,68 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    /** Código que ve el menor mientras su persona adulta confirma. Vacío: aún no ha hecho falta. */
+    var codigoAdulto by mutableStateOf("")
+    private var espera = ""
+    private var dipEntrando = ""
+
     fun entrar(comoTutor: Boolean, verSolicitudes: Boolean = false) {
+        // El menor no pasa por PlacetaID: entra en la pantalla de Placeta Junior
+        if (!comoTutor) { olvidarEspera(); aviso = null; antesDeJunior = pantalla; pantalla = Pantalla.JUNIOR; return }
         caja.guardar("destino", if (verSolicitudes) "solicitudes" else null)
         val secreto = nuevoSecreto()
         caja.guardar("secreto", secreto)
-        val modo = if (comoTutor) "tutor" else "entrar"
+        val modo = "tutor"
         // Cada acceso empieza de cero: en un móvil compartido no queda nadie dentro
         CookieManager.getInstance().removeAllCookies(null)
         abrirWeb("$WEB/api/app/acceso?modo=$modo&reto=${retoDe(secreto)}", "PlacetaID")
+    }
+
+    var antesDeJunior = Pantalla.BIENVENIDA
+
+    fun olvidarEspera() { codigoAdulto = ""; espera = "" }
+
+    fun entrarJunior(dip: String, clave: String) {
+        olvidarEspera()
+        dipEntrando = dip
+        lanzar {
+            val cuerpo = JSONObject().put("paso", "entrar").put("dip", dip).put("claveCifrada", cifrarParaPlacetaID(clave))
+                .put("aparato", caja.leer("aparato-$dip").orEmpty())
+            respuestaJunior(pedir("/api/app/junior", cuerpo, espera = 30000))
+        }
+    }
+
+    fun codigoDelAdulto(codigo: String) {
+        val actual = espera.ifEmpty { return }
+        lanzar { respuestaJunior(pedir("/api/app/junior", JSONObject().put("paso", "codigo").put("espera", actual).put("codigo", codigo), espera = 30000)) }
+    }
+
+    /** Se llama cada pocos segundos mientras se espera a que el adulto apruebe en su móvil. */
+    suspend fun consultarAdulto() {
+        val actual = espera.ifEmpty { return }
+        try {
+            respuestaJunior(pedir("/api/app/junior", JSONObject().put("paso", "consultar").put("espera", actual)))
+        } catch (e: ErrorApi) {
+            if (e.estado == 410) { olvidarEspera(); aviso = mensaje(e.codigo) }
+        } catch (e: java.io.IOException) {
+            // Sin conexión un momento: se vuelve a preguntar
+        }
+    }
+
+    private fun respuestaJunior(j: JSONObject) {
+        when (j.optString("estado")) {
+            "confirmar" -> { espera = j.getString("espera"); codigoAdulto = j.getString("codigo") }
+            "rechazado" -> { olvidarEspera(); aviso = "Tu persona adulta no lo ha aprobado." }
+            "dentro" -> {
+                if (pantalla != Pantalla.JUNIOR) return
+                olvidarEspera()
+                j.optString("aparato").takeIf { it.isNotEmpty() }?.let { caja.guardar("aparato-$dipEntrando", it) }
+                val nueva = Sesion(j.getString("sesion"), "junior", j.optString("nombre"), j.optString("perfil"))
+                caja.guardar("sesion", JSONObject().put("sesion", nueva.vale).put("rol", "junior").put("nombre", nueva.nombre).put("perfil", nueva.perfil).toString())
+                pantalla = antesDeJunior
+                abrirSesion(nueva)
+            }
+        }
     }
 
     fun jugarSinCuenta() {
@@ -578,6 +635,7 @@ class MainActivity : ComponentActivity() {
             Pantalla.WEB -> antesDeWeb
             Pantalla.JUEGO -> { pidiendo?.cancel(); partida = null; Pantalla.INICIO }
             Pantalla.TUTOR -> Pantalla.MENOR
+            Pantalla.JUNIOR -> { olvidarEspera(); antesDeJunior }
             Pantalla.AVISOS -> Pantalla.INICIO
             Pantalla.CONFIRMAR -> Pantalla.MENOR
             Pantalla.MENOR -> if (sesion?.rol == "tutor") { verFamilia(); Pantalla.SOLICITUDES } else entrada()

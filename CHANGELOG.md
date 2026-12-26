@@ -1,6 +1,18 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-26 · El menor entra desde la app
+
+- Pantalla propia de Placeta Junior (DIP y contraseña) dentro de la app: el menor no pasa por PlacetaID. En un aparato nuevo confirma su persona adulta. PlacetaID solo lo abre el adulto.
+
+## 2026-12-26 · Entrada directa
+
+- El botón de menores abre Placeta Junior en PlacetaID y el de adultos abre PlacetaID, sin pantalla para elegir.
+
+## 2026-12-26 · Placetas más fáciles
+
+- El envío son tres pasos (a quién, cuántas, confirmar) y las monedas se tocan para sumar. Se puede empezar tocando la cara de un amigo.
+
 ## 2026-12-26 · Comprar y ganar Placetas
 
 - App: las actividades de pago se compran con Pz (con aprobación del tutor por encima del límite) y completar una con premio lo abona una vez.

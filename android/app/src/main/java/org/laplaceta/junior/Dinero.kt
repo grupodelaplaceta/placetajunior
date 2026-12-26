@@ -1,12 +1,7 @@
 package org.laplaceta.junior
 
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,46 +10,31 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.layout.boundsInRoot
-import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.zIndex
 
 /** Monedas de 1, 2 y 5; billetes de 10 y 20. */
 private val MONEDAS = listOf(1, 2, 5)
@@ -99,107 +79,77 @@ private fun Pieza(valor: Int, escala: Float, modifier: Modifier = Modifier) {
     if (valor in BILLETES) Billete(valor, 112.dp * escala, modifier) else Moneda(valor, 78.dp * escala, modifier)
 }
 
-/** Una pieza de la cartera: se toca o se arrastra hasta la hucha. Apagada si no queda tanto. */
-@Composable
-private fun DeLaCartera(valor: Int, activa: Boolean, hucha: () -> Rect, alMeter: () -> Unit) {
-    var arrastre by remember { mutableStateOf(Offset.Zero) }
-    var cogida by remember { mutableStateOf(false) }
-    var sitio by remember { mutableStateOf(Rect.Zero) }
-    val meter by rememberUpdatedState(alMeter)
-    val tamano by animateFloatAsState(if (cogida) 1.18f else 1f, spring(dampingRatio = 0.5f), label = "cogida")
-    Box(
-        Modifier.zIndex(if (cogida) 1f else 0f).onGloballyPositioned { sitio = it.boundsInRoot() }
-            .graphicsLayer { translationX = arrastre.x; translationY = arrastre.y }
-            .pointerInput(activa) {
-                if (!activa) return@pointerInput
-                detectDragGestures(
-                    onDragStart = { cogida = true },
-                    onDragEnd = {
-                        // Vale en cuanto el centro de la pieza llega a la hucha
-                        if (hucha().contains(sitio.center + arrastre)) meter()
-                        arrastre = Offset.Zero
-                        cogida = false
-                    },
-                    onDragCancel = { arrastre = Offset.Zero; cogida = false }
-                ) { cambio, cuanto -> cambio.consume(); arrastre += cuanto }
-            }
-            .pulsable(activa) { meter() }
-            .graphicsLayer { scaleX = tamano; scaleY = tamano; alpha = if (activa) 1f else 0.3f }
-    ) { Pieza(valor, 1f) }
-}
-
-/** Cae dentro de la hucha con un rebote. */
-@Composable
-private fun EnLaHucha(valor: Int, giro: Float, alQuitar: () -> Unit) {
-    val caida = remember { Animatable(0f) }
-    LaunchedEffect(Unit) { caida.animateTo(1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessLow)) }
-    Pieza(valor, 0.68f, Modifier.graphicsLayer { translationY = (1f - caida.value) * -90.dp.toPx() }.rotate(giro).pulsable { alQuitar() })
-}
-
+/** Tres pasos, una cosa en cada pantalla: a quién, cuántas y confirmar. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun Enviar(app: MainActivity) {
     val amigos = app.monedero?.amigos.orEmpty().filter { it.estado == "aprobado" }
-    var elegido by rememberSaveable { mutableStateOf(amigos.singleOrNull()?.id.orEmpty()) }
+    val amigo = amigos.firstOrNull { it.id == app.destino }
     var concepto by rememberSaveable { mutableStateOf("") }
-    var hucha by remember { mutableStateOf(Rect.Zero) }
     val vibrar = LocalHapticFeedback.current
     val total = app.piezas.sum()
-    val queda = (app.monedero?.disponible ?: 0.0) - total
-    val nombre = amigos.firstOrNull { it.id == elegido }?.alias
+    val disponible = app.monedero?.disponible ?: 0.0
+    val queda = disponible - total
+    val paso = if (amigo == null) 1 else if (!app.confirmando || total == 0) 2 else 3
     fun meter(valor: Int) {
         if (valor > queda || app.piezas.size >= 24) return
         app.piezas = app.piezas + valor
         Sonido.efecto("pop")
         vibrar.performHapticFeedback(HapticFeedbackType.LongPress)
     }
-    Column(Modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text("¿A quién?", fontSize = 24.sp, fontWeight = FontWeight.Bold)
-        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            amigos.forEach { a ->
-                Column(
-                    Modifier.pulsable { elegido = a.id }.clip(RoundedCornerShape(18.dp)).background(if (elegido == a.id) Color.White else Color.Transparent).padding(8.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    Inicial(a.alias, if (elegido == a.id) 58 else 46)
-                    Text(a.alias, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
-                }
-            }
+    fun atras() {
+        when (paso) {
+            3 -> app.confirmando = false
+            2 -> if (amigos.size > 1) { app.destino = ""; app.piezas = emptyList() } else app.hoja = null
+            else -> app.hoja = null
         }
-        // La hucha: aquí van cayendo las piezas
-        Column(
-            Modifier.fillMaxWidth().onGloballyPositioned { hucha = it.boundsInRoot() }.clip(RoundedCornerShape(28.dp)).background(Morado).padding(14.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Text(if (nombre == null) "La hucha" else tr("La hucha de %s", nombre), color = Color.White, fontWeight = FontWeight.SemiBold)
-            androidx.compose.material3.Text("$total Pz", color = Color.White, fontSize = 40.sp, fontWeight = FontWeight.Bold)
-            Box(Modifier.fillMaxWidth().heightIn(min = 112.dp), contentAlignment = Alignment.Center) {
-                if (app.piezas.isEmpty()) Text("Toca o arrastra aquí tus monedas y billetes", color = Color.White.copy(alpha = 0.8f), textAlign = TextAlign.Center)
-                else FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    app.piezas.forEachIndexed { i, valor ->
-                        key(i, valor) {
-                            EnLaHucha(valor, ((i * 37) % 17 - 8).toFloat()) { app.piezas = app.piezas.filterIndexed { n, _ -> n != i } }
-                        }
+    }
+    androidx.activity.compose.BackHandler { atras() }
+    Column(Modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState()).padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Pasos(paso, listOf("Amigo", "Cuántas", "Enviar"))
+        when {
+            paso == 1 -> {
+                Text("¿A quién?", fontSize = 28.sp, fontWeight = FontWeight.Bold)
+                amigos.forEach { a ->
+                    Row(
+                        Modifier.fillMaxWidth().pulsable { app.destino = a.id }.clip(RoundedCornerShape(24.dp)).background(Color.White).padding(14.dp),
+                        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)
+                    ) {
+                        Inicial(a.alias, 60)
+                        Text(a.alias, fontSize = 22.sp, fontWeight = FontWeight.SemiBold)
                     }
                 }
             }
-            if (app.piezas.isNotEmpty()) TextButton(onClick = { app.piezas = emptyList() }) { Text("Vaciar la hucha", color = Color.White) }
+            paso == 2 -> {
+                Text(tr("¿Cuántas para %s?", amigo!!.alias), fontSize = 26.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+                Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(30.dp)).background(Violeta).padding(18.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                    androidx.compose.material3.Text("$total Pz", color = Color.White, fontSize = 60.sp, fontWeight = FontWeight.Bold)
+                    Text(tr("Te quedan %s Pz", pz(queda)), color = Color.White)
+                }
+                Text("Toca las monedas para sumar", color = Color(0xFF5E5A74), fontSize = 16.sp)
+                FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                    (MONEDAS + BILLETES).forEach { v ->
+                        Box(Modifier.align(Alignment.CenterVertically).pulsable(v <= queda) { meter(v) }.graphicsLayer { alpha = if (v <= queda) 1f else 0.3f }) { Pieza(v, 1.1f) }
+                    }
+                }
+                Boton("Seguir", activo = total > 0) { app.confirmando = true }
+                if (total > 0) Boton("Borrar y empezar otra vez", color = Color.White) { app.piezas = emptyList() }
+            }
+            else -> {
+                Inicial(amigo!!.alias, 90)
+                Text(tr("Vas a enviar %s Pz a %s", "$total", amigo.alias), fontSize = 28.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+                Text(tr("Te quedarán %s Pz", pz(queda)), color = Color(0xFF5E5A74), fontSize = 17.sp)
+                Text("¿Añades un mensaje?", fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    listOf("¡Gracias!", "¡Felicidades!", "Para ti").forEach { m ->
+                        val frase = tr(m)
+                        Text(m, Modifier.pulsable { concepto = if (concepto == frase) "" else frase }.clip(CircleShape).background(if (concepto == frase) Violeta else Color.White).padding(horizontal = 18.dp, vertical = 12.dp),
+                            color = if (concepto == frase) Color.White else Tinta, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+                    }
+                }
+                Boton("Sí, enviar", color = Verde, ocupado = app.ocupado) { app.enviar(amigo.id, total.toDouble(), concepto) }
+            }
         }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text("Tu cartera", fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
-            Text(tr("Te quedan %s Pz", pz(queda)), color = Color(0xFF5E5A74))
-        }
-        Row(Modifier.fillMaxWidth().zIndex(1f), horizontalArrangement = Arrangement.SpaceEvenly) {
-            MONEDAS.forEach { v -> DeLaCartera(v, v <= queda, { hucha }) { meter(v) } }
-        }
-        Row(Modifier.fillMaxWidth().zIndex(2f), horizontalArrangement = Arrangement.SpaceEvenly) {
-            BILLETES.forEach { v -> DeLaCartera(v, v <= queda, { hucha }) { meter(v) } }
-        }
-        OutlinedTextField(concepto, { concepto = it.take(80) }, Modifier.fillMaxWidth(), label = { Text("Mensaje (si quieres)") }, singleLine = true, shape = RoundedCornerShape(18.dp))
-        Boton(
-            if (nombre != null && total > 0) tr("Enviar %s Pz a %s", "$total", nombre) else "Enviar",
-            activo = nombre != null && total > 0, ocupado = app.ocupado
-        ) { app.enviar(elegido, total.toDouble(), concepto.trim()) }
-        Boton("Cancelar", color = Color.White) { app.hoja = null }
+        Boton(if (paso == 1) "Cancelar" else "Atrás", color = Color.White) { atras() }
     }
 }
