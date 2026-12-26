@@ -1,6 +1,10 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-26 · Iconos nuevos en la web
+
+- Los 115 iconos pasan a Phosphor Icons en duotono (licencia MIT incluida), con los mismos nombres. Se regeneran con `tools/iconos.mjs`.
+
 ## 2026-12-26 · Code y Centros con el mismo estilo
 
 - Code, Centros, Studio y DEVAI usan `css/pj.css` y respetan las mayúsculas y la letra grande como el resto.
