@@ -45,8 +45,8 @@
     J: [[[42, 5], [42, 68], ...ar(26, 68, 16, 27, 0, 180)]],
     K: [[[10, 5], [10, 95]], [[50, 5], [10, 52]], [[24, 40], [52, 95]]],
     L: [[[10, 5], [10, 95], [50, 95]]],
-    M: [[[8, 95], [8, 5], [30, 62], [52, 5], [52, 95]]],
-    N: [[[8, 95], [8, 5], [52, 95], [52, 5]]],
+    M: [[[8, 5], [8, 95]], [[8, 5], [30, 62], [52, 5]], [[52, 5], [52, 95]]],
+    N: [[[8, 5], [8, 95]], [[8, 5], [52, 95]], [[52, 5], [52, 95]]],
     O: [ar(30, 50, 26, 45, -90, -450)],
     P: [[[10, 95], [10, 5]], [[10, 5], [30, 5], ...ar(30, 26, 22, 21, -90, 90), [10, 47]]],
     Q: [ar(30, 50, 26, 45, -90, -450), [[34, 70], [54, 98]]],
@@ -208,9 +208,13 @@
   }, '#fff7d6', 'trace');
 
   /* ---------- 3-6 · Letras y números ---------- */
-  function glyphStrokes(ch, W, H) {
-    const s = Math.min(W * .66 / 60, (H - 70) / 100), ox = (W - 60 * s) / 2, oy = (H - 100 * s) / 2 - 8;
-    return F[ch].map(st => st.map(p => [ox + p[0] * s, oy + p[1] * s]));
+  // Las letras con tilde, virgulilla o cedilla se componen: la letra base y después el signo
+  const SIGNOS = { '\u0301': [[26, -5], [38, -17]], '\u0300': [[22, -17], [34, -5]], '\u0303': [[17, -7], [24, -14], [36, -7], [43, -14]], '\u0327': [[32, 96], [33, 104], [24, 108]] };
+  const trazosDe = ch => { if (F[ch]) return F[ch]; const [base, signo] = ch.normalize('NFD'); return F[base].concat([SIGNOS[signo]]); };
+  function glyphStrokes(ch, W, H, top = 0) {
+    const alto = H - top, acento = ch.normalize('NFD').length > 1 ? 20 : 0;
+    const s = Math.min(W * .66 / 60, (alto - 70) / (100 + acento)), ox = (W - 60 * s) / 2, oy = top + (alto - (100 - acento) * s) / 2 - 8;
+    return trazosDe(ch).map(st => st.map(p => [ox + p[0] * s, oy + p[1] * s]));
   }
   function letterGame(chars, bg, icn) {
     return e => {
@@ -227,7 +231,7 @@
     };
   }
   add(CAT, 'Traça les vocals', 'owl', letterGame(['A', 'E', 'I', 'O', 'U']), '#fff3c4', 'trace');
-  add(CAT, "Traça l'abecedari", 'crown', letterGame('ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')), '#e0f4ff', 'trace');
+  add(CAT, "Traça l'abecedari", 'crown', e => letterGame((api.lang() === 'es' ? 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ' : 'ABCDEFGHIJKLMNOPQRSTUVWXYZ').split(''))(e), '#e0f4ff', 'trace');
   add(CAT, 'Traça els números', 'balloon', letterGame('0123456789'.split('')), '#e2ffe9', 'trace');
   add(CAT, 'Traça les minúscules', 'butterfly', letterGame(['o', 'i', 'l', 'c', 'e', 'a', 'u', 'n', 'm', 's']), '#ffe9f1', 'trace');
 
@@ -329,7 +333,111 @@
     })();
   }, '#e6f7ff', 'move');
 
+  /* ---------- Caligrafía (cuadernillo «Mi Letra Mola»): rectas y bucles, palabras, nombres y frases ---------- */
+  const linea = (x0, y0, x1, y1) => [[x0, y0], [x1, y1]];
+  const PREVIOS = [ // cada figura va en una caja de 100 x 100
+    [linea(5, 20, 95, 20), linea(5, 50, 95, 50), linea(5, 80, 95, 80)],
+    [linea(15, 5, 15, 95), linea(50, 5, 50, 95), linea(85, 5, 85, 95)],
+    [linea(5, 45, 45, 5), linea(5, 95, 95, 5), linea(55, 95, 95, 55)],
+    [linea(10, 10, 90, 90), linea(90, 10, 10, 90)],
+    [[0, 1, 2].flatMap(i => ar(17 + i * 33, 55, 16.5, 30, 180, 360))],
+    [ar(26, 30, 20, 20, -90, -450), ar(74, 30, 20, 20, -90, -450), ar(50, 74, 20, 20, -90, -450)],
+    [(() => { const o = [], tm = 6 * Math.PI, b = 17, a = (96 - 2 * b) / tm; for (let i = 0; i <= 200; i++) { const t = i / 200 * tm; o.push([2 + b + a * t - b * Math.sin(t), 50 - b * Math.cos(t)]); } return o; })()],
+    [(() => { const o = []; for (let i = 0; i <= 170; i++) { const t = i / 170, a = t * 4 * Math.PI, r = 5 + 42 * t; o.push([50 + Math.cos(a) * r, 50 + Math.sin(a) * r]); } return o; })()]
+  ];
+  add(CAT, 'Rectes i bucles', 'rainbow', e => {
+    const { A, W, H } = e; let i = 0, vuelta = 0;
+    (function round() {
+      A.innerHTML = '';
+      const s = Math.min(W * .84, H * .8) / 100, ox = (W - 100 * s) / 2, oy = (H - 100 * s) / 2;
+      const tol = [26, 22, 18][Math.min(2, vuelta)] * Math.min(1, Math.max(.72, Math.min(W, H) / 420));
+      tracer({ strokes: PREVIOS[i].map(st => st.map(p => [ox + p[0] * s, oy + p[1] * s])), tol, nums: true, onDone() { i = (i + 1) % PREVIOS.length; if (!i) vuelta++; round(); }, delay: 1300 });
+    })();
+  }, '#eae4ff', 'trace');
+
+  // dibujo y su nombre en castellano, catalán e inglés
+  const PAL_DIB = [['cat', 'GATO', 'GAT', 'CAT'], ['sun', 'SOL', 'SOL', 'SUN'], ['duck', 'PATO', 'ÀNEC', 'DUCK'], ['moon', 'LUNA', 'LLUNA', 'MOON'], ['house', 'CASA', 'CASA', 'HOUSE'], ['fish', 'PEZ', 'PEIX', 'FISH'],
+    ['flower', 'FLOR', 'FLOR', 'FLOWER'], ['dog', 'PERRO', 'GOS', 'DOG'], ['car', 'COCHE', 'COTXE', 'CAR'], ['apple', 'MANZANA', 'POMA', 'APPLE'], ['tree', 'ÁRBOL', 'ARBRE', 'TREE'], ['cloud', 'NUBE', 'NÚVOL', 'CLOUD'],
+    ['cheese', 'QUESO', 'FORMATGE', 'CHEESE'], ['owl', 'BÚHO', 'MUSSOL', 'OWL'], ['tomato', 'TOMATE', 'TOMÀQUET', 'TOMATO'], ['balloon', 'GLOBO', 'GLOBUS', 'BALLOON']];
+  const IDX = () => ({ es: 1, ca: 2, en: 3 }[api.lang()] || 1);
+  const casilla = (txt, x, y, z, fondo, color) => D(`position:absolute;left:${x}px;top:${y}px;width:${z}px;height:${z * 1.15}px;border-radius:9px;display:grid;place-items:center;font:800 ${z * .62}px PJLetra,system-ui;background:${fondo};color:${color};box-shadow:0 2px 0 #0002;pointer-events:none`, txt);
+  // fila con el dibujo y una casilla por letra
+  function cabecera(W, H, dibujo, letras, hechas, ocultas) {
+    const z = Math.min(46, (W - 90) / (letras.length + 1.4)), dz = z * 1.4, x0 = (W - dz - 8 - letras.length * (z + 4)) / 2;
+    sp(dibujo, undefined, dz, x0, 8);
+    letras.forEach((c, i) => casilla(i < hechas || !ocultas ? c : '', x0 + dz + 8 + i * (z + 4), 10, z, i < hechas ? '#06d6a0' : i === hechas ? '#ffb703' : '#ffffffcc', i <= hechas ? '#fff' : '#33334d99'));
+    return 20 + dz;
+  }
+  add(CAT, 'Traça paraules', 'pencil', e => {
+    const { A, W, H } = e; let n = 0, li = 0;
+    (function round() {
+      A.innerHTML = '';
+      const par = PAL_DIB[n % PAL_DIB.length], palabra = par[IDX()], letras = [...palabra];
+      const top = cabecera(W, H, par[0], letras, li, false);
+      const tol = 22 * Math.min(1, Math.max(.75, Math.min(W, H) / 430));
+      if (!li) say(palabra);
+      tracer({ strokes: glyphStrokes(letras[li], W, H, top), tol, nums: true, onDone() { li++; if (li >= letras.length) { say(palabra); li = 0; n++; } round(); }, delay: 1100 });
+    })();
+  }, '#ffeed6', 'trace');
+
+  add(CAT, 'Escriu el nom', 'house', e => {
+    const { A, W, H } = e; let n = 0; const orden = PAL_DIB.slice().sort(() => Math.random() - .5);
+    (function round() {
+      A.innerHTML = '';
+      const par = orden[n % orden.length], palabra = par[IDX()], letras = [...palabra]; let hechas = 0;
+      const dz = Math.min(W * .4, H * .32), z = Math.min(52, (W - 24) / letras.length - 6);
+      sp(par[0], undefined, dz, (W - dz) / 2, 10);
+      const huecos = letras.map((c, i) => casilla('', (W - letras.length * (z + 6)) / 2 + i * (z + 6), dz + 24, z, '#ffffffdd', '#33334d'));
+      const mezcla = letras.map((c, i) => [c, i]).sort(() => Math.random() - .5);
+      if (mezcla.map(m => m[0]).join('') === palabra) mezcla.push(mezcla.shift());
+      const cols = Math.min(letras.length, Math.max(3, Math.floor(W / 82))), b = Math.min(74, (W - 20) / cols - 10);
+      mezcla.forEach(([c], k) => {
+        const fila = Math.floor(k / cols), enFila = Math.min(cols, letras.length - fila * cols);
+        const t = casilla(c, (W - enFila * (b + 10)) / 2 + (k % cols) * (b + 10), dz + 24 + z * 1.15 + 24 + fila * (b * 1.15 + 10), b, '#6d28d9', '#fff');
+        t.style.pointerEvents = 'auto'; t.style.cursor = 'pointer';
+        t.onpointerdown = () => {
+          if (t.dataset.usada || hechas >= letras.length) return;
+          if (c !== letras[hechas]) { sfx('close'); t.animate([{ transform: 'translateX(-8px)' }, { transform: 'translateX(8px)' }, { transform: 'translateX(0)' }], { duration: 260 }); return; }
+          t.dataset.usada = '1'; t.style.opacity = .25; huecos[hechas].textContent = c; huecos[hechas].style.background = '#06d6a0'; huecos[hechas].style.color = '#fff'; hechas++; tone(N[hechas % N.length], .2, 'triangle', .09);
+          if (hechas === letras.length) { say(palabra); sfx('win', { v: .5 }); conf(W / 2, dz + 40, 50); win(W / 2, H / 2); to(() => { n++; round(); }, 1700); }
+        };
+      });
+      say(palabra);
+    })();
+  }, '#e2ffe9', 'tap');
+
+  const FRASES = [
+    ['cat', 'EL GATO DUERME.', 'EL GAT DORM.', 'THE CAT SLEEPS.'], ['sun', 'HOY HACE SOL.', 'AVUI FA SOL.', 'TODAY IS SUNNY.'], ['dog', 'EL PERRO CORRE.', 'EL GOS CORRE.', 'THE DOG RUNS.'],
+    ['duck', 'EL PATO NADA.', "L'ÀNEC NEDA.", 'THE DUCK SWIMS.'], ['moon', 'LA LUNA ES REDONDA.', 'LA LLUNA ÉS RODONA.', 'THE MOON IS ROUND.'], ['tree', 'EL ÁRBOL ES ALTO.', "L'ARBRE ÉS ALT.", 'THE TREE IS TALL.'],
+    ['house', 'MAMÁ ESTÁ EN CASA.', 'LA MARE ÉS A CASA.', 'MUM IS AT HOME.'], ['fish', 'MI PEZ ES PEQUEÑO.', 'EL MEU PEIX ÉS PETIT.', 'MY FISH IS SMALL.']];
+  add(CAT, 'Ordena la frase', 'balloon', e => {
+    const { A, W, H } = e; let n = 0;
+    (function round() {
+      A.innerHTML = '';
+      const par = FRASES[n % FRASES.length], frase = par[IDX()], partes = frase.split(' '); let hechas = 0;
+      const dz = Math.min(W * .34, H * .28); sp(par[0], undefined, dz, (W - dz) / 2, 10);
+      const caja = (top) => D(`position:absolute;left:12px;right:12px;top:${top}px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center`);
+      const arriba = caja(dz + 26), abajo = caja(dz + 26 + Math.max(130, H * .26));
+      const estilo = (fondo, color) => `padding:12px 16px;border-radius:999px;font:800 ${Math.min(30, W / 15)}px PJLetra,system-ui;background:${fondo};color:${color};user-select:none;touch-action:manipulation`;
+      const mezcla = partes.map((p, i) => [p, i]).sort(() => Math.random() - .5);
+      if (mezcla.map(m => m[0]).join(' ') === frase) mezcla.push(mezcla.shift());
+      mezcla.forEach(([p]) => {
+        const t = D(estilo('#6d28d9', '#fff') + ';cursor:pointer', p, abajo);
+        t.onpointerdown = () => {
+          if (t.dataset.usada) return;
+          if (p !== partes[hechas]) { sfx('close'); t.animate([{ transform: 'translateX(-8px)' }, { transform: 'translateX(8px)' }, { transform: 'translateX(0)' }], { duration: 260 }); return; }
+          t.dataset.usada = '1'; t.style.visibility = 'hidden'; D(estilo('#06d6a0', '#fff'), p, arriba); hechas++; say(p); tone(N[hechas % N.length], .2, 'triangle', .09);
+          if (hechas === partes.length) { to(() => say(frase), 500); sfx('win', { v: .5 }); conf(W / 2, dz + 60, 50); win(W / 2, H / 2); to(() => { n++; round(); }, 2600); }
+        };
+      });
+    })();
+  }, '#ffe9f1', 'tap');
+
   /* ---------- nombres y textos ---------- */
+  tr('Rectes i bucles', 'Rectas y bucles', 'Lines and loops', 'Posa el dit al cercle verd i repassa els traços en ordre.', 'Pon el dedo en el círculo verde y repasa los trazos en orden.', 'Put your finger on the green circle and trace the strokes in order.');
+  tr('Traça paraules', 'Traza palabras', 'Trace words', 'Mira el dibuix i repassa la paraula lletra a lletra.', 'Mira el dibujo y repasa la palabra letra a letra.', 'Look at the picture and trace the word letter by letter.');
+  tr('Escriu el nom', 'Escribe el nombre', 'Write the name', 'Mira el dibuix i toca les lletres en ordre per escriure el seu nom.', 'Mira el dibujo y toca las letras en orden para escribir su nombre.', 'Look at the picture and tap the letters in order to write its name.');
+  tr('Ordena la frase', 'Ordena la frase', 'Put the sentence in order', 'Toca les paraules en ordre fins al punt final.', 'Toca las palabras en orden hasta el punto final.', 'Tap the words in order up to the full stop.');
   tr('Segueix el camí', 'Sigue el camino', 'Follow the path', "Posa el dit sobre l'animal i segueix el camí fins al final.", 'Pon el dedo sobre el animal y sigue el camino hasta el final.', 'Put your finger on the animal and follow the road to the end.');
   tr('Ones i zigzags', 'Ondas y zigzags', 'Waves and zigzags', 'Posa el dit al cercle verd i dibuixa la línia sense sortir-te del camí.', 'Pon el dedo en el círculo verde y dibuja la línea sin salirte del camino.', 'Put your finger on the green circle and draw the line without leaving the path.');
   tr('Traça les vocals', 'Traza las vocales', 'Trace the vowels', 'Comença pel cercle verd i segueix la lletra. Fes-ho en ordre!', 'Empieza por el círculo verde y sigue la letra. ¡Hazlo en orden!', 'Start at the green circle and follow the letter. Do it in order!');

@@ -28,6 +28,6 @@ test('las direcciones limpias de la web sirven la portada y las antiguas siguen 
 
 test('cada juego tiene un número propio en la tabla', () => {
   const nombres = [...fs.readFileSync('public/js/juegos-ids.js', 'utf8').matchAll(/^ {2}"(.+)",?$/gm)].map((m) => m[1]);
-  assert.equal(nombres.length, 89);
+  assert.equal(nombres.length, 93);
   assert.equal(new Set(nombres).size, nombres.length);
 });

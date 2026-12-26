@@ -88,5 +88,9 @@ window.PJ_JUEGOS_ID = [
   "Cuina la pizza",
   "Suma de fruites",
   "Caça la lletra",
-  "Què falta?"
+  "Què falta?",
+  "Rectes i bucles",
+  "Traça paraules",
+  "Escriu el nom",
+  "Ordena la frase"
 ];

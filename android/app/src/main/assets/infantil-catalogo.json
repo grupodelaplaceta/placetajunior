@@ -87,5 +87,9 @@
 {"n":"Cuina la pizza","c":6,"es":"Cocina la pizza","ca":"Cuina la pizza","en":"Cook the pizza","m":"cuina-la-pizza.webp"},
 {"n":"Suma de fruites","c":5,"es":"Suma de frutas","ca":"Suma de fruites","en":"Fruit sums","m":"suma-de-fruites.webp"},
 {"n":"Caça la lletra","c":5,"es":"Caza la letra","ca":"Caça la lletra","en":"Catch the letter","m":"caca-la-lletra.webp"},
-{"n":"Què falta?","c":5,"es":"¿Qué falta?","ca":"Què falta?","en":"What is missing?","m":"que-falta.webp"}
+{"n":"Què falta?","c":5,"es":"¿Qué falta?","ca":"Què falta?","en":"What is missing?","m":"que-falta.webp"},
+{"n":"Rectes i bucles","c":8,"es":"Rectas y bucles","ca":"Rectes i bucles","en":"Lines and loops","m":"rectes-i-bucles.webp"},
+{"n":"Traça paraules","c":8,"es":"Traza palabras","ca":"Traça paraules","en":"Trace words","m":"traca-paraules.webp"},
+{"n":"Escriu el nom","c":8,"es":"Escribe el nombre","ca":"Escriu el nom","en":"Write the name","m":"escriu-el-nom.webp"},
+{"n":"Ordena la frase","c":8,"es":"Ordena la frase","ca":"Ordena la frase","en":"Put the sentence in order","m":"ordena-la-frase.webp"}
 ]

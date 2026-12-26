@@ -800,6 +800,42 @@
     640,
     360
    ]
+  },
+  {
+   "clave": "Rectes i bucles",
+   "nombre": "Rectas y bucles",
+   "imagen": [
+    "/img/og/juego-90.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Traça paraules",
+   "nombre": "Traza palabras",
+   "imagen": [
+    "/img/og/juego-91.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Escriu el nom",
+   "nombre": "Escribe el nombre",
+   "imagen": [
+    "/img/og/juego-92.jpg",
+    640,
+    360
+   ]
+  },
+  {
+   "clave": "Ordena la frase",
+   "nombre": "Ordena la frase",
+   "imagen": [
+    "/img/og/juego-93.jpg",
+    640,
+    360
+   ]
   }
  ],
  "actividades": {

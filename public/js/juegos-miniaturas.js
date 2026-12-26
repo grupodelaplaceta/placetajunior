@@ -272,5 +272,17 @@ window.PJ_GIMG={
 ],
 "Què falta?":[
 "img/juegos/que-falta.webp"
+],
+"Rectes i bucles":[
+"img/juegos/rectes-i-bucles.webp"
+],
+"Traça paraules":[
+"img/juegos/traca-paraules.webp"
+],
+"Escriu el nom":[
+"img/juegos/escriu-el-nom.webp"
+],
+"Ordena la frase":[
+"img/juegos/ordena-la-frase.webp"
 ]
 };
