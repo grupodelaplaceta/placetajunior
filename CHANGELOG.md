@@ -1,6 +1,11 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-26 · Infantil dentro de la app
+
+- Los 89 juegos de 3 a 5 años, sin conexión, con lista, barra y marcador nativos (el motor es el de la web, empaquetado al compilar).
+- Web: la gelatina volvía a salir en blanco por un color mal escrito.
+
 ## 2026-12-26 · El menor entra desde la app
 
 - Pantalla propia de Placeta Junior (DIP y contraseña) dentro de la app: el menor no pasa por PlacetaID. En un aparato nuevo confirma su persona adulta. PlacetaID solo lo abre el adulto.

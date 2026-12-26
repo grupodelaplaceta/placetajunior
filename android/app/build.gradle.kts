@@ -11,7 +11,7 @@ android {
         applicationId = "org.laplaceta.junior"
         minSdk = 26
         targetSdk = 36
-        versionCode = 261203
+        versionCode = 261204
         versionName = "26.12.1"
     }
     // La música y los sonidos son los mismos archivos que usa la web
@@ -26,6 +26,19 @@ android {
     }
     kotlinOptions { jvmTarget = "17" }
 }
+
+// Los juegos de infantil salen de la web en cada compilación: no hay una copia en el repositorio
+val carpetaInfantil = layout.buildDirectory.dir("generated/infantil")
+val juegosInfantiles = tasks.register<Exec>("juegosInfantiles") {
+    workingDir = rootDir.parentFile
+    commandLine("node", "tools/infantil.mjs", carpetaInfantil.get().asFile.absolutePath)
+    inputs.dir("../../public/js/infantil")
+    inputs.dir("../../public/img/juegos")
+    inputs.files("../../public/index.html", "../../public/js/juegos-ids.js", "../../tools/infantil.mjs", "../../tools/infantil-puente.js")
+    outputs.dir(carpetaInfantil)
+}
+android.sourceSets.getByName("main").assets.srcDir(carpetaInfantil.get().asFile)
+tasks.named("preBuild") { dependsOn(juegosInfantiles) }
 
 // Todas AndroidX (Google, licencia Apache 2.0). Sin librerías de terceros, analítica ni publicidad.
 dependencies {
