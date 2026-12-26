@@ -28,17 +28,17 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /** Un hermano en un dispositivo compartido: solo lo que hace falta para pintarle la app a su gusto. */
-data class Perfil(val id: String, val nombre: String, val avatar: Int, val fondo: Int, val mayusculas: Boolean, val idioma: String)
+data class Perfil(val id: String, val nombre: String, val avatar: Int, val fondo: Int, val mayusculas: Boolean, val idioma: String, val etapa: String = "", val anios: Int = 0)
 
 const val MAX_PERFILES = 6
 
 fun perfilesATexto(lista: List<Perfil>): String = JSONArray(lista.map {
-    JSONObject().put("id", it.id).put("n", it.nombre).put("a", it.avatar).put("f", it.fondo).put("m", it.mayusculas).put("i", it.idioma)
+    JSONObject().put("id", it.id).put("n", it.nombre).put("a", it.avatar).put("f", it.fondo).put("m", it.mayusculas).put("i", it.idioma).put("e", it.etapa).put("y", it.anios)
 }).toString()
 
 fun perfilesDeTexto(texto: String?): List<Perfil> = runCatching {
     val a = JSONArray(texto ?: "[]")
-    (0 until a.length()).map { a.getJSONObject(it).let { j -> Perfil(j.getString("id"), j.getString("n"), j.getInt("a"), j.getInt("f"), j.getBoolean("m"), j.getString("i")) } }
+    (0 until a.length()).map { a.getJSONObject(it).let { j -> Perfil(j.getString("id"), j.getString("n"), j.getInt("a"), j.getInt("f"), j.getBoolean("m"), j.getString("i"), j.optString("e"), j.optInt("y")) } }
 }.getOrDefault(emptyList())
 
 /** «¿Quién juega?»: cada hermano toca su animal. Las placetas piden entrar con su contraseña. */

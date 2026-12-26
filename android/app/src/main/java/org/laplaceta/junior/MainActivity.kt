@@ -19,7 +19,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import org.json.JSONObject
 
-enum class Pantalla { BIENVENIDA, JUNIOR, MENOR, TUTOR, CONFIRMAR, ENVIADA, SOLICITUDES, AVISOS, PERFILES, INICIO, WEB, JUEGO }
+enum class Pantalla { BIENVENIDA, JUNIOR, MENOR, TUTOR, CONFIRMAR, ENVIADA, SOLICITUDES, AVISOS, PERFILES, INICIO, INFANTIL, INFANTIL_JUEGO, WEB, JUEGO }
 
 data class Solicitud(val nombre: String, val estado: String, val dip: String, val perfil: String = "")
 
@@ -50,6 +50,8 @@ class MainActivity : ComponentActivity() {
     private var antesDeWeb = Pantalla.BIENVENIDA
     /** La actividad que se está jugando; null mientras llega. */
     var partida by mutableStateOf<Partida?>(null)
+    var juegoInfantil by mutableStateOf("")
+    fun abrirInfantil(clave: String) { juegoInfantil = clave; pantalla = Pantalla.INFANTIL_JUEGO }
     var tituloJuego by mutableStateOf("")
     private var jugada: JSONObject? = null
     private var pidiendo: kotlinx.coroutines.Job? = null
@@ -79,6 +81,9 @@ class MainActivity : ComponentActivity() {
     private var visto: Visto? = null
     /** Hoja abierta sobre el monedero: "enviar", "amigo" o ninguna. */
     var hoja by mutableStateOf<String?>(null)
+    /** Infantil o primaria y los años de quien juega: ordena lo recomendado. */
+    var etapa by mutableStateOf("")
+    var anios by mutableStateOf(0)
     var avatar by mutableStateOf(0)
     var fondoAvatar by mutableStateOf(3)
     /** Se repite si hay que reintentar el mismo envío, para no cobrar dos veces. */
@@ -92,10 +97,12 @@ class MainActivity : ComponentActivity() {
         Ajustes.idioma = caja.leer("idioma") ?: idiomaDelMovil()
         Ajustes.mayusculas = caja.leer("mayus") == "1"
         // La primera vez se pregunta paso a paso antes de empezar
-        if (caja.leer("configurado") == null) { totalPasos = 1; paso = 1 }
+        if (caja.leer("configurado") == null) { totalPasos = 2; paso = 1 }
         avisos = avisosDeTexto(caja.leer("avisos"))
         sinLeer = caja.leer("sinLeer")?.toIntOrNull() ?: 0
         visto = caja.leer("visto")?.let { t -> runCatching { JSONObject(t).let { j -> Visto(j.getLong("m"), j.getString("a").split(",").filter { it.isNotEmpty() }.toSet()) } }.getOrNull() }
+        etapa = caja.leer("etapa").orEmpty()
+        anios = caja.leer("anios")?.toIntOrNull() ?: 0
         avatar = caja.leer("avatar")?.toIntOrNull() ?: 0
         fondoAvatar = caja.leer("fondoAvatar")?.toIntOrNull() ?: 3
         menor = caja.leer("menor").orEmpty()
@@ -173,7 +180,7 @@ class MainActivity : ComponentActivity() {
 
     fun abrirAjustes() {
         aviso = null
-        totalPasos = 3
+        totalPasos = 4
         paso = 1
     }
 
@@ -196,6 +203,14 @@ class MainActivity : ComponentActivity() {
     fun elegirMayusculas(si: Boolean) {
         Ajustes.mayusculas = si
         if (!cambiarPerfil { it.copy(mayusculas = si) }) caja.guardar("mayus", if (si) "1" else "0")
+    }
+
+    fun elegirNivel(nueva: String, edad: Int) {
+        etapa = nueva
+        anios = edad
+        if (cambiarPerfil { it.copy(etapa = nueva, anios = edad) }) return
+        caja.guardar("etapa", nueva)
+        caja.guardar("anios", edad.toString())
     }
 
     fun recargar() {
@@ -297,7 +312,7 @@ class MainActivity : ComponentActivity() {
             pantalla = if (menor.isBlank() || apellidos.isBlank()) Pantalla.MENOR else Pantalla.CONFIRMAR
         } else {
             if (nueva.perfil.isNotBlank()) usar(perfiles.firstOrNull { it.id == nueva.perfil }
-                ?: Perfil(nueva.perfil, nueva.nombre, avatar, fondoAvatar, Ajustes.mayusculas, Ajustes.idioma).also { guardarPerfil(it) })
+                ?: Perfil(nueva.perfil, nueva.nombre, avatar, fondoAvatar, Ajustes.mayusculas, Ajustes.idioma, etapa, anios).also { guardarPerfil(it) })
             pantalla = Pantalla.INICIO
             pestana = 0
             lanzar { pedir("/api/app/yo", sesion = nueva.vale) }
@@ -430,7 +445,7 @@ class MainActivity : ComponentActivity() {
             dipNuevo = hecho.optString("dip")
             nombreNuevo = menor
             val id = hecho.optString("perfil")
-            if (jugaraAqui && id.isNotBlank()) guardarPerfil(nuevoPerfil(id, menor, letrasNuevo ?: (edad(nacimiento) < 7)))
+            if (jugaraAqui && id.isNotBlank()) guardarPerfil(nuevoPerfil(id, menor, letrasNuevo ?: (edad(nacimiento) < 7), edad(nacimiento)))
             letrasNuevo = null
             val familia = apellidos
             olvidarMenor()
@@ -480,9 +495,12 @@ class MainActivity : ComponentActivity() {
     }
 
     /** Cada hermano empieza con un animal distinto. */
-    private fun nuevoPerfil(id: String, nombre: String, mayusculas: Boolean): Perfil =
-        perfiles.firstOrNull { it.id == id }?.copy(mayusculas = mayusculas)
+    private fun nuevoPerfil(id: String, nombre: String, mayusculas: Boolean, edad: Int = 0): Perfil {
+        val p = perfiles.firstOrNull { it.id == id }?.copy(mayusculas = mayusculas)
             ?: Perfil(id, nombre, perfiles.size % AVATARES.size, perfiles.size % Paleta.size, mayusculas, Ajustes.idioma)
+        // En el alta ya se sabe cuándo nació: el nivel queda puesto
+        return if (edad <= 0) p else p.copy(etapa = if (edad < 6) INFANTIL else PRIMARIA, anios = edad)
+    }
 
     /** El tutor, desde «Mi familia»: pone o cambia las letras de un hijo en este dispositivo. */
     fun letrasDe(solicitud: Solicitud, mayusculas: Boolean) = guardarPerfil(nuevoPerfil(solicitud.perfil, solicitud.nombre, mayusculas))
@@ -501,6 +519,8 @@ class MainActivity : ComponentActivity() {
     private fun usar(p: Perfil) {
         perfil = p.id
         avatar = p.avatar
+        etapa = p.etapa
+        anios = p.anios
         fondoAvatar = p.fondo
         leerComo(p.idioma, p.mayusculas)
     }
@@ -508,6 +528,8 @@ class MainActivity : ComponentActivity() {
     /** Sin perfil, mandan los ajustes del dispositivo. */
     private fun soltarPerfil() {
         perfil = null
+        etapa = caja.leer("etapa").orEmpty()
+        anios = caja.leer("anios")?.toIntOrNull() ?: 0
         avatar = caja.leer("avatar")?.toIntOrNull() ?: 0
         fondoAvatar = caja.leer("fondoAvatar")?.toIntOrNull() ?: 3
         leerComo(caja.leer("idioma") ?: idiomaDelMovil(), caja.leer("mayus") == "1")
@@ -635,6 +657,8 @@ class MainActivity : ComponentActivity() {
             Pantalla.WEB -> antesDeWeb
             Pantalla.JUEGO -> { pidiendo?.cancel(); partida = null; Pantalla.INICIO }
             Pantalla.TUTOR -> Pantalla.MENOR
+            Pantalla.INFANTIL -> Pantalla.INICIO
+            Pantalla.INFANTIL_JUEGO -> Pantalla.INFANTIL
             Pantalla.JUNIOR -> { olvidarEspera(); antesDeJunior }
             Pantalla.AVISOS -> Pantalla.INICIO
             Pantalla.CONFIRMAR -> Pantalla.MENOR

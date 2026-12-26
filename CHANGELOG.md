@@ -1,6 +1,12 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-26 · Infantil dentro de la app
+
+- Los 89 juegos de 3 a 5 años, sin conexión, con lista, barra y marcador nativos (el motor es el de la web, empaquetado al compilar).
+- Cada perfil elige Infantil o Primaria y su edad; el inicio y los catálogos ponen primero lo de su nivel.
+- Web: la gelatina volvía a salir en blanco por un color mal escrito.
+
 ## 2026-12-26 · Mejor para buscadores
 
 - Descripción, dirección canónica, tarjeta para redes y ruta de navegación en las páginas públicas que no las tenían.

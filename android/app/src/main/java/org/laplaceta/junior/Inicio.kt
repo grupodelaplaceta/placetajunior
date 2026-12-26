@@ -104,10 +104,10 @@ fun Principal(app: MainActivity) {
     Column(Modifier.fillMaxSize().background(Fondo)) {
         Column(Modifier.fillMaxWidth().background(Tinta).statusBarsPadding().background(Color.White)) {
         Row(
-            Modifier.fillMaxWidth().height(84.dp).padding(horizontal = 16.dp),
+            Modifier.fillMaxWidth().height(100.dp).padding(horizontal = 22.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Image(painterResource(R.drawable.logo_color), "Placeta Junior", Modifier.height(68.dp))
+            Image(painterResource(R.drawable.logo_color), "Placeta Junior", Modifier.height(62.dp))
             Spacer(Modifier.weight(1f))
             if (app.sesion?.rol == "junior") Box(Modifier.padding(end = 10.dp).size(48.dp).pulsable { app.pantalla = Pantalla.AVISOS }) {
                 Box(Modifier.size(42.dp).align(Alignment.Center).clip(Roseta).background(Azul), contentAlignment = Alignment.Center) {
@@ -154,7 +154,13 @@ fun Principal(app: MainActivity) {
 
 @Composable
 private fun Portada(app: MainActivity) {
+    val anios = app.anios
+    val infantil = app.etapa == INFANTIL
+    // Dentro de cada asignatura y entre asignaturas, primero lo de su edad
     val grupos = app.catalogo.groupBy { it.asignatura }.toList().sortedBy { it.first.ordinal }
+        .map { it.first to paraSuEdad(it.second, anios) }.sortedBy { encaje(it.second.first().edad, anios) >= 100 }
+    val paraTi = if (anios > 0) paraSuEdad(app.catalogo, anios).filter { encaje(it.edad, anios) < 100 }.take(10) else emptyList()
+    val libros = LIBROS.sortedBy { it.id != "logica-$anios" }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
         item { Cartel(app) }
         item {
@@ -164,6 +170,16 @@ private fun Portada(app: MainActivity) {
                     fontSize = 28.sp, lineHeight = 32.sp, fontWeight = FontWeight.Bold
                 )
                 Text("Elige y juega. Si te equivocas no pasa nada.", color = Color(0xFF5E5A74))
+            }
+        }
+        if (infantil) item { FilaInfantil(app, anios) }
+        else if (app.etapa != PRIMARIA) item { PuertaInfantil(app, Modifier.padding(horizontal = 20.dp).entra(2)) }
+        if (paraTi.isNotEmpty()) item {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Cabeza(tr("Para tus %s años", anios), "M12 3l2.6 5.6l6 .7l-4.5 4.2l1.2 6l-5.3-3l-5.3 3l1.2-6L3.4 9.3l6-.7z", Morado) { app.pestana = 1 }
+                LazyRow(contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                    items(paraTi, key = { it.id }) { Ficha(app, it, Modifier.width(228.dp)) }
+                }
             }
         }
         if (app.cargando && grupos.isEmpty()) items(2) { Esqueleto() }
@@ -178,12 +194,14 @@ private fun Portada(app: MainActivity) {
                 }
             }
         }
+        // En primaria, infantil queda a mano pero después de lo suyo
+        if (app.etapa == PRIMARIA) item { PuertaInfantil(app, Modifier.padding(horizontal = 20.dp)) }
         // La biblioteca va siempre al final
         item {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Cabeza("Biblioteca", PESTANAS[3].second, Violeta) { app.pestana = 3 }
                 LazyRow(contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                    items(LIBROS) { libro ->
+                    items(libros) { libro ->
                         Image(
                             painterResource(libro.portada), libro.titulo,
                             Modifier.width(190.dp).aspectRatio(1f).pulsable { app.abrirLibro(libro) }.clip(RoundedCornerShape(20.dp))
@@ -278,7 +296,7 @@ private fun Esqueleto() {
 private fun Catalogo(app: MainActivity) {
     var busca by rememberSaveable { mutableStateOf("") }
     val presentes = app.catalogo.map { it.asignatura }.distinct().sortedBy { it.ordinal }
-    val lista = app.catalogo.filter { (app.filtro == null || it.asignatura == app.filtro) && it.titulo.contains(busca.trim(), ignoreCase = true) }
+    val lista = paraSuEdad(app.catalogo.filter { (app.filtro == null || it.asignatura == app.filtro) && it.titulo.contains(busca.trim(), ignoreCase = true) }, app.anios)
     LazyVerticalGrid(
         GridCells.Adaptive(164.dp), Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)
@@ -377,6 +395,10 @@ private fun Perfil(app: MainActivity) {
     ) {
         item { Medalla(AVATARES[app.avatar % AVATARES.size], Paleta[app.fondoAvatar % Paleta.size], 180.dp, Modifier.entra(0)) }
         item { Text(app.jugador ?: "Juegas sin cuenta", fontSize = 28.sp, fontWeight = FontWeight.Bold) }
+        if (app.anios > 0) {
+            item { Text(if (app.etapa == INFANTIL) "Infantil" else "Primaria", fontSize = 18.sp, fontWeight = FontWeight.SemiBold, color = Morado) }
+            item { Text("${app.anios} años", color = Color(0xFF5E5A74)) }
+        }
         item { Boton("Configuración", color = Amarillo) { app.abrirAjustes() } }
         item { Boton(if (Sonido.musica) "Música: sí" else "Música: no", color = Color.White) { app.elegirMusica(!Sonido.musica) } }
         item { Boton(if (Sonido.efectos) "Sonidos: sí" else "Sonidos: no", color = Color.White) { app.elegirEfectos(!Sonido.efectos) } }
