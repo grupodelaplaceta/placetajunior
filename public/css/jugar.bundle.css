@@ -5681,7 +5681,7 @@ body.pj-home .kp-screen .kp-qt{margin:0 auto!important}
 .pj-result-ico svg.pji{width:64px!important;height:64px!important}
 .pj-escena-reloj svg.pji{width:16px!important;height:16px!important}
 .pj-barra-frac{width:150px;height:44px}
-.pj-vida svg.pji{fill-opacity:1!important}.pj-vida.perdida svg.pji{fill-opacity:.12!important}
+.pj-vida svg.pji path.duo{opacity:1}.pj-vida.perdida svg.pji{opacity:.25}
 .pj-fraction-visual .pj-frac b{all:unset;font:400 30px 'Fredoka One','Fredoka',sans-serif;color:#6D28D9;padding:0 6px}
 .pj-fraction-visual .pj-frac{border:0!important;background:none!important;width:auto!important;height:auto!important;border-radius:0!important}
 .pj-fraction-visual .pj-barra-frac{width:150px!important;height:44px!important;border-radius:10px!important;display:flex!important;padding:0!important}
@@ -5732,9 +5732,8 @@ button.kp-step:hover{border-color:#6D28D9;transform:translateY(-2px)}
 @media(prefers-reduced-motion:reduce){.pj-coche-svg{animation:none}}
 /* Botones de avance con flecha bien visible */
 body .kp-pie-nav button.kp-atras::before{content:none!important}
-.kp-pie-nav .kp-nav-btn svg.pji{width:26px!important;height:26px!important;stroke-width:3!important}
+.kp-pie-nav .kp-nav-btn svg.pji{width:26px!important;height:26px!important}
 .kp-pie-nav .kp-continuar{gap:10px!important}
-.kp-pie-nav .kp-continuar svg.pji{fill-opacity:0!important}
 .pj-coche-candela{overflow:visible}
 .pj-coche svg.pj-coche-svg{width:100px!important;height:auto!important;fill-opacity:1!important}
 .pj-aliens svg.pj-ovni-svg{width:54px!important;height:44px!important}
@@ -6379,16 +6378,17 @@ button,input,select,textarea{font-family:inherit}
 
 /* ==== css/pj-iconos.css ==== */
 /* Estilo único de los iconos de Placeta Junior */
-svg.pji{width:1.25em;height:1.25em;flex:none;display:inline-block;vertical-align:-.25em;overflow:visible;fill:currentColor;fill-opacity:.22;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-svg.pji path:not([d*="z"]):not([d*="Z"]){fill:none}
-svg.pji.lleno{fill-opacity:1}
+svg.pji{width:1.3em;height:1.3em;flex:none;display:inline-block;vertical-align:-.28em;overflow:visible;fill:currentColor;stroke:none}
+svg.pji path.duo{opacity:.25}
+svg.pji.lleno path.duo{opacity:1}
 /* Puntos de aciertos y fallos: siempre el mismo círculo macizo */
 .pj-punto{display:inline-flex;align-items:center;gap:5px;font-weight:800;font-variant-numeric:tabular-nums}
 .pj-punto::before{content:"";width:.8em;height:.8em;border-radius:50%;background:currentColor;flex:none}
 .pj-punto.verde{color:#1E9E2A}.pj-punto.rojo{color:#E03131}
 
 /* Iconos en botones de la barra del juego y de accesibilidad */
-#juniorAccBtn svg.pji{width:24px;height:24px;fill-opacity:.35}
+#juniorAccBtn svg.pji{width:28px;height:28px}
+#juniorAccBtn svg.pji path.duo{opacity:1}
 #juniorAccPanel .acc-ico svg.pji{width:24px;height:24px}
 .kp-musica svg.pji,#pj-musica svg.pji{width:22px;height:22px}
 .kp-musica[aria-pressed="false"],#pj-musica[aria-pressed="false"]{text-decoration:none!important;opacity:.6}
@@ -6400,11 +6400,11 @@ svg.pji.lleno{fill-opacity:1}
 .cp-estado i{width:.75em!important;height:.75em!important;border:0!important;box-shadow:none!important}
 
 /* Iconos que sustituyen a los antiguos emoticonos dentro del texto */
-svg.pji.pji-emo{width:1.15em;height:1.15em;margin:0 .12em;vertical-align:-.2em}
-svg.pji.pji-emo.rojo{color:#E03131;fill-opacity:1}
-svg.pji.pji-emo.verde{color:#1E9E2A;fill-opacity:1}
-svg.pji.pji-emo.azul{color:#2E7BEF;fill-opacity:1}
-.kp-fb-ico svg.pji{width:52px!important;height:52px!important;stroke-width:3.2!important}
+svg.pji.pji-emo{width:1.2em;height:1.2em;margin:0 .12em;vertical-align:-.2em}
+svg.pji.pji-emo.rojo{color:#E03131}
+svg.pji.pji-emo.verde{color:#1E9E2A}
+svg.pji.pji-emo.azul{color:#2E7BEF}
+.kp-fb-ico svg.pji{width:52px!important;height:52px!important}
 
 /* ==== css/pj-avatar.css ==== */
 /* Avatares del alumnado */

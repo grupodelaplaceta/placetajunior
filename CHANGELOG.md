@@ -1,6 +1,27 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-26 · Mejor para buscadores
+
+- Descripción, dirección canónica, tarjeta para redes y ruta de navegación en las páginas públicas que no las tenían.
+- Paneles y páginas de trabajo marcados para no aparecer en buscadores; mapa del sitio al día y sin la página de Navidad (que no se indexa).
+
+## 2026-12-26 · Iconos nuevos en la web
+
+- Los 115 iconos pasan a Phosphor Icons en duotono (licencia MIT incluida), con los mismos nombres. Se regeneran con `tools/iconos.mjs`.
+
+## 2026-12-26 · Code y Centros con el mismo estilo
+
+- Code, Centros, Studio y DEVAI usan `css/pj.css` y respetan las mayúsculas y la letra grande como el resto.
+- El modo oscuro del inicio llega a todas esas páginas (se genera con `tools/oscuro.py`): sin tarjetas blancas ni títulos invisibles.
+- Corregida la letra de los títulos del portal de centros (ruta de fuente rota).
+
+## 2026-12-26 · Una sola hoja de estilos (primera tanda)
+
+- `css/pj.css` sustituye a todas las hojas en las 11 páginas de contenido: legales, calidad, 404, información y familias/docentes.
+- Información y Familias usan la cabecera y el pie comunes.
+- La música ya no se vuelve a descargar ni empieza de cero al cambiar de página.
+
 ## 2026-12-26 · El menor entra desde la app
 
 - Pantalla propia de Placeta Junior (DIP y contraseña) dentro de la app: el menor no pasa por PlacetaID. En un aparato nuevo confirma su persona adulta. PlacetaID solo lo abre el adulto.
