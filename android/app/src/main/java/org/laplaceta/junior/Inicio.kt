@@ -176,7 +176,7 @@ private fun Portada(app: MainActivity) {
         else if (app.etapa != PRIMARIA) item { PuertaInfantil(app, Modifier.padding(horizontal = 20.dp).entra(2)) }
         if (paraTi.isNotEmpty()) item {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Cabeza(tr("Para tus %s años", anios), PESTANAS[0].second, Morado) { app.pestana = 1 }
+                Cabeza(tr("Para tus %s años", anios), "M12 3l2.6 5.6l6 .7l-4.5 4.2l1.2 6l-5.3-3l-5.3 3l1.2-6L3.4 9.3l6-.7z", Morado) { app.pestana = 1 }
                 LazyRow(contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                     items(paraTi, key = { it.id }) { Ficha(app, it, Modifier.width(228.dp)) }
                 }
