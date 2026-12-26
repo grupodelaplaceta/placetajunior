@@ -38,3 +38,13 @@ test('los errores de PlacetaID llegan a la app sin cerrar otras sesiones', async
     pasarela({ login: () => [false, { error: 'INVALID_CREDENTIALS' }] })), (e) => (e.status || e.estado) !== 401);
   await assert.rejects(junior({ body: { paso: 'consultar', espera: 'falsa' } }, respuesta(), pasarela({})));
 });
+
+test('todas las acciones de la app tienen su ruta publicada', () => {
+  const { readFileSync } = require('node:fs');
+  const { join } = require('node:path');
+  const raiz = join(__dirname, '..');
+  const codigo = readFileSync(join(raiz, 'lib/app/handlers.js'), 'utf8');
+  const acciones = [...codigo.split('const ACCIONES = {')[1].split('\n};')[0].matchAll(/^  (\w+):/gm)].map((m) => m[1]);
+  const ruta = JSON.parse(readFileSync(join(raiz, 'vercel.json'), 'utf8')).routes.find((r) => r.src.startsWith('/api/app/'));
+  for (const accion of acciones) assert.match(`/api/app/${accion}`, new RegExp(`^${ruta.src}$`), accion);
+});
