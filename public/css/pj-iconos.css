@@ -1,7 +1,7 @@
 /* Estilo único de los iconos de Placeta Junior */
 svg.pji{width:1.3em;height:1.3em;flex:none;display:inline-block;vertical-align:-.28em;overflow:visible;fill:currentColor;stroke:none}
 /* trazo grueso: los iconos se ven bien en el móvil y para los peques */
-svg.pji path{stroke:currentColor;stroke-width:9;stroke-linejoin:round;stroke-linecap:round}
+svg.pji path{stroke:currentColor;stroke-width:12;stroke-linejoin:round;stroke-linecap:round}
 svg.pji path.duo{opacity:.3}
 svg.pji.lleno path.duo{opacity:1}
 /* Puntos de aciertos y fallos: siempre el mismo círculo macizo */
@@ -28,3 +28,6 @@ svg.pji.pji-emo.rojo{color:#E03131}
 svg.pji.pji-emo.verde{color:#1E9E2A}
 svg.pji.pji-emo.azul{color:#2E7BEF}
 .kp-fb-ico svg.pji{width:52px!important;height:52px!important}
+/* En los botones, el icono va macizo */
+.card .play svg.pji path.duo,.bib-juegos span svg.pji path.duo,.bib-cta svg.pji path.duo,.pj-appnav svg.pji path.duo{opacity:1;fill-opacity:1}
+.card .play svg.pji,.bib-juegos span svg.pji{width:1.45em;height:1.45em}
