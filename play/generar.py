@@ -93,11 +93,14 @@ def captura(pagina, origen, rotulo, pantalla, w, h, destino):
 
 
 def cabecera(pagina, lema, destino):
-    html = (f"<body style='width:1024px;height:500px;background:{MORADO};position:relative'>"
-            + manchas(1024, 500, [(-0.05, -0.16, 0.2, '#7C3AED'), (0.42, 0.78, 0.14, '#7C3AED'), (0.9, -0.1, 0.17, '#7C3AED'), (0.47, 0.06, 0.035, '#FFC400'), (0.05, 0.82, 0.04, '#12C994'), (0.94, 0.82, 0.03, '#F0506E')])
-            + f"<img src='{url(RAIZ / 'public/img/PJ-BLANCO-LOGO.png')}' style='position:absolute;left:70px;top:92px;width:400px;height:220px;object-fit:contain'>"
-            + f"<div style='position:absolute;left:70px;width:400px;top:338px;text-align:center;color:#FFC400;font-size:46px'>{lema}</div>"
-            + dibujo('unicornio', 566, 46, 196, -8) + dibujo('dinosaurio', 782, 116, 176, 9, '#FFC400')
+    colores = ['#F0506E', '#FF8A00', '#FFC400', '#12C994', '#2E8BFF', '#7C3AED']
+    cinta = ''.join(f"<div style='position:absolute;left:{i * 1024 / 6}px;top:482px;width:{1024 / 6 + 1}px;height:18px;background:{c}'></div>" for i, c in enumerate(colores))
+    html = (f"<body style='width:1024px;height:500px;background:#fff;position:relative'>"
+            + manchas(1024, 500, [(-0.05, -0.16, 0.2, '#FFC400'), (0.42, 0.78, 0.09, '#2E8BFF'), (0.9, -0.1, 0.17, '#F0506E'), (0.47, 0.06, 0.035, '#FF8A00'), (0.05, 0.82, 0.04, '#12C994'), (0.94, 0.82, 0.03, '#7C3AED')])
+            + cinta
+            + f"<img src='{url(RAIZ / 'public/img/PJ-LOGO-COLOR.webp')}' style='position:absolute;left:50px;top:64px;width:460px;height:260px;object-fit:contain'>"
+            + f"<div style='position:absolute;left:50px;width:460px;top:352px;text-align:center;color:#1D1744;font-size:44px'>{lema}</div>"
+            + dibujo('unicornio', 566, 46, 196, -8, '#2E8BFF') + dibujo('dinosaurio', 782, 116, 176, 9, '#FFC400')
             + dibujo('zorro', 608, 262, 204, 6, '#12C994') + dibujo('cometa', 836, 306, 150, -10, '#F0506E')
             + "</body>")
     pintar(pagina, html, 1024, 500, destino)

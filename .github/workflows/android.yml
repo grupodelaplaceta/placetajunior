@@ -11,7 +11,7 @@ concurrency:
 jobs:
   compilar:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - name: Obtener el código de este commit
         env:
