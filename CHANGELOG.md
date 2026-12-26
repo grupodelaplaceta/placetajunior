@@ -1,6 +1,10 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-26 · Entrada directa
+
+- El botón de menores abre Placeta Junior en PlacetaID y el de adultos abre PlacetaID, sin pantalla para elegir.
+
 ## 2026-12-26 · Comprar y ganar Placetas
 
 - App: las actividades de pago se compran con Pz (con aprobación del tutor por encima del límite) y completar una con premio lo abona una vez.
