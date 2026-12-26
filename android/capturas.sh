@@ -25,17 +25,17 @@ sleep 25
 python3 -m pip install -q --break-system-packages pillow
 if [[ "${GITHUB_HEAD_REF:-}" != *play* ]]; then
 mkdir -p capturas
-for m in infantil-pintar infantil-pintar-juego infantil-trazos infantil-trazos-juego; do
+for m in bienvenida inicio infantil infantil-pintar-juego; do
   "$ADB" shell am force-stop org.laplaceta.junior
   "$ADB" shell am start -W -n org.laplaceta.junior/.MainActivity --es muestra "${m%-juego}" >/dev/null
-  sleep 9
+  sleep 12
   [[ "$m" == *-juego ]] && { "$ADB" shell input tap 540 1617; sleep 5; }
   "$ADB" exec-out screencap -p > "capturas/$m.png"
 done
 "$ADB" logcat -d -s AndroidRuntime:E infantil:W chromium:E | tail -40 || true
 python3 - <<'PY'
 from PIL import Image, ImageDraw
-nombres = "infantil-pintar infantil-pintar-juego infantil-trazos infantil-trazos-juego".split()
+nombres = "bienvenida inicio infantil infantil-pintar-juego".split()
 w, h, m = 360, 800, 14
 hoja = Image.new("RGB", (7 * (w + m) + m, 3 * (h + 30 + m) + m), "#d9d6e8")
 d = ImageDraw.Draw(hoja)

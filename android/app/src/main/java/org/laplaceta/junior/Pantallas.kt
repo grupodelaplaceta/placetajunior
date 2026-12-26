@@ -142,7 +142,7 @@ fun App(app: MainActivity) {
 fun Barra(app: MainActivity, titulo: String = "") {
     Column(Modifier.fillMaxWidth().background(Tinta).statusBarsPadding().background(Color.White)) {
     Row(
-        Modifier.fillMaxWidth().height(64.dp).padding(horizontal = 14.dp),
+        Modifier.fillMaxWidth().height(76.dp).padding(horizontal = 20.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(
@@ -151,7 +151,7 @@ fun Barra(app: MainActivity, titulo: String = "") {
         ) { Text("←", color = Tinta, fontSize = 22.sp, fontWeight = FontWeight.Bold) }
         Text(titulo, Modifier.weight(1f).padding(horizontal = 14.dp), color = Tinta, fontSize = if (titulo.length > 32) 16.sp else 20.sp, lineHeight = if (titulo.length > 32) 19.sp else 23.sp,
             fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
-        Image(painterResource(R.drawable.logo_color), "Placeta Junior", Modifier.height(44.dp))
+        Image(painterResource(R.drawable.logo_color), "Placeta Junior", Modifier.height(42.dp))
     }
     CintaMarca()
     }
@@ -170,7 +170,7 @@ private fun Bienvenida(app: MainActivity) {
             Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).heightIn(min = alto),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            LogoEnPlaca(minOf(120.dp, alto * 0.14f), Modifier.padding(top = 16.dp).entra(0))
+            LogoEnPlaca(minOf(120.dp, alto * 0.14f), Modifier.padding(top = 30.dp).entra(0))
             Spacer(Modifier.height(10.dp))
             // Las diapositivas de la web; si aún no han llegado, Candela
             if (app.diapos.isNotEmpty()) Box(Modifier.widthIn(max = minOf(560.dp, alto * 0.7f)).entra(1)) {

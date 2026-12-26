@@ -104,10 +104,10 @@ fun Principal(app: MainActivity) {
     Column(Modifier.fillMaxSize().background(Fondo)) {
         Column(Modifier.fillMaxWidth().background(Tinta).statusBarsPadding().background(Color.White)) {
         Row(
-            Modifier.fillMaxWidth().height(84.dp).padding(horizontal = 16.dp),
+            Modifier.fillMaxWidth().height(100.dp).padding(horizontal = 22.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Image(painterResource(R.drawable.logo_color), "Placeta Junior", Modifier.height(68.dp))
+            Image(painterResource(R.drawable.logo_color), "Placeta Junior", Modifier.height(62.dp))
             Spacer(Modifier.weight(1f))
             if (app.sesion?.rol == "junior") Box(Modifier.padding(end = 10.dp).size(48.dp).pulsable { app.pantalla = Pantalla.AVISOS }) {
                 Box(Modifier.size(42.dp).align(Alignment.Center).clip(Roseta).background(Azul), contentAlignment = Alignment.Center) {
