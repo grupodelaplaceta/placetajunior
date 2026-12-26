@@ -102,22 +102,25 @@ fun Icono(trazo: String, color: Color, tam: Dp) {
 @Composable
 fun Principal(app: MainActivity) {
     Column(Modifier.fillMaxSize().background(Fondo)) {
+        Column(Modifier.fillMaxWidth().background(Tinta).statusBarsPadding().background(Color.White)) {
         Row(
-            Modifier.fillMaxWidth().background(Morado).statusBarsPadding().height(70.dp).padding(horizontal = 16.dp),
+            Modifier.fillMaxWidth().height(84.dp).padding(horizontal = 16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Image(painterResource(R.drawable.logo), "Placeta Junior", Modifier.height(48.dp))
+            Image(painterResource(R.drawable.logo_color), "Placeta Junior", Modifier.height(68.dp))
             Spacer(Modifier.weight(1f))
             if (app.sesion?.rol == "junior") Box(Modifier.padding(end = 10.dp).size(48.dp).pulsable { app.pantalla = Pantalla.AVISOS }) {
-                Box(Modifier.size(42.dp).align(Alignment.Center).clip(Roseta).background(Color.White.copy(alpha = 0.18f)), contentAlignment = Alignment.Center) {
+                Box(Modifier.size(42.dp).align(Alignment.Center).clip(Roseta).background(Azul), contentAlignment = Alignment.Center) {
                     Icono("M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z M10 21h4", Color.White, 22.dp)
                 }
                 if (app.sinLeer > 0) Box(Modifier.size(14.dp).align(Alignment.TopEnd).clip(CircleShape).background(Rosa))
             }
             Box(
-                Modifier.size(48.dp).pulsable { app.pestana = 4 }.clip(Roseta).background(Color.White),
+                Modifier.size(48.dp).pulsable { app.pestana = 4 }.clip(Roseta).background(Amarillo),
                 contentAlignment = Alignment.BottomCenter
             ) { Image(painterResource(AVATARES[app.avatar % AVATARES.size]), "Mi perfil", Modifier.size(32.dp).align(Alignment.Center)) }
+        }
+        CintaMarca()
         }
         AnimatedContent(
             app.pestana,
