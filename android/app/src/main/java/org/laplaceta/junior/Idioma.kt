@@ -51,7 +51,7 @@ fun idiomaDelMovil(): String = Locale.getDefault().language.takeIf { l -> IDIOMA
 /** Traduce un texto escrito en castellano; los huecos %s se rellenan con los datos. */
 fun tr(es: String, vararg datos: Any): String {
     val i = IDIOMAS.indexOfFirst { it.first == Ajustes.idioma }
-    val texto = if (i > 0) TEXTOS[es]?.get(i - 1) ?: es else es
+    val texto = if (i > 0) (TEXTOS[es] ?: TEXTOS_JUEGO[es])?.get(i - 1) ?: es else es
     return if (datos.isEmpty()) texto else String.format(Locale.ROOT, texto, *datos)
 }
 

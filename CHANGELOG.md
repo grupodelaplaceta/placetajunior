@@ -1,6 +1,15 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-26 · Comprar y ganar Placetas
+
+- App: las actividades de pago se compran con Pz (con aprobación del tutor por encima del límite) y completar una con premio lo abona una vez.
+- Web: deja de prometer Pz al guardar; se ganan en la app.
+
+## 26.12.1 · App Android
+
+- Primera versión para Google Play: apunta a Android 16 (API 36), juegos nativos traducidos y `tools/firmar-app.mjs` para firmar el paquete sin que la clave salga del ordenador.
+
 ## 2026-12-26 · Términos y privacidad de la app
 
 - `/terminos` y `/privacidad` cubren ya la app para Android además de la web, incluida la petición de baja de cuenta.
@@ -30,6 +39,10 @@ Formato Keep a Changelog; versionado semantico.
 - Roseta del grupo (la de public/img/roseta.png), dibujos propios, pantallas de error y avisos discretos.
 - Placetas para cuentas Junior: saldo, movimientos, amigos que aprueba el tutor y envíos. Las normas las aplica PlacetaONE.
 - La comprobación automática vuelve a descargar el código.
+- App: descarga las miniaturas publicadas en la web (no crea ninguna), música y sonidos de la web, con botones para quitarlos.
+- App: las actividades se juegan de forma nativa (preguntas, sopa de letras, tangram, hundir la flota, mapa, tienda, reloj y demás), sin página web. Code y la biblioteca siguen en la web.
+- App: mapas de colores con zoom, pistas y países pequeños fáciles de tocar; esquemas como tarjetas grandes que se abren al tocar; recta numérica con chincheta.
+- `play/`: textos, icono, cabecera y capturas para Google Play en cuatro idiomas, y borradores de formularios, privacidad y borrado de cuenta.
 
 ## 2026-12-25 · Biblioteca como una sección más
 

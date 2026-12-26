@@ -112,7 +112,7 @@ async function main() {
   }
   const firma = azar(48);
   const claveId = await cliente('PlacetaID (Control Parental)', ['usuarios:gestionar'], { rate_limit: 120 });
-  const claveJunior = await cliente(NOMBRE, ['sesiones:crear', 'me:read', 'me:transfer'], { signing_secret: firma, rate_limit: 600 });
+  const claveJunior = await cliente(NOMBRE, ['sesiones:crear', 'me:read', 'me:transfer', 'junior:tienda'], { signing_secret: firma, rate_limit: 600 });
 
   console.log('Vercel: variables de producción');
   const ONE = 'https://one.laplaceta.org';

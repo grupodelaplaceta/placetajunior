@@ -90,6 +90,10 @@ fun App(app: MainActivity) {
                         Pantalla.AVISOS -> Avisos(app)
                         Pantalla.PERFILES -> QuienJuega(app)
                         Pantalla.INICIO -> Principal(app)
+                        Pantalla.JUEGO -> Column(Modifier.fillMaxSize()) {
+                            Barra(app, app.tituloJuego)
+                            Box(Modifier.weight(1f).navigationBarsPadding()) { Jugando(app) }
+                        }
                         Pantalla.WEB -> Column(Modifier.fillMaxSize().imePadding()) {
                             Barra(app, app.tituloWeb)
                             Box(Modifier.weight(1f).navigationBarsPadding()) { VistaWeb(app) }
@@ -97,6 +101,7 @@ fun App(app: MainActivity) {
                     }
                 }
                 if (app.paso > 0) Configuracion(app)
+                app.cobro?.let { DialogoCompra(app, it) }
                 app.fallo?.let { texto ->
                     Column(Modifier.fillMaxSize().background(Morado).statusBarsPadding().background(Fondo).navigationBarsPadding()) {
                         Fallo(R.drawable.d_llave, "No has podido entrar", texto, "Volver", Modifier.fillMaxSize()) { app.fallo = null }
@@ -140,7 +145,8 @@ fun Barra(app: MainActivity, titulo: String = "") {
             Modifier.size(42.dp).pulsable { app.atras() }.clip(CircleShape).background(Color.White.copy(alpha = 0.18f)),
             contentAlignment = Alignment.Center
         ) { Text("←", color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold) }
-        Text(titulo, Modifier.weight(1f).padding(horizontal = 14.dp), color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
+        Text(titulo, Modifier.weight(1f).padding(horizontal = 14.dp), color = Color.White, fontSize = if (titulo.length > 32) 16.sp else 20.sp, lineHeight = if (titulo.length > 32) 19.sp else 23.sp,
+            fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
         Image(painterResource(R.drawable.logo), "Placeta Junior", Modifier.height(40.dp))
     }
 }

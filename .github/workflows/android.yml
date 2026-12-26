@@ -23,7 +23,7 @@ jobs:
           git checkout -q --detach FETCH_HEAD
       - name: Compilar
         working-directory: repo/android
-        run: JAVA_HOME="$JAVA_HOME_17_X64" ./gradlew --no-daemon assembleDebug
+        run: JAVA_HOME="$JAVA_HOME_17_X64" ./gradlew --no-daemon assembleDebug bundleRelease
       # Única acción externa: la oficial de GitHub (licencia MIT), fijada por SHA (v4.6.2)
       - name: Guardar el APK de pruebas
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -32,6 +32,14 @@ jobs:
           path: repo/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
+      # Sin firmar: la firma la pone la persona responsable con tools/firmar-app.mjs; aquí no hay claves
+      - name: Guardar el paquete para Google Play
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: placeta-junior-26.12.1-play-sin-firmar
+          path: repo/android/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+          retention-days: 90
       - name: Fotografiar las pantallas en un móvil virtual
         working-directory: repo/android
         run: ./capturas.sh

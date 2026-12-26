@@ -6,14 +6,16 @@ plugins {
 
 android {
     namespace = "org.laplaceta.junior"
-    compileSdk = 35
+    compileSdk = 36
     defaultConfig {
         applicationId = "org.laplaceta.junior"
         minSdk = 26
-        targetSdk = 35
-        versionCode = 270001
-        versionName = "27.0.0-dev"
+        targetSdk = 36
+        versionCode = 261201
+        versionName = "26.12.1"
     }
+    // La música y los sonidos son los mismos archivos que usa la web
+    sourceSets { getByName("main") { assets.srcDir("../../public/sounds") } }
     buildFeatures {
         compose = true
         buildConfig = true

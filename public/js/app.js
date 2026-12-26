@@ -1348,7 +1348,7 @@ function actualizarContadorEdad() {
 
 function esPago(a) { return (a.precio_licencia > 0 || a.precio_intento > 0); }
 function esBloqueada(a) { return esPago(a) && !a.subvencionada; }
-const PJ_APP_DOWNLOAD_URL = 'https://play.google.com/store/apps/details?id=org.laplaceta.placetajunior';
+const PJ_APP_DOWNLOAD_URL = 'https://play.google.com/store/apps/details?id=org.laplaceta.junior';
 
 function cerrarBloqueoPlacetas() {
   document.getElementById('pj-placetas-lock')?.remove();

@@ -28,12 +28,12 @@ fun nuevoSecreto(): String = Base64.encodeToString(ByteArray(32).also { SecureRa
 fun retoDe(secreto: String): String =
     Base64.encodeToString(MessageDigest.getInstance("SHA-256").digest(secreto.toByteArray()), BASE64)
 
-suspend fun pedir(ruta: String, cuerpo: JSONObject? = null, sesion: String? = null, origen: String = WEB): JSONObject =
+suspend fun pedir(ruta: String, cuerpo: JSONObject? = null, sesion: String? = null, origen: String = WEB, espera: Int = 15000): JSONObject =
     withContext(Dispatchers.IO) {
         val conexion = URL(origen + ruta).openConnection() as HttpURLConnection
         try {
             conexion.connectTimeout = 15000
-            conexion.readTimeout = 15000
+            conexion.readTimeout = espera
             conexion.setRequestProperty("Accept", "application/json")
             if (sesion != null) conexion.setRequestProperty("Authorization", "Bearer $sesion")
             if (cuerpo != null) {

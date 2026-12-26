@@ -161,7 +161,7 @@ fun Modifier.pulsable(activo: Boolean = true, alPulsar: () -> Unit): Modifier {
     val pulsado by fuente.collectIsPressedAsState()
     val escala by animateFloatAsState(if (pulsado) 0.95f else 1f, spring(dampingRatio = 0.5f), label = "pulso")
     return graphicsLayer { scaleX = escala; scaleY = escala }
-        .clickable(fuente, indication = null, enabled = activo, onClick = alPulsar)
+        .clickable(fuente, indication = null, enabled = activo) { Sonido.efecto("clic"); alPulsar() }
 }
 
 @Composable

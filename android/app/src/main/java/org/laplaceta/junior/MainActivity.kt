@@ -19,7 +19,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import org.json.JSONObject
 
-enum class Pantalla { BIENVENIDA, MENOR, TUTOR, CONFIRMAR, ENVIADA, SOLICITUDES, AVISOS, PERFILES, INICIO, WEB }
+enum class Pantalla { BIENVENIDA, MENOR, TUTOR, CONFIRMAR, ENVIADA, SOLICITUDES, AVISOS, PERFILES, INICIO, WEB, JUEGO }
 
 data class Solicitud(val nombre: String, val estado: String, val dip: String, val perfil: String = "")
 
@@ -35,6 +35,9 @@ class MainActivity : ComponentActivity() {
     var nacimiento by mutableStateOf("")
     var aviso by mutableStateOf<String?>(null)
     var ocupado by mutableStateOf(false)
+    var cobro by mutableStateOf<Cobro?>(null)
+    /** Placetas que se acaban de ganar al terminar una actividad. */
+    var premio by mutableStateOf(0)
     var intro by mutableStateOf(true)
     var sinIntro = false
     var introFija = false
@@ -45,6 +48,11 @@ class MainActivity : ComponentActivity() {
     var direccionWeb = WEB
     var tituloWeb by mutableStateOf("")
     private var antesDeWeb = Pantalla.BIENVENIDA
+    /** La actividad que se está jugando; null mientras llega. */
+    var partida by mutableStateOf<Partida?>(null)
+    var tituloJuego by mutableStateOf("")
+    private var jugada: JSONObject? = null
+    private var pidiendo: kotlinx.coroutines.Job? = null
     var catalogo by mutableStateOf<List<Actividad>>(emptyList())
     var solicitudes by mutableStateOf<List<Solicitud>>(emptyList())
     var monedero by mutableStateOf<Monedero?>(null)
@@ -77,6 +85,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(0), navigationBarStyle = SystemBarStyle.light(0, 0))
         caja = Caja(this)
+        Sonido.preparar(this, musica = caja.leer("musica") != "0", efectos = caja.leer("efectos") != "0")
         Ajustes.idioma = caja.leer("idioma") ?: idiomaDelMovil()
         Ajustes.mayusculas = caja.leer("mayus") == "1"
         // La primera vez se pregunta paso a paso antes de empezar
@@ -128,13 +137,27 @@ class MainActivity : ComponentActivity() {
         cargando = true
         try {
             val lista = lifecycleScope.async { runCatching { diapositivas() }.getOrDefault(emptyList()) }
-            catalogo = actividades()
-            diapos = lista.await()
+            val copia = java.io.File(filesDir, "publicado.json")
+            val habia = copia.exists()
+            lifecycleScope.launch { diapos = lista.await() }
+            catalogo = actividades(copia)
+            // Con la copia ya se ve todo; si el equipo ha publicado algo nuevo, se pone al llegar
+            if (habia) lifecycleScope.launch { if (refrescarAjustes(copia)) catalogo = actividades(copia) }
         } catch (e: Exception) {
             catalogo = emptyList()
         } finally {
             cargando = false
         }
+    }
+
+    fun elegirMusica(si: Boolean) {
+        caja.guardar("musica", if (si) "1" else "0")
+        Sonido.ponerMusica(si)
+    }
+
+    fun elegirEfectos(si: Boolean) {
+        caja.guardar("efectos", if (si) "1" else "0")
+        Sonido.efectos = si
     }
 
     /** Lo que se cambie en la web se ve al volver a la app, sin tener que cerrarla. */
@@ -182,6 +205,65 @@ class MainActivity : ComponentActivity() {
         if (pantalla != Pantalla.WEB) antesDeWeb = pantalla
         aviso = null
         pantalla = Pantalla.WEB
+    }
+
+    /** Las actividades se juegan dentro de la app; solo lo que aún no sepa jugar se abre en la web. */
+    fun abrirJuego(id: String, titulo: String) {
+        aviso = null
+        cobro = null
+        premio = 0
+        partida = null
+        tituloJuego = titulo
+        pantalla = Pantalla.JUEGO
+        pidiendo?.cancel()
+        pidiendo = lifecycleScope.launch {
+            val web = { abrirWeb("$WEB/app/android/actividades/$id", titulo); antesDeWeb = Pantalla.INICIO }
+            try {
+                val actividad = pedir("/api/junior/actividades/$id", espera = 30000).getJSONObject("actividad")
+                val precio = precioDe(actividad)
+                if (precio > 0) {
+                    val actual = sesion?.takeIf { it.rol == "junior" }
+                    val estado = if (actual == null) "sin_cuenta"
+                        else pedir("/api/app/pz", JSONObject().put("accion", "acceso").put("actividad", id), actual.vale, espera = 30000).optString("estado")
+                    if (estado != "pagada" && estado != "libre") {
+                        pantalla = Pantalla.INICIO
+                        cobro = Cobro(id, titulo, precio, estado)
+                        return@launch
+                    }
+                }
+                val nueva = montarPartida(actividad)
+                if (nueva == null) web() else { jugada = actividad; partida = nueva }
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                pantalla = Pantalla.INICIO
+                fallo = mensaje("sin_conexion")
+            }
+        }
+    }
+
+    fun comprar(pedido: Cobro) {
+        val actual = sesion ?: return
+        lanzar {
+            val j = pedir("/api/app/pz", JSONObject().put("accion", "comprar").put("actividad", pedido.id), actual.vale, espera = 30000)
+            if (j.optString("estado") == "pagada") {
+                cargarMonedero()
+                abrirJuego(pedido.id, pedido.titulo)
+            } else cobro = pedido.copy(estado = j.optString("estado"))
+        }
+    }
+
+    /** El servidor decide cuánto y solo paga una vez. Si falla, se puede volver a ganar otro día. */
+    fun premiar(partida: Partida) {
+        val actual = sesion?.takeIf { it.rol == "junior" } ?: return
+        lifecycleScope.launch {
+            runCatching { pedir("/api/app/pz", JSONObject().put("accion", "premiar").put("actividad", partida.id), actual.vale, espera = 30000) }
+                .onSuccess { if (sesion == actual && it.optBoolean("premiado")) { premio = it.optInt("importe"); cargarMonedero() } }
+        }
+    }
+
+    fun repetir() {
+        partida = jugada?.let { montarPartida(it) } ?: return
     }
 
     fun abrirLibro(libro: Libro) = abrirWeb("$WEB/biblioteca/${libro.id}", libro.titulo)
@@ -407,8 +489,14 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    override fun onPause() {
+        Sonido.pausar()
+        super.onPause()
+    }
+
     override fun onResume() {
         super.onResume()
+        Sonido.alPrimerPlano()
         refrescar()
         sincronizarDiapositivas()
     }
@@ -460,6 +548,7 @@ class MainActivity : ComponentActivity() {
             claveEnvio = null
             piezas = emptyList()
             hoja = "enviado"
+            Sonido.efecto("victoria")
             recibir(leerMonedero(pedir("/api/app/pz", sesion = actual.vale)))
         }
     }
@@ -487,6 +576,7 @@ class MainActivity : ComponentActivity() {
         if (hoja != null) { hoja = null; return }
         pantalla = when (pantalla) {
             Pantalla.WEB -> antesDeWeb
+            Pantalla.JUEGO -> { pidiendo?.cancel(); partida = null; Pantalla.INICIO }
             Pantalla.TUTOR -> Pantalla.MENOR
             Pantalla.AVISOS -> Pantalla.INICIO
             Pantalla.CONFIRMAR -> Pantalla.MENOR
