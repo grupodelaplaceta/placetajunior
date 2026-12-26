@@ -157,3 +157,21 @@
 .cat-mas{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:360px;min-height:50px;margin:14px auto 0;border:2.5px solid var(--c);border-radius:999px;background:#fff;color:#1D1744;font:400 17px var(--f1);cursor:pointer}
 .cat-mas .ic,.cat-mas svg{width:18px;height:18px}
 @media (max-width:480px){.cat-cuantas{display:none}.cat-cab h2{font-size:20px}}
+
+/* Tarjetas: franja del color de su sección, imagen entera y títulos sin cortar palabras */
+.card{border-width:2px 2px 6px;border-color:color-mix(in srgb,var(--c) 22%,#fff);border-bottom-color:var(--c);border-radius:26px}
+.card h3,.pj-home .card h3{-webkit-hyphens:none;hyphens:none;word-break:normal;overflow-wrap:break-word;text-align:center}
+.card h3.gt{justify-content:center}
+.card .cover{border-radius:18px;overflow:hidden}
+.card .play{background:var(--c);color:#fff}
+/* Biblioteca: cada juego con el color de su libro */
+.bib-juegos li a{border:3px solid color-mix(in srgb,var(--libro) 35%,#fff);border-bottom:8px solid var(--libro);padding:8px;text-align:center}
+.bib-juegos li img{aspect-ratio:14/9;object-fit:cover}
+.bib-juegos a b{font-size:19px;margin:12px 4px 4px;-webkit-hyphens:none;hyphens:none}
+.bib-juegos small{margin:0 4px 10px;font-size:13.5px}
+.bib-juegos u{align-self:center}
+.bib-juegos em{top:auto;left:auto;position:absolute;top:-10px;left:-10px;width:36px;height:36px;line-height:30px;border:3px solid #fff;background:var(--libro);box-shadow:0 3px 8px rgba(29,23,68,.25)}
+.bib-juegos span{background:#1D1744}
+.bib-tomo{border:3px solid var(--libro);border-bottom-width:8px}
+.bib-otros img{border:3px solid #fff}
+.card h3.gt .ib{display:none}

@@ -358,7 +358,7 @@ main button:active{transform:scale(.97)}
 <link rel="stylesheet" href="/css/pj-tipografia.css?v=1">
   <link rel="stylesheet" href="/css/pj-pdf.css?v=20261224q" />
 <link rel="stylesheet" href="/css/pj-tactil.css?v=1">
-<link rel="stylesheet" href="/css/pj-inicio.css?v=20261225">
+<link rel="stylesheet" href="/css/pj-inicio.css?v=20261226">
 <style>#intro{position:fixed;inset:0;z-index:9999;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;transition:opacity .35s}#intro.fuera{opacity:0;pointer-events:none}#intro img{width:min(74vw,420px);height:auto;animation:intro-entra .7s cubic-bezier(.2,1.5,.4,1) both}#intro span{display:flex;gap:10px}#intro i{width:13px;height:13px;border-radius:50%;background:#F0506E;animation:intro-salta 1s ease-in-out infinite}#intro i:nth-child(2){background:#FF8A00;animation-delay:.09s}#intro i:nth-child(3){background:#FFC400;animation-delay:.18s}#intro i:nth-child(4){background:#12C994;animation-delay:.27s}#intro i:nth-child(5){background:#2E8BFF;animation-delay:.36s}#intro i:nth-child(6){background:#7C3AED;animation-delay:.45s}@keyframes intro-entra{from{opacity:0;transform:scale(.7)}}@keyframes intro-salta{40%{transform:translateY(-12px)}}@media (prefers-reduced-motion:reduce){#intro img,#intro i{animation:none}}</style>
 </head>
 <body>
@@ -382,7 +382,7 @@ setTimeout(quitar,4500)})();
 <div id="live" class="sr" aria-live="polite" style="position:absolute;left:-9999px"></div>
 <div id="play" role="dialog" aria-modal="true"><div id="bar"><button class="b" id="pjb" type="button"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M15 4l-8 8 8 8" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div id="gi" style="width:44px;height:44px;flex:none" aria-hidden="true"></div><div id="t"></div><button class="b" id="rp" type="button"></button><button class="b" id="mu" type="button"></button><div class="b sc"><span id="st" style="width:22px;height:22px" aria-hidden="true"></span><span id="n">0</span></div></div><div id="g"></div></div>
 <script src="js/music.js?v=9"></script>
-<script src="js/juegos-miniaturas.js?v=20261224"></script>
+<script src="js/juegos-miniaturas.js?v=20261226"></script>
 <script src="js/juegos-ids.js?v=2"></script>
 <script src="js/infantil/sprites.js"></script>
 <script src="js/infantil/trazos.js?v=2"></script>
@@ -950,7 +950,7 @@ function subRows(){return SJ.map(function(x){var l=A.filter(function(a){return a
 function nadalRow(){var l=A.filter(function(a){return /^pjn-/.test(a[0])});if(!l.length)return '';return '<section class="rowx" style="--c:#C0264A" aria-labelledby="hnad"><div class="sh"><span class="ib">'+ic('star')+'</span><h2 id="hnad" class="f1" style="font-size:20px;line-height:1.05;margin:0;flex:1;min-width:0">'+'Mercat de Nadal · Sant Salvador'+'</h2></div><div class="track" tabindex="0" role="group" aria-labelledby="hnad">'+l.map(card).join('')+'</div></section>'}
 /* Biblioteca: una sola página, con la portada de cada cuadernillo y sus juegos debajo */
 function bibPortada(l){return '<img src="'+l.portada+'" alt="'+l.titulo+', '+l.edad+' '+t('yrs')+'" width="900" height="900">'}
-function bibDibujo(l,clave){return ['/img','biblioteca','t-'+l.edad+'-'+clave+'.webp'].join('/')}
+function bibDibujo(l,clave){return ['/img','biblioteca','t-'+l.edad+'-'+clave+'.webp?v=2'].join('/')}
 function bibTx(k,n){return PJBiblioteca.tx(k,L[li],n)}
 function bibComprar(l){return /^https:/.test(l.amazon)?'<a class="bib-comprar" href="'+l.amazon+'" target="_blank" rel="noopener noreferrer">'+bibTx('comprar')+'</a>':'<p class="bib-comprar">'+bibTx('pronto')+'</p>'}
 function bibTema(l){return 'style="--libro:'+l.color+';--suave:'+l.tema.fondo+'"'}

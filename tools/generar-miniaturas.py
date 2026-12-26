@@ -37,6 +37,8 @@ async def main():
             res = {}
             for i, cat, n in await pg.evaluate("PJG.list.map(g=>[g.i,g.cat,g.n])"):
                 if only and n not in only: continue
+                # las de «Mi Letra Mola» las dibuja tools/miniaturas-libros.py
+                if n in ('Rectes i bucles', 'Ones i zigzags', "Traça l'abecedari", 'Traça paraules', 'Escriu el nom', 'Ordena la frase'): continue
                 await pg.evaluate("()=>{location.hash='#/juegos'}"); await pg.wait_for_timeout(250)
                 await pg.evaluate("i=>{location.hash='#/j/'+i}", i); await pg.wait_for_timeout(600)
                 x0, y0, w, h = await pg.evaluate("(()=>{const r=document.getElementById('g').getBoundingClientRect();return [r.left,r.top,r.width,r.height]})()")

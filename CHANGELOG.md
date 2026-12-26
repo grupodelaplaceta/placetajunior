@@ -1,6 +1,11 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-26 · Miniaturas y tarjetas
+
+- Las miniaturas de los juegos de la Biblioteca llevan el color y la roseta de su cuadernillo (`tools/miniaturas-libros.py`).
+- Tarjetas con franja de color, imagen entera y títulos sin palabras cortadas.
+
 ## 2026-12-26 · Juegos de caligrafía
 
 - Cuatro juegos nuevos en web y app, sacados del cuadernillo «Mi Letra Mola»: Rectas y bucles, Traza palabras, Escribe el nombre y Ordena la frase.
