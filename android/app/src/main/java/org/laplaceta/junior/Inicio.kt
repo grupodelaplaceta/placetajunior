@@ -166,6 +166,7 @@ private fun Portada(app: MainActivity) {
                 Text("Elige y juega. Si te equivocas no pasa nada.", color = Color(0xFF5E5A74))
             }
         }
+        item { PuertaInfantil(app, Modifier.padding(horizontal = 20.dp).entra(2)) }
         if (app.cargando && grupos.isEmpty()) items(2) { Esqueleto() }
         if (!app.cargando && grupos.isEmpty()) item {
             Fallo(R.drawable.d_nube, "No llegan las actividades", "Revisa la conexión y vuelve a probar.", "Probar otra vez") { app.recargar() }

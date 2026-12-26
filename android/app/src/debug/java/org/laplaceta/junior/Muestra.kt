@@ -52,6 +52,9 @@ fun muestra(app: MainActivity, intent: Intent?) {
             if (cual == "placetas") junior()
         }
         "enviar" -> { junior(); app.pantalla = Pantalla.INICIO; app.pestana = 2; app.hoja = "enviar" }
+        "infantil" -> { app.pantalla = Pantalla.INFANTIL }
+        "infantil-trazos" -> app.abrirInfantil("Traça les vocals")
+        "infantil-pintar" -> app.abrirInfantil("Pinta el gat")
         "entrar" -> { app.pantalla = Pantalla.JUNIOR }
         "adulto" -> { app.pantalla = Pantalla.JUNIOR; app.codigoAdulto = "7F3A92C1" }
         "cuantas", "confirma" -> { junior(); app.pantalla = Pantalla.INICIO; app.pestana = 2; app.hoja = "enviar"; app.destino = app.monedero?.amigos?.firstOrNull { it.estado == "aprobado" }?.id.orEmpty(); app.piezas = listOf(5, 2, 1); app.confirmando = cual == "confirma" }

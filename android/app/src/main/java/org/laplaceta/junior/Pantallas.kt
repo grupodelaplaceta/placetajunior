@@ -91,6 +91,8 @@ fun App(app: MainActivity) {
                         Pantalla.AVISOS -> Avisos(app)
                         Pantalla.PERFILES -> QuienJuega(app)
                         Pantalla.INICIO -> Principal(app)
+                        Pantalla.INFANTIL -> GaleriaInfantil(app)
+                        Pantalla.INFANTIL_JUEGO -> JuegoDeInfantil(app)
                         Pantalla.JUEGO -> Column(Modifier.fillMaxSize()) {
                             Barra(app, app.tituloJuego)
                             Box(Modifier.weight(1f).navigationBarsPadding()) { Jugando(app) }

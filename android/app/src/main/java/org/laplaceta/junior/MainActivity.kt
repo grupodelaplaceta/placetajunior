@@ -19,7 +19,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import org.json.JSONObject
 
-enum class Pantalla { BIENVENIDA, JUNIOR, MENOR, TUTOR, CONFIRMAR, ENVIADA, SOLICITUDES, AVISOS, PERFILES, INICIO, WEB, JUEGO }
+enum class Pantalla { BIENVENIDA, JUNIOR, MENOR, TUTOR, CONFIRMAR, ENVIADA, SOLICITUDES, AVISOS, PERFILES, INICIO, INFANTIL, INFANTIL_JUEGO, WEB, JUEGO }
 
 data class Solicitud(val nombre: String, val estado: String, val dip: String, val perfil: String = "")
 
@@ -50,6 +50,8 @@ class MainActivity : ComponentActivity() {
     private var antesDeWeb = Pantalla.BIENVENIDA
     /** La actividad que se está jugando; null mientras llega. */
     var partida by mutableStateOf<Partida?>(null)
+    var juegoInfantil by mutableStateOf("")
+    fun abrirInfantil(clave: String) { juegoInfantil = clave; pantalla = Pantalla.INFANTIL_JUEGO }
     var tituloJuego by mutableStateOf("")
     private var jugada: JSONObject? = null
     private var pidiendo: kotlinx.coroutines.Job? = null
@@ -635,6 +637,8 @@ class MainActivity : ComponentActivity() {
             Pantalla.WEB -> antesDeWeb
             Pantalla.JUEGO -> { pidiendo?.cancel(); partida = null; Pantalla.INICIO }
             Pantalla.TUTOR -> Pantalla.MENOR
+            Pantalla.INFANTIL -> Pantalla.INICIO
+            Pantalla.INFANTIL_JUEGO -> Pantalla.INFANTIL
             Pantalla.JUNIOR -> { olvidarEspera(); antesDeJunior }
             Pantalla.AVISOS -> Pantalla.INICIO
             Pantalla.CONFIRMAR -> Pantalla.MENOR
