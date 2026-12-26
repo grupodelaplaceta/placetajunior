@@ -24,10 +24,19 @@
       ['intruso', 'El intruso', 'intruso', { rondas: [vuelta('PEZ', 8), vuelta('PATO', 8), vuelta('COCHE', 8), vuelta('ZAPATO', 8), vuelta('CARACOL', 8), vuelta('BALLENA', 8)] }],
       ['contar', 'Contar', 'parejas', { modo: 'contar', rondas: [[1, 2, 3], [2, 4, 3], [5, 1, 4], [3, 6, 5], [4, 2, 6]] }],
       ['laberintos', 'Laberintos', 'laberinto', { lado: 5, cantidad: 4 }]
+    ] },
+    // Sus juegos son los de trazos de la web (tipo «juego»: el último dato es su nombre en js/juegos-ids.js)
+    { id: 'letra-1', edad: 6, color: '#F04F6E', tinta: '#1E1845', titulo: 'Mi Letra Mola', coleccion: 'Lengua · 1.º de Primaria', lema: 'lema_letra', desc: 'desc_letra', actividades: [
+      ['rectas', 'Rectas y bucles', 'juego', 'Rectes i bucles'],
+      ['ondas', 'Ondas y zigzags', 'juego', 'Ones i zigzags'],
+      ['abecedario', 'Abecedario', 'juego', "Traça l'abecedari"],
+      ['palabras', 'Traza palabras', 'juego', 'Traça paraules'],
+      ['nombre', 'Escribe el nombre', 'juego', 'Escriu el nom'],
+      ['frases', 'Ordena la frase', 'juego', 'Ordena la frase']
     ] }
   ];
   LIBROS.forEach((l) => {
-    l.titulo = 'Lógica y patrones'; l.coleccion = 'Piensa y juega · Educación Infantil'; l.paginas = 110; l.amazon = '';
+    l.titulo = l.titulo || 'Lógica y patrones'; l.coleccion = l.coleccion || 'Piensa y juega · Educación Infantil'; l.paginas = 110; l.amazon = '';
     l.portada = '/img/biblioteca/' + l.id + '.webp';
     l.tema = { fondo: '#FAEBC0', principal: '#7C3AED', tinta: l.tinta, acento: l.color };
   });
@@ -60,6 +69,20 @@
     d_cuadriculas: ['Completa cada casilla', 'Completa cada casella', 'Bete lauki bakoitza', 'Fill in every square'],
     d_contar: ['Cuenta y elige el número', 'Compta i tria el número', 'Zenbatu eta aukeratu zenbakia', 'Count and pick the number'],
     d_laberintos: ['Busca el camino de salida', 'Busca el camí de sortida', 'Bilatu irteerako bidea', 'Find the way out'],
+    lema_letra: ['Mi Letra Mola', 'Mi Letra Mola', 'Mi Letra Mola', 'Mi Letra Mola'],
+    desc_letra: ['Del cuadernillo «Mi Letra Mola» (1.º de Primaria) de Placeta Junior: trazos, letras, palabras y frases.', 'Del quadern «Mi Letra Mola» (1r de Primària) de Placeta Junior: traços, lletres, paraules i frases.', 'Placeta Junior-en «Mi Letra Mola» koadernotik (Lehen Hezkuntzako 1. maila): trazuak, letrak, hitzak eta esaldiak.', 'From the Placeta Junior workbook “Mi Letra Mola” (Year 1): strokes, letters, words and sentences.'],
+    rectas: ['Rectas y bucles', 'Rectes i bucles', 'Zuzenak eta kiribilak', 'Lines and loops'],
+    ondas: ['Ondas y zigzags', 'Ones i zigzags', 'Uhinak eta sigi-sagak', 'Waves and zigzags'],
+    abecedario: ['El abecedario', 'L’abecedari', 'Alfabetoa', 'The alphabet'],
+    palabras: ['Traza palabras', 'Traça paraules', 'Idatzi hitzak', 'Trace words'],
+    nombre: ['Escribe el nombre', 'Escriu el nom', 'Idatzi izena', 'Write the name'],
+    frases: ['Ordena la frase', 'Ordena la frase', 'Ordenatu esaldia', 'Order the sentence'],
+    d_rectas: ['Repasa líneas, cruces y círculos', 'Repassa línies, creus i cercles', 'Errepasatu lerroak eta zirkuluak', 'Trace lines, crosses and circles'],
+    d_ondas: ['Sigue el trazo sin salirte', 'Segueix el traç sense sortir-te’n', 'Jarraitu trazua atera gabe', 'Follow the line'],
+    d_abecedario: ['Cada letra, con su orden', 'Cada lletra, amb el seu ordre', 'Letra bakoitza, bere ordenan', 'Every letter in order'],
+    d_palabras: ['Repasa la palabra del dibujo', 'Repassa la paraula del dibuix', 'Errepasatu marrazkiaren hitza', 'Trace the picture’s word'],
+    d_nombre: ['¿Cómo se llama el dibujo?', 'Com es diu el dibuix?', 'Nola du izena marrazkiak?', 'What is in the picture?'],
+    d_frases: ['Pon las palabras en orden', 'Posa les paraules en ordre', 'Jarri hitzak ordenan', 'Put the words in order'],
     pronto: ['Próximamente en Amazon', 'Properament a Amazon', 'Laster Amazonen', 'Coming soon on Amazon']
   };
   const IDIOMAS = ['es', 'ca', 'eu', 'en'];
@@ -79,7 +102,9 @@
       cuadernillo: l.id, contenido: { tema: l.tema, cuadernillo: l.id, bloques: [{ tipo, datos }] }
     };
   }
-  const todas = () => LIBROS.flatMap((l) => l.actividades.map((a) => actividad(l, a)));
+  // Los juegos de trazos ya están en la sección de juegos: no se repiten en el catálogo de actividades
+  const catalogables = (l) => l.actividades.filter((a) => a[2] !== 'juego').map((a) => actividad(l, a));
+  const todas = () => LIBROS.flatMap(catalogables);
   // Sin PDF: en su lugar se anuncia el cuadernillo en papel
   function promo(id) {
     const l = LIBROS.find((x) => x.id === id);
@@ -91,7 +116,7 @@
     promo, tx,
     libros: LIBROS, todas,
     libro: (id) => LIBROS.find((l) => l.id === id) || null,
-    de: (id) => { const l = api.libro(id); return l ? l.actividades.map((a) => actividad(l, a)) : []; },
+    de: (id) => { const l = api.libro(id); return l ? catalogables(l) : []; },
     get: (id) => todas().find((a) => a.id === String(id)) || null
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

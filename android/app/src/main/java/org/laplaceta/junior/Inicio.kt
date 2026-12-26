@@ -329,11 +329,12 @@ private fun Chip(texto: String, color: Color, activo: Boolean, alPulsar: () -> U
 /** Estantería: se pasa de cuadernillo deslizando y el fondo toma su color. */
 @Composable
 private fun Biblioteca(app: MainActivity) {
-    val tintes = listOf(Amarillo, Naranja, Verde)
+    val tintes = listOf(Amarillo, Naranja, Verde, Rosa)
     val juegos = listOf(
         listOf("Patrones" to Violeta, "Intruso" to Rosa, "Parejas" to Azul, "Laberintos" to Verde),
         listOf("Patrones" to Violeta, "Intruso" to Rosa, "Cuadrículas" to Azul, "Laberintos" to Verde),
-        listOf("Patrones" to Violeta, "Intruso" to Rosa, "Contar" to Azul, "Laberintos" to Verde)
+        listOf("Patrones" to Violeta, "Intruso" to Rosa, "Contar" to Azul, "Laberintos" to Verde),
+        listOf("Trazos" to Violeta, "Letras" to Rosa, "Palabras" to Azul, "Frases" to Verde)
     )
     val pagina = rememberPagerState(pageCount = { LIBROS.size })
     val actual = pagina.currentPage.coerceIn(0, LIBROS.lastIndex)

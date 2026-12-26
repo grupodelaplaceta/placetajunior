@@ -13,8 +13,8 @@ function motor() {
   return window.PJPNueva;
 }
 
-test('biblioteca: tres cuadernillos con sus actividades, miniaturas y colores', () => {
-  assert.deepEqual(B.libros.map((l) => l.edad), [3, 4, 5]);
+test('biblioteca: cuadernillos con sus actividades, miniaturas y colores', () => {
+  assert.deepEqual(B.libros.map((l) => l.edad), [3, 4, 5, 6]);
   assert.equal(new Set(B.todas().map((a) => a.id)).size, 12);
   B.todas().forEach((a) => {
     assert.ok(fs.existsSync('public' + a.miniatura_url.split('?')[0]), a.miniatura_url);
@@ -22,6 +22,14 @@ test('biblioteca: tres cuadernillos con sus actividades, miniaturas y colores', 
     assert.equal(B.get(a.id).id, a.id);
   });
   assert.match(B.promo('logica-3'), /Próximamente/);
+});
+
+test('biblioteca: los juegos de un cuadernillo existen en la web y tienen miniatura', () => {
+  const window = {};
+  new Function('window', fs.readFileSync('public/js/juegos-ids.js', 'utf8') + fs.readFileSync('public/js/juegos-miniaturas.js', 'utf8'))(window);
+  const juegos = B.libros.flatMap((l) => l.actividades).filter((a) => a[2] === 'juego');
+  assert.equal(juegos.length, 6);
+  juegos.forEach((a) => { assert.ok(window.PJ_JUEGOS_ID.includes(a[3]), a[3]); assert.ok(window.PJ_GIMG[a[3]], a[3]); });
 });
 
 test('biblioteca: todas las actividades generan pantallas y sus dibujos existen', () => {

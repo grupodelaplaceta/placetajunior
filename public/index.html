@@ -27,7 +27,7 @@
 <link rel="icon" type="image/png" href="favijunior.png">
 <link rel="stylesheet" href="/css/accesibilidad.css?v=20261224q">
 <script src="/code/retos-base.js?v=20261129n"></script>
-<script src="/js/pj-biblioteca.js?v=20261224c"></script>
+<script src="/js/pj-biblioteca.js?v=20261226"></script>
 <link rel="stylesheet" href="/css/pj-biblioteca.css?v=20261225">
 <script src="/js/pj-code-oficiales.js?v=1"></script>
 <script src="/js/pj-nadal.js?v=6"></script>
@@ -955,13 +955,13 @@ function bibTx(k,n){return PJBiblioteca.tx(k,L[li],n)}
 function bibComprar(l){return /^https:/.test(l.amazon)?'<a class="bib-comprar" href="'+l.amazon+'" target="_blank" rel="noopener noreferrer">'+bibTx('comprar')+'</a>':'<p class="bib-comprar">'+bibTx('pronto')+'</p>'}
 function bibTema(l){return 'style="--libro:'+l.color+';--suave:'+l.tema.fondo+'"'}
 /* Estantería: un libro por tarjeta; cada uno abre su página */
-function estanteria(){return '<section class="sec bib"><div class="wrap">'+crumb('/')+'<h1>Biblioteca</h1><p class="bib-intro">'+bibTx('estanteria')+'</p><div class="bib-estante">'+PJBiblioteca.libros.map(function(l){return '<a class="bib-tomo" '+bibTema(l)+' href="/biblioteca/'+l.id+'"><span class="bib-cubierta">'+bibPortada(l)+'</span><span class="bib-ficha"><b>'+bibTx('lema')+'</b><span class="bib-chips"><i>'+bibTx('edad',l.edad)+'</i><i>'+bibTx('juegos',l.actividades.length)+'</i></span><span class="bib-abrir">'+bibTx('abrir')+ic('ar')+'</span></span></a>'}).join('')+'</div></div></section>'}
+function estanteria(){return '<section class="sec bib"><div class="wrap">'+crumb('/')+'<h1>Biblioteca</h1><p class="bib-intro">'+bibTx('estanteria')+'</p><div class="bib-estante">'+PJBiblioteca.libros.map(function(l){return '<a class="bib-tomo" '+bibTema(l)+' href="/biblioteca/'+l.id+'"><span class="bib-cubierta">'+bibPortada(l)+'</span><span class="bib-ficha"><b>'+bibTx(l.lema||'lema')+'</b><span class="bib-chips"><i>'+bibTx('edad',l.edad)+'</i><i>'+bibTx('juegos',l.actividades.length)+'</i></span><span class="bib-abrir">'+bibTx('abrir')+ic('ar')+'</span></span></a>'}).join('')+'</div></div></section>'}
 /* Página de un libro, con sus colores */
 function libroPagina(l){var vistos=[];try{vistos=JSON.parse(localStorage.getItem('pj-recientes')||'[]')}catch(e){}
-var ruta=function(a){return '/actividad/pjb-'+l.id+'-'+a[0]+'/jugar'},sig=l.actividades.filter(function(a){return vistos.indexOf('a:pjb-'+l.id+'-'+a[0])<0})[0]||l.actividades[0];
+var juego=function(a){return a[2]==='juego'&&window.PJG&&PJG.list.filter(function(g){return g.n===a[3]})[0]},ruta=function(a){return a[2]==='juego'?'/juego/'+((window.PJ_JUEGOS_ID||[]).indexOf(a[3])+1):'/actividad/pjb-'+l.id+'-'+a[0]+'/jugar'},visto=function(a){var g=juego(a);return vistos.indexOf(g?'j:'+g.i:'a:pjb-'+l.id+'-'+a[0])>-1},foto=function(a){var m=a[2]==='juego'&&(window.PJ_GIMG||{})[a[3]];return m?'/'+m[0]:bibDibujo(l,a[0])},sig=l.actividades.filter(function(a){return !visto(a)})[0]||l.actividades[0];
 return '<section class="sec bib bib-pag" '+bibTema(l)+'><div class="wrap">'+crumb('/biblioteca')
-+'<div class="bib-cabeza">'+bibPortada(l)+'<div><p class="bib-chips"><i>'+bibTx('edad',l.edad)+'</i><i>'+bibTx('juegos',l.actividades.length)+'</i></p><h1>'+bibTx('lema')+'</h1><p>'+bibTx('descripcion',l.edad)+'</p><a class="bib-jugar" href="'+ruta(sig)+'">'+ic('play')+bibTx('empezar')+'</a></div></div>'
-+'<h2>'+bibTx('tusjuegos')+'</h2><ol class="bib-juegos">'+l.actividades.map(function(a,n){var ya=vistos.indexOf('a:pjb-'+l.id+'-'+a[0])>-1;return '<li><a href="'+ruta(a)+'"><em aria-hidden="true">'+(n+1)+'</em><img src="'+bibDibujo(l,a[0])+'" alt="" width="560" height="360"><b>'+bibTx(a[0])+'</b><small>'+bibTx('d_'+a[0])+'</small>'+(ya?'<u>'+bibTx('jugado')+'</u>':'')+'<span>'+ic('play')+t('jug')+'</span></a></li>'}).join('')+'</ol>'
++'<div class="bib-cabeza">'+bibPortada(l)+'<div><p class="bib-chips"><i>'+bibTx('edad',l.edad)+'</i><i>'+bibTx('juegos',l.actividades.length)+'</i></p><h1>'+bibTx(l.lema||'lema')+'</h1><p>'+bibTx(l.desc||'descripcion',l.edad)+'</p><a class="bib-jugar" href="'+ruta(sig)+'">'+ic('play')+bibTx('empezar')+'</a></div></div>'
++'<h2>'+bibTx('tusjuegos')+'</h2><ol class="bib-juegos">'+l.actividades.map(function(a,n){var ya=visto(a);return '<li><a href="'+ruta(a)+'"><em aria-hidden="true">'+(n+1)+'</em><img src="'+foto(a)+'" alt="" width="560" height="360"><b>'+bibTx(a[0])+'</b><small>'+bibTx('d_'+a[0])+'</small>'+(ya?'<u>'+bibTx('jugado')+'</u>':'')+'<span>'+ic('play')+t('jug')+'</span></a></li>'}).join('')+'</ol>'
 +'<aside class="bib-papel">'+bibPortada(l)+'<div><b>'+bibTx('papel',l.paginas)+'</b>'+bibComprar(l)+'</div></aside>'
 +'<h2>'+bibTx('otros')+'</h2><div class="bib-otros">'+PJBiblioteca.libros.filter(function(x){return x.id!==l.id}).map(function(x){return '<a href="/biblioteca/'+x.id+'">'+bibPortada(x)+'<span>'+bibTx('edad',x.edad)+'</span></a>'}).join('')+'</div><p class="bib-todos"><a href="/biblioteca">'+bibTx('todos')+'</a></p></div></section>'}
 function biblioteca(id){var l=id&&PJBiblioteca.libro(id);return l?libroPagina(l):estanteria()}

@@ -34,7 +34,8 @@ data class Libro(val id: String, val titulo: String, val portada: Int)
 val LIBROS = listOf(
     Libro("logica-3", "Lógica y patrones · 3 años", R.drawable.libro_logica_3),
     Libro("logica-4", "Lógica y patrones · 4 años", R.drawable.libro_logica_4),
-    Libro("logica-5", "Lógica y patrones · 5 años", R.drawable.libro_logica_5)
+    Libro("logica-5", "Lógica y patrones · 5 años", R.drawable.libro_logica_5),
+    Libro("letra-1", "Mi Letra Mola · 1.º de Primaria", R.drawable.libro_letra_1)
 )
 
 private fun direccionImagen(x: String): String = when {

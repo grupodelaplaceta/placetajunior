@@ -4,6 +4,7 @@ Formato Keep a Changelog; versionado semantico.
 ## 2026-12-26 · Juegos de caligrafía
 
 - Cuatro juegos nuevos en web y app, sacados del cuadernillo «Mi Letra Mola»: Rectas y bucles, Traza palabras, Escribe el nombre y Ordena la frase.
+- «Mi Letra Mola» aparece en la Biblioteca (web y app) con sus seis juegos.
 - El abecedario en castellano incluye la Ñ. La M y la N se trazan de arriba abajo, en tres trazos.
 
 ## 2026-12-26 · Infantil dentro de la app
