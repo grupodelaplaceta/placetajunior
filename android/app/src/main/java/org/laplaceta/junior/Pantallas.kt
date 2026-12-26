@@ -218,7 +218,7 @@ fun Pasos(paso: Int, nombres: List<String> = listOf("Menor", "Tutor", "Confirmar
         nombres.forEachIndexed { i, nombre ->
             val hecho = i < paso
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Box(Modifier.fillMaxWidth().height(9.dp).clip(CircleShape).background(if (hecho) Paleta[i * 2] else Color(0xFFE3DEF5)))
+                Box(Modifier.fillMaxWidth().height(9.dp).clip(CircleShape).background(if (hecho) Paleta[i * 2 % Paleta.size] else Color(0xFFE3DEF5)))
                 Text(nombre, fontSize = 13.sp, color = if (hecho) Tinta else Color(0xFF777487), fontWeight = FontWeight.SemiBold)
             }
         }
