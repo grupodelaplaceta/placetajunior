@@ -3,7 +3,8 @@ Formato Keep a Changelog; versionado semantico.
 
 ## 2026-12-26 · Code y Centros con el mismo estilo
 
-- Code, Centros, Studio y DEVAI usan `css/pj.css`: ya no se ponen en modo oscuro solos y respetan las mayúsculas y la letra grande como el resto.
+- Code, Centros, Studio y DEVAI usan `css/pj.css` y respetan las mayúsculas y la letra grande como el resto.
+- El modo oscuro del inicio llega a todas esas páginas (se genera con `tools/oscuro.py`): sin tarjetas blancas ni títulos invisibles.
 - Corregida la letra de los títulos del portal de centros (ruta de fuente rota).
 
 ## 2026-12-26 · Una sola hoja de estilos (primera tanda)

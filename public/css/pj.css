@@ -224,15 +224,15 @@ a.pjs-card .mas{display:block;margin-top:10px;font:400 15px var(--f1);color:var(
 .pjs-card .pjs-ib{margin-bottom:8px;font-size:22px}
 .c-rosa{--c:var(--red)}.c-naranja{--c:var(--orange)}.c-amarillo{--c:var(--yellow)}.c-verde{--c:var(--green)}.c-azul{--c:var(--blue)}.c-violeta{--c:var(--violet)}
 .pjs-cifras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:640px;margin:22px auto 0}
-.pjs-cifras div{background:#fff;color:var(--ink);border-radius:var(--r-sm);padding:12px 6px;font-size:13px;line-height:1.3}
+.pjs-cifras div{background:var(--card);color:var(--ink);border-radius:var(--r-sm);padding:12px 6px;font-size:13px;line-height:1.3}
 .pjs-cifras b{display:block;font:400 24px var(--f1);color:var(--purple)}
 @media (max-width:560px){.pjs-cifras{grid-template-columns:1fr 1fr}}
-.pjs-nota{margin:14px 0 0;background:#fff;border-left:6px solid var(--yellow);border-radius:var(--r-sm);padding:12px 16px}
+.pjs-nota{margin:14px 0 0;background:var(--card);border-left:6px solid var(--yellow);border-radius:var(--r-sm);padding:12px 16px}
 .pjs-migas{margin:0 0 6px;font-size:14px;color:var(--mute)}
 
 /* ── Code y Centros ── */
 /* Capa común de acabado: contraste, foco visible y respuesta al tocar. Colores planos. */
-.nota,.pjs-lead,.rt-nota,.kp-hint,.cp .nota,.st-ayuda{color:#464064!important}
+.nota,.pjs-lead,.rt-nota,.kp-hint,.cp .nota,.st-ayuda{color:var(--mute)!important}
 .kp-hint{font-size:14px}
 .pjs-card,.cp-caja,.cp-equipo,.cp-alumno,.reto-card{border:2px solid #DDD5F7;box-shadow:0 0 0 1px rgba(29,23,68,.09)}
 :is(.pjs-btn,.cp-btn,.st-btn,.kp-btn,.kp-check,.kp-opt,.cp-alumno,.reto-card){transition:transform .12s,box-shadow .12s,border-color .12s}
@@ -277,33 +277,33 @@ body.devai{display:block}
 /* Textos legales y de calidad */
 .lm{max-width:860px;margin:0 auto;padding-block:22px 0;padding-inline:clamp(14px,3vw,22px)}
 .ltabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
-.ltabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--pill);background:#fff;font:400 15px var(--f1);text-decoration:none}
+.ltabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--pill);background:var(--card);font:400 15px var(--f1);text-decoration:none}
 .ltabs a.on{background:var(--purple);color:#fff}
 .lm h1{font-size:clamp(27px,5vw,40px);margin-bottom:8px}
 .lm h2{font-size:clamp(19px,3vw,23px);margin:28px 0 8px}
 .lm h3{font-size:18px;margin:20px 0 6px}
 .meta,.cal-lead{color:var(--mute);margin:0 0 18px}
 .lm ul,.lm ol{padding-left:22px}
-.lm code{background:#F1EAFE;border-radius:6px;padding:1px 6px;font-size:.92em;overflow-wrap:anywhere}
-.lm .card{background:#fff;border:2px solid var(--line);border-radius:var(--r);padding:clamp(18px,3.6vw,32px)}
+.lm code{background:color-mix(in srgb,var(--purple) 9%,var(--card));border-radius:6px;padding:1px 6px;font-size:.92em;overflow-wrap:anywhere}
+.lm .card{background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:clamp(18px,3.6vw,32px)}
 .lm .card .card{border:0;padding:0}
 .card h2:first-child{margin-top:0}
-.scope{background:#F5EFFF;border-radius:var(--r-sm);padding:12px 16px;margin:0 0 18px}
+.scope{background:color-mix(in srgb,var(--purple) 9%,var(--card));border-radius:var(--r-sm);padding:12px 16px;margin:0 0 18px}
 .lm table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
 .lm th,.lm td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
-.lm th{background:#F5EFFF}
+.lm th{background:color-mix(in srgb,var(--purple) 9%,var(--card))}
 .cal-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
-.cal-grid section{background:#fff;border:2px solid var(--line);border-radius:var(--r);padding:18px}
+.cal-grid section{background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:18px}
 .cal-grid section>span{font-size:26px}
 .cal-grid h2{font-size:19px;margin:6px 0}
 .cal-grid p{margin:0;color:var(--mute)}
 /* Familias y docentes: artículo */
-.articulo{background:#fff;border:2px solid var(--line);border-radius:var(--r);padding:clamp(18px,3.6vw,32px);margin-top:14px}
+.articulo{background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:clamp(18px,3.6vw,32px);margin-top:14px}
 .articulo section+section{margin-top:26px}
 .articulo h2{font-size:22px;margin-bottom:8px}.articulo h3{font-size:18px;margin:18px 0 6px}
 /* Página no encontrada */
 .perdida{display:grid;place-items:center;padding:28px 16px 0;text-align:center}
-.perdida>div{width:min(460px,100%);background:#fff;border:2px solid var(--line);border-radius:var(--r);padding:24px 20px}
+.perdida>div{width:min(460px,100%);background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:24px 20px}
 .cifras{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0;font:400 clamp(64px,22vw,96px)/1 var(--f1);color:var(--purple)}
 .cifras button{width:1em;height:1em;font-size:inherit;padding:.12em;border:0;border-radius:50%;background:var(--yellow);cursor:pointer}
 .cifras svg{width:100%;height:100%;fill:#fff;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
@@ -340,6 +340,227 @@ svg.pji.pji-emo.verde{color:#1E9E2A;fill-opacity:1}
 svg.pji.pji-emo.azul{color:#2E7BEF;fill-opacity:1}
 .kp-fb-ico svg.pji{width:52px!important;height:52px!important;stroke-width:3.2!important}
 
+/* ── Modo oscuro: el mismo que el inicio, según el aparato ── */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#150F2E;--card:#211946;--ink:#F4F1FF;--mute:#BDB6E6;--line:#362C6B}
+  :root:not([data-theme="light"]) .pjs-btn.ol{color:var(--ink)!important}
+  :root:not([data-theme="light"]) .pjs-kicker{color:var(--yellow)}
+  :root:not([data-theme="light"]) .pjs-hero h1 em{color:var(--yellow)}
+  :root:not([data-theme="light"]) .pjs-titulo .pjs-ic{color:var(--yellow)}
+  :root:not([data-theme="light"]) .pjs-tab{color:var(--ink)}
+  :root:not([data-theme="light"]) .pjs-subnav a{color:var(--ink)}
+  :root:not([data-theme="light"]) :is(.pjs-main,.lm) a:not(.pjs-btn):not(.pjs-pill):not(.pjs-card):not(.pjs-tile){color:var(--yellow)}
+  :root:not([data-theme="light"]) :is(.pjs-cifras b,a.pjs-card .mas,.ltabs a:not([aria-current]),.devai .card h2){color:var(--yellow)}
+}
+
+
+/* auto-oscuro */
+@media screen and (prefers-color-scheme:dark){
+:root:not([data-theme="light"]) body{background:var(--bg);color:var(--ink)}
+:root:not([data-theme="light"]),:root:not([data-theme="light"]) body{--pjv-ink:var(--ink);--pjv-muted:var(--mute);--pjv-violet-deep:#DCCBFF;--bg:#150F2E;--card:#211946;--ink:#F4F1FF;--mute:#BDB6E6;--muted:#BDB6E6;--line:#362C6B;--violet-soft:#2C2257;--violet-dark:#DCCBFF;--paper:var(--bg);--tink:var(--ink);--tmut:var(--mute);--pj-purple-light:#2C2257}
+:root:not([data-theme="light"]) #pj-musica[aria-pressed="false"]{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .b-wh{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .card{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .center-list-card{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .devai-pasos li{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .dv-acciones{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .dv-buscar:focus-within{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .dv-datos fieldset{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .dv-datos input:not([type=checkbox]){background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .dv-datos select{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .dv-editor #texto{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .dv-plantilla{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .dv-puntos{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .edu-hero{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .edu-split > .tarjeta{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .edu-split > section.tarjeta{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .jg-b-mis{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .jg-b-pro{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .jg-puntos i{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .pjav-azar{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .pjav-op{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .pjc2-card{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .pjc2-codigo{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .pjc2-f{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .pjc2-origen select{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .pjc2-proy a{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .pjm input:not([type=checkbox]):not([type=range]){background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .pjm textarea{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .pjm-caja{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .pjm-panel{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .pjm-pasos{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .pjm-pie{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .pjm-sel{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .prev-economia{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .retos-bloque-pieza{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .retos-campo input[type="number"]{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .retos-campo input[type="text"]{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .retos-campo select{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .retos-celda{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .retos-conjunto{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .retos-dir{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .retos-page{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .retos-panel{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .retos-tool{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .retos-tool-borrar{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .rt-marco{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .sf-celda{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .sf-pieza{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .sf-sombra{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .sg-edad{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .sg-ico{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .sg-tarjeta{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .sg-ver{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .st-autoria select{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .st-barra{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .st-borrador{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .st-campo input{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .st-campo select{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .st-campo textarea{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .st-card{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .st-correcta-marca{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .st-dialogo{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .st-fila input{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .st-fila-par input{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .st-gate-card{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .st-inspector-cuerpo{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .st-pal-buscar input{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .st-pal-item{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .st-pal-tools select{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .st-panel{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .st-tabs{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .studio-visual{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .tarjeta{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) body.devai .card{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) body.devai textarea{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) body.rt-juego .rt-explica{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) body.rt-juego .rt-programa{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) body.tool input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]){background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) body.tool select{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) body.tool textarea{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) body:has(.studio-menu){background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) textarea{background-color:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) #info-campos:not(:empty){color:#1D1744}
+:root:not([data-theme="light"]) .add-center-card{color:#1D1744}
+:root:not([data-theme="light"]) .add-center-card:hover{color:#1D1744}
+:root:not([data-theme="light"]) .center-list-mark{color:#1D1744}
+:root:not([data-theme="light"]) .cp-avatar{color:#1D1744}
+:root:not([data-theme="light"]) .cp-avatar.abeja{color:#1D1744}
+:root:not([data-theme="light"]) .cp-avatar.conejo{color:#1D1744}
+:root:not([data-theme="light"]) .cp-avatar.leon{color:#1D1744}
+:root:not([data-theme="light"]) .cp-avatar.pez{color:#1D1744}
+:root:not([data-theme="light"]) .cp-avatar.pinguino{color:#1D1744}
+:root:not([data-theme="light"]) .cp-avatar.pulpo{color:#1D1744}
+:root:not([data-theme="light"]) .cp-avatar.rana{color:#1D1744}
+:root:not([data-theme="light"]) .cp-avatar.tortuga{color:#1D1744}
+:root:not([data-theme="light"]) .cp-avatar.zorro{color:#1D1744}
+:root:not([data-theme="light"]) .dv-buscar{color:#1D1744}
+:root:not([data-theme="light"]) .dv-editor code{color:#1D1744}
+:root:not([data-theme="light"]) .dv-grupo[data-grupo="0"] .dv-pl-ico{color:#1D1744}
+:root:not([data-theme="light"]) .dv-grupo[data-grupo="1"] .dv-pl-ico{color:#1D1744}
+:root:not([data-theme="light"]) .dv-grupo[data-grupo="2"] .dv-pl-ico{color:#1D1744}
+:root:not([data-theme="light"]) .dv-grupo[data-grupo="4"] .dv-pl-ico{color:#1D1744}
+:root:not([data-theme="light"]) .dv-grupo[data-grupo="5"] .dv-pl-ico{color:#1D1744}
+:root:not([data-theme="light"]) .dv-pl-ico{color:#1D1744}
+:root:not([data-theme="light"]) .dv-tab small{color:#1D1744}
+:root:not([data-theme="light"]) .dv-tab:hover{color:#1D1744}
+:root:not([data-theme="light"]) .dv-tabs{color:#1D1744}
+:root:not([data-theme="light"]) .falta{color:#1D1744}
+:root:not([data-theme="light"]) .opcion-alta-icono{color:#1D1744}
+:root:not([data-theme="light"]) .opcion-alta:nth-child(2) .opcion-alta-icono{color:#1D1744}
+:root:not([data-theme="light"]) .pjc2-tipo.candela{color:#1D1744}
+:root:not([data-theme="light"]) .pjc2-tipo.web{color:#1D1744}
+:root:not([data-theme="light"]) .pjm-cands button{color:#1D1744}
+:root:not([data-theme="light"]) .pjm-derechos{color:#1D1744}
+:root:not([data-theme="light"]) .pjm-derechos-rapido{color:#1D1744}
+:root:not([data-theme="light"]) .pjm-estilos button.on{color:#1D1744}
+:root:not([data-theme="light"]) .pjm-fondos .pjm-fondo-img{color:#1D1744}
+:root:not([data-theme="light"]) .pjm-pasos b{color:#1D1744}
+:root:not([data-theme="light"]) .pjm-pasos button.on{color:#1D1744}
+:root:not([data-theme="light"]) .pjm-tabs{color:#1D1744}
+:root:not([data-theme="light"]) .pjm-temas button:hover{color:#1D1744}
+:root:not([data-theme="light"]) .pjs-aviso.info{color:#1D1744}
+:root:not([data-theme="light"]) .pjs-aviso.mal{color:#1D1744}
+:root:not([data-theme="light"]) .pjs-aviso.ok{color:#1D1744}
+:root:not([data-theme="light"]) .pjs-aviso.warn{color:#1D1744}
+:root:not([data-theme="light"]) .pjs-chip.kids{color:#1D1744}
+:root:not([data-theme="light"]) .pjs-chip.mal{color:#1D1744}
+:root:not([data-theme="light"]) .pjs-chip.ok{color:#1D1744}
+:root:not([data-theme="light"]) .pjs-chip.pro{color:#1D1744}
+:root:not([data-theme="light"]) .retos-eyebrow{color:#1D1744}
+:root:not([data-theme="light"]) .retos-item.activo{color:#1D1744}
+:root:not([data-theme="light"]) .retos-tablero-wrap{color:#1D1744}
+:root:not([data-theme="light"]) .retos-tool.activa{color:#1D1744}
+:root:not([data-theme="light"]) .retos-val-lista li.aviso{color:#1D1744}
+:root:not([data-theme="light"]) .retos-val.ok{color:#1D1744}
+:root:not([data-theme="light"]) .rt-idea.usada{color:#1D1744}
+:root:not([data-theme="light"]) .rt-narra{color:#1D1744}
+:root:not([data-theme="light"]) .sf-pieza[aria-pressed="true"]{color:#1D1744}
+:root:not([data-theme="light"]) .sf-tablero{color:#1D1744}
+:root:not([data-theme="light"]) .st-card.unit-break{color:#1D1744}
+:root:not([data-theme="light"]) .st-eyebrow{color:#1D1744}
+:root:not([data-theme="light"]) .st-pasos-visuales li:nth-child(2){color:#1D1744}
+:root:not([data-theme="light"]) .st-pasos-visuales li:nth-child(3){color:#1D1744}
+:root:not([data-theme="light"]) .t1{color:#1D1744}
+:root:not([data-theme="light"]) .t2{color:#1D1744}
+:root:not([data-theme="light"]) .t3{color:#1D1744}
+:root:not([data-theme="light"]) .t4{color:#1D1744}
+:root:not([data-theme="light"]) body.devai .falta{color:#1D1744}
+:root:not([data-theme="light"]) body.devai .prev-economia{color:#1D1744}
+:root:not([data-theme="light"]) body.rt-juego{color:#1D1744}
+:root:not([data-theme="light"]) body.rt-juego .jg-b-cerrar{color:#1D1744}
+:root:not([data-theme="light"]) body.rt-juego .jg-mision:not([hidden]){color:#1D1744}
+:root:not([data-theme="light"]) body.tool.devai .dv-editor code{color:#1D1744}
+:root:not([data-theme="light"]) .st-btn:not(.st-btn-primario){background:var(--card);color:var(--ink)}
+:root:not([data-theme="light"]) .btn{color:var(--ink)}
+:root:not([data-theme="light"]) .dv-buscar input{color:var(--ink)}
+:root:not([data-theme="light"]) .edu-aside-num{color:var(--ink)}
+:root:not([data-theme="light"]) .jg-m-t{color:var(--ink)}
+:root:not([data-theme="light"]) .mn a[aria-current="page"]{color:var(--ink)}
+:root:not([data-theme="light"]) .pjav-tit{color:var(--ink)}
+:root:not([data-theme="light"]) .pjc2-cuerpo h3{color:var(--ink)}
+:root:not([data-theme="light"]) .pjc2-etapa h2{color:var(--ink)}
+:root:not([data-theme="light"]) .pjc2-hero{color:var(--ink)}
+:root:not([data-theme="light"]) .pjc2-hero h1{color:var(--ink)}
+:root:not([data-theme="light"]) .pjm{color:var(--ink)}
+:root:not([data-theme="light"]) .pjs-btn.or{color:var(--ink)}
+:root:not([data-theme="light"]) .pjs-num{color:var(--ink)}
+:root:not([data-theme="light"]) .pjs-tile{color:var(--ink)}
+:root:not([data-theme="light"]) .rt-paso.actual .n{color:var(--ink)}
+:root:not([data-theme="light"]) .rt-pieza.cat-control{color:var(--ink)}
+:root:not([data-theme="light"]) .sg-tarjeta strong{color:var(--ink)}
+:root:not([data-theme="light"]) body{color:var(--ink)}
+:root:not([data-theme="light"]) body.pjs .pjc2-codigo input{color:var(--ink)}
+:root:not([data-theme="light"]) body.pjs .pjs-nav a[aria-current="page"]{color:var(--ink)}
+:root:not([data-theme="light"]) button{color:var(--ink)}
+:root:not([data-theme="light"]) textarea{color:var(--ink)}
+:root:not([data-theme="light"]) .card .sub{color:var(--mute)}
+:root:not([data-theme="light"]) .dv-acciones #mensaje{color:var(--mute)}
+:root:not([data-theme="light"]) .dv-buscar svg{color:var(--mute)}
+:root:not([data-theme="light"]) .dv-datos label{color:var(--mute)}
+:root:not([data-theme="light"]) .dv-sin{color:var(--mute)}
+:root:not([data-theme="light"]) .dv-tab{color:var(--mute)}
+:root:not([data-theme="light"]) .field label{color:var(--mute)}
+:root:not([data-theme="light"]) .jg-m-p{color:var(--mute)}
+:root:not([data-theme="light"]) .pjc2-edad{color:var(--mute)}
+:root:not([data-theme="light"]) .pjc2-hero p{color:var(--mute)}
+:root:not([data-theme="light"]) .pjc2-meta{color:var(--mute)}
+:root:not([data-theme="light"]) .pjc2-origen{color:var(--mute)}
+:root:not([data-theme="light"]) .pjc2-vacio{color:var(--mute)}
+:root:not([data-theme="light"]) .pjm label{color:var(--mute)}
+:root:not([data-theme="light"]) .pjm-ayuda{color:var(--mute)}
+:root:not([data-theme="light"]) .pjm-libres{color:var(--mute)}
+:root:not([data-theme="light"]) .pjm-ninguna{color:var(--mute)}
+:root:not([data-theme="light"]) .pjm-pasos button{color:var(--mute)}
+:root:not([data-theme="light"]) .pjm-resultados{color:var(--mute)}
+:root:not([data-theme="light"]) .pjm-tabs button{color:var(--mute)}
+:root:not([data-theme="light"]) .pjs-btn.ve{color:var(--mute)}
+:root:not([data-theme="light"]) .pjs-tile p{color:var(--mute)}
+:root:not([data-theme="light"]) .retos-estado.ok{color:var(--mute)}
+:root:not([data-theme="light"]) .sg-tarjeta small{color:var(--mute)}
+:root:not([data-theme="light"]) .st-aviso.ok{color:var(--mute)}
+}
+/* /auto-oscuro */
 /* ── 6. Accesibilidad (js/accesibilidad.js) ── */
 #juniorAccBtn{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:9999;display:grid;place-items:center;width:52px;height:52px;padding:0;border:0;border-radius:50%;background:var(--purple);color:#fff;cursor:pointer}
 body.acc-en-menu #juniorAccBtn{position:static;order:9;flex:none;width:44px;height:44px;background:var(--yellow);color:var(--ink);border:3px solid #fff}
@@ -355,7 +576,7 @@ body.acces-mayusculas,body.acces-mayusculas *,body.acces-mayusculas ::placeholde
 body.acces-mayusculas :is(input[type=password],input[type=email],input[type=url]){text-transform:none!important}
 body.acces-letra-grande :is(.pjs-main,.lm){zoom:1.18}
 body.acces-letra-grande .pjs-main .lm{zoom:1}
-body.acces-contraste{--bg:#fff;--ink:#000;--mute:#000;--line:#000;--purple:#2B00A8;--purple-d:#000}
+body.acces-contraste{--card:#fff;--bg:#fff;--ink:#000;--mute:#000;--line:#000;--purple:#2B00A8;--purple-d:#000}
 body.acces-contraste .pjs-pie{background:#000}
 body.acces-contraste .pjs-pie::before{background:#fff}
 body.acces-contraste .pjs-portada{background:#000}
