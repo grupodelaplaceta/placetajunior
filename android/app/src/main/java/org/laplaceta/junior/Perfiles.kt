@@ -48,7 +48,7 @@ fun QuienJuega(app: MainActivity) {
         Modifier.fillMaxSize().background(Morado).statusBarsPadding().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(20.dp),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        Spacer(Modifier.padding(top = 20.dp))
+        LogoEnPlaca(96.dp, Modifier.padding(top = 12.dp))
         Text("¿Quién juega?", color = Color.White, fontSize = 32.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
         app.perfiles.chunked(2).forEach { fila ->
             Row(Modifier.widthIn(max = 520.dp).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(14.dp)) {

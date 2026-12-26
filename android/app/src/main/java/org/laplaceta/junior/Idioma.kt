@@ -90,6 +90,7 @@ fun Configuracion(app: MainActivity) {
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Column(Modifier.widthIn(max = 520.dp).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            LogoEnPlaca(84.dp)
             if (app.totalPasos > 1) Pasos(paso, listOf("Idioma", "Letras", "Tu animal"))
             when (paso) {
                 1 -> {

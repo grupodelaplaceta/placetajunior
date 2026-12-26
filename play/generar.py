@@ -108,7 +108,7 @@ def icono(destino):
     logo = logo.crop(logo.getbbox())
     ancho = 416
     logo = logo.resize((ancho, round(logo.height * ancho / logo.width)), Image.LANCZOS)
-    lienzo = Image.new('RGBA', (512, 512), MORADO)
+    lienzo = Image.new('RGBA', (512, 512), '#FFFFFF')
     lienzo.alpha_composite(logo, ((512 - logo.width) // 2, (512 - logo.height) // 2))
     lienzo.save(destino, optimize=True)
 
