@@ -1,6 +1,11 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-26 · Mejor para buscadores
+
+- Descripción, dirección canónica, tarjeta para redes y ruta de navegación en las páginas públicas que no las tenían.
+- Paneles y páginas de trabajo marcados para no aparecer en buscadores; mapa del sitio al día y sin la página de Navidad (que no se indexa).
+
 ## 2026-12-26 · Iconos nuevos en la web
 
 - Los 115 iconos pasan a Phosphor Icons en duotono (licencia MIT incluida), con los mismos nombres. Se regeneran con `tools/iconos.mjs`.
