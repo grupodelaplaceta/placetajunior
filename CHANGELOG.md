@@ -1,6 +1,11 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-26 · Comprar y ganar Placetas
+
+- App: las actividades de pago se compran con Pz (con aprobación del tutor por encima del límite) y completar una con premio lo abona una vez.
+- Web: deja de prometer Pz al guardar; se ganan en la app.
+
 ## 26.12.1 · App Android
 
 - Primera versión para Google Play: apunta a Android 16 (API 36), juegos nativos traducidos y `tools/firmar-app.mjs` para firmar el paquete sin que la clave salga del ordenador.

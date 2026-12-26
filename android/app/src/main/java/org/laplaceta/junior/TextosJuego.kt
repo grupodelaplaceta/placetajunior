@@ -2,6 +2,14 @@ package org.laplaceta.junior
 
 /** Textos de los juegos: castellano → catalán, euskera e inglés. Sin revisar por una persona nativa. */
 val TEXTOS_JUEGO: Map<String, Array<String>> = mapOf(
+    "Cerrar" to arrayOf("Tanca", "Itxi", "Close"),
+    "Cuesta %s Pz" to arrayOf("Costa %s Pz", "%s Pz balio du", "It costs %s Pz"),
+    "Has ganado %s Pz" to arrayOf("Has guanyat %s Pz", "%s Pz irabazi dituzu", "You won %s Pz"),
+    "Comprar" to arrayOf("Compra", "Erosi", "Buy"),
+    "Entra con tu cuenta Junior para comprarla." to arrayOf("Entra amb el teu compte Junior per comprar-la.", "Sartu zure Junior kontuarekin erosteko.", "Sign in with your Junior account to buy it."),
+    "Ya se la has pedido a tu tutor. Tiene que aprobarla en PlacetaID." to arrayOf("Ja l'has demanada al teu tutor. L'ha d'aprovar a PlacetaID.", "Zure tutoreari eskatu diozu. PlacetaID-n onartu behar du.", "You have asked your guardian. They need to approve it in PlacetaID."),
+    "Tu tutor no ha aprobado esta compra." to arrayOf("El teu tutor no ha aprovat aquesta compra.", "Zure tutoreak ez du erosketa hau onartu.", "Your guardian has not approved this purchase."),
+    "Se paga una sola vez con tus Placetas." to arrayOf("Es paga una sola vegada amb les teves Placetes.", "Behin bakarrik ordaintzen da zure Placetekin.", "You pay just once with your Placetas."),
     "Escribe aquí" to arrayOf("Escriu aquí", "Idatzi hemen", "Write here"),
     "Casi… inténtalo otra vez" to arrayOf("Gairebé… torna-ho a provar", "Ia-ia… saiatu berriro", "Nearly… try again"),
     "Comprobar" to arrayOf("Comprova", "Egiaztatu", "Check"),

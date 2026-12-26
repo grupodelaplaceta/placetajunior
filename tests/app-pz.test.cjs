@@ -60,3 +60,39 @@ test('el control parental no se ordena desde la app Junior', async () => {
 test('sin configuración no hay placetas', () => {
   assert.throws(() => configPz({}), /placetas_no_configuradas/);
 });
+
+const CAT = 'https://rsp.laplaceta.org/api/junior/actividades/act-1';
+function tienda(actividad, compras = []) {
+  const llamadas = [];
+  const f = async (url, o) => {
+    llamadas.push({ url, body: o.body && JSON.parse(o.body), headers: o.headers || {} });
+    const b = o.body && JSON.parse(o.body);
+    const j = url === CAT ? { actividad } : url.endsWith('/premios') ? { premiado: true, importe: b.importe } : b.ref ? { estado: 'pagada' } : { compras };
+    return { ok: true, status: 200, json: async () => j };
+  };
+  return { f, llamadas };
+}
+const pedirTienda = async (body, t) => { const r = res(); await placetas({ method: 'POST', body }, r, junior, t.f); return r.j; };
+
+test('el precio y el premio salen del catálogo, no de la app', async () => {
+  const t = tienda({ titulo: 'Ordenador', precio_licencia: 75, recompensa: 100 });
+  assert.deepEqual(await pedirTienda({ accion: 'comprar', actividad: 'act-1', precio: 1 }, t), { estado: 'pagada', precio: 75 });
+  assert.equal(t.llamadas[1].body.precio, 75);
+  assert.equal(t.llamadas[1].headers['x-api-key'], 'clave');
+});
+
+test('no se premia una actividad de pago sin comprar, y sí una comprada', async () => {
+  const a = { titulo: 'Ordenador', precio_licencia: 75, recompensa: 100 };
+  const sin = tienda(a);
+  assert.deepEqual(await pedirTienda({ accion: 'premiar', actividad: 'act-1', importe: 9999 }, sin), { premiado: false, importe: 0 });
+  assert.ok(!sin.llamadas.some((l) => l.url.endsWith('/premios')));
+  const con = tienda(a, [{ ref: 'act-1', estado: 'pagada' }]);
+  assert.deepEqual(await pedirTienda({ accion: 'premiar', actividad: 'act-1' }, con), { premiado: true, importe: 100 });
+});
+
+test('una actividad gratis no pasa por caja y el identificador se valida', async () => {
+  const t = tienda({ titulo: 'Libre' });
+  assert.equal((await pedirTienda({ accion: 'acceso', actividad: 'act-1' }, t)).estado, 'libre');
+  assert.equal(t.llamadas.length, 1);
+  await assert.rejects(pedirTienda({ accion: 'comprar', actividad: '../x y' }, tienda({})), /actividad_no_valida/);
+});

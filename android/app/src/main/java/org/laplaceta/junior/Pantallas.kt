@@ -101,6 +101,7 @@ fun App(app: MainActivity) {
                     }
                 }
                 if (app.paso > 0) Configuracion(app)
+                app.cobro?.let { DialogoCompra(app, it) }
                 app.fallo?.let { texto ->
                     Column(Modifier.fillMaxSize().background(Morado).statusBarsPadding().background(Fondo).navigationBarsPadding()) {
                         Fallo(R.drawable.d_llave, "No has podido entrar", texto, "Volver", Modifier.fillMaxSize()) { app.fallo = null }

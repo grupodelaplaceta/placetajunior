@@ -2038,7 +2038,7 @@ function screenFinal(s) {
       guardar = `
       <div class="kp-save">
         <h4><span class="material-symbols-rounded" aria-hidden="true">save</span> Guardar mi progreso</h4>
-        <p class="kp-save-sub">En la web el progreso es local. Guarda con tu DIP para sumar los puntos y recibir ${recompensa} Pz.</p>
+        <p class="kp-save-sub">En la web el progreso es local. Guarda con tu DIP para sumar los puntos. Las Placetas se ganan en la app de Placeta Junior.</p>
         <div class="kp-save-row">
           <input id="kp-dip" type="text" inputmode="text" autocomplete="off"
             placeholder="Tu DIP (ej: 11111111D)" value="${esc(dipGuardado)}" maxlength="20">
@@ -2066,7 +2066,7 @@ function screenFinal(s) {
         <div class="kp-score-item verdes"><span class="kp-score-num">🟢</span>${kpScore.verdes} <small>puntos verdes</small></div>
         <div class="kp-score-item rojos"><span class="kp-score-num">🔴</span>${kpScore.rojos} <small>puntos rojos</small></div>
       </div>
-      ${cuadernillo ? '' : `<div class="kp-reward"><span class="material-symbols-rounded kp-reward-ico" aria-hidden="true">redeem</span> <strong>${recompensa} Pz</strong> ${recompensaMax > 0 ? `de ${recompensaMax} Pz máximas` : ''}</div>`}
+      ${cuadernillo || !recompensaMax ? '' : `<div class="kp-reward"><span class="material-symbols-rounded kp-reward-ico" aria-hidden="true">redeem</span> <strong>${recompensaMax} Pz</strong> al completarla en la app</div>`}
       ${guardar}
       ${acciones}
       <div class="kp-hint">💪 ¡Sigue así, campeón!</div>

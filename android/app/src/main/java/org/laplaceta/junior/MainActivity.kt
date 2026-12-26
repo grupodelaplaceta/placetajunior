@@ -35,6 +35,9 @@ class MainActivity : ComponentActivity() {
     var nacimiento by mutableStateOf("")
     var aviso by mutableStateOf<String?>(null)
     var ocupado by mutableStateOf(false)
+    var cobro by mutableStateOf<Cobro?>(null)
+    /** Placetas que se acaban de ganar al terminar una actividad. */
+    var premio by mutableStateOf(0)
     var intro by mutableStateOf(true)
     var sinIntro = false
     var introFija = false
@@ -207,6 +210,8 @@ class MainActivity : ComponentActivity() {
     /** Las actividades se juegan dentro de la app; solo lo que aún no sepa jugar se abre en la web. */
     fun abrirJuego(id: String, titulo: String) {
         aviso = null
+        cobro = null
+        premio = 0
         partida = null
         tituloJuego = titulo
         pantalla = Pantalla.JUEGO
@@ -215,6 +220,17 @@ class MainActivity : ComponentActivity() {
             val web = { abrirWeb("$WEB/app/android/actividades/$id", titulo); antesDeWeb = Pantalla.INICIO }
             try {
                 val actividad = pedir("/api/junior/actividades/$id", espera = 30000).getJSONObject("actividad")
+                val precio = precioDe(actividad)
+                if (precio > 0) {
+                    val actual = sesion?.takeIf { it.rol == "junior" }
+                    val estado = if (actual == null) "sin_cuenta"
+                        else pedir("/api/app/pz", JSONObject().put("accion", "acceso").put("actividad", id), actual.vale, espera = 30000).optString("estado")
+                    if (estado != "pagada" && estado != "libre") {
+                        pantalla = Pantalla.INICIO
+                        cobro = Cobro(id, titulo, precio, estado)
+                        return@launch
+                    }
+                }
                 val nueva = montarPartida(actividad)
                 if (nueva == null) web() else { jugada = actividad; partida = nueva }
             } catch (e: kotlinx.coroutines.CancellationException) {
@@ -223,6 +239,26 @@ class MainActivity : ComponentActivity() {
                 pantalla = Pantalla.INICIO
                 fallo = mensaje("sin_conexion")
             }
+        }
+    }
+
+    fun comprar(pedido: Cobro) {
+        val actual = sesion ?: return
+        lanzar {
+            val j = pedir("/api/app/pz", JSONObject().put("accion", "comprar").put("actividad", pedido.id), actual.vale, espera = 30000)
+            if (j.optString("estado") == "pagada") {
+                cargarMonedero()
+                abrirJuego(pedido.id, pedido.titulo)
+            } else cobro = pedido.copy(estado = j.optString("estado"))
+        }
+    }
+
+    /** El servidor decide cuánto y solo paga una vez. Si falla, se puede volver a ganar otro día. */
+    fun premiar(partida: Partida) {
+        val actual = sesion?.takeIf { it.rol == "junior" } ?: return
+        lifecycleScope.launch {
+            runCatching { pedir("/api/app/pz", JSONObject().put("accion", "premiar").put("actividad", partida.id), actual.vale, espera = 30000) }
+                .onSuccess { if (sesion == actual && it.optBoolean("premiado")) { premio = it.optInt("importe"); cargarMonedero() } }
         }
     }
 

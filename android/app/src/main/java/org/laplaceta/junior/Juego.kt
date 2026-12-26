@@ -277,7 +277,11 @@ private fun Final(app: MainActivity, partida: Partida) {
     val total = j.verdes + j.rojos
     // Si se ha pasado todo de largo no se regalan las tres estrellas
     val estrellas = if (total == 0) (if (partida.retos.all { it.libre }) 3 else 1) else if (j.verdes >= total * 0.85) 3 else if (j.verdes >= total * 0.5) 2 else 1
-    LaunchedEffect(partida) { Sonido.efecto("victoria") }
+    LaunchedEffect(partida) {
+        Sonido.efecto("victoria")
+        // Solo se premia si se ha contestado algo (o la actividad es de leer)
+        if (j.verdes > 0 || partida.retos.all { it.libre }) app.premiar(partida)
+    }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Spacer(Modifier.height(24.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -292,6 +296,7 @@ private fun Final(app: MainActivity, partida: Partida) {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             Marca(j.verdes, Verde); Text("puntos verdes"); Marca(j.rojos, Rojo); Text("puntos rojos")
         }
+        if (app.premio > 0) Text(tr("Has ganado %s Pz", app.premio), fontSize = 24.sp, fontWeight = FontWeight.Bold, color = Morado)
         Spacer(Modifier.height(8.dp))
         Boton("Jugar otra vez", color = Amarillo) { app.repetir() }
         Boton("Volver al menú") { app.atras() }
