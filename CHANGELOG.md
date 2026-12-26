@@ -1,6 +1,11 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-26 · Iconos y app 26.12.2
+
+- Iconos con trazo más grueso en web y app.
+- App 26.12.2 (261205): juegos de Mi Letra Mola, su libro en la Biblioteca y las miniaturas nuevas.
+
 ## 2026-12-26 · Miniaturas y tarjetas
 
 - Las miniaturas de los juegos de la Biblioteca llevan el color y la roseta de su cuadernillo (`tools/miniaturas-libros.py`).

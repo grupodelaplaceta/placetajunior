@@ -93,7 +93,7 @@ fun Icono(trazo: String, color: Color, tam: Dp) {
     Canvas(Modifier.size(tam)) {
         val s = size.width / 24f
         scale(s, s, pivot = androidx.compose.ui.geometry.Offset.Zero) {
-            drawPath(camino, color, style = Stroke(2.2f, cap = StrokeCap.Round, join = StrokeJoin.Round))
+            drawPath(camino, color, style = Stroke(3.1f, cap = StrokeCap.Round, join = StrokeJoin.Round))
         }
     }
 }

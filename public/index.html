@@ -163,7 +163,7 @@ h1 em{font-style:normal;color:var(--purple)}:root[data-theme="dark"] h1 em{color
 .grid .card{flex:initial}
 .card:hover{transform:translateY(-5px);box-shadow:0 16px 28px -14px color-mix(in srgb,var(--c) 70%,#000)}
 .cover{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;color:#fff;background:radial-gradient(circle at 88% 14%,rgba(255,255,255,.28) 0 13%,transparent 14%),radial-gradient(circle at 8% 100%,rgba(255,255,255,.16) 0 24%,transparent 25%),color-mix(in srgb,var(--c) 80%,#fff);display:grid;place-items:center end;padding-right:12%}
-.cover>.ic{width:clamp(44px,18%,64px);height:auto;stroke-width:1.8;filter:drop-shadow(0 3px 0 rgba(0,0,0,.2));transition:transform .3s}
+.cover>.ic{width:clamp(44px,18%,64px);height:auto;stroke-width:2.6;filter:drop-shadow(0 3px 0 rgba(0,0,0,.2));transition:transform .3s}
 .card:hover .cover>.ic{transform:scale(1.15) rotate(-6deg)}
 .cover img.photo-c{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .card h3{font-size:17px;line-height:1.2;padding:2px 6px;min-height:2.4em}
@@ -183,7 +183,7 @@ h1 em{font-style:normal;color:var(--purple)}:root[data-theme="dark"] h1 em{color
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:14px}
 .game{border-radius:30px;aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:#1D1744;box-shadow:none;transition:transform .15s}
 .game:hover{transform:translateY(-3px) rotate(-1.5deg)}.game:active{transform:translateY(3px);box-shadow:none}
-.game .ic{width:clamp(44px,7vw,56px);height:auto;stroke-width:1.9}.game b{font:400 17px var(--f1);text-align:center}
+.game .ic{width:clamp(44px,7vw,56px);height:auto;stroke-width:2.7}.game b{font:400 17px var(--f1);text-align:center}
 .player{aspect-ratio:16/9;border-radius:24px;background:#120a2e;color:#fff;display:grid;place-items:center;text-align:center;border:3px solid var(--c);padding:20px}
 .player .ic{width:56px;height:56px}.player b{font:400 20px var(--f1);display:block;margin-top:8px}
 /* info */
@@ -353,7 +353,7 @@ main button:active{transform:scale(.97)}
 <link rel="preload" href="/fonts/outfit_regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/fredoka-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/fuentes.css?v=2">
-<link rel="stylesheet" href="/css/pj-iconos.css?v=1">
+<link rel="stylesheet" href="/css/pj-iconos.css?v=2">
 <script src="/js/pj-iconos.js?v=20261226a"></script>
 <link rel="stylesheet" href="/css/pj-tipografia.css?v=1">
   <link rel="stylesheet" href="/css/pj-pdf.css?v=20261224q" />
@@ -796,7 +796,7 @@ IC.grab='<path d="M12 3v10M8 9l4 4 4-4"/><path d="M5 15h14l-1.5 5h-11z"/>';
 var DU='flask calc chat globe bulb drop planet tri job bot phone heart clock info home star pal blocks shapes joy puzzle brush'.split(' ');
 function pjAvatarCab(){if(!window.PJ_AVATAR_WEB||!window.PJAvatar)return '';var c=null;try{c=localStorage.getItem('pj-avatar')}catch(e){}return '<a class="rb avb" href="/mi-avatar" aria-label="Mi avatar" title="Mi avatar">'+PJAvatar.svg(PJAvatar.valido(c)?c:PJAvatar.DEFECTO)+'</a>'}
 function ic(n,c){if(window.PJIco&&PJIco.tiene(n))return PJIco.svg(n,'ic '+(c||''));return ic0(n,c)}
-function ic0(n,c){var d=DU.indexOf(n)>-1;return '<svg class="ic '+(c||'')+'" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="'+(d?'currentColor" fill-opacity=".16':'none')+'" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">'+IC[n]+'</svg>'}
+function ic0(n,c){var d=DU.indexOf(n)>-1;return '<svg class="ic '+(c||'')+'" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="'+(d?'currentColor" fill-opacity=".16':'none')+'" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round">'+IC[n]+'</svg>'}
 var FL={es:'<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#C60B1E"/><rect y="5" width="30" height="10" fill="#FFC400"/></svg>',
 ca:'<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#FCDD09"/><path fill="#DA121A" d="M0 2.2h30v2.2H0zM0 6.7h30v2.2H0zM0 11.1h30v2.2H0zM0 15.6h30v2.2H0z"/></svg>',
 eu:'<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#D52B1E"/><path d="M0 0l30 20M30 0L0 20" stroke="#009B48" stroke-width="3"/><path d="M15 0v20M0 10h30" stroke="#fff" stroke-width="3"/></svg>',

@@ -1,6 +1,8 @@
 /* Estilo único de los iconos de Placeta Junior */
 svg.pji{width:1.3em;height:1.3em;flex:none;display:inline-block;vertical-align:-.28em;overflow:visible;fill:currentColor;stroke:none}
-svg.pji path.duo{opacity:.25}
+/* trazo grueso: los iconos se ven bien en el móvil y para los peques */
+svg.pji path{stroke:currentColor;stroke-width:9;stroke-linejoin:round;stroke-linecap:round}
+svg.pji path.duo{opacity:.3}
 svg.pji.lleno path.duo{opacity:1}
 /* Puntos de aciertos y fallos: siempre el mismo círculo macizo */
 .pj-punto{display:inline-flex;align-items:center;gap:5px;font-weight:800;font-variant-numeric:tabular-nums}
