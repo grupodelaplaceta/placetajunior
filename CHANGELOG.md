@@ -1,6 +1,11 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-26 · Code y Centros con el mismo estilo
+
+- Code, Centros, Studio y DEVAI usan `css/pj.css`: ya no se ponen en modo oscuro solos y respetan las mayúsculas y la letra grande como el resto.
+- Corregida la letra de los títulos del portal de centros (ruta de fuente rota).
+
 ## 2026-12-26 · Una sola hoja de estilos (primera tanda)
 
 - `css/pj.css` sustituye a todas las hojas en las 11 páginas de contenido: legales, calidad, 404, información y familias/docentes.
