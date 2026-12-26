@@ -5,6 +5,7 @@ Formato Keep a Changelog; versionado semantico.
 
 - `css/pj.css` sustituye a todas las hojas en las 11 páginas de contenido: legales, calidad, 404, información y familias/docentes.
 - Información y Familias usan la cabecera y el pie comunes.
+- La música ya no se vuelve a descargar ni empieza de cero al cambiar de página.
 
 ## 2026-12-26 · El menor entra desde la app
 

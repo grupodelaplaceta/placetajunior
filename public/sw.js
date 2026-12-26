@@ -153,6 +153,9 @@ self.addEventListener('fetch', function (e) {
   // red o CORS dentro de respondWith() se convierte en un error del worker.
   if (url.origin !== self.location.origin || url.pathname.indexOf('/api/') === 0) return;
 
+  // La música se pide por trozos: la lleva el navegador con su caché (una semana)
+  if (/\.mp3$/.test(url.pathname)) return;
+
   // HTML siempre desde red: los cambios de la web no esperan a una caché.
   if (url.origin === self.location.origin && req.mode === 'navigate') {
     e.respondWith(fetch(req));

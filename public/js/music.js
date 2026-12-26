@@ -4,7 +4,10 @@
    · Actividades: canción según la asignatura (Coding, Animales, Mundo,
      Logicamente, Clasico).
    · Todas las canciones subidas UN SEMITONO (playbackRate = 2^(1/12)).
-   · Cambios de música suaves (crossfade de ganancia).
+   · Cambios de música suaves.
+   · La canción se reproduce según llega (<audio>), sin descargarla y
+     descodificarla entera en cada página: al cambiar de página sigue
+     por donde iba.
    ═══════════════════════════════════════════════════════════════════ */
 (function () {
   // Un solo reproductor por ventana: si el archivo se carga dos veces, la segunda no crea otro
@@ -25,12 +28,11 @@
   const ANTIGUAS = ['/sounds/Coding.mp3', '/sounds/Animales.mp3', '/sounds/Mundo.mp3'];
   const ritmo = (url) => (ANTIGUAS.indexOf(url) >= 0 ? SEMITONO : 1);
 
-  const cache = {};       // url -> AudioBuffer
-  let ctx = null;
-  let fuente = null;      // AudioBufferSourceNode actual
-  let ganancia = null;    // GainNode actual
+  const VOLUMEN = 0.45, BAJO = 0.1, PUNTO = 'pj-musica-punto';
+  let audio = null;       // el único reproductor de la página
   let claveActual = null; // qué canción suena
-  let contextoActivo = false;
+  let atenuada = false;
+  let fundido = null;
   // Silencio común a toda la web: botón de música (Code y actividades) y «Sonidos» de accesibilidad
   function musicaQuitada() {
     try {
@@ -61,166 +63,122 @@
     return varias[[...c].reduce((a, ch) => a + ch.charCodeAt(0), new Date().getDate()) % varias.length];
   }
 
-  const enCurso = {};
-  async function cargarBuffer(url) {
-    if (cache[url]) return cache[url];
-    if (enCurso[url]) return enCurso[url];
-    enCurso[url] = cargarBuffer2(url).finally(() => { delete enCurso[url]; });
-    return enCurso[url];
-  }
-  async function cargarBuffer2(url) {
-    const res = await fetch(url);
-    const arr = await res.arrayBuffer();
-    const buf = await ctx.decodeAudioData(arr);
-    cache[url] = buf;
-    return buf;
-  }
-
-  /** Arranca el AudioContext en la primera interacción del usuario. */
-  function asegurarCtx() {
-    if (!ctx) {
-      try {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        ctx = new AC();
-      } catch (e) { return null; }
+  function reproductor() {
+    if (!audio) {
+      audio = new Audio();
+      audio.loop = true;
+      audio.preload = 'auto';
     }
-    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
-    return ctx;
+    return audio;
   }
 
-  /** Cambia la canción con crossfade suave (2s). */
-  let deseada = null;     // última canción pedida: evita que dos cargas se solapen
-  // Continuidad entre páginas: se guarda qué suena y por dónde va al salir
-  let inicioReloj = 0, desdeSeg = 0;
-  function guardarPunto() {
+  function subir(hasta, ms) {
+    clearInterval(fundido);
+    const a = audio; if (!a) return;
+    const desde = a.volume, pasos = Math.max(1, Math.round(ms / 50));
+    let i = 0;
+    fundido = setInterval(() => {
+      i += 1;
+      a.volume = Math.min(1, Math.max(0, desde + (hasta - desde) * (i / pasos)));
+      if (i >= pasos) clearInterval(fundido);
+    }, 50);
+  }
+
+  /** Si el navegador aún no deja sonar, se vuelve a intentar con el primer toque. */
+  function tocar() {
+    if (!audio || !claveActual || !sonidoActivado || musicaQuitada() || document.visibilityState === 'hidden') return;
+    // Una sola música en toda la pestaña: si otra ventana (portada o iframe del juego) ya suena, se calla
     try {
-      if (!claveActual || !fuente || !ctx) return;
-      const dur = fuente.buffer ? fuente.buffer.duration : 0;
-      const seg = dur ? (desdeSeg + (ctx.currentTime - inicioReloj) * fuente.playbackRate.value) % dur : 0;
-      sessionStorage.setItem('pj-musica-punto', JSON.stringify({ k: claveActual, s: seg, t: Date.now() }));
-    } catch (e) { /* sin almacenamiento */ }
+      const top = window.top;
+      if (top.__pjMusica && top.__pjMusica !== window && !top.__pjMusica.closed && top.__pjMusica.PJMusic) top.__pjMusica.PJMusic.detener();
+      top.__pjMusica = window;
+    } catch (e) { /* otra procedencia */ }
+    const p = audio.play();
+    if (p && p.then) p.then(() => subir(atenuada ? BAJO : VOLUMEN, 500)).catch(() => { /* falta un toque */ });
   }
-  function puntoGuardado(clave) {
-    try { const p = JSON.parse(sessionStorage.getItem('pj-musica-punto') || 'null'); if (p && p.k === clave && Date.now() - p.t < 20000) return p.s || 0; } catch (e) { /* ok */ }
-    return 0;
-  }
-  // Todas las fuentes que suenan en esta ventana: así nunca quedan dos a la vez
-  const vivas = new Set();
-  function callarTodas(seg) {
-    const c = ctx;
-    vivas.forEach((v) => {
-      try {
-        if (c && seg) { v.g.gain.cancelScheduledValues(c.currentTime); v.g.gain.setValueAtTime(v.g.gain.value, c.currentTime); v.g.gain.linearRampToValueAtTime(0, c.currentTime + seg); v.f.stop(c.currentTime + seg + 0.02); }
-        else v.f.stop();
-      } catch (e) { /* ya parada */ }
-      vivas.delete(v);
-    });
-  }
-  let pendiente = null;   // canción pedida antes del primer toque: no se descarga hasta poder sonar
-  async function cambiar(url, clave) {
-    deseada = clave;
-    if (clave === claveActual) return;
-    if (!contextoActivo) { pendiente = [url, clave]; return; }
-    pendiente = null;
-    const c = asegurarCtx();
-    if (!c || !sonidoActivado || musicaQuitada()) return;
-    try {
-      const buf = await cargarBuffer(url);
-      if (clave === claveActual || deseada !== clave || !sonidoActivado) return; // ya cambió o se silenció mientras se cargaba
 
-      // Una sola música en toda la pestaña: si otra ventana (portada o iframe del juego) ya suena, se calla
-      try {
-        const top = window.top;
-        if (top.__pjMusica && top.__pjMusica !== window && !top.__pjMusica.closed && top.__pjMusica.PJMusic) top.__pjMusica.PJMusic.detener();
-        top.__pjMusica = window;
-      } catch (e) { /* otra procedencia */ }
-      const nuevoGain = c.createGain();
-      nuevoGain.gain.value = 0;
-      nuevoGain.connect(c.destination);
-
-      const nuevo = c.createBufferSource();
-      nuevo.buffer = buf;
-      nuevo.loop = true;
-      nuevo.playbackRate.value = ritmo(url);
-      nuevo.connect(nuevoGain);
-      desdeSeg = puntoGuardado(clave);
-      nuevo.start(0, desdeSeg % buf.duration); inicioReloj = c.currentTime;
-
-      // Cambio sin solapes: TODO lo que sonaba se apaga en 0,3 s y la nueva entra después
-      callarTodas(0.3);
-      nuevoGain.gain.cancelScheduledValues(c.currentTime);
-      nuevoGain.gain.setValueAtTime(0, c.currentTime + 0.3);
-      nuevoGain.gain.linearRampToValueAtTime(atenuada ? 0.1 : 0.45, c.currentTime + 1.1);
-      vivas.add({ f: nuevo, g: nuevoGain });
-
-      ganancia = nuevoGain;
-      fuente = nuevo;
-      claveActual = clave;
-    } catch (e) {
-      // sin música si falla la carga
-    }
+  function cambiar(url, clave, desde) {
+    if (clave === claveActual) { if (audio && audio.paused) tocar(); return; }
+    claveActual = clave;
+    if (!sonidoActivado || musicaQuitada()) return;
+    const a = reproductor();
+    a.pause();
+    a.volume = 0;
+    a.src = url;
+    // Sin conservar el tono, el ritmo sube también el semitono
+    a.preservesPitch = a.mozPreservesPitch = a.webkitPreservesPitch = false;
+    a.defaultPlaybackRate = a.playbackRate = ritmo(url);
+    if (desde > 0) a.addEventListener('loadedmetadata', () => { if (a.duration) a.currentTime = desde % a.duration; }, { once: true });
+    tocar();
   }
 
   /** Música del menú según la hora (día/noche). */
   function menu() {
     const clave = esDeDia() ? 'dia' : 'noche';
-    cambiar(CANCIONES[clave], clave);
+    cambiar(CANCIONES[clave], clave, puntoGuardado(clave));
   }
 
   /** Música de una actividad según su categoría. */
   function actividad(cat) {
-    const clave = cancionParaCategoria(cat);
-    cambiar(clave, clave);
+    const url = cancionParaCategoria(cat);
+    cambiar(url, url, puntoGuardado(url));
   }
 
   function setSonido(on) {
     sonidoActivado = !!on && !musicaQuitada();
-    if (!on) detener();
+    if (!sonidoActivado) detener();
     else if (claveActual === null) menu();
   }
 
   // Baja la música (por ejemplo en el laboratorio musical, para oír bien las notas)
-  let atenuada = false;
   function atenuar(si) {
     atenuada = !!si;
-    try { if (ganancia && ctx) { ganancia.gain.cancelScheduledValues(ctx.currentTime); ganancia.gain.setValueAtTime(ganancia.gain.value, ctx.currentTime); ganancia.gain.linearRampToValueAtTime(atenuada ? 0.1 : 0.45, ctx.currentTime + 0.6); } } catch (e) { /* ok */ }
+    if (audio && !audio.paused) subir(atenuada ? BAJO : VOLUMEN, 600);
   }
 
   function detener() {
-    try { if (fuente) fuente.stop(); } catch (e) { /* ok */ }
-    callarTodas(0);
+    guardarPunto();
+    clearInterval(fundido);
+    if (audio) audio.pause();
+    claveActual = null;
     try { if (window.top.__pjMusica === window) window.top.__pjMusica = null; } catch (e) { /* ok */ }
-    fuente = null; ganancia = null; claveActual = null; deseada = null;
   }
 
-  // Activa el audio con la primera interacción (política de autoplay).
-  function primeraInteraccion() {
-    if (contextoActivo) return;
-    contextoActivo = true;
-    if (!sonidoActivado) return;
-    if (pendiente) cambiar(pendiente[0], pendiente[1]); else menu();
+  // Por dónde va cada canción, para seguir ahí en la página siguiente
+  function guardarPunto() {
+    try {
+      if (claveActual && audio && audio.currentTime > 0) sessionStorage.setItem(PUNTO, JSON.stringify({ k: claveActual, s: audio.currentTime, t: Date.now() }));
+    } catch (e) { /* sin almacenamiento */ }
   }
+  function leerPunto() {
+    try { const p = JSON.parse(sessionStorage.getItem(PUNTO) || 'null'); return p && Date.now() - p.t < 60000 ? p : null; } catch (e) { return null; }
+  }
+  function puntoGuardado(clave) { const p = leerPunto(); return p && p.k === clave ? p.s || 0 : 0; }
+  setInterval(() => { if (audio && !audio.paused) guardarPunto(); }, 500);
+
+  // Los navegadores pueden exigir un toque antes de dejar sonar
   ['pointerdown', 'keydown', 'touchstart'].forEach((ev) =>
-    window.addEventListener(ev, primeraInteraccion, { once: false, passive: true })
+    window.addEventListener(ev, () => {
+      if (!sonidoActivado) return;
+      if (claveActual === null) menu(); else if (audio && audio.paused) tocar();
+    }, { passive: true })
   );
 
-  // Nunca mantener audio reproduciéndose fuera de la web visible.
-  // Al volver a la pestaña sigue la misma canción (si no se ha quitado la música)
-  let alVolver = null;
+  // Nunca mantener audio reproduciéndose fuera de la web visible; al volver, sigue
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState !== 'visible') { if (claveActual) { guardarPunto(); alVolver = [claveActual === 'dia' || claveActual === 'noche' ? CANCIONES[claveActual] : claveActual, claveActual]; } detener(); }
-    else if (alVolver && sonidoActivado && !musicaQuitada()) { const v = alVolver; alVolver = null; claveActual = null; cambiar(v[0], v[1]); }
-    else alVolver = null;
+    if (document.visibilityState === 'hidden') { guardarPunto(); if (audio) audio.pause(); } else tocar();
   });
-  window.addEventListener('pagehide', () => { guardarPunto(); detener(); });
-  // Si viene de otra página con música, se intenta seguir sin esperar a un toque
-  try { const p = JSON.parse(sessionStorage.getItem('pj-musica-punto') || 'null'); if (p && Date.now() - p.t < 20000) setTimeout(() => { if (sonidoActivado && !musicaQuitada() && !claveActual) { contextoActivo = true; menu(); } }, 50); } catch (e) { /* ok */ }
+  window.addEventListener('pagehide', () => { guardarPunto(); if (audio) audio.pause(); });
+  window.addEventListener('pageshow', tocar);
+  // Si viene de otra página con música, sigue sin esperar a un toque
+  if (leerPunto()) setTimeout(() => { if (sonidoActivado && !musicaQuitada() && !claveActual) menu(); }, 0);
 
   window.addEventListener('storage', (e) => { if ((e.key === 'pj-musica' || e.key === 'junior_acc_web') && musicaQuitada()) { sonidoActivado = false; detener(); } });
 
   window.PJMusic = {
     quitada: musicaQuitada,
     menu, actividad, detener, setSonido, esDeDia, atenuar,
-    cancionParaCategoria
+    cancionParaCategoria,
+    estado: () => ({ clave: claveActual, segundo: audio ? audio.currentTime : 0, sonando: !!audio && !audio.paused })
   };
 })();
