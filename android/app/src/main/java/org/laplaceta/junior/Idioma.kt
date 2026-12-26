@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -91,8 +92,11 @@ fun Configuracion(app: MainActivity) {
     ) {
         Column(Modifier.widthIn(max = 520.dp).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
             LogoEnPlaca(84.dp)
-            if (app.totalPasos > 1) Pasos(paso, listOf("Idioma", "Letras", "Tu animal"))
-            when (paso) {
+            // La primera vez solo se pregunta el idioma y la edad
+            val corto = app.totalPasos == 2
+            val cual = if (corto && paso == 2) 3 else paso
+            Pasos(paso, if (corto) listOf("Idioma", "Tu edad") else listOf("Idioma", "Letras", "Tu edad", "Tu animal"))
+            when (cual) {
                 1 -> {
                     Escena(R.drawable.d_globo, Azul, 140.dp, izquierda = R.drawable.d_libro, derecha = R.drawable.d_estrella)
                     Titulo("¿En qué idioma?")
@@ -118,6 +122,34 @@ fun Configuracion(app: MainActivity) {
                         }
                     }
                     Text("Así se leerán los textos.", color = Color(0xFF5E5A74), textAlign = TextAlign.Center)
+                }
+                3 -> {
+                    Escena(R.drawable.d_estrella, Verde, 140.dp, izquierda = R.drawable.d_libro, derecha = R.drawable.d_lapiz)
+                    Titulo("¿En qué curso estás?")
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        listOf(Triple(INFANTIL, "Infantil", "De 3 a 5 años"), Triple(PRIMARIA, "Primaria", "De 6 a 12 años")).forEach { (id, nombre, franja) ->
+                            Opcion(app.etapa == id, Modifier.weight(1f), { if (app.etapa != id) app.elegirNivel(id, 0) }) {
+                                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                    Text(nombre, color = it, fontSize = 24.sp, fontWeight = FontWeight.Bold)
+                                    Text(franja, color = it, fontSize = 14.sp)
+                                }
+                            }
+                        }
+                    }
+                    EDADES[app.etapa]?.let { edades ->
+                        Titulo("¿Cuántos años tienes?")
+                        edades.chunked(4).forEach { fila ->
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                fila.forEach { n ->
+                                    Opcion(app.anios == n, Modifier.weight(1f), { app.elegirNivel(app.etapa, n) }) {
+                                        Text("$n", color = it, fontSize = 28.sp, fontWeight = FontWeight.Bold)
+                                    }
+                                }
+                                repeat(4 - fila.size) { Spacer(Modifier.weight(1f)) }
+                            }
+                        }
+                    }
+                    Text("Así verás primero lo tuyo.", color = Color(0xFF5E5A74), textAlign = TextAlign.Center)
                 }
                 else -> {
                     Medalla(AVATARES[app.avatar % AVATARES.size], Paleta[app.fondoAvatar % Paleta.size], 150.dp)

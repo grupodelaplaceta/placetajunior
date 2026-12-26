@@ -31,6 +31,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
@@ -126,10 +127,40 @@ fun PuertaInfantil(app: MainActivity, modifier: Modifier = Modifier) {
     }
 }
 
+/** En el inicio de quien está en infantil: sus juegos, sin tener que buscarlos. */
+@Composable
+fun FilaInfantil(app: MainActivity, edad: Int) {
+    val juegos = juegosInfantiles(LocalContext.current)
+    if (juegos.isEmpty()) return
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text("Para ti", Modifier.weight(1f), fontSize = 24.sp, fontWeight = FontWeight.Bold, color = Tinta)
+            Ficha("Ver todo", Morado, true) { app.pantalla = Pantalla.INFANTIL }
+        }
+        LazyRow(contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            items(juegosParaEdad(juegos, edad), key = { it.clave }) { TarjetaInfantil(app, it, Modifier.width(170.dp)) }
+        }
+    }
+}
+
+@Composable
+private fun TarjetaInfantil(app: MainActivity, juego: JuegoInfantil, modifier: Modifier) {
+    Column(modifier.pulsable { app.abrirInfantil(juego.clave) }.clip(RoundedCornerShape(22.dp)).background(Color.White)) {
+        Miniatura(juego, Modifier.fillMaxWidth().aspectRatio(1.35f))
+        Box(Modifier.fillMaxWidth().height(5.dp).background(GRUPOS[juego.grupo.coerceIn(0, GRUPOS.lastIndex)].second))
+        Text(
+            juego.nombre, Modifier.fillMaxWidth().height(52.dp).padding(horizontal = 10.dp, vertical = 6.dp),
+            fontSize = 15.sp, lineHeight = 19.sp, fontWeight = FontWeight.SemiBold, color = Tinta, maxLines = 2, overflow = TextOverflow.Ellipsis
+        )
+    }
+}
+
 @Composable
 fun GaleriaInfantil(app: MainActivity) {
     val juegos = juegosInfantiles(LocalContext.current)
     var grupo by rememberSaveable { mutableIntStateOf(-1) }
+    // Con la edad puesta, los tipos que mejor le van salen arriba
+    val orden = if (app.etapa == INFANTIL && app.anios > 0) (gruposPara(app.anios) + GRUPOS.indices).distinct() else GRUPOS.indices.toList()
     Column(Modifier.fillMaxSize().background(Fondo)) {
         Barra(app, "Infantil")
         LazyRow(contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -140,21 +171,13 @@ fun GaleriaInfantil(app: MainActivity) {
             GridCells.Adaptive(150.dp), Modifier.weight(1f).navigationBarsPadding(), contentPadding = PaddingValues(16.dp, 4.dp, 16.dp, 24.dp),
             horizontalArrangement = Arrangement.spacedBy(14.dp), verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            GRUPOS.forEachIndexed { i, (titulo, color) ->
-                if (grupo >= 0 && grupo != i) return@forEachIndexed
+            orden.forEach { i ->
+                if (grupo >= 0 && grupo != i) return@forEach
+                val titulo = GRUPOS[i].first
                 item(key = "g$i", span = { GridItemSpan(maxLineSpan) }) {
                     Text(titulo, fontSize = 22.sp, fontWeight = FontWeight.Bold, color = Tinta)
                 }
-                items(juegos.filter { it.grupo == i }, key = { it.clave }) { juego ->
-                    Column(Modifier.pulsable { app.abrirInfantil(juego.clave) }.clip(RoundedCornerShape(22.dp)).background(Color.White)) {
-                        Miniatura(juego, Modifier.fillMaxWidth().aspectRatio(1.35f))
-                        Box(Modifier.fillMaxWidth().height(5.dp).background(color))
-                        Text(
-                            juego.nombre, Modifier.fillMaxWidth().height(52.dp).padding(horizontal = 10.dp, vertical = 6.dp),
-                            fontSize = 15.sp, lineHeight = 19.sp, fontWeight = FontWeight.SemiBold, color = Tinta, maxLines = 2, overflow = TextOverflow.Ellipsis
-                        )
-                    }
-                }
+                items(juegos.filter { it.grupo == i }, key = { it.clave }) { TarjetaInfantil(app, it, Modifier) }
             }
         }
     }
