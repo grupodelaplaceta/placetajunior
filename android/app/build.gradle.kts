@@ -11,7 +11,7 @@ android {
         applicationId = "org.laplaceta.junior"
         minSdk = 26
         targetSdk = 36
-        versionCode = 261202
+        versionCode = 261203
         versionName = "26.12.1"
     }
     // La música y los sonidos son los mismos archivos que usa la web
