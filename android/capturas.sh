@@ -31,7 +31,7 @@ for m in inicio infantil infantil-pintar infantil-trazos; do
   sleep 9
   "$ADB" exec-out screencap -p > "capturas/$m.png"
 done
-"$ADB" logcat -d -s AndroidRuntime:E | tail -40 || true
+"$ADB" logcat -d -s AndroidRuntime:E infantil:W chromium:E | tail -40 || true
 python3 - <<'PY'
 from PIL import Image, ImageDraw
 nombres = "inicio infantil infantil-pintar infantil-trazos".split()

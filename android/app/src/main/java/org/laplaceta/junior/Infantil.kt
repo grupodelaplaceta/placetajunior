@@ -3,6 +3,10 @@ package org.laplaceta.junior
 import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.BitmapFactory
+import android.util.Log
+import android.view.ViewGroup
+import android.webkit.ConsoleMessage
+import android.webkit.WebChromeClient
 import android.speech.tts.TextToSpeech
 import android.webkit.JavascriptInterface
 import android.webkit.WebResourceRequest
@@ -250,6 +254,11 @@ fun JuegoDeInfantil(app: MainActivity) {
             modifier = Modifier.weight(1f).fillMaxWidth(),
             factory = { c ->
                 WebView(c).apply {
+                    // Sin esto la página mide cero de alto y el juego no llega a dibujarse
+                    layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
+                    webChromeClient = object : WebChromeClient() {
+                        override fun onConsoleMessage(m: ConsoleMessage): Boolean { Log.w("infantil", "${m.message()} (${m.lineNumber()})"); return true }
+                    }
                     settings.javaScriptEnabled = true
                     settings.domStorageEnabled = true
                     settings.mediaPlaybackRequiresUserGesture = false
