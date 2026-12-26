@@ -25,7 +25,7 @@ sleep 25
 python3 -m pip install -q --break-system-packages pillow
 if [[ "${GITHUB_HEAD_REF:-}" != *play* ]]; then
 mkdir -p capturas
-for m in entrar adulto; do
+for m in intro bienvenida inicio actividades placetas enviar biblioteca perfil menor tutor confirmar enviada familia avisos error placetaid paso1 paso2 paso3 perfiles catala; do
   "$ADB" shell am force-stop org.laplaceta.junior
   "$ADB" shell am start -W -n org.laplaceta.junior/.MainActivity --es muestra "$m" >/dev/null
   sleep 9
@@ -34,7 +34,7 @@ done
 "$ADB" logcat -d -s AndroidRuntime:E | tail -40 || true
 python3 - <<'PY'
 from PIL import Image, ImageDraw
-nombres = "entrar adulto".split()
+nombres = "intro bienvenida inicio actividades placetas enviar biblioteca perfil menor tutor confirmar enviada familia avisos error placetaid paso1 paso2 paso3 perfiles catala".split()
 w, h, m = 360, 800, 14
 hoja = Image.new("RGB", (7 * (w + m) + m, 3 * (h + 30 + m) + m), "#d9d6e8")
 d = ImageDraw.Draw(hoja)
