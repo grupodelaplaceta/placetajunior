@@ -1,6 +1,10 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-26 · Términos y privacidad de la app
+
+- `/terminos` y `/privacidad` cubren ya la app para Android además de la web, incluida la petición de baja de cuenta.
+
 ## 2026-12-25 · Vigilante de Supabase
 
 - Tarea programada que reinicia la base de datos si deja de responder y avisa con una incidencia (`docs/VIGILANTE.md`).
