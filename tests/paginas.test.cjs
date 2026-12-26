@@ -39,7 +39,7 @@ test('las páginas de buscadores tienen descripción y dirección canónica, y l
   const path = require('node:path');
   const leer = (f) => fs.readFileSync(path.join(__dirname, '..', 'public', f), 'utf8');
   for (const f of ['index.html', 'code/index.html', 'code/info.html', 'education/index.html', 'education/centers/index.html', 'calidad.html', 'privacidad.html', 'terminos.html']) {
-    assert.match(leer(f), /<meta name="description" content="[^"]{20,}"/, f);
+    assert.match(leer(f), /<meta name="description"[^>]* content="[^"]{20,}"/, f);
     assert.match(leer(f), /<link rel="canonical" href="https:\/\/junior\.laplaceta\.org\//, f);
   }
   for (const f of ['404.html', 'preview.html', 'education/admin/index.html', 'education/centers/panel.html', 'education/centers/rsp.html']) assert.match(leer(f), /name="robots" content="noindex/, f);
