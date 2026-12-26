@@ -70,6 +70,12 @@ suspend fun cifrarParaPlacetaID(clave: String): String {
 
 fun mensaje(codigo: String): String = when (codigo) {
     "cancelado" -> "No has terminado de entrar. Prueba otra vez."
+    "acceso_incorrecto" -> "El DIP o la contraseña no son correctos."
+    "dip_no_valido" -> "Tu DIP son 8 números y una letra."
+    "demasiados_intentos" -> "Demasiados intentos. Espera 15 minutos."
+    "sin_adulto" -> "A esta cuenta le falta su persona adulta. Pídele que cree tu cuenta."
+    "codigo_incorrecto" -> "Ese código no es. Que mire el número de ahora."
+    "espera_caducada" -> "Se ha acabado el tiempo. Vuelve a entrar."
     "solo_junior" -> "Esta entrada es para menores de 16 años. Si eres la persona tutora, usa «Crear cuenta»."
     "tutor_menor" -> "La persona tutora tiene que ser mayor de edad."
     "sin_identidad" -> "PlacetaID no ha enviado la identidad. Prueba otra vez."

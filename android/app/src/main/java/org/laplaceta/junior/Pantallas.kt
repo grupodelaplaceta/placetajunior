@@ -82,6 +82,7 @@ fun App(app: MainActivity) {
                 ) { pantalla ->
                     when (pantalla) {
                         Pantalla.BIENVENIDA -> Bienvenida(app)
+                        Pantalla.JUNIOR -> EntradaJunior(app)
                         Pantalla.MENOR -> Formulario(app, 1) { DatosMenor(app) }
                         Pantalla.TUTOR -> Formulario(app, 2) { Tutor(app) }
                         Pantalla.CONFIRMAR -> Formulario(app, 3) { Confirmar(app) }
@@ -251,6 +252,42 @@ private val Barras = VisualTransformation { texto ->
         override fun originalToTransformed(offset: Int) = offset + (if (offset > 2) 1 else 0) + (if (offset > 4) 1 else 0)
         override fun transformedToOriginal(offset: Int) = (offset - (if (offset > 2) 1 else 0) - (if (offset > 5) 1 else 0)).coerceIn(0, t.length)
     })
+}
+
+/** La entrada del menor: DIP y contraseña, y en un aparato nuevo la confirmación del adulto. */
+@Composable
+private fun EntradaJunior(app: MainActivity) {
+    var dip by rememberSaveable { mutableStateOf("") }
+    var clave by remember { mutableStateOf("") }
+    var codigo by remember { mutableStateOf("") }
+    val confirmando = app.codigoAdulto.isNotEmpty()
+    LaunchedEffect(app.codigoAdulto) {
+        while (app.codigoAdulto.isNotEmpty()) { kotlinx.coroutines.delay(3_000); app.consultarAdulto() }
+    }
+    Column(Modifier.fillMaxSize().imePadding()) {
+        Barra(app, "Entrar")
+        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp).navigationBarsPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
+            Column(Modifier.widthIn(max = 520.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                if (!confirmando) {
+                    Saludo("¡Hola! ¿Quién eres?", R.drawable.d_estrella, Amarillo)
+                    Campo(dip, "Tu DIP", { dip = it.uppercase().filter { c -> c.isLetterOrDigit() }.take(9) }, 1,
+                        KeyboardOptions(capitalization = KeyboardCapitalization.Characters), ayuda = "8 números y una letra")
+                    Campo(clave, "Tu contraseña", { clave = it.take(64) }, 2, KeyboardOptions(keyboardType = KeyboardType.Password), PasswordVisualTransformation())
+                } else {
+                    Saludo("Llama a tu persona adulta", R.drawable.d_llave, Azul)
+                    Text("En su PlacetaID verá este código y pulsará Aprobar.", textAlign = TextAlign.Center)
+                    androidx.compose.material3.Text(app.codigoAdulto, fontSize = 36.sp, fontWeight = FontWeight.Bold, color = Tinta, letterSpacing = 3.sp)
+                    Campo(codigo, "O sus 6 cifras del Autentificador", { codigo = it.filter { c -> c.isDigit() }.take(6) }, 1, KeyboardOptions(keyboardType = KeyboardType.NumberPassword))
+                }
+                app.aviso?.let { Text(it, color = Color(0xFFC62850), textAlign = TextAlign.Center, fontWeight = FontWeight.SemiBold) }
+                if (!confirmando) Boton("Entrar", activo = dip.length == 9 && clave.isNotEmpty(), ocupado = app.ocupado) { app.entrarJunior(dip, clave) }
+                else {
+                    Boton("Confirmar", activo = codigo.length == 6, ocupado = app.ocupado) { app.codigoDelAdulto(codigo); codigo = "" }
+                    Boton("Volver a empezar", color = Color.White) { app.olvidarEspera(); clave = "" }
+                }
+            }
+        }
+    }
 }
 
 @Composable
