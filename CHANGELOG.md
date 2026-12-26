@@ -1,6 +1,11 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-26 · Una sola hoja de estilos (primera tanda)
+
+- `css/pj.css` sustituye a todas las hojas en las 11 páginas de contenido: legales, calidad, 404, información y familias/docentes.
+- Información y Familias usan la cabecera y el pie comunes.
+
 ## 2026-12-26 · El menor entra desde la app
 
 - Pantalla propia de Placeta Junior (DIP y contraseña) dentro de la app: el menor no pasa por PlacetaID. En un aparato nuevo confirma su persona adulta. PlacetaID solo lo abre el adulto.

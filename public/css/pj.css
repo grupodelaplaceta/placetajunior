@@ -1,0 +1,213 @@
+/* ═══════════════════════════════════════════════════════════════════
+   PLACETA JUNIOR · HOJA ÚNICA
+   Una sola hoja por página, sin capas que se pisen ni !important para corregirse.
+   La misma estética que el inicio y la app: Fredoka, colores planos del logotipo,
+   tarjetas blancas redondeadas y la cinta de seis colores.
+   Orden: 1 letras · 2 colores y base · 3 cabecera y pie · 4 piezas · 5 páginas · 6 accesibilidad.
+   No añadir hojas de «retoques» encima: el cambio se hace en su bloque.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── 1. Letras, servidas desde esta web ── */
+@font-face{font-family:'Fredoka';src:url('/fonts/fredoka-latin-400-normal.woff2') format('woff2');font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2199,U+2212,U+2215}
+@font-face{font-family:'Fredoka';src:url('/fonts/fredoka-latin-500-normal.woff2') format('woff2');font-weight:500;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2199,U+2212,U+2215}
+@font-face{font-family:'Fredoka';src:url('/fonts/fredoka-latin-600-normal.woff2') format('woff2');font-weight:600;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2199,U+2212,U+2215}
+@font-face{font-family:'Fredoka';src:url('/fonts/fredoka-latin-700-normal.woff2') format('woff2');font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2199,U+2212,U+2215}
+@font-face{font-family:'Fredoka';src:url('/fonts/fredoka-latin-ext-400-normal.woff2') format('woff2');font-weight:400;font-display:swap;unicode-range:U+0100-02AF,U+1E00-1EFF,U+20A0-20AB,U+20AD-20C0}
+@font-face{font-family:'Fredoka';src:url('/fonts/fredoka-latin-ext-500-normal.woff2') format('woff2');font-weight:500;font-display:swap;unicode-range:U+0100-02AF,U+1E00-1EFF,U+20A0-20AB,U+20AD-20C0}
+@font-face{font-family:'Fredoka';src:url('/fonts/fredoka-latin-ext-600-normal.woff2') format('woff2');font-weight:600;font-display:swap;unicode-range:U+0100-02AF,U+1E00-1EFF,U+20A0-20AB,U+20AD-20C0}
+@font-face{font-family:'Fredoka';src:url('/fonts/fredoka-latin-ext-700-normal.woff2') format('woff2');font-weight:700;font-display:swap;unicode-range:U+0100-02AF,U+1E00-1EFF,U+20A0-20AB,U+20AD-20C0}
+@font-face{font-family:'Fredoka One';src:url('/fonts/fredoka_one.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Plus Jakarta Sans';src:url('/fonts/plus_jakarta_regular.woff2') format('woff2');font-weight:100 550;font-display:swap}
+@font-face{font-family:'Plus Jakarta Sans';src:url('/fonts/plus_jakarta_bold.woff2') format('woff2');font-weight:551 1000;font-display:swap}
+@font-face{font-family:PJLetra;src:url('/fonts/plus_jakarta_regular.woff2') format('woff2');font-weight:100 550;font-display:swap}
+@font-face{font-family:PJLetra;src:url('/fonts/plus_jakarta_bold.woff2') format('woff2');font-weight:551 1000;font-display:swap}
+
+/* ── 2. Colores y base ── */
+:root{
+  --bg:#F7F6FD;--card:#fff;--ink:#1D1744;--mute:#5A5680;--line:#E6E2F6;
+  --purple:#6D28D9;--purple-d:#5B21B6;--orange:#FF8A00;--yellow:#FFC400;--red:#F0506E;--green:#12C994;--blue:#2E8BFF;--violet:#7C3AED;
+  --f1:'Fredoka One','Fredoka',PJLetra,system-ui,sans-serif;
+  --f2:'Fredoka',PJLetra,system-ui,sans-serif;
+  --r:22px;--r-sm:14px;--pill:999px;--sombra:0 10px 30px rgba(60,20,140,.10);
+  --arco:linear-gradient(90deg,#F0506E 0 16.6%,#FF8A00 16.6% 33.3%,#FFC400 33.3% 50%,#12C994 50% 66.6%,#2E8BFF 66.6% 83.3%,#7C3AED 83.3%);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:500 16px/1.55 var(--f2);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font-family:inherit}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:var(--f1);font-weight:400;line-height:1.15;margin:0}
+a{color:var(--purple);text-underline-offset:3px}
+img{max-width:100%}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:10px}
+::selection{background:var(--yellow);color:var(--ink)}
+
+/* ── 3. Cabecera y pie (los construye js/pj-shell.js) ── */
+.pjs-skip{position:absolute;left:12px;top:-80px;z-index:80;background:var(--yellow);color:var(--ink);padding:10px 18px;border-radius:var(--pill);font:400 15px var(--f1);text-decoration:none}
+.pjs-skip:focus{top:10px}
+.pjs-ic{width:1.2em;height:1.2em;flex:none}
+.pjs-top{position:sticky;top:0;z-index:30;background:var(--purple-d);box-shadow:0 3px 14px rgba(60,10,140,.25)}
+.pjs-top::before{content:"";display:block;height:5px;background:var(--arco)}
+.pjs-wrap{width:100%;max-width:1120px;margin:0 auto;padding-inline:clamp(14px,2.4vw,22px)}
+.pjs-bar{display:flex;align-items:center;gap:8px;min-height:64px}
+.pjs-logo{display:flex;align-items:center;margin-right:12px;transition:transform .2s}
+.pjs-logo:hover{transform:rotate(-3deg) scale(1.05)}
+.pjs-logo img{display:block;height:40px;width:auto}
+.pjs-nav{display:flex;gap:2px;flex:1;min-width:0}
+.pjs-nav a{display:flex;align-items:center;gap:7px;white-space:nowrap;color:#fff;text-decoration:none;font:400 15px var(--f1);padding:8px 13px;border-radius:var(--pill);transition:background .15s}
+.pjs-nav a:hover{background:rgba(255,255,255,.2)}
+.pjs-nav a[aria-current="page"]{background:var(--yellow);color:var(--ink)}
+.pjs-der{display:flex;align-items:center;gap:8px;margin-left:auto}
+.pjs-der .pjs-pill{order:3}
+.pjs-pill{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;min-height:42px;padding:0 16px;border:0;border-radius:var(--pill);background:rgba(255,255,255,.2);color:#fff;font:400 14px var(--f1);text-decoration:none;cursor:pointer}
+.pjs-pill.blanca{background:#fff;color:var(--purple)}
+.pjs-son{order:2;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;cursor:pointer}
+.pjs-idiomas{order:1;position:relative}
+.pjs-idioma{display:grid;place-items:center;width:52px;height:44px;padding:0;border:2px solid rgba(255,255,255,.5);border-radius:var(--pill);background:rgba(255,255,255,.18);cursor:pointer}
+.pjs-idiomas img{display:block;width:28px;height:20px;border-radius:4px}
+.pjs-idiomas-lista{position:absolute;right:0;top:calc(100% + 8px);z-index:70;display:flex;gap:6px;padding:8px;background:#fff;border-radius:18px;box-shadow:0 12px 30px rgba(29,23,68,.25)}
+.pjs-idiomas-lista button{display:grid;place-items:center;width:52px;height:44px;border:3px solid transparent;border-radius:14px;background:#F5F1FF;cursor:pointer}
+.pjs-idiomas-lista button[aria-checked="true"]{border-color:var(--purple)}
+.pjs-main{flex:1;width:100%;outline:0}
+.pjs-pie{margin-top:36px;background:var(--purple);color:#fff;text-align:center;padding-bottom:20px}
+.pjs-pie::before{content:"";display:block;height:5px;margin-bottom:16px;background:var(--arco)}
+.pjs-pie img{height:42px;width:auto}
+.pjs-pie nav{display:flex;justify-content:center;flex-wrap:wrap;gap:4px;margin:8px 0}
+.pjs-pie nav a{color:#fff;text-decoration:none;font:400 15px var(--f1);padding:8px 13px;border-radius:var(--pill)}
+.pjs-pie nav a:hover{background:rgba(255,255,255,.2)}
+.pjs-pie p{margin:0;padding-inline:16px;font-size:14px}
+.pjs-pie a{color:#fff}
+@media (min-width:701px) and (max-width:900px){.pjs-nav .pjs-ic{display:none}.pjs-nav a{padding:8px 9px;font-size:14px}}
+@media (max-width:700px){
+  body.pjs-con-menu{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+  .pjs-bar{min-height:58px}
+  .pjs-logo img{height:32px}
+  .pjs-nav{position:fixed;left:8px;right:8px;bottom:calc(6px + env(safe-area-inset-bottom,0px));z-index:60;padding:5px;background:var(--purple-d);border-radius:24px;box-shadow:0 8px 24px rgba(30,10,90,.45)}
+  .pjs-nav a{flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;gap:1px;min-height:48px;padding:4px 0;font-size:clamp(9px,2.6vw,11px)}
+  .pjs-nav .pjs-ic{width:22px;height:22px}
+  .pjs-pie nav{display:none}
+}
+
+/* ── 4. Piezas ── */
+.pjs-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border:0;border-radius:var(--pill);background:var(--purple);color:#fff;font:400 16px var(--f1);line-height:1.1;text-align:center;text-decoration:none;cursor:pointer;transition:transform .12s}
+.pjs-btn:hover{transform:translateY(-2px)}
+.pjs-btn:active{transform:translateY(1px) scale(.98)}
+.pjs-btn.amarillo{background:var(--yellow);color:var(--ink)}
+.pjs-hero{padding:clamp(26px,5vw,52px) 0;background:var(--purple);color:#fff;text-align:center}
+.pjs-hero h1{font-size:clamp(28px,5vw,46px);margin:8px 0}
+.pjs-hero h1 em{font-style:normal;color:var(--yellow)}
+.pjs-hero p{max-width:58ch;margin:0 auto 18px;font-size:clamp(15px,2vw,18px)}
+.pjs-kicker{display:inline-block;background:#fff;color:var(--purple);border-radius:var(--pill);padding:5px 14px;font:400 13px var(--f1)}
+.pjs-sec{padding-block:clamp(20px,3.6vw,36px) 0}
+.pjs-titulo{font-size:clamp(21px,3vw,29px);margin-bottom:6px}
+.pjs-sub{color:var(--mute);margin:0 0 16px;max-width:70ch}
+.pjs-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));margin-top:14px}
+.pjs-card{display:block;background:var(--card);border:2px solid var(--line);border-top:6px solid var(--c,var(--purple));border-radius:var(--r);padding:18px;color:var(--ink);text-decoration:none}
+.pjs-card h3{font-size:19px;margin-bottom:6px}
+.pjs-card p{margin:0;color:var(--mute);font-size:15px;line-height:1.45}
+.pjs-card .pjs-btn{margin-top:12px}
+a.pjs-card{transition:transform .2s,box-shadow .2s}
+a.pjs-card:hover{transform:translateY(-4px);box-shadow:var(--sombra)}
+a.pjs-card .mas{display:block;margin-top:12px;font:400 15px var(--f1);color:var(--purple)}
+.pjs-ib{display:grid;place-items:center;width:46px;height:46px;margin-bottom:10px;border-radius:50%;background:var(--bg);color:var(--c,var(--purple));font-size:24px}
+.c-rosa{--c:var(--red)}.c-naranja{--c:var(--orange)}.c-amarillo{--c:var(--yellow)}.c-verde{--c:var(--green)}.c-azul{--c:var(--blue)}.c-violeta{--c:var(--violet)}
+.pjs-cifras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:640px;margin:22px auto 0}
+.pjs-cifras div{background:#fff;color:var(--ink);border-radius:var(--r-sm);padding:12px 6px;font-size:13px;line-height:1.3}
+.pjs-cifras b{display:block;font:400 24px var(--f1);color:var(--purple)}
+@media (max-width:560px){.pjs-cifras{grid-template-columns:1fr 1fr}}
+.pjs-nota{margin:14px 0 0;background:#fff;border-left:6px solid var(--yellow);border-radius:var(--r-sm);padding:12px 16px}
+.pjs-migas{margin:0 0 6px;font-size:14px;color:var(--mute)}
+
+/* ── 5. Páginas ── */
+/* Textos legales y de calidad */
+.lm{max-width:860px;margin:0 auto;padding-block:22px 0;padding-inline:clamp(14px,3vw,22px)}
+.ltabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.ltabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--pill);background:#fff;font:400 15px var(--f1);text-decoration:none}
+.ltabs a.on{background:var(--purple);color:#fff}
+.lm h1{font-size:clamp(27px,5vw,40px);margin-bottom:8px}
+.lm h2{font-size:clamp(19px,3vw,23px);margin:28px 0 8px}
+.lm h3{font-size:18px;margin:20px 0 6px}
+.meta,.cal-lead{color:var(--mute);margin:0 0 18px}
+.lm ul,.lm ol{padding-left:22px}
+.lm code{background:#F1EAFE;border-radius:6px;padding:1px 6px;font-size:.92em;overflow-wrap:anywhere}
+.lm .card{background:#fff;border:2px solid var(--line);border-radius:var(--r);padding:clamp(18px,3.6vw,32px)}
+.lm .card .card{border:0;padding:0}
+.card h2:first-child{margin-top:0}
+.scope{background:#F5EFFF;border-radius:var(--r-sm);padding:12px 16px;margin:0 0 18px}
+.lm table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.lm th,.lm td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.lm th{background:#F5EFFF}
+.cal-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.cal-grid section{background:#fff;border:2px solid var(--line);border-radius:var(--r);padding:18px}
+.cal-grid section>span{font-size:26px}
+.cal-grid h2{font-size:19px;margin:6px 0}
+.cal-grid p{margin:0;color:var(--mute)}
+/* Familias y docentes: artículo */
+.articulo{background:#fff;border:2px solid var(--line);border-radius:var(--r);padding:clamp(18px,3.6vw,32px);margin-top:14px}
+.articulo section+section{margin-top:26px}
+.articulo h2{font-size:22px;margin-bottom:8px}.articulo h3{font-size:18px;margin:18px 0 6px}
+/* Página no encontrada */
+.perdida{display:grid;place-items:center;padding:28px 16px 0;text-align:center}
+.perdida>div{width:min(460px,100%);background:#fff;border:2px solid var(--line);border-radius:var(--r);padding:24px 20px}
+.cifras{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0;font:400 clamp(64px,22vw,96px)/1 var(--f1);color:var(--purple)}
+.cifras button{width:1em;height:1em;font-size:inherit;padding:.12em;border:0;border-radius:50%;background:var(--yellow);cursor:pointer}
+.cifras svg{width:100%;height:100%;fill:#fff;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.cifras button.giro svg{transform:rotate(360deg) scale(1.15)}
+.texto{color:var(--mute)}
+.destinos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* ── Iconos de marca (js/pj-iconos.js) ── */
+/* Estilo único de los iconos de Placeta Junior */
+svg.pji{width:1.25em;height:1.25em;flex:none;display:inline-block;vertical-align:-.25em;overflow:visible;fill:currentColor;fill-opacity:.22;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+svg.pji path:not([d*="z"]):not([d*="Z"]){fill:none}
+svg.pji.lleno{fill-opacity:1}
+/* Puntos de aciertos y fallos: siempre el mismo círculo macizo */
+.pj-punto{display:inline-flex;align-items:center;gap:5px;font-weight:800;font-variant-numeric:tabular-nums}
+.pj-punto::before{content:"";width:.8em;height:.8em;border-radius:50%;background:currentColor;flex:none}
+.pj-punto.verde{color:#1E9E2A}.pj-punto.rojo{color:#E03131}
+
+/* Iconos en botones de la barra del juego y de accesibilidad */
+#juniorAccBtn svg.pji{width:24px;height:24px;fill-opacity:.35}
+#juniorAccPanel .acc-ico svg.pji{width:24px;height:24px}
+.kp-musica svg.pji,#pj-musica svg.pji{width:22px;height:22px}
+.kp-musica[aria-pressed="false"],#pj-musica[aria-pressed="false"]{text-decoration:none!important;opacity:.6}
+.kp-chip-score{display:inline-flex;align-items:center}
+.kp-chip-level svg.pji{width:16px;height:16px}
+/* Puntos del panel de centros: el mismo círculo macizo y el mismo grosor */
+.cp-punto i{width:.8em!important;height:.8em!important;border-radius:50%!important;border:0!important;box-shadow:none!important}
+.cp-punto.verde i{background:#1E9E2A!important}.cp-punto.rojo i{background:#E03131!important}
+.cp-estado i{width:.75em!important;height:.75em!important;border:0!important;box-shadow:none!important}
+
+/* Iconos que sustituyen a los antiguos emoticonos dentro del texto */
+svg.pji.pji-emo{width:1.15em;height:1.15em;margin:0 .12em;vertical-align:-.2em}
+svg.pji.pji-emo.rojo{color:#E03131;fill-opacity:1}
+svg.pji.pji-emo.verde{color:#1E9E2A;fill-opacity:1}
+svg.pji.pji-emo.azul{color:#2E7BEF;fill-opacity:1}
+.kp-fb-ico svg.pji{width:52px!important;height:52px!important;stroke-width:3.2!important}
+
+/* ── 6. Accesibilidad (js/accesibilidad.js) ── */
+#juniorAccBtn{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:9999;display:grid;place-items:center;width:52px;height:52px;padding:0;border:0;border-radius:50%;background:var(--purple);color:#fff;cursor:pointer}
+body.acc-en-menu #juniorAccBtn{position:static;order:9;flex:none;width:44px;height:44px;background:var(--yellow);color:var(--ink);border:3px solid #fff}
+#juniorAccBtn svg{width:24px;height:24px;fill-opacity:.35}
+#juniorAccPanel{position:fixed;top:76px;right:12px;z-index:9999;display:grid;grid-template-columns:1fr 1fr;gap:8px;width:min(320px,calc(100vw - 24px));max-height:calc(100vh - 100px);overflow:auto;padding:14px;border:3px solid var(--purple);border-radius:var(--r);background:#fff;color:var(--ink);box-shadow:0 18px 50px rgba(29,23,68,.35)}
+#juniorAccPanel .acc-head{grid-column:1/-1;font:400 20px var(--f1)}
+#juniorAccPanel .acc-toggle{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:84px;padding:10px 6px;border:3px solid var(--line);border-radius:18px;background:#F7F4FF;color:var(--ink);font:600 15px var(--f2);text-align:center;cursor:pointer}
+#juniorAccPanel .acc-ico{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#fff;color:var(--purple);font-size:24px}
+#juniorAccPanel .acc-ico svg{width:24px;height:24px}
+#juniorAccPanel .acc-toggle.on{background:var(--purple);border-color:var(--purple);color:#fff}
+#juniorAccPanel .acc-toggle.on .acc-ico{background:var(--yellow);color:var(--ink)}
+body.acces-mayusculas,body.acces-mayusculas *,body.acces-mayusculas ::placeholder{text-transform:uppercase!important}
+body.acces-mayusculas :is(input[type=password],input[type=email],input[type=url]){text-transform:none!important}
+body.acces-letra-grande :is(.pjs-main,.lm){zoom:1.18}
+body.acces-letra-grande .pjs-main .lm{zoom:1}
+body.acces-contraste{--bg:#fff;--ink:#000;--mute:#000;--line:#000;--purple:#2B00A8;--purple-d:#000}
+body.acces-contraste .pjs-pie{background:#000}
+body.acces-contraste .pjs-pie::before{background:#fff}
+body.acces-contraste .pjs-hero{background:#000}
+body.acces-contraste :is(.pjs-main,.lm) a:not(.pjs-btn){text-decoration:underline}
+
+/* Paso suave entre páginas: la cabecera se queda quieta */
+@view-transition{navigation:auto}
+.pjs-top{view-transition-name:pj-cabecera}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
