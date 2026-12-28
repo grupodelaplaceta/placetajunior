@@ -1,6 +1,10 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-28 · Roseta de carga
+
+- La roseta gira en la primera carga, al abrir Code o Centros, al abrir actividades y en cualquier cambio de página que tarde.
+
 ## 2026-12-28 · SEO y limpieza
 
 - Mapa del sitio con los juegos 90–93, los libros y las actividades publicadas; título y descripción propios por libro.

@@ -2,6 +2,9 @@
 <html lang="es" class="uc">
 <head>
 <meta charset="utf-8">
+<link rel="stylesheet" href="/css/pj-carga.css?v=1">
+<link rel="preload" href="/img/roseta-carga.svg" as="image">
+<script src="/js/pj-carga.js?v=1" defer></script>
 <base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Placeta Junior · Actividades y juegos educativos</title>
@@ -358,10 +361,11 @@ main button:active{transform:scale(.97)}
 <link rel="stylesheet" href="/css/pj-tipografia.css?v=1">
   <link rel="stylesheet" href="/css/pj-pdf.css?v=20261224q" />
 <link rel="stylesheet" href="/css/pj-tactil.css?v=1">
-<link rel="stylesheet" href="/css/pj-inicio.css?v=20261228">
+<link rel="stylesheet" href="/css/pj-inicio.css?v=20261228c">
 <style>#intro{position:fixed;inset:0;z-index:9999;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;transition:opacity .35s}#intro.fuera{opacity:0;pointer-events:none}#intro img{width:min(74vw,420px);height:auto;animation:intro-entra .7s cubic-bezier(.2,1.5,.4,1) both}#intro span{display:flex;gap:10px}#intro i{width:13px;height:13px;border-radius:50%;background:#F0506E;animation:intro-salta 1s ease-in-out infinite}#intro i:nth-child(2){background:#FF8A00;animation-delay:.09s}#intro i:nth-child(3){background:#FFC400;animation-delay:.18s}#intro i:nth-child(4){background:#12C994;animation-delay:.27s}#intro i:nth-child(5){background:#2E8BFF;animation-delay:.36s}#intro i:nth-child(6){background:#7C3AED;animation-delay:.45s}@keyframes intro-entra{from{opacity:0;transform:scale(.7)}}@keyframes intro-salta{40%{transform:translateY(-12px)}}@media (prefers-reduced-motion:reduce){#intro img,#intro i{animation:none}}</style>
 </head>
 <body>
+<div class="pj-carga" role="status" aria-label="Cargando"><img src="/img/roseta-carga.svg" alt="" width="84" height="84"><span>Cargando</span></div>
 <div id="intro" role="status" aria-label="Cargando Placeta Junior"><img src="/img/PJ-LOGO-COLOR.webp" alt="Placeta Junior" width="900" height="423"><span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
 <script>
 /* Solo al entrar por primera vez en la visita y nunca sobre una actividad o un juego */
@@ -1002,7 +1006,7 @@ function subj(id){var s=sj(id),l=s?A.filter(function(a){return a[1]===id}):A.sli
 return '<section class="sec"><div class="wrap">'+crumb('/actividades')+'<div class="sh" style="--c:'+hs[2]+'"><span class="ib">'+ic(hs[1])+'</span><h1 style="font-size:22px;margin:0;flex:1">'+hs[3][li]+'</h1><span style="font:400 14px var(--f1);color:var(--mute);padding:0 10px">'+l.length+' '+t(l.length===1?'act1':'acts')+'</span></div><div class="grid" style="margin-top:14px">'+l.map(card).join('')+'</div></div></section>'}
 function openAct(id,m){if(/^pjw-/.test(id)&&window.PJCodeOficiales){var w=PJCodeOficiales.get(id);if(w){location.href=w.url;return}}m=m||'a';var a=A.filter(function(x){return x[0]===id})[0],o=document.getElementById('actp');if(o&&o.dataset.id===m+id){if(a)document.title=a[3][li]+' · Placeta Junior';return}if(o)o.remove();
 o=document.createElement('div');o.id='actp';o.dataset.id=m+id;o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
-var nad=window.PJNadal&&PJNadal.url(id);o.innerHTML='<div class="actp-carga" role="status" aria-label="Cargando"><img src="/img/PJ-BLANCO-LOGO.png" alt="" width="200" height="87"><span class="actp-puntos"><i></i><i></i><i></i></span></div><iframe class="actp-oculto" src="'+(nad||'jugar.html?'+(m==='i'?'id':'jugar')+'='+encodeURIComponent(id))+'" title="'+(a?a[3][li].replace(/"/g,'&quot;'):'Placeta Junior')+'" allow="fullscreen; autoplay; microphone" allowfullscreen></iframe>';
+var nad=window.PJNadal&&PJNadal.url(id);o.innerHTML='<div class="actp-carga" role="status" aria-label="Cargando"><img src="/img/PJ-BLANCO-LOGO.png" alt="" width="200" height="87"><img class="actp-roseta" src="/img/roseta-carga.svg" alt="" width="72" height="72"></div><iframe class="actp-oculto" src="'+(nad||'jugar.html?'+(m==='i'?'id':'jugar')+'='+encodeURIComponent(id))+'" title="'+(a?a[3][li].replace(/"/g,'&quot;'):'Placeta Junior')+'" allow="fullscreen; autoplay; microphone" allowfullscreen></iframe>';
 document.body.appendChild(o);document.body.style.overflow='hidden';if(m==='a')recordar('a:'+id);setTimeout(function(){actpListo(o)},9000);if(a)document.title=a[3][li]+' · Placeta Junior'}
 function sOn(){try{return S.s!==0&&!(window.PJMusic&&PJMusic.quitada&&PJMusic.quitada())}catch(e){return S.s!==0}}
 function musica(g,a){try{if(!window.PJMusic)return;PJMusic.setSonido(S.s!==0&&g===null&&a===null)}catch(e){}}
@@ -1036,15 +1040,16 @@ function ir(path){if(path.split('#')[0]===location.pathname)return;var h=path.in
 var marco=null;
 function esMarco(p){return /^\/(code(\/.*)?|edu\/?)$/.test(p)}
 function idiomaFuera(){try{var v=(JSON.parse(localStorage.getItem('junior_acc_web')||'{}')||{}).idioma;return v&&v!==S.l&&L.indexOf(v)>-1?v:null}catch(e){return null}}
-function abrirMarco(url){if(marco){if(marco.contentWindow.location.pathname!==location.pathname)marco.contentWindow.location.replace(url);return}
+function abrirMarco(url){if(marco){if(marco.contentWindow.location.pathname!==location.pathname){if(window.PJCarga)PJCarga.mostrar();marco.contentWindow.location.replace(url)}return}
+if(window.PJCarga)PJCarga.mostrar();
 marco=document.createElement('iframe');marco.id='pj-marco';marco.title='Placeta Junior';marco.setAttribute('allow','autoplay; clipboard-write; fullscreen');
 marco.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;background:#F7F5FD;z-index:2147483000;opacity:0;pointer-events:none;transition:opacity .15s';
-marco.addEventListener('load',function(){if(!marco)return;var w=marco.contentWindow,p;try{p=w.location.pathname}catch(e){return}
+marco.addEventListener('load',function(){if(window.PJCarga)PJCarga.ocultar();if(!marco)return;var w=marco.contentWindow,p;try{p=w.location.pathname}catch(e){return}
 if(!esMarco(p)){if(esRuta(p))ir(p);else location.assign(w.location.href);return}
 if(p!==location.pathname){history.replaceState(null,'',p+w.location.search+w.location.hash);if(stack.length)stack[stack.length-1].h=p}
 marco.style.opacity='1';marco.style.pointerEvents='auto';document.title=w.document.title;document.documentElement.style.overflow='hidden';w.focus()});
 marco.src=url;document.body.appendChild(marco)}
-function cerrarMarco(){if(!marco)return;marco.remove();marco=null;document.documentElement.style.overflow='';var v=idiomaFuera();if(window.PJMusic)PJMusic.menu();if(v){S.l=v;apply(false)}}
+function cerrarMarco(){if(window.PJCarga)PJCarga.ocultar();if(!marco)return;marco.remove();marco=null;document.documentElement.style.overflow='';var v=idiomaFuera();if(window.PJMusic)PJMusic.menu();if(v){S.l=v;apply(false)}}
 window.PJMarco={ir:function(p){ir(p)}};
 function canonica(p){var u='https://junior.laplaceta.org'+(p.length?location.pathname.replace(/^(\/(actividad|juego)\/[^/]+)\/(info|jugar)/,'$1').replace(/(.)\/$/,'$1'):'/');
 var c=$('link[rel=canonical]'),o=$('meta[property="og:url"]');if(c)c.href=u;if(o)o.content=u}

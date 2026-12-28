@@ -1,0 +1,10 @@
+/* Pantalla de carga: la roseta gira mientras llega la página.
+   Se quita sola a los 8 s aunque falle el script, para no tapar nunca la web. */
+.pj-carga{position:fixed;inset:0;z-index:2147483100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#F7F5FD;color:#5B21B6;font:400 16px "Fredoka One",Fredoka,system-ui,sans-serif;text-transform:uppercase;transition:opacity .2s,visibility .2s;animation:pj-carga-tope 0s linear 8s forwards}
+.pj-carga img{width:84px;height:84px;animation:pj-gira 1.1s linear infinite}
+.pj-carga.velo{background:rgba(247,245,253,.8);animation-name:pj-carga-entra,pj-carga-tope;animation-duration:.2s,0s;animation-delay:.15s,8s;animation-fill-mode:both,forwards}
+.pj-carga.fuera{opacity:0;visibility:hidden;pointer-events:none}
+@keyframes pj-gira{to{transform:rotate(360deg)}}
+@keyframes pj-carga-entra{from{opacity:0}to{opacity:1}}
+@keyframes pj-carga-tope{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.pj-carga img{animation-duration:4s}}
