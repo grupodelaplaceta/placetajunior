@@ -10,6 +10,15 @@
   // Rutas con CSP estricta (script-src 'self'): no admiten reglas en línea
   var estricta = /^\/(code|centros|educacion|edu)(\/|$)/.test(location.pathname);
   var NO = '/api/*';
+  // Las secciones del menú se piden por adelantado, con la página ya quieta: el cambio es inmediato
+  function secciones() {
+    ['/', '/code', '/edu'].forEach(function (u) {
+      if (u === location.pathname) return;
+      var l = document.createElement('link'); l.rel = 'prefetch'; l.href = u; document.head.appendChild(l);
+    });
+  }
+  function enReposo() { setTimeout(secciones, 1200); }
+  if (document.readyState === 'complete') enReposo(); else window.addEventListener('load', enReposo, { once: true });
   if (!estricta && window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
     var s = document.createElement('script'); s.type = 'speculationrules';
     s.textContent = JSON.stringify({ prefetch: [{ where: { and: [{ href_matches: '/*' }, { not: { href_matches: NO } }, { not: { selector_matches: '[download],[target=_blank],[rel~=nofollow]' } }] }, eagerness: 'moderate' }] });

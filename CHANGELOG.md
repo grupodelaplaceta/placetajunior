@@ -1,6 +1,12 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-28 · Cambios de página más fluidos
+
+- Barra inferior idéntica en Inicio, Code y Centros; no se mueve en la transición.
+- Estilos y scripts con caché en el navegador (`vercel.json`) y secciones del menú precargadas.
+- Iconos con el mismo relleno en todas las páginas.
+
 ## 2026-12-26 · Iconos y app 26.12.2
 
 - Iconos con trazo más grueso en web y app.

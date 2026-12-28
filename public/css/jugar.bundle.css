@@ -6327,14 +6327,14 @@ details[open]>*:not(summary){animation:pj-entra .25s var(--pj-curva) both}
 .lang .rb .flag{width:28px;height:20px;margin:0}
 
 /* ── Un solo estilo de icono en toda la web: trazo grueso redondeado + relleno suave ── */
-:is(svg.pjs-ic,svg.ic,svg.pj-svg-icon,svg.sf-ico,.pjs-subnav svg,.cp-nav svg,.cp-kpi svg,.sg-ico svg,.st-card-icono svg){
+:is(svg.pjs-ic,svg.ic,svg.pj-svg-icon,svg.sf-ico,.pjs-subnav svg,.cp-nav svg,.cp-kpi svg,.sg-ico svg,.st-card-icono svg):not(.pji){
   fill:currentColor!important;fill-opacity:.22!important;stroke:currentColor!important;stroke-width:2.4!important;stroke-linecap:round!important;stroke-linejoin:round!important;overflow:visible}
-:is(svg.pjs-ic,svg.ic,svg.pj-svg-icon,svg.sf-ico,.pjs-subnav svg,.cp-nav svg,.cp-kpi svg) :is(path,line,polyline){fill:inherit}
+:is(svg.pjs-ic,svg.ic,svg.pj-svg-icon,svg.sf-ico,.pjs-subnav svg,.cp-nav svg,.cp-kpi svg):not(.pji) :is(path,line,polyline){fill:inherit}
 /* Trazos abiertos (flechas, rayas): solo línea */
-:is(svg.pjs-ic,svg.ic,svg.pj-svg-icon,svg.sf-ico,.pjs-subnav svg,.cp-nav svg,.cp-kpi svg) :is(path:not([d*="z"]):not([d*="Z"]),line,polyline){fill:none!important}
-:is(svg.pjs-ic,svg.ic,svg.pj-svg-icon,svg.sf-ico,.pjs-subnav svg,.cp-nav svg,.cp-kpi svg) :is(circle,rect,ellipse){fill:currentColor;fill-opacity:inherit}
+:is(svg.pjs-ic,svg.ic,svg.pj-svg-icon,svg.sf-ico,.pjs-subnav svg,.cp-nav svg,.cp-kpi svg):not(.pji) :is(path:not([d*="z"]):not([d*="Z"]),line,polyline){fill:none!important}
+:is(svg.pjs-ic,svg.ic,svg.pj-svg-icon,svg.sf-ico,.pjs-subnav svg,.cp-nav svg,.cp-kpi svg):not(.pji) :is(circle,rect,ellipse){fill:currentColor;fill-opacity:inherit}
 /* Activo: relleno más intenso */
-:is(.pjs-nav a[aria-current="page"],.pjs-subnav a[aria-current="page"],.cp-nav .activa) svg{fill-opacity:.4!important}
+:is(.pjs-nav a[aria-current="page"],.pjs-subnav a[aria-current="page"],.cp-nav .activa) svg:not(.pji){fill-opacity:.4!important}
 
 /* Página Mi avatar */
 .mi-avatar h1{margin:clamp(18px,3vw,30px) 0 6px;font-size:clamp(28px,5vw,40px)}

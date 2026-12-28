@@ -175,3 +175,12 @@
 .bib-tomo{border:3px solid var(--libro);border-bottom-width:8px}
 .bib-otros img{border:3px solid #fff}
 .card h3.gt .ib{display:none}
+
+/* Barra de abajo idéntica en toda la web (Inicio, Code y Centros): al cambiar de página no se mueve */
+@media(max-width:700px){
+  html body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  html body .mn,html body .pjs-nav{position:fixed;top:auto;left:8px;right:8px;bottom:calc(6px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;flex-wrap:nowrap;justify-content:space-around;gap:2px;margin:0;padding:5px;background:#5B21B6;border-radius:24px;box-shadow:0 8px 24px rgba(30,10,90,.45);view-transition-name:pj-menu}
+  html body .mn a,html body .pjs-nav a{flex:1 1 0;min-width:0;height:48px;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;margin:0;padding:0;border-radius:19px;font:400 10.5px/1.15 "Fredoka One",Fredoka,PJLetra,system-ui,sans-serif;text-transform:uppercase;letter-spacing:0;white-space:nowrap}
+  html body .mn a svg,html body .mn a .ic,html body .pjs-nav a svg,html body .pjs-nav a .pjs-ic{display:block;width:22px;height:22px;margin:0}
+  html body .mn a:not([aria-current="page"]),html body .pjs-nav a:not([aria-current="page"]){background:transparent;color:#fff}
+}
