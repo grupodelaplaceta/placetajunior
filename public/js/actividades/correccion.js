@@ -265,7 +265,7 @@
     const orden = def ? (s.x.pregunta || '') : t[s.k][1];
     const paso = def ? def.guia[s.lang] : gu[s.k];
     const aviso = e.msg ? `<div class="lc-msg ${e.msg}" role="status">${t[e.msg]}${e.msg === 'solucion' ? ` <b>${esc(e.solucion)}</b>` : ''}${e.respondida && s.x.explica ? `<span>${esc(s.x.explica)}</span>` : ''}</div>` : (e.respondida && s.x.explica ? `<div class="lc-msg bien"><span>${esc(s.x.explica)}</span></div>` : '');
-    const oir = hayVoz(s.lang) ? `<button type="button" class="lc-oir" onclick="PJCorreccion.on.escuchar()">🔊 ${gu.escuchar}</button>` : '';
+    const oir = hayVoz(s.lang) ? `<button type="button" class="lc-oir" onclick="PJCorreccion.on.escuchar()" aria-label="${gu.escuchar}" title="${gu.escuchar}">🔊</button>` : '';
     const interior = def ? def.cuerpo(s, e, api(s, e)) : cuerpo(s, e);
     const fiesta = e.respondida && e.acierto ? `<div class="lc-fiesta" aria-hidden="true">${Array.from({ length: 14 }, (_, i) => `<i style="--a:${i * 26}deg;--c:${['#FF8A00', '#12C894', '#7C3AED', '#F04F6E', '#2F7BFF'][i % 5]}"></i>`).join('')}</div>` : '';
     const tiembla = e.msg === 'otra' ? ' lc-tiembla' : '';
@@ -292,12 +292,12 @@
     if (document.getElementById('lc-css')) return;
     const st = document.createElement('style'); st.id = 'lc-css';
     st.textContent = `
-.lc{display:flex;flex-direction:column;align-items:center;gap:12px;text-transform:none;position:relative}
-.lc-ayudas{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
-.lc-oir{font:800 17px PJLetra,system-ui;min-height:44px;padding:6px 16px;border:0;border-radius:999px;background:#FF8A00;color:#1D1744;cursor:pointer}
+.lc{display:flex;flex-direction:column;align-items:center;gap:16px;padding-bottom:12px;text-transform:none;position:relative}
+.lc-ayudas{display:flex;gap:10px;justify-content:center;align-items:center;width:100%;max-width:520px}
+.lc-oir{flex:none;width:52px;height:52px;font:800 22px PJLetra,system-ui;padding:0;border:0;border-radius:999px;background:#FF8A00;color:#1D1744;cursor:pointer}
 .lc-coach{display:flex;align-items:center;gap:8px;font:700 15px/1.3 PJLetra,system-ui;color:#3B2A8C;background:#fff;border-radius:14px;padding:8px 12px;max-width:520px;box-shadow:0 0 0 2px #E9E2FF}
 .lc-mano{font-size:22px;animation:lc-toca 1.2s ease-in-out infinite}
-.lc-zona{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
+.lc-zona{display:flex;flex-direction:column;align-items:center;gap:16px;width:100%}
 .lc-zona>*{animation:lc-entra .45s cubic-bezier(.2,.9,.3,1.3) both}.lc-zona>:nth-child(2){animation-delay:.08s}.lc-zona>:nth-child(3){animation-delay:.16s}
 .lc:not(.lc-nueva) .lc-zona>*{animation:none}
 .lc-nueva .lc-fila>.lc-ficha:not(:disabled),.lc-nueva .lc-destinos>.lc-ficha,.lc-nueva .lc-frase>.lc-ficha{animation:lc-ola 2.8s ease-in-out infinite}
@@ -322,9 +322,9 @@
 .lc-dibujo{width:110px;height:110px;object-fit:contain}.lc-dibujo.grande{width:170px;height:170px}
 .lc-palabra{margin:0;font:900 clamp(30px,8vw,46px)/1.3 PJLetra,system-ui;color:#1D1744;text-align:center;min-height:1.3em;letter-spacing:.02em}
 .lc-hueco{display:inline-block;min-width:1.2em;padding:0 6px;border-bottom:6px solid #7C3AED;color:#7C3AED}.lc-hueco.ok{color:#0F8A5F;border-color:#12C894}
-.lc-fila,.lc-frase{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;max-width:640px}
+.lc-fila,.lc-frase{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;max-width:640px;width:100%}
 .lc-linea{width:100%;min-height:66px;border-bottom:4px dashed #C9B8FF;padding-bottom:8px}
-.lc-ficha{font:800 20px/1.1 PJLetra,system-ui;min-height:52px;min-width:48px;padding:10px 14px;border:0;border-radius:16px;background:#fff;color:#1D1744;box-shadow:0 0 0 3px #D9CCFF;cursor:pointer;text-transform:none}
+.lc-ficha{font:800 20px/1.1 PJLetra,system-ui;min-height:56px;min-width:56px;padding:10px 14px;border:0;border-radius:16px;background:#fff;color:#1D1744;box-shadow:0 0 0 3px #D9CCFF;cursor:pointer;text-transform:none}
 .lc-ficha.grande{font-size:28px;min-width:64px;min-height:64px}
 .lc-ficha.marcada{background:#7C3AED;color:#fff;box-shadow:none}
 .lc-ficha.hueco{min-width:34px;padding:8px 4px;box-shadow:none;border:3px dashed #C9B8FF;background:#F6F3FF;font-size:26px}
@@ -332,7 +332,7 @@
 .lc-ficha:disabled{opacity:.55;cursor:default}
 .lc-campo{font:800 24px PJLetra,system-ui;text-align:center;width:min(360px,90%);min-height:56px;border:3px solid #D9CCFF;border-radius:16px;background:#fff;color:#1D1744;padding:8px}
 .lc-ayuda{margin:0;font:800 18px PJLetra,system-ui;color:#4A4270}
-.lc-ok{min-width:180px}.kp-stage .lc-ok{color:#fff!important}
+.lc-ok{width:min(100%,320px);min-height:56px;font-size:20px}.kp-stage .lc-ok{color:#fff!important}
 .lc-msg{font:800 18px/1.4 PJLetra,system-ui;text-align:center;border-radius:16px;padding:10px 16px;max-width:560px;background:#FFF3E0;color:#8A4B00}
 .lc-msg span{display:block;font-weight:600;color:#1D1744}
 .lc-msg.bien{background:#DDF7EC;color:#0B6B49}.lc-msg.solucion{background:#FFE4EA;color:#A11235}

@@ -1,6 +1,13 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-28 · Demos más visuales
+
+- Robot: ahora es Candela, mira hacia donde va y camina paso a paso; cada dirección tiene color, flecha y palabra, en las órdenes y en los lados del tablero.
+- Noticias, anuncios, opiniones, chats, contraseñas y páginas web dibujados como tarjetas.
+- Archivos y carpetas con símbolos, colores, extensión destacada y carpetas dibujadas; destinos con color y símbolo.
+- Botones y márgenes unificados; «Escuchar» pasa a ser un botón redondo junto a la guía.
+
 ## 2026-12-28 · Ejercicios guiados y segunda tanda en /demos
 
 - Guía por tipo de ejercicio en cuatro idiomas, con mano animada, fichas en movimiento y celebración; respeta «reducir movimiento».
