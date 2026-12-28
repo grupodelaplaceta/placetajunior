@@ -12,6 +12,8 @@
 (function () {
   // Un solo reproductor por ventana: si el archivo se carga dos veces, la segunda no crea otro
   if (window.PJMusic) return;
+  // Code y Centros abiertos dentro de la web principal usan su reproductor: la canción no se corta
+  try { if (window.frameElement && window.frameElement.id === 'pj-marco' && window.parent.PJMusic) { window.PJMusic = window.parent.PJMusic; return; } } catch (e) { /* otra procedencia */ }
   const SEMITONO = Math.pow(2, 1 / 12); // ≈1.0595 → +1 semitono
 
   const CANCIONES = {

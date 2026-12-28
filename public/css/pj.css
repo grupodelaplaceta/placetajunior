@@ -314,7 +314,7 @@ body.devai{display:block}
 /* ── Iconos de marca (js/pj-iconos.js) ── */
 /* Estilo único de los iconos de Placeta Junior */
 svg.pji{width:1.3em;height:1.3em;flex:none;display:inline-block;vertical-align:-.28em;overflow:visible;fill:currentColor;stroke:none}
-svg.pji path{stroke:currentColor;stroke-width:12;stroke-linejoin:round;stroke-linecap:round}
+svg.pji[viewBox="0 0 256 256"] path{stroke:currentColor;stroke-width:12;stroke-linejoin:round;stroke-linecap:round}
 svg.pji path.duo{opacity:.3}
 svg.pji.lleno path.duo{opacity:1}
 /* Puntos de aciertos y fallos: siempre el mismo círculo macizo */
@@ -597,4 +597,11 @@ body.acces-contraste :is(.pjs-main,.lm) a:not(.pjs-btn){text-decoration:underlin
   html body .mn a,html body .pjs-nav a{flex:1 1 0;min-width:0;height:48px;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;margin:0;padding:0;border-radius:19px;font:400 10.5px/1.15 "Fredoka One",Fredoka,PJLetra,system-ui,sans-serif;text-transform:uppercase;letter-spacing:0;white-space:nowrap}
   html body .mn a svg,html body .mn a .ic,html body .pjs-nav a svg,html body .pjs-nav a .pjs-ic{display:block;width:22px;height:22px;margin:0}
   html body .mn a:not([aria-current="page"]),html body .pjs-nav a:not([aria-current="page"]){background:transparent;color:#fff}
+}
+/* Centros en móviles estrechos: caben el acceso, el sonido, el idioma y la accesibilidad */
+@media(max-width:430px){
+  body.pjs[data-activo="centros"] .pjs-der{gap:5px;min-width:0}
+  body.pjs[data-activo="centros"] .pjs-der .pjs-pill.blanca{max-width:104px;padding:5px 8px;font-size:11px;line-height:1.1;white-space:normal;text-align:center}
+  body.pjs[data-activo="centros"] .pjs-logo img{width:68px;height:auto}
+  body.pjs[data-activo="centros"] .pjs-der .pjs-son,body.pjs[data-activo="centros"] .pjs-der .pjs-idioma{width:40px;height:40px;min-width:40px;padding:0}
 }

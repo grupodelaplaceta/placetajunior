@@ -1,6 +1,12 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-28 · Música sin cortes
+
+- Code y la portada de Centros se abren dentro de la web principal, con un solo reproductor: la canción no se para.
+- `/edu` pasa a `X-Frame-Options: SAMEORIGIN` y `frame-ancestors 'self'` (solo la propia web puede enmarcarla).
+- Arreglados los iconos de los retos de Code, que se veían como manchas tras engrosar los trazos.
+
 ## 2026-12-28 · Música entre secciones
 
 - La música sigue también en Centros (con su botón de sonido) y vuelve antes al cambiar de página.

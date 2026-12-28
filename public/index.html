@@ -353,7 +353,7 @@ main button:active{transform:scale(.97)}
 <link rel="preload" href="/fonts/outfit_regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/fredoka-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/fuentes.css?v=2">
-<link rel="stylesheet" href="/css/pj-iconos.css?v=2">
+<link rel="stylesheet" href="/css/pj-iconos.css?v=3">
 <script src="/js/pj-iconos.js?v=20261226a"></script>
 <link rel="stylesheet" href="/css/pj-tipografia.css?v=1">
   <link rel="stylesheet" href="/css/pj-pdf.css?v=20261224q" />
@@ -381,7 +381,7 @@ setTimeout(quitar,4500)})();
 <dialog id="cd" aria-labelledby="ct"></dialog>
 <div id="live" class="sr" aria-live="polite" style="position:absolute;left:-9999px"></div>
 <div id="play" role="dialog" aria-modal="true"><div id="bar"><button class="b" id="pjb" type="button"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M15 4l-8 8 8 8" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div id="gi" style="width:44px;height:44px;flex:none" aria-hidden="true"></div><div id="t"></div><button class="b" id="rp" type="button"></button><button class="b" id="mu" type="button"></button><div class="b sc"><span id="st" style="width:22px;height:22px" aria-hidden="true"></span><span id="n">0</span></div></div><div id="g"></div></div>
-<script src="js/music.js?v=10"></script>
+<script src="js/music.js?v=11"></script>
 <script src="js/juegos-miniaturas.js?v=20261226"></script>
 <script src="js/juegos-ids.js?v=2"></script>
 <script src="js/infantil/sprites.js"></script>
@@ -1031,7 +1031,21 @@ if(['educacion','docentes','alta'].indexOf(c)>-1)return '/para-centros'+(x?'/'+x
 if(c==='families')return '/familias';
 return ['actividades','juegos','familias','info'].indexOf(c)>-1?'/'+c:'/'}
 function resto(){var q=new URLSearchParams(location.search);q.delete('jugar');q.delete('id');var t=q.toString();return t?'?'+t:''}
-function ir(path){if(path===location.pathname)return;history.pushState(null,'',path+resto());alCambiar()}
+function ir(path){if(path.split('#')[0]===location.pathname)return;var h=path.indexOf('#')<0?'':path.slice(path.indexOf('#'));history.pushState(null,'',path.replace(h,'')+resto()+h);alCambiar()}
+/* Code y Centros son páginas aparte: se abren en un marco dentro de esta para que la música no se corte */
+var marco=null;
+function esMarco(p){return /^\/(code(\/.*)?|edu\/?)$/.test(p)}
+function idiomaFuera(){try{var v=(JSON.parse(localStorage.getItem('junior_acc_web')||'{}')||{}).idioma;return v&&v!==S.l&&L.indexOf(v)>-1?v:null}catch(e){return null}}
+function abrirMarco(url){if(marco){if(marco.contentWindow.location.pathname!==location.pathname)marco.contentWindow.location.replace(url);return}
+marco=document.createElement('iframe');marco.id='pj-marco';marco.title='Placeta Junior';marco.setAttribute('allow','autoplay; clipboard-write; fullscreen');
+marco.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;background:#F7F5FD;z-index:2147483000;opacity:0;pointer-events:none;transition:opacity .15s';
+marco.addEventListener('load',function(){if(!marco)return;var w=marco.contentWindow,p;try{p=w.location.pathname}catch(e){return}
+if(!esMarco(p)){if(esRuta(p))ir(p);else location.assign(w.location.href);return}
+if(p!==location.pathname){history.replaceState(null,'',p+w.location.search+w.location.hash);if(stack.length)stack[stack.length-1].h=p}
+marco.style.opacity='1';marco.style.pointerEvents='auto';document.title=w.document.title;document.documentElement.style.overflow='hidden';w.focus()});
+marco.src=url;document.body.appendChild(marco)}
+function cerrarMarco(){if(!marco)return;marco.remove();marco=null;document.documentElement.style.overflow='';var v=idiomaFuera();if(window.PJMusic)PJMusic.menu();if(v){S.l=v;apply(false)}}
+window.PJMarco={ir:function(p){ir(p)}};
 function canonica(p){var u='https://junior.laplaceta.org'+(p.length?location.pathname.replace(/^(\/(actividad|juego)\/[^/]+)\/(info|jugar)/,'$1').replace(/(.)\/$/,'$1'):'/');
 var c=$('link[rel=canonical]'),o=$('meta[property="og:url"]');if(c)c.href=u;if(o)o.content=u}
 function snap(){return {y:window.scrollY,tr:[].map.call(document.querySelectorAll('.track[id]'),function(el){return [el.id,el.scrollLeft]})}}
@@ -1098,14 +1112,17 @@ document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id=
 $('#wd').addEventListener('cancel',function(e){e.preventDefault()});
 function alCambiar(){var nh=location.pathname,top=stack[stack.length-1],rest=null;
 if(top&&top.h===nh)return;
-if(top){var s=snap();top.y=s.y;top.tr=s.tr}
+if(top&&!marco){var s=snap();top.y=s.y;top.tr=s.tr}
 if(stack.length>1&&stack[stack.length-2].h===nh){stack.pop();rest=stack[stack.length-1]}else stack.push({h:nh});
+if(esMarco(nh)){if(PJG.isOpen())PJG.close();closeAct();abrirMarco(nh+location.search+location.hash);return}
+if(marco){cerrarMarco();if(!cur){route(true,rest);return}}
 route(true,rest)}
 window.addEventListener('popstate',function(){if(location.hash.indexOf('#/')!==0)alCambiar()});
 window.addEventListener('hashchange',function(){if(location.hash.indexOf('#/')!==0)return;history.replaceState(null,'',limpia(location.hash)+resto());alCambiar()});
 document.addEventListener('click',function(e){if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target||a.hasAttribute('download'))return;var h=a.getAttribute('href');
 if(h.charAt(0)==='#'){if(h.indexOf('#/')===0)return;e.preventDefault();var el=document.getElementById(h.slice(1));if(el){el.focus();el.scrollIntoView()}return}
-if(a.origin===location.origin&&esRuta(a.pathname)){e.preventDefault();ir(a.pathname)}});
+if(a.origin===location.origin&&esRuta(a.pathname)){e.preventDefault();ir(a.pathname)}
+else if(a.origin===location.origin&&esMarco(a.pathname)){e.preventDefault();ir(a.pathname+a.hash)}});
 PJG.onBack(function(){document.body.style.overflow='';if(stack.length>1)history.back();else ir('/juegos')});
 PJG.onMute(function(m){S.s=m?0:1;try{localStorage.setItem('pj2',JSON.stringify(S))}catch(e){}document.querySelectorAll('[data-a=snd]').forEach(function(b){b.setAttribute('aria-pressed',!m);b.innerHTML=ic(m?'mutei':'vol')})});
 (function(){

@@ -5,6 +5,21 @@
 (function () {
   'use strict';
   var b = document.body;
+  /* Abierta dentro de la web principal (así la música no se corta): los enlaces se los pide a ella */
+  var marco = null;
+  try { if (window.frameElement && window.frameElement.id === 'pj-marco') marco = window.parent.PJMarco || null; } catch (e) { /* otra procedencia */ }
+  if (marco) {
+    document.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a || a.target || a.hasAttribute('download') || a.getAttribute('href').charAt(0) === '#') return;
+      var p = a.pathname;
+      if (a.origin === location.origin && /^\/($|(actividades|juegos|familias|biblioteca|code|edu)\/?$|(actividad|juego|biblioteca)\/)/.test(p)) {
+        if (p === location.pathname) return;
+        e.preventDefault(); marco.ir(p + a.hash);
+      } else if (!(a.origin === location.origin && p.indexOf('/code/') === 0)) { a.target = '_top'; }
+    });
+  }
   var activo = b.getAttribute('data-activo') || '';
   b.classList.add('pjs-con-menu');
   var NS = 'http://www.w3.org/2000/svg';
@@ -122,7 +137,7 @@
       pintarSon(); if (window.PJMusic) { PJMusic.setSonido(a.sonido); if (a.sonido) PJMusic.menu(); }
     });
     pintarSon(); der.appendChild(sonBtn);
-    if (!window.PJMusic) { var sm = document.createElement('script'); sm.src = '/js/music.js?v=10'; sm.onload = function () { if (leerAcc().sonido === false) PJMusic.setSonido(false); }; document.head.appendChild(sm); }
+    if (!window.PJMusic) { var sm = document.createElement('script'); sm.src = '/js/music.js?v=11'; sm.onload = function () { if (leerAcc().sonido === false) PJMusic.setSonido(false); }; document.head.appendChild(sm); }
   }
 
   /* Idioma con banderas: los niños las reconocen antes que los nombres */
@@ -181,6 +196,6 @@
     var s = e.target.closest && e.target.closest('[data-pjs-salir]');
     if (!s) return;
     try { sessionStorage.removeItem('pj27-sesion'); } catch (x) { /* nada */ }
-    location.href = '/edu/acceso';
+    window.top.location.href = '/edu/acceso';
   });
 })();
