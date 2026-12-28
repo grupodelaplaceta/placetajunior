@@ -82,6 +82,7 @@ const ASSETS = [
   '/js/subjects-i18n.js',
   '/js/actividades/primaria-clasica.js',
   '/js/actividades/correccion.js',
+  '/js/actividades/juegos-lc.js',
   '/js/actividades/i18n.js',
   '/js/actividades/core.js',
   '/js/actividades/matematicas.js',

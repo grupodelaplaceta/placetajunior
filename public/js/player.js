@@ -922,6 +922,8 @@ function renderPantalla() {
   if (s.tipo === 'pp') PJPrimaria.init(s, pantallaIdx);
   if (s.tipo === 'pn-nueva') PJPNueva.init(s, pantallaIdx);
 
+  if (window.PJCorreccion) PJCorreccion.despues(s, est);
+
   // Accesibilidad: exponer el texto de la pantalla para la lectura con audio
   document.dispatchEvent(new CustomEvent('junior:texto', { detail: textoPantallaWeb(s) }));
   pjAjustarPantalla();

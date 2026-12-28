@@ -1,6 +1,13 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-28 · Ejercicios guiados y segunda tanda en /demos
+
+- Guía por tipo de ejercicio en cuatro idiomas, con mano animada, fichas en movimiento y celebración; respeta «reducir movimiento».
+- Paso automático al siguiente ejercicio (2 s tras acertar, algo más tras ver la solución).
+- Pictogramas en frases y palabras, y botón para escuchar con la voz del dispositivo (se oculta si no hay voz en ese idioma).
+- 30 actividades de prueba nuevas (T4–T6 y B1–B27) en castellano, catalán, euskera e inglés, con los tipos de `juegos-lc.js`.
+
 ## 2026-12-28 · Ejercicios de texto (primera tanda) y /demos
 
 - Nuevo `public/js/actividades/correccion.js`: dos intentos, solución explicada, punto verde o rojo y «casi» (tilde o tecla vecina) sin penalizar salvo en ejercicios de ortografía. Estrellas: 1 por terminar, 2 con el 60 % a la primera, 3 con el 85 %.

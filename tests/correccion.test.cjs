@@ -2,6 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 const C = require('../public/js/actividades/correccion.js');
 const Demos = require('../public/js/pj-demos.js');
+require('../public/js/pj-demos-botxifra.js');
 
 test('corrección: «casi» no es fallo, salvo que se trabaje la ortografía', () => {
   assert.equal(C.evaluar('árbol', ['árbol']), 'bien');
@@ -29,7 +30,7 @@ test('demos: todos los ejercicios existen en los cuatro idiomas y son coherentes
       const act = Demos.get(`demo-${d.id}-${l}`);
       assert.ok(act && d.datos[l], `${d.id} ${l}`);
       for (const x of d.datos[l].ejercicios || []) {
-        if (x.opciones) assert.ok(x.opciones.includes(x.respuesta), `${d.id} ${l} ${x.texto}`);
+        if (x.opciones && x.respuesta != null) assert.ok(x.opciones.includes(x.respuesta), `${d.id} ${l} ${x.texto}`);
         if (x.error) assert.ok(x.texto.split(' ').map((w) => w.replace(/[.,?!]/g, '')).includes(x.error), `${d.id} ${l} ${x.error}`);
         for (const alt of d.tipo === 'construir_frase' ? x.alternativas : []) assert.deepEqual(alt.split(' ').sort(), x.palabras.slice().sort(), `${d.id} ${l} ${alt}`);
       }
