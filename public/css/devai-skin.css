@@ -59,7 +59,7 @@ body.devai input[type=checkbox]{accent-color:var(--tp);width:18px;height:18px}
 .dv-tab.on{background:#6D28D9;color:#fff;box-shadow:none}
 .dv-tab.on small{background:rgba(255,255,255,.22);color:#fff}
 .dv-tab:focus-visible{outline:3px solid #FFC400;outline-offset:2px}
-.dv-grupo{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.dv-grupo{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
 .dv-plantilla{display:flex;align-items:center;gap:10px;text-align:left;border:2px solid #E7E2F4;background:#fff;border-radius:16px;padding:12px;cursor:pointer;font:700 15px Plus Jakarta Sans,sans-serif;color:#1D1744;transition:transform .12s,border-color .12s,box-shadow .12s}
 .dv-plantilla:hover{transform:translateY(-2px);border-color:#6D28D9;box-shadow:0 6px 16px rgba(91,20,200,.12)}
 .dv-plantilla:focus-visible{outline:3px solid #FFC400;outline-offset:2px}
@@ -114,3 +114,5 @@ body.tool.devai .dv-mini .btn{align-self:stretch}
 body.tool.devai .dv-buscar input:focus-visible{outline:none!important}
 @media (max-width:420px){.dv-grupo{grid-template-columns:1fr 1fr;gap:8px}.dv-plantilla{padding:10px;font-size:14px;gap:8px}.dv-pl-ico{width:32px;height:32px}}
 body.tool.devai .dv-editor code{background:#EDE6FF!important;color:#3E0C8C!important}
+/* En móvil, las plantillas en una columna: los nombres se leen enteros */
+@media(max-width:520px){html body .dv-grupo{grid-template-columns:1fr}html body .dv-plantilla{overflow-wrap:normal}}

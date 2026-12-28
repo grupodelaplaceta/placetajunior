@@ -602,3 +602,5 @@ body.acces-contraste :is(.pjs-main,.lm) a:not(.pjs-btn){text-decoration:underlin
   body.pjs[data-activo="centros"] .pjs-logo img{width:68px;height:auto}
   body.pjs[data-activo="centros"] .pjs-der .pjs-son,body.pjs[data-activo="centros"] .pjs-der .pjs-idioma{width:40px;height:40px;min-width:40px;padding:0}
 }
+/* «Jugar» siempre con el triángulo macizo */
+.pjc2-jugar svg.pji path.duo{opacity:1;fill-opacity:1}

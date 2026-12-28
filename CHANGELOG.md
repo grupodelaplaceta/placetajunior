@@ -1,6 +1,12 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-28 · SEO y limpieza
+
+- Mapa del sitio con los juegos 90–93, los libros y las actividades publicadas; título y descripción propios por libro.
+- Se borran reglas y hojas CSS sin uso.
+- Títulos sin guiones, sin contadores a cero, plantillas de DEVAI legibles y un solo icono en el alta docente.
+
 ## 2026-12-28 · Música sin cortes
 
 - Code y la portada de Centros se abren dentro de la web principal, con un solo reproductor: la canción no se para.
