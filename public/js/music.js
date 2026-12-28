@@ -32,6 +32,7 @@
   let audio = null;       // el único reproductor de la página
   let claveActual = null; // qué canción suena
   let atenuada = false;
+  let entrada = 500; // fundido de entrada; al venir de otra página, casi inmediato
   let fundido = null;
   // Silencio común a toda la web: botón de música (Code y actividades) y «Sonidos» de accesibilidad
   function musicaQuitada() {
@@ -94,7 +95,7 @@
       top.__pjMusica = window;
     } catch (e) { /* otra procedencia */ }
     const p = audio.play();
-    if (p && p.then) p.then(() => subir(atenuada ? BAJO : VOLUMEN, 500)).catch(() => { /* falta un toque */ });
+    if (p && p.then) p.then(() => { subir(atenuada ? BAJO : VOLUMEN, entrada); entrada = 500; }).catch(() => { /* falta un toque */ });
   }
 
   function cambiar(url, clave, desde) {
@@ -105,6 +106,7 @@
     a.pause();
     a.volume = 0;
     a.src = url;
+    if (desde > 0) entrada = 100;
     // Sin conservar el tono, el ritmo sube también el semitono
     a.preservesPitch = a.mozPreservesPitch = a.webkitPreservesPitch = false;
     a.defaultPlaybackRate = a.playbackRate = ritmo(url);

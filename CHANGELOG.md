@@ -1,6 +1,10 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-28 · Música entre secciones
+
+- La música sigue también en Centros (con su botón de sonido) y vuelve antes al cambiar de página.
+
 ## 2026-12-28 · Cambios de página más fluidos
 
 - Barra inferior idéntica en Inicio, Code y Centros; no se mueve en la transición.

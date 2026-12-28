@@ -110,9 +110,9 @@
     if (window.PJIco) cod.insertBefore(PJIco.el('llave'), cod.firstChild);
     der.appendChild(cod);
   }
-  /* Música y sonido como en la portada (no en Centros, que es para el profesorado) */
+  /* Música y sonido como en la portada (también en Centros: la canción no se corta al cambiar de sección) */
   // En los retos de Code la música la lleva /code/musica.js (su propio botón): aquí no se carga otra
-  if (activo !== 'centros' && !/^\/code\/retos?\//.test(location.pathname) && !document.querySelector('script[src*="/code/musica.js"]')) {
+  if (!/^\/code\/retos?\//.test(location.pathname) && !document.querySelector('script[src*="/code/musica.js"]')) {
     var leerAcc = function () { return leer('junior_acc_web') || {}; };
     var sonBtn = el('button', { type: 'button', class: 'pjs-son', 'aria-label': tr('Sonido'), title: tr('Sonido') });
     var musicaOn = function () { var m = null; try { m = localStorage.getItem('pj-musica'); } catch (e) { /* ok */ } return leerAcc().sonido !== false && m !== 'no' && m !== '0'; };
@@ -122,7 +122,7 @@
       pintarSon(); if (window.PJMusic) { PJMusic.setSonido(a.sonido); if (a.sonido) PJMusic.menu(); }
     });
     pintarSon(); der.appendChild(sonBtn);
-    if (!window.PJMusic) { var sm = document.createElement('script'); sm.src = '/js/music.js?v=9'; sm.onload = function () { if (leerAcc().sonido === false) PJMusic.setSonido(false); }; document.head.appendChild(sm); }
+    if (!window.PJMusic) { var sm = document.createElement('script'); sm.src = '/js/music.js?v=10'; sm.onload = function () { if (leerAcc().sonido === false) PJMusic.setSonido(false); }; document.head.appendChild(sm); }
   }
 
   /* Idioma con banderas: los niños las reconocen antes que los nombres */
