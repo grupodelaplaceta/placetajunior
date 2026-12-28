@@ -53,7 +53,6 @@ button:focus-visible,canvas:focus-visible,.punto:focus-visible{outline:4px solid
 .zonas{display:grid;grid-template-columns:50fr 32fr 18fr;margin-top:.7rem;border-radius:12px;overflow:hidden;font-weight:800;font-size:.85rem;text-align:center;color:#fff}
 .zonas span{padding:.45rem 0;background:#8a6038}.zonas span:nth-child(2){background:#2f7d4a}.zonas span:nth-child(3){background:#4a2510}
 progress{display:block;width:100%;height:18px;accent-color:#2d1266}
-.premio-grande{display:grid;justify-items:center;gap:.5rem;margin:.8rem auto;padding:1rem;width:200px;border-radius:50%;aspect-ratio:1;align-content:center;background:#e6bd87;border:6px solid #8a5a30;text-align:center}
 .dato{text-align:center;font-weight:600}
 .confeti{position:fixed;inset:0;pointer-events:none;overflow:hidden}
 .confeti i{position:absolute;top:-20px;width:10px;height:16px;background:#c0392b;animation:caer 2.6s linear forwards}

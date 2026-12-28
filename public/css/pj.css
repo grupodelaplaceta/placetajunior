@@ -129,18 +129,16 @@ img{max-width:100%}
 .pjs-card p{margin:0 0 10px;color:var(--mute)}
 .pjs-grid{display:grid;gap:10px}
 .pjs-grid.auto{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));margin-top:14px}
-.pjs-g2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .pjs-g3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .pjs-g4{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:900px){.pjs-g4{grid-template-columns:repeat(2,minmax(0,1fr))}.pjs-g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.pjs-g2,.pjs-g3,.pjs-g4{grid-template-columns:1fr}}
+@media(max-width:600px){.pjs-g3,.pjs-g4{grid-template-columns:1fr}}
 .pjs-tile{display:flex;flex-direction:column;gap:6px;border-radius:16px;padding:14px;text-decoration:none;color:#1D1744!important;position:relative;transition:transform .15s,box-shadow .15s}
 .pjs-tile:hover{transform:translateY(-3px);box-shadow:var(--sombra)}
 .pjs-tile h3{font-size:18px}.pjs-tile p{margin:0;color:#3a3560}
 .pjs-tile .pjs-ic{width:30px;height:30px}
 .pjs-ib{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c,#6D28D9) 16%,var(--card));color:var(--c,#6D28D9);flex:none}
 .pjs-ib .pjs-ic{width:24px;height:24px}
-.pjs-num{width:28px;height:28px;border-radius:50%;background:var(--yellow);color:#1D1744;display:grid;place-items:center;font:400 18px var(--f1);margin-bottom:8px}
 .pjs-chip{display:inline-flex;align-items:center;gap:6px;border-radius:var(--pill);padding:3px 12px;font:400 13px var(--f1);background:var(--bg);color:var(--ink);border:2px solid var(--line)}
 .pjs-chip.kids{background:#FFE9CC;border-color:#FFD199;color:#7A3B00}
 .pjs-chip.pro{background:#E8DDFF;border-color:#CDB6FF;color:#3A0C8A}
@@ -149,7 +147,7 @@ img{max-width:100%}
 
 /* ── Formularios ── */
 .pjs-campo{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
-.pjs-campo>label,.pjs-campo>.pjs-lbl{font:400 15px var(--f1)}
+.pjs-campo>label{font:400 15px var(--f1)}
 .pjs-campo small{color:var(--mute);font-size:13px}
 .pjs input[type=text],.pjs input[type=number],.pjs input[type=search],.pjs select,.pjs textarea{width:100%;min-height:44px;border:2px solid var(--line);border-radius:var(--r-sm);padding:9px 14px;font:500 16px var(--f2);color:var(--ink);background:var(--card)}
 .pjs textarea{min-height:90px;resize:vertical}
@@ -198,8 +196,8 @@ table.pjs-tabla{width:100%;border-collapse:collapse;background:var(--card);borde
 .pjs-prog>i.w6{width:60%}.pjs-prog>i.w7{width:70%}.pjs-prog>i.w8{width:80%}.pjs-prog>i.w9{width:90%}.pjs-prog>i.w10{width:100%}
 
 /* ══ Marca: colores planos, movimiento con intención ══ */
-.pjs .pjs-card,.pjs .reto-card,.pjs .dashboard-kpi,.pjs .device-row{transition:transform .22s cubic-bezier(.2,.8,.2,1),border-color .22s,box-shadow .22s}
-@media (hover:hover){.pjs a.pjs-card:hover,.pjs .reto-card:hover,.pjs .dashboard-kpi:hover,.pjs .device-row:hover{transform:translateY(-4px);border-color:var(--violet);box-shadow:0 12px 26px rgba(29,23,68,.12)}}
+.pjs .pjs-card,.pjs .reto-card,.pjs .dashboard-kpi{transition:transform .22s cubic-bezier(.2,.8,.2,1),border-color .22s,box-shadow .22s}
+@media (hover:hover){.pjs a.pjs-card:hover,.pjs .reto-card:hover,.pjs .dashboard-kpi:hover{transform:translateY(-4px);border-color:var(--violet);box-shadow:0 12px 26px rgba(29,23,68,.12)}}
 .pjs button:not(:disabled),.pjs .pjs-btn{transition:transform .14s,box-shadow .14s,background-color .18s,color .18s}
 .pjs button:not(:disabled):active,.pjs .pjs-btn:active{transform:translateY(2px) scale(.98)}
 .pj-ver{opacity:0;transform:translateY(18px)}
@@ -526,7 +524,6 @@ svg.pji.pji-emo.azul{color:#2E7BEF}
 :root:not([data-theme="light"]) .pjc2-hero h1{color:var(--ink)}
 :root:not([data-theme="light"]) .pjm{color:var(--ink)}
 :root:not([data-theme="light"]) .pjs-btn.or{color:var(--ink)}
-:root:not([data-theme="light"]) .pjs-num{color:var(--ink)}
 :root:not([data-theme="light"]) .pjs-tile{color:var(--ink)}
 :root:not([data-theme="light"]) .rt-paso.actual .n{color:var(--ink)}
 :root:not([data-theme="light"]) .rt-pieza.cat-control{color:var(--ink)}

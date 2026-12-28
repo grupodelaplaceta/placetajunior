@@ -710,8 +710,6 @@ footer a { color: var(--pj-yellow); text-decoration: none; }
 }
 .modal input:focus, .modal textarea:focus, .modal select:focus { outline: 2px solid var(--pj-purple); border-color: transparent; }
 .modal .m-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 18px; }
-.form-note { font-size: 12px; color: var(--pj-gray-500); line-height: 1.5; }
-.form-note strong { color: var(--pj-purple); }
 .m-info {
   margin-top: 14px;
   background: var(--pj-gray-50);
@@ -720,7 +718,6 @@ footer a { color: var(--pj-yellow); text-decoration: none; }
   border-radius: 10px;
   padding: 10px 12px;
 }
-.m-info .form-note { margin: 2px 0; }
 
 /* ── Galería de imágenes (buscador + proveedores) ────────────────── */
 .galeria {
@@ -1536,13 +1533,13 @@ body {
   font-family: var(--font-body);
   letter-spacing: -0.01em;
 }
-h1, h2, h3, h4, h5, .section h2, .section-head h2, .cat-title, .kp-title, .modal h3, .card h3, .cover-lock .lock-txt {
+h1, h2, h3, h4, h5, .section h2, .cat-title, .kp-title, .modal h3, .card h3, .cover-lock .lock-txt {
   font-family: var(--font-head);
   text-transform: uppercase;
   letter-spacing: -0.02em;
   font-weight: 800;
 }
-.hero h1, .section-head h2 {
+.hero h1 {
   letter-spacing: -0.05em;
 }
 /* Plano: sin sombras */
@@ -1598,7 +1595,6 @@ h1, h2, h3, h4, h5, .section h2, .section-head h2, .cat-title, .kp-title, .modal
   font-weight: 800;
 }
 .modal label { font-family: var(--font-head); font-weight: 800; text-transform: uppercase; font-size: 12px; letter-spacing: .02em; color: var(--pj-purple); }
-.form-note { font-family: var(--font-body); }
 
 /* Editor visual del tablero de Code */
  .pj-esquema { width: 100%; max-width: 900px; aspect-ratio: 16 / 9; min-height: 190px; margin: 12px auto; overflow: hidden; border: 1px solid var(--pj-gray-200,#e5e7eb); border-radius: 16px; background:#f8fafc; box-shadow: 0 8px 24px rgba(30,41,59,.08); }
