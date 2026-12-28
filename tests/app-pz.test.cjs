@@ -96,3 +96,9 @@ test('una actividad gratis no pasa por caja y el identificador se valida', async
   assert.equal(t.llamadas.length, 1);
   await assert.rejects(pedirTienda({ accion: 'comprar', actividad: '../x y' }, tienda({})), /actividad_no_valida/);
 });
+
+test('una actividad preparada premia con 50 Pz sin consultar el catálogo', async () => {
+  const t = tienda({});
+  assert.deepEqual(await pedirTienda({ accion: 'premiar', actividad: 'pja-quien-es', importe: 9999 }, t), { premiado: true, importe: 50 });
+  await assert.rejects(pedirTienda({ accion: 'premiar', actividad: 'pja-no-existe' }, t), /no_encontrado/);
+});

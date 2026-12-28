@@ -1,6 +1,11 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-28 · App 26.12.4: premio de 50 Pz
+
+- Las actividades preparadas premian con 50 Pz. La app (26.12.4, 261207) pide el premio al terminarlas; el importe lo pone el servidor.
+- En esas actividades ya no se ofrece guardar con DIP, porque el servidor del catálogo no las conoce.
+
 ## 2026-12-28 · App 26.12.3
 
 - La app Android (26.12.3, 261206) muestra las actividades preparadas y las abre en la web.

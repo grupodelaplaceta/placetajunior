@@ -282,6 +282,21 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    /** Premio de las actividades preparadas (pja-), que se juegan en la web dentro de la app. */
+    fun premiarWeb(id: String) {
+        val actual = sesion?.takeIf { it.rol == "junior" } ?: return
+        if (!Regex("pja-[a-z0-9-]{1,70}").matches(id)) return
+        lifecycleScope.launch {
+            runCatching { pedir("/api/app/pz", JSONObject().put("accion", "premiar").put("actividad", id), actual.vale, espera = 30000) }
+                .onSuccess {
+                    if (sesion == actual && it.optBoolean("premiado")) {
+                        android.widget.Toast.makeText(this@MainActivity, tr("Has ganado %s Pz", it.optInt("importe")), android.widget.Toast.LENGTH_LONG).show()
+                        cargarMonedero()
+                    }
+                }
+        }
+    }
+
     fun repetir() {
         partida = jugada?.let { montarPartida(it) } ?: return
     }

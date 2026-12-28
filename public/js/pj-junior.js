@@ -53,7 +53,7 @@
     const TEMA = g.PJDemos.get('demo-' + a.ids[0] + '-es').contenido.tema;
     return {
       id: 'pja-' + a.slug, titulo: a.titulos[0], descripcion: a.descripciones[0], categoria: a.categoria, tipo: 'otro',
-      edad_recomendada: a.edad, dificultad: 'facil', nombre_entidad: 'Placeta Junior', sin_pdf: true,
+      edad_recomendada: a.edad, dificultad: 'facil', nombre_entidad: 'Placeta Junior', sin_pdf: true, recompensa: 50,
       miniatura_url: origen + '/img/actividades/pja-' + a.slug + '.webp?v=1',
       traducciones: Object.fromEntries(L.slice(1).map((l, i) => [l, { titulo: a.titulos[i + 1], descripcion: a.descripciones[i + 1], categoria: CAT[a.categoria][i + 1],
         contenido: { tema: TEMA, bloques: bloques(a, l) } }])),

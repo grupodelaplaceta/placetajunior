@@ -66,10 +66,16 @@ fun VistaWeb(app: MainActivity) {
                     settings.mediaPlaybackRequiresUserGesture = false
                     settings.allowFileAccess = false
                     settings.allowContentAccess = false
+                    settings.userAgentString = settings.userAgentString + " PJPremio"
                     webChromeClient = WebChromeClient()
                     webViewClient = object : WebViewClient() {
                         override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                             val destino = request.url
+                            // Actividad terminada en la web: solo se atiende si lo pide una página de Placeta Junior
+                            if (destino.scheme == "placetajunior" && destino.host == "premiar") {
+                                if (Uri.parse(view.url.orEmpty()).host == Uri.parse(WEB).host) app.premiarWeb(destino.getQueryParameter("actividad").orEmpty())
+                                return true
+                            }
                             // Vuelta de PlacetaID: la recoge la app sin salir a ningún sitio
                             if (destino.scheme == "placetajunior") { app.volverDePlacetaID(destino); return true }
                             return destino.scheme != "https" || destino.host !in DOMINIOS
