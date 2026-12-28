@@ -1,6 +1,12 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-28 · Modo claro y miniaturas
+
+- La web se ve siempre en claro, sin modo oscuro.
+- Las miniaturas de las tarjetas se ven enteras (16:9), también en el móvil.
+- Miniaturas de Code con el estilo de los cuadernillos.
+
 ## 2026-12-28 · Roseta de carga
 
 - La roseta gira en la primera carga, al abrir Code o Centros, al abrir actividades y en cualquier cambio de página que tarde.

@@ -119,10 +119,10 @@ test('las asignaturas comunes se muestran en el idioma seleccionado', () => {
   assert.match(collections, /translateSubject\(activity\.categoria/);
 });
 
-test('la barra y el selector de idioma mantienen contraste en modo oscuro', () => {
+test('la web se ve siempre en modo claro', () => {
   const html = leer('public/index.html');
-  assert.match(html, /:root\[data-theme="dark"\] \.mn a\[aria-current="page"\],[\s\S]*?color:#1d1744/);
-  assert.match(html, /:root:not\(\[data-theme="light"\]\) \.mn a\[aria-current="page"\],[\s\S]*?color:#1d1744/);
+  assert.match(html, /<meta name="color-scheme" content="only light">/);
+  assert.doesNotMatch(html + leer('public/css/pj.css'), /prefers-color-scheme|data-theme="dark"/);
   assert.match(html, /\.menu button\[aria-pressed="true"\]\{background:var\(--bg\);color:var\(--purple\)\}/);
 });
 

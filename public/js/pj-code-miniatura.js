@@ -1,6 +1,6 @@
 /* Placeta Junior · Miniaturas automáticas para actividades de Placeta Junior Code
-   Estilo de marca con una vista previa del resultado esperado del primer reto: el tablero con Candela
-   en la salida, las monedas, la estrella y el camino que tiene que seguir (puede salir recortado).
+   Mismo estilo que las miniaturas de los cuadernillos, con una vista previa del primer reto: el tablero con
+   Candela en la salida, las monedas, la estrella y el camino, o la página web que hay que construir.
    Uso: PJCodeMini.esCode(actividad) · PJCodeMini.generar(actividad) → Promise<dataURL> */
 (function () {
   'use strict';
@@ -257,62 +257,33 @@
       await asegurarCandela();
       await fuentes();
       const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d');
-      // fondo de marca con rejilla de «programación»
-      const gr = g.createLinearGradient(0, 0, W, H); gr.addColorStop(0, '#5B21B6'); gr.addColorStop(1, '#1D1744'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
-      g.strokeStyle = 'rgba(255,255,255,.06)'; g.lineWidth = 2; for (let x = 0; x < W; x += 48) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); } for (let y = 0; y < H; y += 48) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
-      // tablero del primer reto: grande, girado y algo recortado por la derecha
-      const T = a._web ? webSVG(a._web) : tableroSVG(ejs[0]), im = await cargar('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(T.svg));
+      // Mismo aspecto que las miniaturas de los cuadernillos: fondo de color, ficha blanca con el dibujo
+      // entero y la roseta con la edad. Sin textos encima: el título ya va en la tarjeta.
+      const web = !!a._web, T = web ? webSVG(a._web) : tableroSVG(ejs[0]);
+      g.fillStyle = web ? '#12C894' : '#7C3AED'; g.fillRect(0, 0, W, H);
+      g.strokeStyle = 'rgba(255,255,255,.13)'; g.lineWidth = 3;
+      for (let x = 40; x < W; x += 80) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
+      for (let y = 40; y < H; y += 80) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+      const roseta = (cx, cy, r, color) => {
+        g.fillStyle = color; g.beginPath(); g.arc(cx, cy, r * 0.84, 0, 7); g.fill();
+        for (let i = 0; i < 12; i++) { const t = i * Math.PI / 6; g.beginPath(); g.arc(cx + Math.sin(t) * r * 0.78, cy - Math.cos(t) * r * 0.78, r * 0.24, 0, 7); g.fill(); }
+      };
+      roseta(24, H - 20, 130, '#FFC500');
+      g.fillStyle = '#F04F6E'; g.beginPath(); g.arc(W - 40, H - 30, 74, 0, 7); g.fill();
+      const ficha = (y, color) => { g.fillStyle = color; g.beginPath(); g.roundRect(104, y, W - 208, H - 140, 60); g.fill(); };
+      ficha(86, 'rgba(30,24,69,.22)'); ficha(66, '#fff');
+      const im = await cargar('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(T.svg));
       if (im) {
-        const k = Math.min(760 / T.w, 600 / T.h);
-        g.save(); g.translate(1000, 400); g.rotate(-0.08); g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 40; g.shadowOffsetY = 18;
-        g.drawImage(im, -T.w * k / 2, -T.h * k / 2, T.w * k, T.h * k);
-        g.shadowColor = 'transparent';
-        (T.textos || []).forEach((q) => { g.save(); g.translate(-T.w * k / 2 + q.x * k, -T.h * k / 2 + q.y * k); g.scale(k, k); g.font = q.f; g.fillStyle = q.c; g.textAlign = q.centro ? 'center' : 'left'; g.textBaseline = 'alphabetic'; g.fillText(L(q.t), 0, 0); g.restore(); });
-        g.restore();
+        const k = Math.min(880 / T.w, 510 / T.h), x = (W - T.w * k) / 2 - 24, y = 66 + (H - 140 - T.h * k) / 2;
+        g.drawImage(im, x, y, T.w * k, T.h * k);
+        (T.textos || []).forEach((q) => { g.save(); g.translate(x + q.x * k, y + q.y * k); g.scale(k, k); g.font = q.f; g.fillStyle = q.c; g.textAlign = q.centro ? 'center' : 'left'; g.textBaseline = 'alphabetic'; g.fillText(L(q.t), 0, 0); g.restore(); });
       }
-      // textos (posiciones fijas: nada se mueve aunque el título sea largo)
-      const corto = tituloCorto(a);
-      // logo blanco de Placeta Junior y etiquetas
-      const logo = await cargar('/img/miniaturas/logo.png');
-      let lx = 64;
-      if (logo) { const lh = 74, lw0 = lh * logo.width / logo.height; g.drawImage(logo, 64, 44, lw0, lh); lx = 64 + lw0 + 18; }
-      const pastilla = (txt, fondo) => { g.font = '700 26px "PJM Plus Jakarta Sans", sans-serif'; const w = g.measureText(txt).width + 44; g.fillStyle = fondo; g.beginPath(); g.roundRect(lx, 56, w, 50, 25); g.fill(); g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.fillText(txt, lx + 22, 82); lx += w + 10; };
-      pastilla('CODE', '#2EC4B6');
-      if (corto.etiqueta) pastilla(corto.etiqueta.toUpperCase(), corto.etiqueta === 'Candela' ? '#E0388A' : '#FF8A00');
-      // título: se reduce la letra hasta que quepa en dos líneas
-      g.textBaseline = 'alphabetic';
-      let tam = 76, ls;
-      do { g.font = `700 ${tam}px "PJM Fredoka", "Fredoka One", sans-serif`; ls = lineas(g, corto.titulo, 520, 9); tam -= 4; } while (ls.length > 2 && tam >= 48);
-      if (ls.length > 2) ls = lineas(g, corto.titulo, 520, 3);
-      tam += 4; const alto = tam * 1.12;
-      g.fillStyle = '#fff'; g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 12; g.shadowOffsetY = 5;
-      ls.forEach((t, i) => g.fillText(t, 64, 210 + tam * 0.8 + i * alto)); g.shadowColor = 'transparent';
-      // subtítulo y nivel: abajo a la izquierda, siempre en el mismo sitio
-      g.font = '500 30px "PJM Plus Jakarta Sans", Plus Jakarta Sans, sans-serif'; g.fillStyle = 'rgba(255,255,255,.9)';
-      g.fillText(corto.sub || (a._web ? L('Crea una página web con bloques') : ejs.length + ' ' + L(ejs.length === 1 ? 'reto con bloques' : 'retos con bloques')), 64, H - 128);
-      const nivel = nivelDe(a, ejs);
-      if (nivel) {
-        const col = { Inicial: '#12C994', Intermedio: '#FF8A00', Avanzado: '#F0506E' }[nivel];
-        g.font = '700 26px "PJM Plus Jakarta Sans", Plus Jakarta Sans, sans-serif'; const txt = L('Nivel ' + nivel.toLowerCase()), nw = g.measureText(txt).width + 70, ny = H - 100;
-        g.fillStyle = 'rgba(255,255,255,.16)'; g.beginPath(); g.roundRect(64, ny, nw, 52, 26); g.fill();
-        [0, 1, 2].forEach((k) => { g.fillStyle = k <= ['Inicial', 'Intermedio', 'Avanzado'].indexOf(nivel) ? col : 'rgba(255,255,255,.3)'; g.fillRect(84 + k * 10, ny + 36 - k * 8 - 10, 7, 10 + k * 8); });
-        g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.fillText(txt, 124, ny + 27); g.textBaseline = 'alphabetic';
-      }
-      // edad y etapa: siempre abajo a la derecha
-      const edad = String(a.edad_recomendada || '').replace(/\s/g, '');
+      const edad = (String(a.edad_recomendada || '').match(/\d+/) || [])[0];
       if (edad) {
-        const txtEdad = edad + ' ' + L('años');
-        g.font = '700 44px "PJM Fredoka", "Fredoka One", sans-serif'; const ew = g.measureText(txtEdad).width + 50, ex = W - 48 - ew, ey = H - 128;
-        g.shadowColor = 'rgba(0,0,0,.3)'; g.shadowBlur = 14; g.shadowOffsetY = 6;
-        g.fillStyle = '#FFC400'; g.beginPath(); g.roundRect(ex, ey, ew, 78, 24); g.fill(); g.shadowColor = 'transparent';
-        g.fillStyle = '#1D1744'; g.textBaseline = 'middle'; g.fillText(txtEdad, ex + 25, ey + 41);
-        const etapa = L(etapaDe(a));
-        g.font = '700 28px "PJM Plus Jakarta Sans", sans-serif'; const tw = g.measureText(etapa).width + 36;
-        g.fillStyle = '#1D1744'; g.beginPath(); g.roundRect(W - 48 - tw, ey - 56, tw, 46, 23); g.fill();
-        g.fillStyle = '#fff'; g.fillText(etapa, W - 48 - tw + 18, ey - 32); g.textBaseline = 'alphabetic';
+        roseta(W - 132, 132, 108, '#FFC500');
+        g.fillStyle = '#1E1845'; g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.font = '700 100px "PJM Fredoka", "Fredoka One", sans-serif'; g.fillText(edad + '+', W - 132, 138);
       }
-      // franja de colores de la marca
-      ['#F0506E', '#FF8A00', '#FFC400', '#12C994', '#2E8BFF'].forEach((c, i) => { g.fillStyle = c; g.fillRect(i * W / 5, H - 14, W / 5, 14); });
       return cv.toDataURL('image/jpeg', 0.86);
     })();
     cache.set(clave, p);

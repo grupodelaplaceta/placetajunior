@@ -115,32 +115,32 @@ LETRA = [('Rectes i bucles', 'rectes-i-bucles', rectas), ('Ones i zigzags', 'one
 def pagina(cuerpo, color, letra=False):
     fuente = f'<style>@font-face{{font-family:F;src:url({b64("fonts/fredoka-latin-700-normal.woff2", "font/woff2")})}}body{{margin:0}}svg{{display:block}}</style>'
     if letra:
-        fondo = rect(0, 0, 560, 360, ROSA, 0) + ''.join(f'<path d="M0 {y}H560" stroke="#fff" stroke-opacity=".28" stroke-width="2"/>' for y in range(30, 360, 36))
-        sello = roseta(494, 66, 54, '#FFD21F') + txt(494, 84, '1.º', 50)
+        fondo = rect(-40, 0, 640, 360, ROSA, 0) + ''.join(f'<path d="M-40 {y}H600" stroke="#fff" stroke-opacity=".28" stroke-width="2"/>' for y in range(30, 360, 36))
+        sello = roseta(528, 66, 54, '#FFD21F') + txt(528, 84, '1.º', 50)
     else:
-        fondo = rect(0, 0, 560, 360, '#FAEBC0', 0) + roseta(20, 340, 62, color) + '<circle cx="536" cy="336" r="34" fill="#F04F6E"/>'
+        fondo = rect(-40, 0, 640, 360, '#FAEBC0', 0) + roseta(-12, 340, 62, color) + '<circle cx="572" cy="336" r="34" fill="#F04F6E"/>'
         edad = {AMARILLO: 3, NARANJA: 4, VERDE: 5}[color]
-        sello = roseta(494, 66, 54, color) + txt(494, 87, str(edad), 62)
+        sello = roseta(528, 66, 54, color) + txt(528, 87, str(edad), 62)
     panel = rect(40, 46, 480, 280, NAVY, 30, 'opacity=".14"') + rect(40, 38, 480, 280, '#fff', 30)
-    return f'{fuente}<svg width="560" height="360" viewBox="0 0 560 360">{fondo}{panel}<g transform="translate(0 0)">{cuerpo}</g>{sello}</svg>'
+    return f'{fuente}<svg width="640" height="360" viewBox="-40 0 640 360">{fondo}{panel}<g transform="translate(0 0)">{cuerpo}</g>{sello}</svg>'
 
 async def main():
     ids = [x for x in (l.strip().rstrip(',') for l in (WEB / 'js/juegos-ids.js').read_text().split('\n')) if x.startswith('"')]
     ids = [json.loads(x) for x in ids]
     async with async_playwright() as p:
         b = await p.chromium.launch(args=['--no-sandbox'])
-        pg = await b.new_page(viewport={'width': 560, 'height': 360}, device_scale_factor=2)
+        pg = await b.new_page(viewport={'width': 640, 'height': 360}, device_scale_factor=2)
         async def foto(html):
             await pg.set_content(html); await pg.evaluate('document.fonts.ready'); await pg.wait_for_timeout(120)
             return Image.open(io.BytesIO(await pg.screenshot())).convert('RGB')
         for edad, (color, juegos) in LOGICA.items():
             for clave, cuerpo in juegos.items():
-                (await foto(pagina(cuerpo, color))).resize((560, 360), Image.LANCZOS).save(WEB / f'img/biblioteca/t-{edad}-{clave}.webp', quality=88)
+                (await foto(pagina(cuerpo, color))).resize((640, 360), Image.LANCZOS).save(WEB / f'img/biblioteca/t-{edad}-{clave}.webp', quality=88)
         for nombre_juego, slug, dibujo in LETRA:
             im = await foto(pagina(dibujo(), ROSA, True))
-            im.resize((840, 540), Image.LANCZOS).save(WEB / f'img/juegos/{slug}.webp', quality=86)
+            im.resize((960, 540), Image.LANCZOS).save(WEB / f'img/juegos/{slug}.webp', quality=86)
             # la tarjeta para compartir es 16:9
-            og = Image.new('RGB', (640, 360), ROSA); og.paste(im.resize((560, 360), Image.LANCZOS), (40, 0))
+            og = im.resize((640, 360), Image.LANCZOS)
             og.save(WEB / f'img/og/juego-{ids.index(nombre_juego) + 1}.jpg', quality=86)
         await b.close()
 asyncio.run(main())

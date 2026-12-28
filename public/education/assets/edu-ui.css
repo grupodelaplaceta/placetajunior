@@ -182,14 +182,3 @@ td.codigo, th.codigo {
 
 /* Pestañas del panel de centro: fila deslizable en móvil */
 
-/* ── Modo oscuro: el morado de marca como texto pierde contraste; usamos una variante clara ── */
-@media (prefers-color-scheme: dark) {
-  .cifra b,
-  .codigo,
-  td.codigo,
-  th.codigo,
-  .centro-eyebrow { color: #C9B8FF; }
-  .tarjeta, .cifra { box-shadow: none; border: 1px solid var(--line, #362C6B); }
-  .tabla { border: 1px solid var(--line, #362C6B); }
-  .bloqueo-centro { color: #FF9AAE; }
-}

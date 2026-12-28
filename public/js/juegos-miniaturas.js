@@ -184,13 +184,13 @@ window.PJ_GIMG={
 "img/juegos/segueix-el-cami.webp"
 ],
 "Ones i zigzags":[
-"img/juegos/ones-i-zigzags.webp?v=2"
+"img/juegos/ones-i-zigzags.webp?v=3"
 ],
 "Traça les vocals":[
 "img/juegos/traca-les-vocals.webp"
 ],
 "Traça l'abecedari":[
-"img/juegos/traca-l-abecedari.webp?v=2"
+"img/juegos/traca-l-abecedari.webp?v=3"
 ],
 "Traça els números":[
 "img/juegos/traca-els-numeros.webp"
@@ -274,15 +274,15 @@ window.PJ_GIMG={
 "img/juegos/que-falta.webp"
 ],
 "Rectes i bucles":[
-"img/juegos/rectes-i-bucles.webp?v=2"
+"img/juegos/rectes-i-bucles.webp?v=3"
 ],
 "Traça paraules":[
-"img/juegos/traca-paraules.webp?v=2"
+"img/juegos/traca-paraules.webp?v=3"
 ],
 "Escriu el nom":[
-"img/juegos/escriu-el-nom.webp?v=2"
+"img/juegos/escriu-el-nom.webp?v=3"
 ],
 "Ordena la frase":[
-"img/juegos/ordena-la-frase.webp?v=2"
+"img/juegos/ordena-la-frase.webp?v=3"
 ]
 };

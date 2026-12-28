@@ -94,7 +94,7 @@
   const tx = (clave, lang, n) => (TX[clave][Math.max(0, IDIOMAS.indexOf(lang || idioma()))]).replace('{n}', n);
   const origen = g.location && g.location.origin && g.location.origin !== 'null' ? g.location.origin : '';
   function actividad(l, [clave, nombre, tipo, datos]) {
-    const img = origen + '/img/biblioteca/' + l.id + '-' + clave + '.webp?v=2';
+    const img = origen + '/img/biblioteca/' + l.id + '-' + clave + '.webp?v=3';
     return {
       id: 'pjb-' + l.id + '-' + clave, titulo: nombre + ' · Cuadernillo ' + l.edad + ' años', descripcion: 'Del cuadernillo «' + l.titulo + '» (' + l.edad + ' años) de Placeta Junior.',
       categoria: 'Lógica', tipo, edad_recomendada: String(l.edad), dificultad: 'facil', nombre_entidad: 'Placeta Junior', miniatura_url: img,
