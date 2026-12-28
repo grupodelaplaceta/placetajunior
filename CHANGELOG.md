@@ -1,6 +1,14 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-28 · Ejercicios de texto (primera tanda) y /demos
+
+- Nuevo `public/js/actividades/correccion.js`: dos intentos, solución explicada, punto verde o rojo y «casi» (tilde o tecla vecina) sin penalizar salvo en ejercicios de ortografía. Estrellas: 1 por terminar, 2 con el 60 % a la primera, 3 con el 85 %.
+- Actividades nuevas: letra perdida, puntúa la frase y escribe lo que ves.
+- Mejoras: cazar el error y completar palabra ahora corrigen y puntúan; construir frase admite palabras repetidas, quitarlas y varios órdenes; relacionar escribiendo aplica el «casi»; clasificar palabras con tiempo opcional orientativo; balanza con incógnita.
+- Sopa de letras, ahorcado y anagrama conservan ñ y ç; el anagrama trata l·l como una ficha.
+- `/demos`: página de pruebas en castellano, catalán, euskera e inglés, sin enlazar desde la web y con `noindex`.
+
 ## 2026-12-28 · Modo claro y miniaturas
 
 - La web se ve siempre en claro, sin modo oscuro.

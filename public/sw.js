@@ -6,7 +6,7 @@
    ═══════════════════════════════════════════════════════════════════ */
 // Versionar la caché fuerza la actualización del reproductor y estilos en
 // dispositivos que ya visitaron la web.
-const CACHE = 'placetajunior-assets-v75';
+const CACHE = 'placetajunior-assets-v76';
 
 const ASSETS = [
   '/js/lengua-datos.js',
@@ -81,6 +81,7 @@ const ASSETS = [
   '/js/player-icons.js',
   '/js/subjects-i18n.js',
   '/js/actividades/primaria-clasica.js',
+  '/js/actividades/correccion.js',
   '/js/actividades/i18n.js',
   '/js/actividades/core.js',
   '/js/actividades/matematicas.js',

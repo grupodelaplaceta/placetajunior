@@ -12,6 +12,9 @@ async function apiGet(path) {
   // Actividades oficiales de Placeta Junior Code (incluidas en la web, no dependen del servidor)
   const oficial = /^\/actividades\/(pjc-[\w-]+)/.exec(path);
   if (oficial && window.PJCodeOficiales) { const a = PJCodeOficiales.get(oficial[1]); if (a) return { success: true, actividad: JSON.parse(JSON.stringify(a)) }; }
+  // Pruebas internas de /demos
+  const demo = /^\/actividades\/(demo-[a-z0-9-]+)/.exec(path);
+  if (demo && window.PJDemos) { const a = PJDemos.get(demo[1]); if (a) return { success: true, actividad: a }; }
   const cuadernillo = /^\/actividades\/(pjb-[\w-]+)/.exec(path);
   if (cuadernillo && window.PJBiblioteca) { const a = PJBiblioteca.get(cuadernillo[1]); if (a) return { success: true, actividad: JSON.parse(JSON.stringify(a)) }; }
   const res = await fetch(`${API_BASE}${path}`, {

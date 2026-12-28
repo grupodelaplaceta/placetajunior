@@ -103,14 +103,15 @@
   <script src="js/modalidades.js?v=20261028-pn"></script>
   <script src="/js/pj-qr.js?v=1"></script>
 <script src="/js/pj-biblioteca.js?v=20261228"></script>
-<script src="js/app.js?v=20261224q"></script>
-  <script src="js/player.js?v=20261224q"></script>
-  <script src="js/actividades/primaria-clasica.js?v=20261224q"></script>
+<script src="/js/pj-demos.js?v=20261228"></script>
+<script src="js/app.js?v=20261228"></script>
+  <script src="js/player.js?v=20261228"></script>
+  <script src="js/actividades/primaria-clasica.js?v=20261228"></script>
   <script src="js/actividades/i18n.js?v=20261129t"></script>
   <script src="js/actividades/core.js?v=20261129"></script>
   <script src="js/actividades/matematicas.js?v=20261129t"></script>
   <script src="js/actividades/retos.js?v=20261224q"></script>
-  <script src="js/pj-dibujos.js?v=1"></script><script src="js/lengua-datos.js?v=2"></script><script src="js/actividades/lengua.js?v=2"></script><script src="js/actividades/logica.js?v=1"></script><script src="js/actividades/creativas.js?v=20261224q"></script><script src="js/actividades/inventivas.js?v=20261224q"></script>
+  <script src="js/pj-dibujos.js?v=1"></script><script src="js/lengua-datos.js?v=2"></script><script src="js/actividades/lengua.js?v=2"></script><script src="js/actividades/logica.js?v=1"></script><script src="js/actividades/correccion.js?v=20261228"></script><script src="js/actividades/creativas.js?v=20261224q"></script><script src="js/actividades/inventivas.js?v=20261224q"></script>
   <script src="js/accesibilidad.js?v=20261224"></script>
   <script src="js/player-icons.js"></script>
   <script>
@@ -130,7 +131,7 @@
       }
       window.ocultarCarga = function () {}; window.ocultarIntroInicial = function () {};
       setTimeout(quitarSplash, 7000);
-      function cerrar() { if (enviado) return; enviado = true; try { parent.postMessage({ pjClose: 1 }, location.origin); } catch (e) { location.href = '/'; } }
+      function cerrar() { if (enviado) return; enviado = true; if (/[?&]jugar=demo-/.test(location.search)) { location.href = '/demos'; return; } try { parent.postMessage({ pjClose: 1 }, location.origin); } catch (e) { location.href = '/'; } }
       document.getElementById('pj-back').addEventListener('click', cerrar);
       var abierto = false;
       new MutationObserver(function () {
@@ -140,7 +141,7 @@
         clearTimeout(t);
         t = setTimeout(function () { if (!document.body.classList.contains('mostrando-juego') && !document.body.classList.contains('mostrando-detalle')) cerrar(); }, 500);
       }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
-      if (parent === window) document.getElementById('pj-back').addEventListener('click', function () { location.href = '/'; });
+      if (parent === window && !/[?&]jugar=demo-/.test(location.search)) document.getElementById('pj-back').addEventListener('click', function () { location.href = '/'; });
     })();
   </script>
 

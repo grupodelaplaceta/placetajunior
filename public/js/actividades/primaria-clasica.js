@@ -13,7 +13,7 @@
   const shuf = a => a.slice().sort(() => Math.random() - .5);
   const num = (v, d) => (v !== '' && v != null && Number.isFinite(Number(v))) ? Number(v) : d;
   const arr = v => Array.isArray(v) ? v : [];
-  const norm = s => String(s || '').toUpperCase().replace(/Ñ/g, '\u0001').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\u0001/g, 'Ñ');
+  const norm = s => String(s || '').toUpperCase().replace(/Ñ/g, '\u0001').replace(/Ç/g, '\u0002').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\u0001/g, 'Ñ').replace(/\u0002/g, 'Ç');
   const D = b => (b && b.datos && typeof b.datos === 'object') ? Object.assign({}, b, b.datos) : (b || {});
   const COL = ['#e11d48', '#2563eb', '#16a34a', '#f59e0b', '#7c3aed', '#0891b2', '#db2777', '#65a30d'];
 
@@ -132,7 +132,7 @@
         const w = String(p.palabra).trim().toUpperCase();
         if (k === 'ahorcado') P(i, base.length, { usadas: [], fallos: 0, respondida: false, acierto: null }, { w, pista: p.pista || '', vidas: Math.max(3, Math.min(10, num(d.intentos, 6))) });
         else {
-          const L = [...w.replace(/\s/g, '')]; let o; let t = 0; do { o = shuf(L.map((_, j) => j)); t++; } while (t < 20 && L.length > 1 && o.every((v, j) => L[v] === L[j]));
+          const L = w.replace(/\s/g, '').match(/L·L|./gu) || []; /* l·l es una sola ficha */ let o; let t = 0; do { o = shuf(L.map((_, j) => j)); t++; } while (t < 20 && L.length > 1 && o.every((v, j) => L[v] === L[j]));
           P(i, base.length, { puestas: [], fallos: 0, respondida: false, acierto: null }, { w, L, orden: o, pista: p.pista || '' });
         }
       });
@@ -242,9 +242,9 @@
     /* ---------- AHORCADO ---------- */
   const ABC = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'.split('');
   function rAhorcado(s, est) {
-    const letras = [...s.w], ok = c => c === ' ' || c === '-' || est.usadas.includes(norm(c));
+    const letras = [...s.w], ok = c => c === ' ' || c === '-' || c === '·' || c === "'" || est.usadas.includes(norm(c));
     const show = est.respondida && !est.acierto ? letras.map(c => c) : letras.map(c => ok(c) ? c : '');
-    return `<div class="kp-screen">${head('ahorcado', s.pista || 'Adivina la palabra letra a letra.', 'Palabra ' + (s.qi + 1) + ' de ' + s.n)}<div class="pp-wrap"><div class="pp-hearts" role="img" aria-label="Te quedan ${s.vidas - est.fallos} vidas">${[...Array(s.vidas)].map((_, i) => `<span class="${i === s.vidas - est.fallos && est.fallos ? 'pp-lost' : ''}" style="opacity:${i < s.vidas - est.fallos ? 1 : .2}">❤</span>`).join('')}</div><div class="pp-row" aria-label="Palabra secreta de ${letras.length} letras">${show.map(c => c === ' ' ? '<span style="width:20px"></span>' : `<span class="pp-tile slot" style="cursor:default;${c && est.respondida && !est.acierto && !est.usadas.includes(norm(c)) ? 'color:#e11d48' : ''}">${esc(c)}</span>`).join('')}</div><div class="pp-kb">${ABC.map(l => { const u = est.usadas.includes(l), bad = u && !norm(s.w).includes(l); return `<button type="button" class="pp-tile${u ? (bad ? ' bad' : ' ok') : ''}" ${u || est.respondida ? 'disabled' : ''} onclick="PJP.ahLetra(${pantallaIdx},'${l}')">${l}</button>`; }).join('')}</div></div></div>`;
+    return `<div class="kp-screen">${head('ahorcado', s.pista || 'Adivina la palabra letra a letra.', 'Palabra ' + (s.qi + 1) + ' de ' + s.n)}<div class="pp-wrap"><div class="pp-hearts" role="img" aria-label="Te quedan ${s.vidas - est.fallos} vidas">${[...Array(s.vidas)].map((_, i) => `<span class="${i === s.vidas - est.fallos && est.fallos ? 'pp-lost' : ''}" style="opacity:${i < s.vidas - est.fallos ? 1 : .2}">❤</span>`).join('')}</div><div class="pp-row" aria-label="Palabra secreta de ${letras.length} letras">${show.map(c => c === ' ' ? '<span style="width:20px"></span>' : `<span class="pp-tile slot" style="cursor:default;${c && est.respondida && !est.acierto && !est.usadas.includes(norm(c)) ? 'color:#e11d48' : ''}">${esc(c)}</span>`).join('')}</div><div class="pp-kb">${ABC.concat(norm(s.w).includes('Ç') ? ['Ç'] : []).map(l => { const u = est.usadas.includes(l), bad = u && !norm(s.w).includes(l); return `<button type="button" class="pp-tile${u ? (bad ? ' bad' : ' ok') : ''}" ${u || est.respondida ? 'disabled' : ''} onclick="PJP.ahLetra(${pantallaIdx},'${l}')">${l}</button>`; }).join('')}</div></div></div>`;
   }
   /* ---------- ANAGRAMA ---------- */
   function rAnagrama(s, est) {
@@ -315,7 +315,7 @@
     ahLetra(idx, l) {
       const s = cur(idx), est = kpEstado[idx]; if (est.respondida || est.usadas.includes(l)) return; est.usadas.push(l);
       const w = norm(s.w); if (!w.includes(l)) est.fallos++;
-      const gana = [...w].every(c => c === ' ' || c === '-' || est.usadas.includes(c));
+      const gana = [...w].every(c => c === ' ' || c === '-' || c === '·' || c === "'" || est.usadas.includes(c));
       if (gana) resolver(idx, true, s.w); else if (est.fallos >= s.vidas) resolver(idx, false, s.w); else renderPantalla();
     },
     anPon(idx, j) {

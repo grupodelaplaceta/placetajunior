@@ -276,9 +276,13 @@ function emojiCat(cat = '') {
   if (c.includes('logic')) return '🧠';
   return '🧩';
 }
+// Letras de la cuadrícula: sin tildes ni punto volado, conservando Ñ y Ç
+function kpLetrasSopa(p) {
+  return String(p).toUpperCase().replace(/Ñ/g, '\u0001').replace(/Ç/g, '\u0002').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\u0001/g, 'Ñ').replace(/\u0002/g, 'Ç').replace(/[^A-ZÑÇ]/g, '');
+}
 function generarSopa(palabras, tamano) {
   const MAX = 16;
-  const validas = (palabras || []).filter(Boolean).map(p => String(p).toUpperCase().replace(/[^A-ZÑ]/g, '')).filter(p => p.length >= 2);
+  const validas = (palabras || []).filter(Boolean).map(p => kpLetrasSopa(p)).filter(p => p.length >= 2);
   const maxLen = validas.length ? Math.max(...validas.map(p => p.length)) : 3;
   let size = Math.min(MAX, Math.max(Number(tamano) || 10, maxLen + 1, 8));
 
@@ -316,8 +320,8 @@ function generarSopa(palabras, tamano) {
     if (!falladas.length || size >= MAX) break;
     size = Math.min(size + 1, MAX);
   }
-  const abc = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-  for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) if (!grid[r][c]) grid[r][c] = abc[Math.floor(Math.random() * 26)];
+  const abc = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' + (validas.some((p) => p.includes('Ñ')) ? 'Ñ' : '') + (validas.some((p) => p.includes('Ç')) ? 'Ç' : '');
+  for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) if (!grid[r][c]) grid[r][c] = abc[Math.floor(Math.random() * abc.length)];
   return { grid, size };
 }
 
@@ -326,7 +330,7 @@ function generarSopa(palabras, tamano) {
 function pjUnificarBloque(b) {
   if (!b || typeof b !== 'object') return b;
   const d = b.datos && typeof b.datos === 'object' ? { ...b, ...b.datos } : b;
-  if (b.tipo === 'construir_frase' && d.respuesta) return { ...b, tipo: 'frases', datos: { modo: 'ordena', frases: [String(d.respuesta)] } };
+  if (b.tipo === 'construir_frase' && d.respuesta && !window.PJCorreccion) return { ...b, tipo: 'frases', datos: { modo: 'ordena', frases: [String(d.respuesta)] } };
   if (b.tipo === 'verdadero_falso') {
     const lista = (d.afirmaciones || d.preguntas || []).map((p) => ({ texto: p.texto || p.pregunta || p.enunciado, verdadero: !!(p.verdadero ?? p.correcta), explicacion: p.explicacion })).filter((p) => p.texto);
     return lista.length ? { ...b, tipo: 'vf_rapido', datos: { afirmaciones: lista, segundos: d.segundos || 30 } } : b;
@@ -482,6 +486,9 @@ function abrirJuego(act) {
           });
           kpEstado.push({ programa: [], superado: false, resultado: null });
         });
+      } else if (window.PJCorreccion && PJCorreccion.puede(b)) {
+        // Ejercicios de texto con corrección básica (dos intentos y «casi»)
+        PJCorreccion.crear(b).forEach((x) => { pantallas.push(Object.assign({ tipo: 'lc', bi }, x.s)); kpEstado.push(x.e); });
       } else if (b.tipo === 'sopa_letras') {
         const { grid, size } = generarSopa(b.palabras, b.tamano);
         pantallas.push({ tipo: 'sopa', bi, grid, size });
@@ -635,7 +642,7 @@ function abrirJuego(act) {
     PJAutoTraduccion.pantalla(true, act._autoTrad);
     const tope = new Promise((r) => setTimeout(r, 8000));
     Promise.race([pjPrecalentarTraduccion(), tope]).catch(() => {}).then(() => { if (actividadActual === act) renderPantalla(); PJAutoTraduccion.pantalla(false); });
-  } else if (preferenciasGuardadas) renderPantalla();
+  } else if (preferenciasGuardadas || (act && act._sinSelector)) renderPantalla();
   else mostrarSelectorEscritura();
   try { if (act && act.id && !act._preview && !location.search.includes('jugar=')) history.pushState(null, '', '/?jugar=' + encodeURIComponent(act.id)); } catch (e) { /* sin historial */ }
 }
@@ -831,6 +838,7 @@ function pjCuerpoPantalla(s, est) {
   else if (s.tipo === 'interactivo') cuerpo = screenInteractive(s, est);
   else if (s.tipo === 'pp') cuerpo = PJPrimaria.render(s, est);
   else if (s.tipo === 'pn-nueva') cuerpo = PJPNueva.render(s, est);
+  else if (s.tipo === 'lc') cuerpo = PJCorreccion.render(s, est);
   return cuerpo;
 }
 
@@ -865,6 +873,7 @@ function renderPantalla() {
   if (s.tipo === 'test') etiqueta = 'Pregunta ' + (s.pi + 1) + ' de ' + s.nPreg;
   else if (s.tipo === 'calculo') etiqueta = 'Cálculo ' + (s.si + 1) + ' de ' + s.n;
   else if (s.tipo === 'problema') etiqueta = 'Problema ' + (s.pi + 1) + ' de ' + s.n;
+  else if (s.tipo === 'lc') etiqueta = 'Reto ' + (s.qi + 1) + ' de ' + s.n;
   else if (s.tipo === 'pp') etiqueta = 'Reto ' + ((s.qi || 0) + 1) + ' de ' + (s.n || 1);
   else if (s.tipo === 'code') etiqueta = 'Ejercicio ' + (s.ejercicio + 1) + ' de ' + s.total_ejercicios;
   else if (s.tipo === 'code_explica') etiqueta = '¿Cómo se juega?';
@@ -1040,6 +1049,7 @@ function textoPantallaWeb(s) {
   if (s.tipo === 'mapa') return 'Localiza en el mapamundi: ' + (s.pide || '');
   if (s.tipo === 'espana') return (s.modo === 'comunidades' ? 'Comunidades autónomas de España. ' : 'Provincias de España. ') + (s.pide || '');
   if (s.tipo === 'meca') return 'Escribe con el teclado la palabra: ' + (s.target || '');
+  if (s.tipo === 'lc') return PJCorreccion.texto(s);
   if (s.tipo === 'pp') return window.PJPrimaria ? PJPrimaria.texto(s) : '';
   if (s.tipo === 'pn-nueva') return window.PJPNueva ? PJPNueva.texto(s) : '';
   if (s.tipo === 'nb') return 'Números con bloques. ' + (s.pideTexto || s.pregunta || '');
@@ -1890,7 +1900,7 @@ function comprobarSopa(idx, word) {
   const s = pantallas[idx];
   const rev = word.split('').reverse().join('');
   const b = bloquesJuego[s.bi];
-  const validas = (b.palabras || []).filter(Boolean).map(p => String(p).toUpperCase().replace(/[^A-ZÑ]/g, '')).filter(p => p.length >= 2);
+  const validas = (b.palabras || []).filter(Boolean).map(p => kpLetrasSopa(p)).filter(p => p.length >= 2);
   const wi = validas.findIndex((w, i) => !est.encontradas[i] && (w === word || w === rev));
   if (wi >= 0) {
     est.encontradas[wi] = true;
@@ -1994,7 +2004,7 @@ function maxPuntosDePartida() {
   const base = pantallas.reduce((total, x) => {
     if (['portada', 'texto', 'final', 'code_explica'].includes(x.tipo)) return total;
     const b = x.bi != null ? bloquesJuego[x.bi] : null;
-    if (b?.tipo === 'clasificar_palabras') return total + datosClasificar(b.datos || b).items.length;
+    if (x.tipo !== 'lc' && b?.tipo === 'clasificar_palabras') return total + datosClasificar(b.datos || b).items.length;
     return total + 1;
   }, 0);
   return Math.max(base, kpScore.verdes + kpScore.rojos);
@@ -2010,7 +2020,13 @@ function recompensaDePartida() {
 // Sin ningún intento (0 correctos y 0 incorrectos) no hay estrellas.
 function pjEstrellasFinal(verdes, rojos) {
   const total = verdes + rojos;
-  const n = !total ? 0 : verdes / total >= 0.85 ? 3 : verdes / total >= 0.5 ? 2 : 1;
+  const lc = pantallas.map((s, i) => (s.tipo === 'lc' ? kpEstado[i] : null)).filter(Boolean);
+  let n = !total ? 0 : verdes / total >= 0.85 ? 3 : verdes / total >= 0.5 ? 2 : 1;
+  if (total && lc.length && pantallas.every((s) => ['lc', 'portada', 'texto', 'final'].includes(s.tipo))) {
+    // 1 por terminar, 2 con al menos el 60 % a la primera y 3 con al menos el 85 %
+    const primera = lc.filter((e) => e.acierto && !e.intentos).length / lc.length;
+    n = primera >= 0.85 ? 3 : primera >= 0.6 ? 2 : 1;
+  }
   if (window.PJEfectos) setTimeout(() => { if (document.querySelector('.kp-final-estrellas:not(.vista)')) { document.querySelector('.kp-final-estrellas').classList.add('vista'); PJEfectos.fiesta(); PJEfectos.sonar('victoria'); } }, 150);
   const forma = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l6 12.600 13.600 1.800-10 9.500 2.600 13.600L24 34.800 11.800 41.500l2.600-13.600-10-9.500L18 16.600z"/></svg>';
   return `<div class="kp-final-estrellas" role="img" aria-label="${n} de 3 estrellas">${[1, 2, 3].map(i => `<span class="${i <= n ? 'si' : 'no'}">${forma}</span>`).join('')}</div>`;
@@ -2242,8 +2258,12 @@ function kpEscribir(idx, j) {
   const b = bloquesJuego[pantallas[idx].bi];
   const p = b.pares[j];
   const val = (document.getElementById('kp-esc-' + idx + '-' + j)?.value || '');
-  const okk = normaliza(val) === normaliza(p.der);
+  const res = window.PJCorreccion ? PJCorreccion.evaluar(val, [p.der].concat(p.alternativas || []), !!b.ortografia) : (normaliza(val) === normaliza(p.der) ? 'bien' : 'mal');
+  if (res === 'vacio') return;
   est.escrito = est.escrito || {};
+  // «Casi»: errata de tilde o tecla vecina. Se avisa y no cuenta como fallo
+  if (res === 'casi') { est.escrito[j] = 'err'; renderPantalla(); return; }
+  const okk = res === 'bien';
   est.escrito[j] = okk ? 'ok' : 'err';
   if (okk) kpScore.verdes++; else kpScore.rojos++;
   renderPantalla();

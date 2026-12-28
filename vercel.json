@@ -395,6 +395,10 @@
       "dest": "/public/terminos.html"
     },
     {
+      "src": "/demos/?$",
+      "dest": "/public/demos.html"
+    },
+    {
       "src": "/calidad/?$",
       "dest": "/public/calidad.html"
     },
