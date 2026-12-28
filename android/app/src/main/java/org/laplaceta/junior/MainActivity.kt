@@ -236,6 +236,8 @@ class MainActivity : ComponentActivity() {
         pidiendo?.cancel()
         pidiendo = lifecycleScope.launch {
             val web = { abrirWeb("$WEB/app/android/actividades/$id", titulo); antesDeWeb = Pantalla.INICIO }
+            // Las actividades preparadas (pja-) no están en el servidor: se juegan siempre en la web
+            if (id.startsWith("pja-")) { web(); return@launch }
             try {
                 val actividad = pedir("/api/junior/actividades/$id", espera = 30000).getJSONObject("actividad")
                 val precio = precioDe(actividad)

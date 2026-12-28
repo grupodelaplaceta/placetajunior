@@ -77,6 +77,9 @@ private fun miniaturaPublicada(id: String, ajuste: JSONObject?): String {
 
 suspend fun actividades(copia: File): List<Actividad> {
     val lista = pedir("/api/junior/actividades?solo_publicas=1").optJSONArray("actividades") ?: return emptyList()
+    // Las preparadas viven en la web, no en el servidor del catálogo; si fallan, el resto sigue igual
+    runCatching { pedir("/data/actividades-preparadas.json").optJSONArray("actividades") }.getOrNull()
+        ?.let { propias -> (0 until propias.length()).forEach { lista.put(propias.getJSONObject(it)) } }
     if (!copia.exists()) refrescarAjustes(copia)
     val ajustes = ajustesGuardados(copia)
     return (0 until lista.length()).mapNotNull { i ->

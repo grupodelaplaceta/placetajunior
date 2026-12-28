@@ -1,6 +1,10 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-28 · App 26.12.3
+
+- La app Android (26.12.3, 261206) muestra las actividades preparadas y las abre en la web.
+
 ## 2026-12-28 · Actividades preparadas y unificación de ejercicios
 
 - 12 actividades nuevas en el catálogo (`public/js/pj-junior.js`, ids `pja-…`), en castellano, catalán, euskera e inglés, con miniaturas propias (`tools/miniaturas-preparadas.py`).

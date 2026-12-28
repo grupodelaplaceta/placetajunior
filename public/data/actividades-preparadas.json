@@ -1,0 +1,220 @@
+{
+ "actividades": [
+  {
+   "id": "pja-candela-programadora",
+   "titulo": "Candela programadora",
+   "categoria": "Tecnología",
+   "edad_recomendada": "7-9",
+   "miniatura_url": "/img/actividades/pja-candela-programadora.webp?v=1",
+   "traducciones": {
+    "ca": {
+     "titulo": "Candela programadora"
+    },
+    "eu": {
+     "titulo": "Candela programatzailea"
+    },
+    "en": {
+     "titulo": "Candela the coder"
+    }
+   }
+  },
+  {
+   "id": "pja-detectives-noticias",
+   "titulo": "Detectives de noticias",
+   "categoria": "Tecnología",
+   "edad_recomendada": "8-12",
+   "miniatura_url": "/img/actividades/pja-detectives-noticias.webp?v=1",
+   "traducciones": {
+    "ca": {
+     "titulo": "Detectius de notícies"
+    },
+    "eu": {
+     "titulo": "Albisteen detektibeak"
+    },
+    "en": {
+     "titulo": "News detectives"
+    }
+   }
+  },
+  {
+   "id": "pja-seguro-en-internet",
+   "titulo": "Me cuido en internet",
+   "categoria": "Tecnología",
+   "edad_recomendada": "8-12",
+   "miniatura_url": "/img/actividades/pja-seguro-en-internet.webp?v=1",
+   "traducciones": {
+    "ca": {
+     "titulo": "Em cuido a internet"
+    },
+    "eu": {
+     "titulo": "Interneten zaintzen naiz"
+    },
+    "en": {
+     "titulo": "Staying safe online"
+    }
+   }
+  },
+  {
+   "id": "pja-archivos-y-ordenadores",
+   "titulo": "Ordenadores y archivos",
+   "categoria": "Tecnología",
+   "edad_recomendada": "8-12",
+   "miniatura_url": "/img/actividades/pja-archivos-y-ordenadores.webp?v=1",
+   "traducciones": {
+    "ca": {
+     "titulo": "Ordinadors i fitxers"
+    },
+    "eu": {
+     "titulo": "Ordenagailuak eta fitxategiak"
+    },
+    "en": {
+     "titulo": "Computers and files"
+    }
+   }
+  },
+  {
+   "id": "pja-cada-cosa-en-su-sitio",
+   "titulo": "Cada cosa en su sitio",
+   "categoria": "Lógica",
+   "edad_recomendada": "6-9",
+   "miniatura_url": "/img/actividades/pja-cada-cosa-en-su-sitio.webp?v=1",
+   "traducciones": {
+    "ca": {
+     "titulo": "Cada cosa al seu lloc"
+    },
+    "eu": {
+     "titulo": "Gauza bakoitza bere lekuan"
+    },
+    "en": {
+     "titulo": "Everything in its place"
+    }
+   }
+  },
+  {
+   "id": "pja-detectives-de-datos",
+   "titulo": "Detectives de datos",
+   "categoria": "Matemáticas",
+   "edad_recomendada": "8-11",
+   "miniatura_url": "/img/actividades/pja-detectives-de-datos.webp?v=1",
+   "traducciones": {
+    "ca": {
+     "titulo": "Detectius de dades"
+    },
+    "eu": {
+     "titulo": "Datuen detektibeak"
+    },
+    "en": {
+     "titulo": "Data detectives"
+    }
+   }
+  },
+  {
+   "id": "pja-calculo-y-medidas",
+   "titulo": "Cálculo y medidas",
+   "categoria": "Matemáticas",
+   "edad_recomendada": "8-11",
+   "miniatura_url": "/img/actividades/pja-calculo-y-medidas.webp?v=1",
+   "traducciones": {
+    "ca": {
+     "titulo": "Càlcul i mesures"
+    },
+    "eu": {
+     "titulo": "Kalkulua eta neurriak"
+    },
+    "en": {
+     "titulo": "Sums and measures"
+    }
+   }
+  },
+  {
+   "id": "pja-palabras-en-forma",
+   "titulo": "Palabras en forma",
+   "categoria": "Lengua",
+   "edad_recomendada": "7-10",
+   "miniatura_url": "/img/actividades/pja-palabras-en-forma.webp?v=1",
+   "traducciones": {
+    "ca": {
+     "titulo": "Paraules en forma"
+    },
+    "eu": {
+     "titulo": "Hitzak sasoian"
+    },
+    "en": {
+     "titulo": "Words in shape"
+    }
+   }
+  },
+  {
+   "id": "pja-letras-y-frases",
+   "titulo": "Letras y frases",
+   "categoria": "Lengua",
+   "edad_recomendada": "6-8",
+   "miniatura_url": "/img/actividades/pja-letras-y-frases.webp?v=1",
+   "traducciones": {
+    "ca": {
+     "titulo": "Lletres i frases"
+    },
+    "eu": {
+     "titulo": "Letrak eta esaldiak"
+    },
+    "en": {
+     "titulo": "Letters and sentences"
+    }
+   }
+  },
+  {
+   "id": "pja-pensar-como-una-maquina",
+   "titulo": "Pensar como una máquina",
+   "categoria": "Tecnología",
+   "edad_recomendada": "8-12",
+   "miniatura_url": "/img/actividades/pja-pensar-como-una-maquina.webp?v=1",
+   "traducciones": {
+    "ca": {
+     "titulo": "Pensar com una màquina"
+    },
+    "eu": {
+     "titulo": "Makina baten moduan pentsatu"
+    },
+    "en": {
+     "titulo": "Think like a machine"
+    }
+   }
+  },
+  {
+   "id": "pja-quien-es",
+   "titulo": "¿Quién es?",
+   "categoria": "Lógica",
+   "edad_recomendada": "6-9",
+   "miniatura_url": "/img/actividades/pja-quien-es.webp?v=1",
+   "traducciones": {
+    "ca": {
+     "titulo": "Qui és?"
+    },
+    "eu": {
+     "titulo": "Nor da?"
+    },
+    "en": {
+     "titulo": "Who is it?"
+    }
+   }
+  },
+  {
+   "id": "pja-disena-y-presenta",
+   "titulo": "Diseña y presenta",
+   "categoria": "Tecnología",
+   "edad_recomendada": "7-10",
+   "miniatura_url": "/img/actividades/pja-disena-y-presenta.webp?v=1",
+   "traducciones": {
+    "ca": {
+     "titulo": "Dissenya i presenta"
+    },
+    "eu": {
+     "titulo": "Diseinatu eta aurkeztu"
+    },
+    "en": {
+     "titulo": "Design and present"
+    }
+   }
+  }
+ ]
+}
