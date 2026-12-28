@@ -942,6 +942,66 @@
   "pjw-WEB-115": {
    "titulo": "Evaluación: marcador del partido",
    "descripcion": "Haz un marcador con dos equipos. Cada equipo tiene su botón para sumar. Hay un botón para reiniciar. Cuando un equipo llega a 10, sale un aviso."
+  },
+  "pja-candela-programadora": {
+   "titulo": "Candela programadora",
+   "descripcion": "Sigue las flechas, arregla el programa y lleva a Candela hasta la estrella.",
+   "miniatura_url": "https://junior.laplaceta.org/img/actividades/pja-candela-programadora.webp?v=1"
+  },
+  "pja-detectives-noticias": {
+   "titulo": "Detectives de noticias",
+   "descripcion": "Distingue noticias, anuncios y opiniones, y elige páginas de las que fiarte.",
+   "miniatura_url": "https://junior.laplaceta.org/img/actividades/pja-detectives-noticias.webp?v=1"
+  },
+  "pja-seguro-en-internet": {
+   "titulo": "Me cuido en internet",
+   "descripcion": "Contraseñas, mensajes raros y respeto por lo que crean los demás.",
+   "miniatura_url": "https://junior.laplaceta.org/img/actividades/pja-seguro-en-internet.webp?v=1"
+  },
+  "pja-archivos-y-ordenadores": {
+   "titulo": "Ordenadores y archivos",
+   "descripcion": "Las piezas del ordenador, los tipos de archivo y cómo guardarlos.",
+   "miniatura_url": "https://junior.laplaceta.org/img/actividades/pja-archivos-y-ordenadores.webp?v=1"
+  },
+  "pja-cada-cosa-en-su-sitio": {
+   "titulo": "Cada cosa en su sitio",
+   "descripcion": "Ordena, clasifica y construye figuras.",
+   "miniatura_url": "https://junior.laplaceta.org/img/actividades/pja-cada-cosa-en-su-sitio.webp?v=1"
+  },
+  "pja-detectives-de-datos": {
+   "titulo": "Detectives de datos",
+   "descripcion": "Lee gráficos, responde preguntas y crea los tuyos.",
+   "miniatura_url": "https://junior.laplaceta.org/img/actividades/pja-detectives-de-datos.webp?v=1"
+  },
+  "pja-calculo-y-medidas": {
+   "titulo": "Cálculo y medidas",
+   "descripcion": "Operaciones, series, medidas y recetas para más personas.",
+   "miniatura_url": "https://junior.laplaceta.org/img/actividades/pja-calculo-y-medidas.webp?v=1"
+  },
+  "pja-palabras-en-forma": {
+   "titulo": "Palabras en forma",
+   "descripcion": "Familias de palabras, crucigrama y un cuento a tu medida.",
+   "miniatura_url": "https://junior.laplaceta.org/img/actividades/pja-palabras-en-forma.webp?v=1"
+  },
+  "pja-letras-y-frases": {
+   "titulo": "Letras y frases",
+   "descripcion": "Encuentra la letra, puntúa la frase y escribe lo que ves.",
+   "miniatura_url": "https://junior.laplaceta.org/img/actividades/pja-letras-y-frases.webp?v=1"
+  },
+  "pja-pensar-como-una-maquina": {
+   "titulo": "Pensar como una máquina",
+   "descripcion": "Reglas, pasos y errores: juega a enseñar y revisar a una máquina.",
+   "miniatura_url": "https://junior.laplaceta.org/img/actividades/pja-pensar-como-una-maquina.webp?v=1"
+  },
+  "pja-quien-es": {
+   "titulo": "¿Quién es?",
+   "descripcion": "Descarta con pistas y descubre parecidos.",
+   "miniatura_url": "https://junior.laplaceta.org/img/actividades/pja-quien-es.webp?v=1"
+  },
+  "pja-disena-y-presenta": {
+   "titulo": "Diseña y presenta",
+   "descripcion": "Monta diapositivas y dibuja píxel a píxel.",
+   "miniatura_url": "https://junior.laplaceta.org/img/actividades/pja-disena-y-presenta.webp?v=1"
   }
  }
 }

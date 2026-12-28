@@ -17,6 +17,8 @@ async function apiGet(path) {
   if (demo && window.PJDemos) { const a = PJDemos.get(demo[1]); if (a) return { success: true, actividad: a }; }
   const cuadernillo = /^\/actividades\/(pjb-[\w-]+)/.exec(path);
   if (cuadernillo && window.PJBiblioteca) { const a = PJBiblioteca.get(cuadernillo[1]); if (a) return { success: true, actividad: JSON.parse(JSON.stringify(a)) }; }
+  const preparada = /^\/actividades\/(pja-[\w-]+)/.exec(path);
+  if (preparada && window.PJJunior) { const a = PJJunior.get(preparada[1]); if (a) return { success: true, actividad: JSON.parse(JSON.stringify(a)) }; }
   const res = await fetch(`${API_BASE}${path}`, {
     cache: 'no-store',
     headers: { 'Accept': 'application/json' }
@@ -468,13 +470,13 @@ function verInfo(id) {
           ${minutos ? dato('reloj', 'Duración', minutos + ' min') : ''}
         </ul>
         <div class="pjd-acciones">${jugarBtn}
-          ${a.cuadernillo ? '' : `<button class="pjd-ficha" type="button" onclick="mostrarSelectorPdf('${a.id}')">${dIco('imprimir')} ${L('Ficha para imprimir')}</button>`}</div>
+          ${a.cuadernillo || a.sin_pdf ? '' : `<button class="pjd-ficha" type="button" onclick="mostrarSelectorPdf('${a.id}')">${dIco('imprimir')} ${L('Ficha para imprimir')}</button>`}</div>
         <p class="pjd-autor">${dIco('persona')} ${L('Creado por')} <b>${escapeHtml(colaborador)}</b>${fecha ? ` · ${escapeHtml(fecha)}` : ''}${a.recompensa ? ` · <span class="pjd-pz">${dIco('trofeo')} +${a.recompensa} Pz</span>` : ''}</p>
       </div>
     </section>
     ${unidades.length ? `<nav class="detail-tabs pjd-oculto" role="tablist"><button id="detalle-unidades-tab" class="is-active" type="button" role="tab" aria-selected="true" onclick="cambiarPestanaDetalle(this, 'slides')">${pjTextoUnidades('tab')}</button></nav>${unidadesHtml}` : ''}
     ${pjRelacionadas(a)}
-    ${a.cuadernillo && window.PJBiblioteca ? PJBiblioteca.promo(a.cuadernillo) : `    <section class="pjd-profes">
+    ${a.sin_pdf ? '' : a.cuadernillo && window.PJBiblioteca ? PJBiblioteca.promo(a.cuadernillo) : `    <section class="pjd-profes">
       <div class="pjd-mini" aria-hidden="true"><i class="c"></i><i class="a"></i><i class="l"></i><i class="l"></i><i class="b"></i><i class="l"></i><i class="q"></i></div>
       <div>
         <span class="pjd-cat suave">${dIco('escuela')} ${L('Para el profesorado')}</span>

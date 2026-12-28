@@ -1,6 +1,13 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-28 · Actividades preparadas y unificación de ejercicios
+
+- 12 actividades nuevas en el catálogo (`public/js/pj-junior.js`, ids `pja-…`), en castellano, catalán, euskera e inglés, con miniaturas propias (`tools/miniaturas-preparadas.py`).
+- Los tipos antiguos (arrastrar, detective, número misterioso, escape room, completar y clasificar) se juegan con los ejercicios autocorregibles nuevos, sin cambiar los datos publicados.
+- Los tipos nuevos se pueden crear en el Studio.
+- El botón del reproductor dice «Saltar» mientras el ejercicio está sin responder.
+
 ## 2026-12-28 · Demos más visuales
 
 - Robot: ahora es Candela, mira hacia donde va y camina paso a paso; cada dirección tiene color, flecha y palabra, en las órdenes y en los lados del tablero.
