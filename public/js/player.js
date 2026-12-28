@@ -327,6 +327,17 @@ function generarSopa(palabras, tamano) {
 
 // ── Abrir el juego de una actividad publicada ────────────────────────
 // Tipos antiguos que repiten a otros: se juegan con el motor nuevo sin tocar las actividades publicadas
+const PJ_TX_UNIF = {
+  completa: { es: 'Completa la frase.', ca: 'Completa la frase.', eu: 'Osatu esaldia.', en: 'Complete the sentence.' },
+  detective: { es: '¿Cuál es la respuesta?', ca: 'Quina és la resposta?', eu: 'Zein da erantzuna?', en: 'What is the answer?' },
+  numero: { es: '¿Qué número es?', ca: 'Quin número és?', eu: 'Zein zenbaki da?', en: 'Which number is it?' },
+  coloca: { es: 'Coloca cada cosa en su sitio.', ca: 'Col·loca cada cosa al seu lloc.', eu: 'Jarri gauza bakoitza bere lekuan.', en: 'Put each thing in its place.' }
+};
+// Símbolo para una categoría cuyo nombre lo pide (archivos, piezas del ordenador…)
+const PJ_SIMBOLOS = [[/imagen|imatge|foto|irudi|picture/i, 'imagen'], [/sonido|m[uú]sica|audio|soinu|sound/i, 'sonido'], [/texto|text|testu/i, 'texto'], [/v[ií]deo|bideo/i, 'video'],
+  [/guardar|desar|gorde|store/i, 'disco'], [/ejecutar|executar|calcul|run/i, 'procesador'], [/temporal|mem[oò]ria|memory/i, 'memoria'], [/energ|indar|power/i, 'energia'], [/refriger|cool|hozte/i, 'ventilador'], [/gr[aà]fic|graphic/i, 'pantalla'], [/entrada|input|sarrera/i, 'entrada'], [/salida|sortida|output|irteera/i, 'salida']];
+const PJ_NOMBRES_ZONA = { energia: 'Energía', graficos: 'Gráficos', refrigeracion: 'Refrigeración' };
+const pjConSimbolo = (nombre) => { const t = PJ_NOMBRES_ZONA[nombre] || String(nombre); const s = PJ_SIMBOLOS.find(([re]) => re.test(t)); const n = t.charAt(0).toLocaleUpperCase() + t.slice(1); return s ? `ico:${s[1]}|${n}` : n; };
 function pjUnificarBloque(b) {
   if (!b || typeof b !== 'object') return b;
   const d = b.datos && typeof b.datos === 'object' ? { ...b, ...b.datos } : b;
@@ -334,6 +345,54 @@ function pjUnificarBloque(b) {
   if (b.tipo === 'verdadero_falso') {
     const lista = (d.afirmaciones || d.preguntas || []).map((p) => ({ texto: p.texto || p.pregunta || p.enunciado, verdadero: !!(p.verdadero ?? p.correcta), explicacion: p.explicacion })).filter((p) => p.texto);
     return lista.length ? { ...b, tipo: 'vf_rapido', datos: { afirmaciones: lista, segundos: d.segundos || 30 } } : b;
+  }
+  if (!window.PJCorreccion || !PJCorreccion.REG.bx_elegir) return b;
+  const lang = String(d.idioma || document.documentElement.lang || 'es').slice(0, 2).toLowerCase();
+  const tx = (k) => PJ_TX_UNIF[k][lang] || PJ_TX_UNIF[k].es;
+  const nuevo = (tipo, ejercicios) => (ejercicios.length ? { ...b, tipo, datos: { nombre: d.titulo || { es: 'Reto', ca: 'Repte', eu: 'Erronka', en: 'Challenge' }[lang] || 'Reto', ejercicios } } : b);
+  const elegir = (pregunta, opciones, correcta, visual) => ({ pregunta, opciones: opciones.map(String), correcta, visual, lee: pregunta });
+  // La respuesta puede venir como posición o como texto
+  const posicion = (opciones, c) => (typeof c === 'number' && c >= 0 && c < opciones.length ? c : opciones.map(String).indexOf(String(c)));
+  if (b.tipo === 'arrastrar') {
+    const zonas = (d.zonas || d.destinos || []).map((z) => String(z && typeof z === 'object' ? z.id || z.texto : z));
+    const items = (d.elementos || []).map((x) => {
+      const p = x && typeof x === 'object' ? [x.texto || x.nombre, x.destino || x.zona] : String(x).split('|');
+      const nombre = p.length > 2 ? p[1] : p[0], zona = (d.respuestas && d.respuestas[nombre]) || (p.length > 2 ? p[2] : p[1]);
+      return [nombre, zonas.indexOf(String(zona))];
+    });
+    if (zonas.length < 2 || !items.length || items.some((x) => !x[0] || x[1] < 0)) return b;
+    return nuevo('bx_colocar', [{ pregunta: d.instrucciones || tx('coloca'), destinos: zonas.map(pjConSimbolo), items, lee: d.instrucciones || tx('coloca') }]);
+  }
+  if (b.tipo === 'detective' || b.tipo === 'detective_matematico') {
+    const op = d.opciones || [], c = posicion(op, d.correcta ?? d.respuesta);
+    if (op.length < 2 || c < 0) return b;
+    return nuevo('bx_elegir', [elegir(tx('detective'), op, c, { lineas: [d.historia].concat((d.pistas || []).map((p) => '• ' + p)).filter(Boolean) })]);
+  }
+  if (b.tipo === 'numero_misterioso' && d.numeroSecreto != null && Array.isArray(d.opciones) && d.opciones.map(Number).includes(Number(d.numeroSecreto))) {
+    return nuevo('bx_elegir', [elegir(tx('numero'), d.opciones, d.opciones.map(Number).indexOf(Number(d.numeroSecreto)), { lineas: (d.pistas || []).map((p) => '• ' + p) })]);
+  }
+  if (b.tipo === 'escape_room') {
+    const lista = (d.pruebas || []).map((p) => { const op = p.opciones || [], c = posicion(op, p.correcta); return op.length > 1 && c >= 0 ? elegir(p.pregunta, op, c) : null; });
+    return lista.every(Boolean) ? nuevo('bx_elegir', lista) : b;
+  }
+  if (b.tipo === 'completar') {
+    const frases = (d.frases || []).filter((f) => f && f.texto && f.respuesta != null);
+    if (!frases.length || frases.length !== (d.frases || []).length) return b;
+    const hueco = (f) => { const t = String(f.texto).replace(/_{2,}/, '…'); return t.length > 24 ? { lineas: [t] } : { grande: t }; };
+    const todas = [...new Set(frases.map((f) => String(f.respuesta)))];
+    // Números: se escriben. Palabras: se elige entre las opciones (las propias o las del resto de frases)
+    if (frases.every((f) => /^-?\d+([.,]\d+)?$/.test(String(f.respuesta).trim()))) return nuevo('bx_numero', frases.map((f) => ({ pregunta: tx('completa'), respuesta: Number(String(f.respuesta).replace(',', '.')), visual: hueco(f), lee: f.texto })));
+    const lista = frases.map((f) => {
+      const otras = (f.opciones && f.opciones.length ? f.opciones : todas).map(String).filter((o) => o !== String(f.respuesta)).sort(() => Math.random() - 0.5).slice(0, 3);
+      return otras.length ? elegir(tx('completa'), [String(f.respuesta)].concat(otras), 0, hueco(f)) : null;
+    });
+    return lista.every(Boolean) ? nuevo('bx_elegir', lista) : b;
+  }
+  if (b.tipo === 'clasificar_palabras' && !Number(d.segundos) && typeof datosClasificar === 'function') {
+    const c = datosClasificar(d), cats = (c.cats || []).map(String);
+    const items = (c.items || []).filter((x) => x.texto && x.categoria).map((x) => [x.texto, cats.findIndex((k) => k.toLowerCase() === String(x.categoria).toLowerCase())]);
+    if (cats.length < 2 || cats.length > 4 || !items.length || items.some((x) => x[1] < 0)) return b;
+    return nuevo('bx_colocar', [{ pregunta: d.instrucciones || tx('coloca'), destinos: cats.map(pjConSimbolo), items, lee: d.instrucciones || tx('coloca') }]);
   }
   return b;
 }

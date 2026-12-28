@@ -55,8 +55,8 @@ test('code blocks have an organized workbench and accessible edit controls', () 
   assert.match(responsive, /font-size: clamp\(15px, 4vw, 18px\)/);
   assert.match(responsive, /@media \(min-width: 621px\) and \(max-width: 1079px\)/);
   assert.match(responsive, /@media \(max-width: 360px\)/);
-  assert.match(read('public/jugar.html'), /player\.js\?v=20261228c/);
-  assert.match(read('public/preview.html'), /player\.js\?v=20261228c/);
+  assert.match(read('public/jugar.html'), /player\.js\?v=20261228d/);
+  assert.match(read('public/preview.html'), /player\.js\?v=20261228d/);
   assert.match(read('public/jugar.html'), /jugar\.bundle\.css/);
   assert.match(read('public/css/jugar.bundle.css'), /code\/responsive\.css/);
   assert.match(read('public/preview.html'), /code\/responsive\.css/);
