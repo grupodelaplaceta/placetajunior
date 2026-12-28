@@ -2118,10 +2118,10 @@ function pjEstrellasFinal(verdes, rojos) {
 }
 
 /* Dentro de la app (26.12.4 o posterior, que se anuncia con «PJPremio») se avisa de que la actividad
-   preparada está terminada para que la app pida el premio. El importe lo decide el servidor. */
+   está terminada para que la app pida el premio. El servidor decide el importe y solo paga una vez. */
 let pjPremiada = '';
 function pjPremioApp(id) {
-  if (pjPremiada === id || !kpScore.verdes || !/PJPremio/.test(navigator.userAgent)) return;
+  if (!id || pjPremiada === id || !/PJPremio/.test(navigator.userAgent)) return;
   pjPremiada = id;
   setTimeout(() => { location.href = 'placetajunior://premiar?actividad=' + encodeURIComponent(id); }, 400);
 }
@@ -2142,10 +2142,11 @@ function screenFinal(s) {
   const io = puenteIO();
   let guardar = '';
   const cuadernillo = actividadActual?.cuadernillo || actividadActual?.contenido?.cuadernillo;
+  // Toda actividad terminada en la app pide su premio (con varias unidades, al acabar la última)
+  if (!cuadernillo && !haySiguiente && !actividadActual?._preview && (kpScore.verdes || !maxPuntos)) pjPremioApp(actividadActual?.id);
   if (cuadernillo && window.PJBiblioteca) guardar = PJBiblioteca.promo(cuadernillo);
   // Las preparadas no están en el servidor del catálogo: no hay dónde guardar con DIP
-  else if (String(actividadActual?.id || '').startsWith('pja-')) pjPremioApp(actividadActual.id);
-  else if (!actividadActual?._preview) {
+  else if (!actividadActual?._preview && !String(actividadActual?.id || '').startsWith('pja-')) {
     if (!io) {
       guardar = `
       <div class="kp-save">

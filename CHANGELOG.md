@@ -3,7 +3,8 @@ Formato Keep a Changelog; versionado semantico.
 
 ## 2026-12-28 · App 26.12.4: premio de 50 Pz
 
-- Las actividades preparadas premian con 50 Pz. La app (26.12.4, 261207) pide el premio al terminarlas; el importe lo pone el servidor.
+- Las actividades preparadas premian con 50 Pz.
+- La app (26.12.4, 261207) pide el premio de todas las actividades, también de las que se juegan en la web dentro de la app, y reintenta si falla la conexión. El importe lo pone el servidor.
 - En esas actividades ya no se ofrece guardar con DIP, porque el servidor del catálogo no las conoce.
 
 ## 2026-12-28 · App 26.12.3

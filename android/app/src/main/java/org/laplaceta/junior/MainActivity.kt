@@ -273,27 +273,27 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    /** El servidor decide cuánto y solo paga una vez. Si falla, se puede volver a ganar otro día. */
-    fun premiar(partida: Partida) {
-        val actual = sesion?.takeIf { it.rol == "junior" } ?: return
-        lifecycleScope.launch {
-            runCatching { pedir("/api/app/pz", JSONObject().put("accion", "premiar").put("actividad", partida.id), actual.vale, espera = 30000) }
-                .onSuccess { if (sesion == actual && it.optBoolean("premiado")) { premio = it.optInt("importe"); cargarMonedero() } }
-        }
+    /** El servidor decide cuánto y solo paga una vez, así que se puede reintentar sin miedo. */
+    fun premiar(partida: Partida) = pedirPremio(partida.id) { premio = it }
+
+    /** Premio de las actividades que se juegan en la web dentro de la app. */
+    fun premiarWeb(id: String) {
+        if (!Regex("[A-Za-z0-9_.-]{1,80}").matches(id)) return
+        pedirPremio(id) { android.widget.Toast.makeText(this, tr("Has ganado %s Pz", it), android.widget.Toast.LENGTH_LONG).show() }
     }
 
-    /** Premio de las actividades preparadas (pja-), que se juegan en la web dentro de la app. */
-    fun premiarWeb(id: String) {
+    /** Si falla la conexión se reintenta: el premio no se puede perder por un corte. */
+    private fun pedirPremio(id: String, ganado: (Int) -> Unit) {
         val actual = sesion?.takeIf { it.rol == "junior" } ?: return
-        if (!Regex("pja-[a-z0-9-]{1,70}").matches(id)) return
         lifecycleScope.launch {
-            runCatching { pedir("/api/app/pz", JSONObject().put("accion", "premiar").put("actividad", id), actual.vale, espera = 30000) }
-                .onSuccess {
-                    if (sesion == actual && it.optBoolean("premiado")) {
-                        android.widget.Toast.makeText(this@MainActivity, tr("Has ganado %s Pz", it.optInt("importe")), android.widget.Toast.LENGTH_LONG).show()
-                        cargarMonedero()
-                    }
-                }
+            for (espera in listOf(0L, 3000L, 10000L, 30000L)) {
+                kotlinx.coroutines.delay(espera)
+                if (sesion != actual) return@launch
+                val r = runCatching { pedir("/api/app/pz", JSONObject().put("accion", "premiar").put("actividad", id), actual.vale, espera = 30000) }
+                val datos = r.getOrNull() ?: continue
+                if (datos.optBoolean("premiado")) { ganado(datos.optInt("importe")); cargarMonedero() }
+                return@launch
+            }
         }
     }
 
