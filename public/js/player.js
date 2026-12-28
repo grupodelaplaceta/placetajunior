@@ -851,6 +851,30 @@ function verificarVerticales(root) {
 
 const PJ_NAV = { es: ['Atrás', 'Continuar', 'Música', 'Ficha en papel (profesorado)', 'Elegir otra unidad'], ca: ['Enrere', 'Continuar', 'Música', 'Fitxa en paper (professorat)', 'Triar una altra unitat'], eu: ['Atzera', 'Jarraitu', 'Musika', 'Paperezko fitxa (irakasleak)', 'Beste unitate bat aukeratu'], en: ['Back', 'Continue', 'Music', 'Paper worksheet (teachers)', 'Choose another unit'] };
 function pjNavTexto(i) { let l = 'es'; try { l = String(JSON.parse(localStorage.getItem('junior_acc_web') || '{}').idioma || 'es'); } catch (e) { /* ok */ } return (PJ_NAV[l === 'val' ? 'ca' : l] || PJ_NAV.es)[i]; }
+/* El botón dice «Saltar» mientras quede algo por responder; al resolverlo pasa a «Continuar» */
+const PJ_SALTAR = { es: 'Saltar', ca: 'Saltar', eu: 'Saltatu', en: 'Skip' };
+function pjPendiente(s, e) {
+  if (!s || !e || s.tipo === 'portada' || s.tipo === 'final') return false;
+  if (e.respondida) return false;
+  const b = bloquesJuego[s.bi] || {}, todos = (lista, hecho) => !(lista || []).every((_, j) => hecho(j));
+  if (s.tipo === 'sopa') return Object.keys(e.encontradas || {}).length < (b.palabras || []).length;
+  if (s.tipo === 'relacionar') return todos(b.pares, (j) => (e.hechas || {})[j] || (e.escrito || {})[j] === 'ok');
+  if (s.tipo === 'ordenar') return e.hechas < (b.items || []).length;
+  if (s.tipo === 'completar') return todos(b.frases, (j) => (e.estado || {})[j] === 'ok');
+  if (s.tipo === 'code') return !e.superado;
+  return e.respondida === false;
+}
+function pjPintarPie() {
+  const boton = document.querySelector('#player-content .kp-continuar');
+  if (!boton) return;
+  let l = 'es'; try { l = String(JSON.parse(localStorage.getItem('junior_acc_web') || '{}').idioma || 'es'); } catch (e) { /* ok */ }
+  const falta = pjPendiente(pantallas[pantallaIdx], kpEstado[pantallaIdx]);
+  const texto = falta ? PJ_SALTAR[l === 'val' ? 'ca' : l] || PJ_SALTAR.es : pjNavTexto(1);
+  boton.classList.toggle('kp-saltar', falta);
+  boton.setAttribute('aria-label', texto);
+  const b = boton.querySelector('b'); if (b && b.textContent !== texto) b.textContent = texto;
+}
+['click', 'input', 'keyup', 'pointerup'].forEach((tipo) => document.addEventListener(tipo, () => setTimeout(pjPintarPie, 30)));
 function pjMusicaActiva() { try { const m = localStorage.getItem('pj-musica'); return m !== '0' && m !== 'no'; } catch (e) { return true; } }
 function pjAlternarMusica(boton) {
   const si = !pjMusicaActiva();
@@ -945,7 +969,6 @@ function renderPantalla() {
   const scrollPrevio = mismaPantalla ? (caja.querySelector('.kp-stage') || {}).scrollTop || 0 : 0;
   caja.__pantalla = s;
   caja.classList.toggle('kp-mismo', mismaPantalla);
-  const sinResponder = est.respondida === false && s.tipo !== 'portada';
   caja.innerHTML = `
     <div class="kp-top">
       <button type="button" class="kp-nav-btn kp-salir" onclick="cerrarPlayer()" title="Salir de la actividad"><span class="material-symbols-rounded">close</span><span class="kp-salir-txt">Salir</span></button>
@@ -965,7 +988,7 @@ function renderPantalla() {
     ${s.tipo === 'final' ? '' : `<div class="kp-nav-row kp-pie-nav">
       <button type="button" class="kp-nav-btn kp-atras" onclick="pantallaPrev()" ${pantallaIdx === 0 ? 'disabled' : ''} aria-label="${pjNavTexto(0)}">${pjI('atras')}<b>${pjNavTexto(0)}</b></button>
       <span class="kp-dots" role="img" aria-label="Pantalla ${pantallaIdx + 1} de ${total}">${pantallas.map((_, i) => `<span class="kp-dot ${i === pantallaIdx ? 'on' : i < pantallaIdx ? 'hecho' : ''}" ${i === pantallaIdx ? 'aria-current="step"' : ''}></span>`).join('')}</span>
-      <button type="button" class="kp-nav-btn kp-continuar${sinResponder ? ' kp-saltar' : ''}" onclick="pantallaNext()" ${pantallaIdx === pantallas.length - 1 ? 'disabled' : ''} aria-label="${pjNavTexto(1)}"><b>${pjNavTexto(1)}</b>${pjI('adelante')}</button>
+      <button type="button" class="kp-nav-btn kp-continuar" onclick="pantallaNext()" ${pantallaIdx === pantallas.length - 1 ? 'disabled' : ''} aria-label="${pjNavTexto(1)}"><b>${pjNavTexto(1)}</b>${pjI('adelante')}</button>
     </div>`}`;
   if (scrollPrevio) caja.querySelector('.kp-stage').scrollTop = scrollPrevio;
   clearInterval(calcTimer);
@@ -981,6 +1004,7 @@ function renderPantalla() {
   if (s.tipo === 'pp') PJPrimaria.init(s, pantallaIdx);
   if (s.tipo === 'pn-nueva') PJPNueva.init(s, pantallaIdx);
 
+  pjPintarPie();
   if (window.PJCorreccion) PJCorreccion.despues(s, est);
 
   // Accesibilidad: exponer el texto de la pantalla para la lectura con audio
