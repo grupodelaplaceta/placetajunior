@@ -23,6 +23,7 @@ done
 sleep 25
 "$ADB" install -r app/build/outputs/apk/debug/app-debug.apk
 python3 -m pip install -q --break-system-packages pillow
+# Ficha de Play de la versión 261203
 if [[ "${GITHUB_HEAD_REF:-}" != *play* ]]; then
 mkdir -p capturas
 for m in intro bienvenida inicio actividades placetas enviar biblioteca perfil menor tutor confirmar enviada familia avisos error placetaid paso1 paso2 paso3 perfiles catala; do

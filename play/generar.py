@@ -5,6 +5,7 @@ Las capturas salen de android/capturas.sh (movil|tablet7|tablet10-idioma-pantall
 Necesita Pillow y Playwright con Chromium.
 """
 import pathlib
+import random
 import sys
 
 from PIL import Image
@@ -16,11 +17,14 @@ exec((RAIZ / 'play/textos.py').read_text(encoding='utf-8'))
 
 MORADO = '#6D28D9'
 PANTALLAS = ['inicio', 'mapa', 'sopa', 'pizza', 'tangram', 'actividades', 'placetas', 'perfiles']
-# Fondo, y los dos dibujos que acompañan al rótulo
+TINTA = '#1D1744'
+MARCA = ['#F0506E', '#FF8A00', '#FFC400', '#12C994', '#2E8BFF', '#7C3AED']
+# Dos colores del fondo, color de la palabra destacada y los dos dibujos que acompañan al rótulo
 ESTILO = {
-    'inicio': ('#6D28D9', 'cometa', 'estrella'), 'mapa': ('#1D7FE8', 'globo', 'tortuga'), 'sopa': ('#E8590C', 'libro', 'zorro'),
-    'pizza': ('#E0385A', 'abeja', 'leon'), 'tangram': ('#0B9A73', 'buho', 'dinosaurio'), 'actividades': ('#7C3AED', 'unicornio', 'lapiz'),
-    'placetas': ('#D64A86', 'conejo', 'mariposa'), 'perfiles': ('#2B2360', 'ballena', 'sol'),
+    'inicio': ('#9B5CFF', '#5B16D6', '#FFC400', 'cometa', 'estrella'), 'mapa': ('#45B4FF', '#1265E0', '#FFC400', 'globo', 'tortuga'),
+    'sopa': ('#FFB000', '#F4540C', '#1D1744', 'libro', 'zorro'), 'pizza': ('#FF7A8F', '#E01E55', '#FFE45C', 'abeja', 'leon'),
+    'tangram': ('#2BE3A8', '#05906C', '#FFE45C', 'buho', 'dinosaurio'), 'actividades': ('#3FA2FF', '#6D28D9', '#FFC400', 'unicornio', 'lapiz'),
+    'placetas': ('#FF6FB1', '#C7237E', '#FFE45C', 'conejo', 'mariposa'), 'perfiles': ('#7C3AED', '#1D1744', '#FFC400', 'ballena', 'sol'),
 }
 # Parte inferior de cada captura que ocupa la barra de tareas de Android
 BARRA = {'tablet7': 120 / 1920, 'tablet10': 120 / 2560}
@@ -36,10 +40,15 @@ FUENTE = f"@font-face{{font-family:F;src:url('{url(RES / 'font/fredoka_700.ttf')
 ROSETA = url(RAIZ / 'public/img/roseta.png')
 
 
+def pegatina(x, y, w, h, color, giro=0, forma=None):
+    """Una roseta (o la forma indicada) en color plano."""
+    return (f"<div style=\"position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;transform:rotate({giro}deg);background:{color};"
+            f"-webkit-mask:url('{forma or ROSETA}') center/contain no-repeat\"></div>")
+
+
 def dibujo(nombre, x, y, tam, giro=0, color='#fff'):
     """Un dibujo dentro de la roseta del Grupo."""
-    return (f"<div style='position:absolute;left:{x}px;top:{y}px;width:{tam}px;height:{tam}px;transform:rotate({giro}deg)'>"
-            f"<div style=\"position:absolute;inset:0;background:{color};-webkit-mask:url('{ROSETA}') center/contain no-repeat\"></div>"
+    return (f"<div style='position:absolute;left:{x}px;top:{y}px;width:{tam}px;height:{tam}px;transform:rotate({giro}deg)'>{pegatina(0, 0, tam, tam, color)}"
             f"<img src='{url(RES / f'drawable-nodpi/d_{nombre}.webp')}' style='position:absolute;inset:18%;width:64%;height:64%;object-fit:contain'></div>")
 
 
@@ -49,59 +58,106 @@ def manchas(w, h, puntos):
         f"-webkit-mask:url('{ROSETA}') center/contain no-repeat\"></div>" for x, y, t, c in puntos)
 
 
+def rayos(w, h, cx, cy, alfa=0.13):
+    lado = 2.6 * max(w, h)
+    return (f"<div style='position:absolute;left:{cx - lado / 2}px;top:{cy - lado / 2}px;width:{lado}px;height:{lado}px;"
+            f"background:repeating-conic-gradient(rgba(255,255,255,{alfa}) 0 7.5deg,transparent 7.5deg 15deg)'></div>")
+
+
+def confeti(w, h, semilla, cuantos, zona=(0, 1)):
+    """Papelitos con los colores de la marca, repartidos por los bordes."""
+    azar, html = random.Random(semilla), ''
+    for i in range(cuantos):
+        x = azar.uniform(0, 0.17) if i % 2 else azar.uniform(0.83, 0.98)
+        y, t = azar.uniform(*zona), azar.uniform(0.016, 0.034) * min(w, h)
+        color, forma = azar.choice(MARCA + ['#fff', '#fff']), azar.choice(['punto', 'tira', 'roseta'])
+        ancho, alto, radio = (t * 2.1, t * 0.75, t) if forma == 'tira' else (t * 1.3, t * 1.3, t if forma == 'punto' else 0)
+        mascara = f";-webkit-mask:url('{ROSETA}') center/contain no-repeat" if forma == 'roseta' else ''
+        html += (f"<div style=\"position:absolute;left:{x * w}px;top:{y * h}px;width:{ancho}px;height:{alto}px;background:{color};"
+                 f"border-radius:{radio}px;transform:rotate({azar.uniform(-60, 60)}deg){mascara}\"></div>")
+    return html
+
+
+def cinta(w, y, alto):
+    return ''.join(f"<div style='position:absolute;left:{i * w / 6}px;top:{y}px;width:{w / 6 + 1}px;height:{alto}px;background:{c}'></div>"
+                   for i, c in enumerate(MARCA))
+
+
+def dos_lineas(texto):
+    palabras = texto.split()
+    if len(palabras) < 2:
+        return [texto]
+    corte = min(range(1, len(palabras)), key=lambda i: max(len(' '.join(palabras[:i])), len(' '.join(palabras[i:]))))
+    return [' '.join(palabras[:corte]), ' '.join(palabras[corte:])]
+
+
 def pintar(pagina, html, w, h, destino):
     temporal = destino.parent / '_pagina.html'
     temporal.write_text(f"<!doctype html><meta charset=utf-8><style>{FUENTE}</style>{html}", encoding='utf-8')
     pagina.set_viewport_size({'width': w, 'height': h})
     pagina.goto(temporal.as_uri(), wait_until='load')
     pagina.evaluate('document.fonts.ready')
+    # Los rótulos largos (euskera, catalán) se encogen hasta caber
+    pagina.evaluate("""() => document.querySelectorAll('[data-cabe]').forEach(e => {
+        let t = parseFloat(getComputedStyle(e).fontSize);
+        while (e.offsetWidth > +e.dataset.cabe && t > 10) e.style.fontSize = (t -= 2) + 'px';
+    })""")
     pagina.screenshot(path=str(destino))
     temporal.unlink()
     Image.open(destino).convert('RGB').save(destino, optimize=True)
 
 
 def captura(pagina, origen, rotulo, pantalla, w, h, destino):
-    """Rótulo grande arriba, dos dibujos en roseta y el móvil asomando por abajo."""
+    """Logotipo, rótulo gigante con su palabra destacada y el móvil inclinado, sobre rayos y confeti."""
     imagen = Image.open(origen).convert('RGB')
     recorte = destino.parent / '_captura.png'
     # La barra de tareas de las tabletas enseña iconos de otras marcas: fuera de la captura
     imagen = imagen.crop((0, 0, imagen.width, round(imagen.height * (1 - BARRA.get(destino.parent.name, 0)))))
     imagen.save(recorte)
-    (titulo, sub), (fondo, uno, dos) = rotulo, ESTILO[pantalla]
+    (titulo, sub), (claro, oscuro, destaca, uno, dos) = rotulo, ESTILO[pantalla]
+    n = PANTALLAS.index(pantalla)
     movil = destino.parent.name == 'movil'
-    u = w if movil else w * 0.86
-    cabeza = h * 0.205
-    ancho = w * (0.79 if movil else 0.82)
-    borde = w * 0.016
-    letra = min(u * 0.088, w * 0.9 / (len(titulo) * 0.53))
-    d = w * (0.19 if movil else 0.15)
-    html = (f"<body style='width:{w}px;height:{h}px;background:{fondo};position:relative'>"
-            + manchas(w, h, [(-0.12, 0.17, 0.3, 'rgba(255,255,255,.12)'), (0.8, 0.3, 0.34, 'rgba(255,255,255,.12)'), (-0.14, 0.7, 0.36, 'rgba(255,255,255,.1)'), (0.83, 0.82, 0.3, 'rgba(255,255,255,.1)')])
-            + manchas(w, h, [(0.2, 0.012, 0.03, '#FFC400'), (0.79, 0.008, 0.022, '#12C994'), (0.035, 0.125, 0.022, '#F0506E'), (0.945, 0.15, 0.028, '#FFC400')])
-            + f"<div style='position:absolute;left:0;width:{w}px;top:{h * 0.035}px;text-align:center;color:#fff;font-size:{letra}px;line-height:1.1;white-space:nowrap;"
-              f"text-shadow:0 {u * 0.007}px 0 rgba(0,0,0,.18)'>{titulo}</div>"
-            + f"<div style='position:absolute;left:0;width:{w}px;top:{h * 0.108}px;display:flex;justify-content:center'><span style='background:#FFC400;color:#1D1744;"
-              f"border-radius:99px;padding:{u * 0.014}px {u * 0.035}px;font-size:{u * 0.039}px;white-space:nowrap'>{sub}</span></div>"
-            + f"<div style='position:absolute;left:{(w - ancho) / 2 - borde}px;top:{cabeza}px;width:{ancho + 2 * borde}px;padding:{borde}px;background:#14102F;"
-              f"border-radius:{w * 0.075}px;box-shadow:0 {w * 0.025}px {w * 0.07}px rgba(0,0,0,.35)'>"
-              f"<img src='{url(recorte)}' style='width:{ancho}px;border-radius:{w * 0.06}px'></div>"
-            # Los dibujos asoman a los lados, donde la pantalla no tiene nada que tapar
-            + dibujo(uno, -d * 0.24, h * 0.114, d, -12) + dibujo(dos, w - d * 0.76, h * 0.114, d, 12, '#FFC400')
+    u = w if movil else w * 0.8
+    giro = -3.5 if n % 2 else 3.5
+    ancho = w * (0.76 if movil else 0.8)
+    lineas = ''.join(
+        f"<div style='height:{u * 0.145}px;display:flex;justify-content:center;align-items:center'><span data-cabe='{w * 0.9}' style=\"white-space:nowrap;"
+        f"font-size:{u * 0.135}px;line-height:1;color:{destaca if i else '#fff'}\">{t}</span></div>" for i, t in enumerate(dos_lineas(titulo)))
+    logo_w = u * 0.29
+    html = (f"<body style='width:{w}px;height:{h}px;background:radial-gradient(circle at 50% 30%,{claro},{oscuro} 78%);position:relative'>"
+            + rayos(w, h, w / 2, h * 0.45) + confeti(w, h, n * 7 + 3, 34, (0.0, 0.97))
+            # Logotipo a color en su placa
+            + f"<div style='position:absolute;left:{(w - logo_w * 1.22) / 2}px;top:{h * 0.014}px;width:{logo_w * 1.22}px;height:{h * 0.068}px;background:#fff;"
+              f"border-radius:{u * 0.05}px;transform:rotate({-giro / 2}deg);display:flex;align-items:center;justify-content:center'>"
+              f"<img src='{url(RAIZ / 'public/img/PJ-LOGO-COLOR.webp')}' style='width:{logo_w}px;height:{h * 0.058}px;object-fit:contain'></div>"
+            + f"<div style='position:absolute;left:0;width:{w}px;top:{h * 0.092}px'>{lineas}</div>"
+            + f"<div style='position:absolute;left:{(w - ancho) / 2}px;top:{h * 0.305}px;width:{ancho}px;transform:rotate({giro}deg);background:{TINTA};"
+              f"padding:{w * 0.017}px;margin-left:{-w * 0.031}px;border-radius:{w * 0.085}px;"
+              f";'>"
+              f"<img src='{url(recorte)}' style='width:100%;border-radius:{w * 0.055}px'></div>"
+            + f"<div style='position:absolute;left:0;width:{w}px;top:{h * 0.262}px;display:flex;justify-content:center'><span data-cabe='{w * 0.84}' style='background:#fff;color:{TINTA};"
+              f"border-radius:99px;padding:{u * 0.018}px {u * 0.042}px;font-size:{u * 0.045}px;white-space:nowrap;transform:rotate({-giro / 2}deg);"
+              f";'>{sub}</span></div>"
+            + dibujo(uno, -w * 0.045, h * 0.56, w * (0.23 if movil else 0.18), -12, MARCA[(n + 4) % 6] if n % 2 else '#fff')
+            + dibujo(dos, w * (0.81 if movil else 0.85), h * 0.72, w * (0.23 if movil else 0.18), 12, '#FFC400')
+            + cinta(w, h - h * 0.016, h * 0.016)
             + "</body>")
     pintar(pagina, html, w, h, destino)
     recorte.unlink()
 
 
 def cabecera(pagina, lema, destino):
-    colores = ['#F0506E', '#FF8A00', '#FFC400', '#12C994', '#2E8BFF', '#7C3AED']
-    cinta = ''.join(f"<div style='position:absolute;left:{i * 1024 / 6}px;top:482px;width:{1024 / 6 + 1}px;height:18px;background:{c}'></div>" for i, c in enumerate(colores))
-    html = (f"<body style='width:1024px;height:500px;background:#fff;position:relative'>"
-            + manchas(1024, 500, [(-0.05, -0.16, 0.2, '#FFC400'), (0.42, 0.78, 0.09, '#2E8BFF'), (0.9, -0.1, 0.17, '#F0506E'), (0.47, 0.06, 0.035, '#FF8A00'), (0.05, 0.82, 0.04, '#12C994'), (0.94, 0.82, 0.03, '#7C3AED')])
-            + cinta
-            + f"<img src='{url(RAIZ / 'public/img/PJ-LOGO-COLOR.webp')}' style='position:absolute;left:50px;top:64px;width:460px;height:260px;object-fit:contain'>"
-            + f"<div style='position:absolute;left:50px;width:460px;top:352px;text-align:center;color:#1D1744;font-size:44px'>{lema}</div>"
-            + dibujo('unicornio', 566, 46, 196, -8, '#2E8BFF') + dibujo('dinosaurio', 782, 116, 176, 9, '#FFC400')
-            + dibujo('zorro', 608, 262, 204, 6, '#12C994') + dibujo('cometa', 836, 306, 150, -10, '#F0506E')
+    html = (f"<body style='width:1024px;height:500px;background:radial-gradient(circle at 76% 45%,#8B4CF6,#4A12B8 80%);position:relative'>"
+            + rayos(1024, 500, 760, 240, 0.12)
+            + confeti(1024, 500, 11, 30, (0.02, 0.9))
+            + "<div style='position:absolute;left:34px;top:38px;width:520px;height:298px;background:#fff;border-radius:52px;transform:rotate(-3deg);"
+              ";'></div>"
+            + f"<img src='{url(RAIZ / 'public/img/PJ-LOGO-COLOR.webp')}' style='position:absolute;left:58px;top:52px;width:472px;height:266px;object-fit:contain;transform:rotate(-3deg)'>"
+            + f"<div style='position:absolute;left:34px;width:520px;top:362px;display:flex;justify-content:center'><span data-cabe='500' style='white-space:nowrap;"
+              f"background:#FFC400;color:{TINTA};font-size:46px;padding:12px 34px;border-radius:99px;transform:rotate(2deg)'>{lema}</span></div>"
+            + dibujo('unicornio', 582, 30, 232, -9, '#2E8BFF') + dibujo('dinosaurio', 800, 92, 208, 10, '#FFC400')
+            + dibujo('zorro', 596, 244, 226, 7, '#12C994') + dibujo('cometa', 812, 288, 176, -11, '#F0506E')
+            + cinta(1024, 478, 22)
             + "</body>")
     pintar(pagina, html, 1024, 500, destino)
 
