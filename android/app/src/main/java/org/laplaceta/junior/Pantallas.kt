@@ -438,5 +438,6 @@ private fun Solicitudes(app: MainActivity) {
     }
     if (!app.ocupado && !app.falloSolicitudes && app.solicitudes.size < 6) Boton("Añadir hijo o hija") { app.otroMenor() }
     Boton("Control parental en PlacetaID", color = Naranja) { app.abrirWeb("$PLACETAID/#familia", "Control parental") }
+    Boton("Eliminar cuenta", color = Color.White) { app.abrirWeb("$WEB/eliminar-cuenta", "Eliminar cuenta") }
     Boton("Salir", color = Color.White) { app.cerrarSesion() }
 }

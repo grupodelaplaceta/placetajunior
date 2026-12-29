@@ -5,8 +5,8 @@ Borrador para quien publica. Lo marcado con **(DPO)** necesita su visto bueno an
 ## Ficha
 - Nombre: Placeta Junior. Tipo: aplicación. Categoría: Educación. Precio: gratis.
 - Contacto: junior@laplaceta.org. Web: https://junior.laplaceta.org
-- Política de privacidad: la de la app (ver `privacidad-app.md`), publicada en una dirección pública. La actual solo cubre la web.
-- Eliminación de cuenta: dirección pública con los pasos (ver `eliminar-cuenta.md`).
+- Política de privacidad: https://junior.laplaceta.org/privacidad (cubre la web y la app).
+- Eliminación de cuenta: dirección pública con los pasos (https://junior.laplaceta.org/eliminar-cuenta).
 
 ## Contenido de la aplicación
 - Anuncios: no contiene anuncios. La biblioteca anuncia cuadernillos propios «próximamente»: **(DPO)** confirmar si cuenta como promoción propia dirigida a menores.
@@ -38,8 +38,8 @@ La contraseña se cifra en el móvil y solo la puede leer PlacetaID.
 ## Antes de subir la primera versión
 - [ ] Visto bueno del DPO.
 - [ ] Publicar la política de privacidad de la app y la página de eliminación de cuenta.
-- [ ] Añadir en la app un acceso a la eliminación de cuenta (Google lo exige si se pueden crear cuentas).
-- [ ] Crear la clave de subida y firmar el paquete `.aab` (hoy CI solo genera un APK de pruebas).
-- [ ] Cambiar `versionName` «27.0.0-dev» por la versión definitiva.
+- [x] Añadir en la app un acceso a la eliminación de cuenta (Google lo exige si se pueden crear cuentas).
+- [ ] Crear la clave de subida y firmar el paquete `.aab` (`tools/firmar-app.mjs`; CI genera el paquete sin firmar).
+- [x] Poner la versión definitiva (26.12.5, 261208).
 - [ ] Probar la app en un móvil real con la configuración de producción.
 - [ ] Revisar las traducciones, sobre todo el euskera.

@@ -2,6 +2,7 @@ package org.laplaceta.junior
 
 import android.annotation.SuppressLint
 import android.net.Uri
+import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceError
 import android.webkit.WebResourceResponse
@@ -86,6 +87,8 @@ fun VistaWeb(app: MainActivity) {
                         override fun onReceivedHttpError(view: WebView, request: WebResourceRequest, respuesta: WebResourceResponse) {
                             if (request.isForMainFrame && respuesta.statusCode >= 400) rota = true
                         }
+                        // Si Android cierra el visor por falta de memoria, se vuelve atrás en vez de cerrar la app
+                        override fun onRenderProcessGone(view: WebView, detalle: RenderProcessGoneDetail): Boolean { app.atras(); return true }
                         override fun onPageFinished(view: WebView, url: String) {
                             cargando = false
                             if (Uri.parse(url).host == Uri.parse(WEB).host) view.evaluateJavascript(ajustesParaLaWeb(), null)

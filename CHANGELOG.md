@@ -1,6 +1,12 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-29 · App 26.12.5: eliminar la cuenta
+
+- Página pública `/eliminar-cuenta` con los pasos que ya recoge la política de privacidad.
+- La app (26.12.5, 261208) enlaza esa página desde «Yo» y «Mi familia», como exige Google Play.
+- Si Android cierra el visor web por falta de memoria, la app vuelve atrás en lugar de cerrarse.
+
 ## 2026-12-28 · App 26.12.4: premio de 50 Pz
 
 - Las actividades preparadas premian con 50 Pz.

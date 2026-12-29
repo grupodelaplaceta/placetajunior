@@ -90,6 +90,7 @@ val TEXTOS: Map<String, Array<String>> = mapOf(
     "Leer la política de privacidad" to arrayOf("Llegeix la política de privacitat", "Irakurri pribatutasun politika", "Read the privacy policy"),
     "Cambiar los datos del menor" to arrayOf("Canvia les dades del menor", "Aldatu adingabearen datuak", "Change the child's details"),
     "Términos" to arrayOf("Termes", "Baldintzak", "Terms"),
+    "Eliminar cuenta" to arrayOf("Elimina el compte", "Ezabatu kontua", "Delete account"),
     "Privacidad" to arrayOf("Privacitat", "Pribatutasuna", "Privacy"),
     "¡Cuenta de %s creada!" to arrayOf("Compte de %s creat!", "%s-(r)en kontua sortuta!", "%s's account is ready!"),
     "Ya puede entrar con su DIP y la contraseña que has puesto. El control parental lo tienes en PlacetaID, en «Familia»." to arrayOf("Ja pot entrar amb el seu DIP i la contrasenya que has posat. El control parental és a PlacetaID, a «Família».", "Bere DIPa eta jarri duzun pasahitzarekin sar daiteke. Guraso kontrola PlacetaID-n duzu, «Familia» atalean.", "They can now sign in with their DIP and your password. Parental controls are in PlacetaID, under “Familia”."),

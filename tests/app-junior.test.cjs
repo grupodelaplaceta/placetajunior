@@ -79,3 +79,11 @@ test('cada menor tiene un identificador de perfil estable que no revela su DIP',
   assert.ok(!entra('48213907V').includes('48213907'));
   assert.equal(entra('48213907V', 'tutor'), '');
 });
+
+test('la cuenta se puede eliminar desde la app y desde una página pública', () => {
+  const { readFileSync } = require('node:fs');
+  const leer = (r) => readFileSync(require('node:path').join(__dirname, '..', r), 'utf8');
+  for (const f of ['Inicio', 'Pantallas']) assert.match(leer(`android/app/src/main/java/org/laplaceta/junior/${f}.kt`), /\$WEB\/eliminar-cuenta/);
+  assert.ok(JSON.parse(leer('vercel.json')).routes.some((r) => r.dest === '/public/eliminar-cuenta.html'));
+  assert.match(leer('public/eliminar-cuenta.html'), /Baja de cuenta Junior/);
+});

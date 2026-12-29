@@ -391,6 +391,10 @@
       "dest": "/public/privacidad.html"
     },
     {
+      "src": "/eliminar-cuenta/?$",
+      "dest": "/public/eliminar-cuenta.html"
+    },
+    {
       "src": "/terminos",
       "dest": "/public/terminos.html"
     },

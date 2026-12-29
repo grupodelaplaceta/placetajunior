@@ -414,5 +414,6 @@ private fun Perfil(app: MainActivity) {
         }
         item { Boton("Privacidad", color = Color.White) { app.abrirWeb("$WEB/privacidad", "Privacidad") } }
         item { Boton("Términos", color = Color.White) { app.abrirWeb("$WEB/terminos", "Términos") } }
+        item { Boton("Eliminar cuenta", color = Color.White) { app.abrirWeb("$WEB/eliminar-cuenta", "Eliminar cuenta") } }
     }
 }
