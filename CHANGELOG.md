@@ -11,6 +11,7 @@ Motivo: en un colegio, el alumnado de 1.º a 4.º no entendía qué tenía que h
 - Cada nivel es una actividad del catálogo, con portada y en cuatro idiomas. Las misiones de Candela 1 a 3 pasan al camino.
 - Las páginas usan los dibujos de los cuadernillos (62, 13 de ellos nuevos) en lugar de iconos.
 - Editor de Secundaria y de los centros: «Al abrir la página» se pone solo, un bloque que se toca cae en su sitio, una sola indicación por misión y botón para escucharla. Arreglados los iconos que no se veían y la guía en catalán, euskera e inglés.
+- En la app de Android, los niveles ocupan toda la pantalla: el visor web decía que medía cero de alto y el tablero no se veía.
 - Tablero de Candela del reproductor: «Probar» siempre a la vista y menos botones.
 
 ## 2026-12-30 · Actividades de los cuadernos BotXifra

@@ -1,8 +1,8 @@
 /* Placeta Junior Code · pantalla de juego del camino: todo cabe en la pantalla y «¡Probar!» siempre está a la vista */
-.cm{margin:0;height:100dvh;overflow:hidden;background:#F3F0FF;color:#1D1744;font:700 17px/1.35 "Plus Jakarta Sans",PJLetra,sans-serif}
+.cm{margin:0;height:calc(var(--dvh,1dvh)*100);overflow:hidden;background:#F3F0FF;color:#1D1744;font:700 17px/1.35 "Plus Jakarta Sans",PJLetra,sans-serif}
 .cm *{box-sizing:border-box}.cm [hidden]{display:none!important}.cm button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .cm :focus-visible{outline:4px solid #1D1744;outline-offset:2px}
-#cm-app{height:100dvh;display:flex;flex-direction:column;gap:10px;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+#cm-app{height:calc(var(--dvh,1dvh)*100);display:flex;flex-direction:column;gap:10px;padding-bottom:max(10px,env(safe-area-inset-bottom))}
 .cm-ic{display:grid;place-items:center;width:26px;height:26px}.cm-ic svg{width:100%;height:100%}
 .cm-top{display:flex;align-items:center;gap:10px;padding:max(8px,env(safe-area-inset-top)) 12px 8px;background:var(--mundo);color:#fff}
 .cm-donde{flex:1;min-width:0}.cm-donde small{display:block;font-size:13px;font-weight:700}.cm-donde h1{margin:0;font:400 21px/1.1 "Fredoka One",Fredoka,sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -20,7 +20,7 @@
 .cm-escena{min-height:0;display:grid;place-items:center}
 #cm-tablero{width:100%;height:100%;min-height:0;display:grid;place-items:center}#cm-tablero svg{width:100%;height:100%;display:block}
 .cm-escena.pagina{background:#fff;border-radius:20px;border:3px solid #D9CCFF;overflow:hidden}.cm-escena iframe{width:100%;height:100%;border:0;display:block}
-.cm-manos{min-height:0;max-height:62dvh;display:flex;flex-direction:column;gap:10px}
+.cm-manos{min-height:0;max-height:calc(var(--dvh,1dvh)*62);display:flex;flex-direction:column;gap:10px}
 .cm-trabajo{min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px}
 .cm-carril{background:#fff;border-radius:20px;border:3px solid #D9CCFF;padding:8px 10px}.cm-carril.on{border-color:#FF8A00}.cm-carril.espera{opacity:.55}
 .cm-carril.repite,.cm-carril.si{background:#FFF8E1}.cm-carril.toque{background:#FFF1E6}
@@ -51,14 +51,14 @@
 .cm .cm-ayuda.cm-ico{background:#fff!important;color:#1D1744!important;border:3px solid #D9CCFF}.cm-pie .cm-ico{height:60px}.cm .cm-ayuda.late{background:#FFC400!important;border-color:#FFC400!important}
 .cm-probar{flex:1;min-height:60px;display:flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:20px;background:#0B7A52;color:#fff!important;font:400 24px "Fredoka One",Fredoka,sans-serif!important}.cm-probar:disabled{opacity:.6}
 /* Ventanas */
-.cm dialog{border:0;color:#1D1744;padding:20px;max-height:92dvh;overflow:auto}.cm dialog::backdrop{background:rgba(29,23,68,.72)}
+.cm dialog{border:0;color:#1D1744;padding:20px;max-height:calc(var(--dvh,1dvh)*92);overflow:auto}.cm dialog::backdrop{background:rgba(29,23,68,.72)}
 .cm-premio{border-radius:30px;width:min(460px,92vw);text-align:center}.cm-premio .cm-cara{display:block;width:120px;height:130px;margin:0 auto}
 .cm-premio h2{margin:4px 0;font:400 30px/1.1 "Fredoka One",Fredoka,sans-serif}.cm-premio p{margin:6px 0 14px;font-size:19px}
 .cm-estrellas{display:flex;justify-content:center;gap:10px;margin:0 0 16px}.cm-estrellas i{width:26px;height:26px;border-radius:50%;background:#E4DDFA}.cm-estrellas i.on{background:#FFC400}
 .cm-boton{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:62px;border:0;border-radius:20px;background:#0B7A52;color:#fff!important;text-decoration:none;font:400 24px "Fredoka One",Fredoka,sans-serif!important}
 .cm-dos{display:flex;gap:10px;margin-top:12px}.cm-dos>*{flex:1}.cm-plano{display:grid;place-items:center;min-height:52px;border:3px solid #D9CCFF;border-radius:18px;background:#fff;color:#1D1744;text-decoration:none;font-weight:800;font-size:17px}
 .cm-idea .cm-mundo{margin:0 0 10px;font:400 28px/1.1 "Fredoka One",Fredoka,sans-serif;color:var(--mundo,#6D28D9)}
-.cm-demo{display:flex;align-items:center;justify-content:center;gap:10px}.cm-demo>svg{width:100%;max-height:34dvh}
+.cm-demo{display:flex;align-items:center;justify-content:center;gap:10px}.cm-demo>svg{width:100%;max-height:calc(var(--dvh,1dvh)*34)}
 .cm-demo-orden{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:12px 0 0}
 .cm-idea .oir{margin:0 auto 12px;background:#EDE7FF;color:#4B2FA0;display:flex}
 .cm-hoja{border-radius:28px 28px 0 0;width:100%;max-width:640px;margin:auto auto 0}
