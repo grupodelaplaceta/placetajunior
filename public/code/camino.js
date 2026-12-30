@@ -87,12 +87,28 @@
   };
   function dibujoBloque(b) { return C.picto(b); }
 
+  /* El visor web de la app de Android hasta la 26.12.5 dice que la pantalla mide cero de alto: se calcula con la del móvil */
+  function medir() {
+    var r = document.documentElement, v = document.createElement('div');
+    v.style.cssText = 'position:absolute;visibility:hidden;height:100dvh'; document.body.appendChild(v);
+    var alto = v.offsetHeight; v.remove();
+    if (alto < 200 && /PJPremio/.test(navigator.userAgent)) r.style.setProperty('--dvh', Math.max(320, screen.height - 150) / 100 + 'px');
+    else r.style.removeProperty('--dvh');
+  }
+  medir(); window.addEventListener('resize', medir);
+
+  /* En la app de Android (26.12.6 o posterior, «PJVoz») lee la voz del móvil: su visor web no tiene la suya */
   /* ── Voz: lee en alto lo que pide Candela, si el aparato tiene voz en ese idioma ── */
-  var LOC = { es: 'es-ES', ca: 'ca-ES', eu: 'eu-ES', en: 'en-GB' }, synth = window.speechSynthesis || null, vozOn = leer('pj-code-voz') !== false && (leer('junior_acc_web') || {}).sonido !== false;
+  var LOC = { es: 'es-ES', ca: 'ca-ES', eu: 'eu-ES', en: 'en-GB' }, enApp = /PJVoz/.test(navigator.userAgent), synth = !enApp && window.speechSynthesis || null, vozOn = leer('pj-code-voz') !== false && (leer('junior_acc_web') || {}).sonido !== false;
   function vozDe() { return synth ? synth.getVoices().filter(function (v) { return v.lang.replace('_', '-').toLowerCase().indexOf(IDI) === 0; })[0] : null; }
-  function hayVoz() { return !!synth && (!synth.getVoices().length || !!vozDe()); }
+  function hayVoz() { return enApp || !!synth && (!synth.getVoices().length || !!vozDe()); }
+  function callar() {
+    if (enApp) location.href = 'placetajunior://callar';
+    else if (synth) try { synth.cancel(); } catch (e) { /* ok */ }
+  }
   function decir(texto, forzar) {
-    if (!synth || !texto || !(vozOn || forzar) || !hayVoz()) return;
+    if (!texto || !(vozOn || forzar) || !hayVoz()) return;
+    if (enApp) { location.href = 'placetajunior://decir?idioma=' + LOC[IDI] + '&texto=' + encodeURIComponent(texto.replace(/[«»]/g, '')); return; }
     try { synth.cancel(); var u = new SpeechSynthesisUtterance(texto.replace(/[«»]/g, '')), v = vozDe(); u.lang = LOC[IDI]; u.rate = 0.9; if (v) u.voice = v; synth.speak(u); } catch (e) { /* sin audio */ }
   }
 
@@ -242,7 +258,7 @@
     var r = C.ejecutar(niv, prog, veces), caja = document.getElementById('cm-tablero');
     if (r.fin === 'vacio') { di(t(FALLOS.vacio), 'ojo'); return ayudaSuave(); }
     ocupado = true; brillo = null; pintar(); caja = document.getElementById('cm-tablero');
-    if (synth) try { synth.cancel(); } catch (e) { /* ok */ }
+    callar();
     animar(caja, niv, r, function (p) {
       document.querySelectorAll('.cm-ficha.va').forEach(function (x) { x.classList.remove('va'); });
       if (p) { var f = document.querySelector('.cm-ficha[data-c="' + p.carril + '"][data-i="' + p.i + '"]'); if (f) f.classList.add('va'); }
@@ -354,7 +370,7 @@
   function boton(clase, icono, nombre, accion, conTexto) { return el('button', { type: 'button', class: 'cm-ico ' + clase, 'aria-label': nombre, title: nombre, onclick: accion }, [el('span', { class: 'cm-ic', html: icono }), conTexto ? el('span', { text: nombre }) : null]); }
   function pintaVoz(b) { b.querySelector('.cm-ic').innerHTML = vozOn ? I.voz : I.mudo; b.setAttribute('aria-pressed', String(vozOn)); }
   var logros = leer('pj-code-logros') || {};
-  var bVoz = boton('voz', I.voz, t(TX.voz), function () { vozOn = !vozOn; guardar('pj-code-voz', vozOn); pintaVoz(bVoz); if (vozOn) decir(frase); else if (synth) synth.cancel(); });
+  var bVoz = boton('voz', I.voz, t(TX.voz), function () { vozOn = !vozOn; guardar('pj-code-voz', vozOn); pintaVoz(bVoz); if (vozOn) decir(frase); else callar(); });
   pintaVoz(bVoz); bVoz.hidden = !hayVoz();
   if (synth && synth.addEventListener) synth.addEventListener('voiceschanged', function () { bVoz.hidden = !hayVoz(); nodos.oir.hidden = !hayVoz(); });
   nodos.frase = el('p', { class: 'cm-frase', 'aria-live': 'polite' });
