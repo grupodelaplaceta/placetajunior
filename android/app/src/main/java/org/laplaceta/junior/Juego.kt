@@ -257,7 +257,7 @@ fun Jugando(app: MainActivity) {
                 if (!aviso.first && aviso.second.isNotBlank()) Text(tr("La respuesta era: %s", aviso.second), color = Color.White, fontSize = 17.sp)
                 Boton("Continuar", color = Color.White) { partida.seguir() }
             }
-        } else Row(Modifier.fillMaxWidth().padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        } else Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = if (esBaja()) 6.dp else 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             if (indice > 0) Boton("Atrás", Modifier.weight(1f), color = Color.White) { partida.indice-- }
             if (reto.libre || reto.hecho) Boton("Continuar", Modifier.weight(2f)) { partida.seguir() }
             // Nadie se queda atascado: se puede pasar de largo

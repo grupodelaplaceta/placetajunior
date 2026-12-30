@@ -19,9 +19,12 @@ import androidx.compose.ui.unit.max
 @Composable
 fun esAncha(): Boolean = LocalConfiguration.current.screenWidthDp >= 600
 
-/** Margen lateral de un carrusel para que cada página no pase de esa anchura. */
+/** Un móvil tumbado: sobra ancho y falta alto. */
 @Composable
-fun margenPara(pagina: Dp, minimo: Dp): Dp = max(minimo, (LocalConfiguration.current.screenWidthDp.dp - pagina) / 2)
+fun esBaja(): Boolean = LocalConfiguration.current.let { it.screenHeightDp < 480 && it.screenWidthDp >= 560 }
+
+/** Margen lateral, dentro de [ancho], para que lo de dentro no pase de esa medida. */
+fun margenPara(ancho: Dp, medida: Dp, minimo: Dp): Dp = max(minimo, (ancho - medida) / 2)
 
 /** Columna central de anchura limitada. */
 @Composable

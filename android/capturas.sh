@@ -69,6 +69,29 @@ for i, x in enumerate(n):
 hoja.save("capturas/tableta.jpg", quality=80)
 PY
 echo "===TABLETA==="; base64 -w 4000 capturas/tableta.jpg; echo "===FINT==="
+# En horizontal: móvil y tableta
+"$ADB" shell settings put system accelerometer_rotation 0
+H="inicio actividades biblioteca perfil code nivel si pagina preparada infantil-pintar juego:act-1786221946302-a5f06d:Eleccion t-inicio t-biblioteca t-code t-nivel"
+for m in $H; do
+  [ "$m" = t-inicio ] && { "$ADB" shell wm size 1600x2560; "$ADB" shell wm density 320; sleep 8; }
+  "$ADB" shell am force-stop org.laplaceta.junior
+  "$ADB" shell settings put system user_rotation 1
+  "$ADB" shell am start -W -n org.laplaceta.junior/.MainActivity --es muestra "${m#t-}" >/dev/null
+  case "$m" in *nivel|si|pagina|preparada) sleep 25 ;; *) sleep 12 ;; esac
+  "$ADB" exec-out screencap -p > "capturas/horizontal-${m//:/_}.png"
+done
+"$ADB" shell settings put system user_rotation 0; "$ADB" shell wm size reset; "$ADB" shell wm density reset
+H="$H" python3 - <<'PY'
+import os
+from PIL import Image
+hoja = Image.new("RGB", (3 * 734 + 14, 5 * 470), "#d9d6e8")
+for i, x in enumerate(os.environ["H"].replace(":", "_").split()):
+    im = Image.open(f"capturas/horizontal-{x}.png").convert("RGB")
+    im.thumbnail((720, 456), Image.LANCZOS)
+    hoja.paste(im, (14 + i % 3 * 734, 10 + i // 3 * 468))
+hoja.save("capturas/horizontal.jpg", quality=82)
+PY
+echo "===HORIZONTAL==="; base64 -w 4000 capturas/horizontal.jpg; echo "===FINH==="
 # La hoja también va al registro, para poder revisarla sin descargar nada
 echo "===HOJA==="; base64 -w 4000 capturas/hoja.jpg; echo "===FIN==="
 

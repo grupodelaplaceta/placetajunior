@@ -34,6 +34,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -69,7 +74,8 @@ import androidx.compose.ui.unit.sp
 @Composable
 fun App(app: MainActivity) {
     TemaJunior {
-        Surface(Modifier.fillMaxSize(), color = Fondo, contentColor = Tinta) {
+        // Tumbado, la cámara o los botones del móvil quedan a los lados: nada debe caer debajo
+        Surface(Modifier.fillMaxSize().background(Tinta).windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)), color = Fondo, contentColor = Tinta) {
             Box {
                 AnimatedContent(
                     targetState = app.pantalla,
@@ -144,7 +150,7 @@ fun App(app: MainActivity) {
 fun Barra(app: MainActivity, titulo: String = "") {
     Column(Modifier.fillMaxWidth().background(Tinta).statusBarsPadding().background(Color.White)) {
     Row(
-        Modifier.fillMaxWidth().height(54.dp).padding(horizontal = 14.dp),
+        Modifier.fillMaxWidth().height(if (esBaja()) 46.dp else 54.dp).padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(

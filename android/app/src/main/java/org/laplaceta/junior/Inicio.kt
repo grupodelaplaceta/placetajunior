@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -101,13 +102,19 @@ fun Icono(trazo: String, color: Color, tam: Dp) {
 /** Las cuatro secciones con la barra de abajo. */
 @Composable
 fun Principal(app: MainActivity) {
-    Column(Modifier.fillMaxSize().background(Fondo)) {
+    // Con el móvil tumbado el menú va a un lado: abajo se comería la poca altura que hay
+    val baja = esBaja()
+    Row(Modifier.fillMaxSize().background(Fondo)) {
+    if (baja) Column(Modifier.fillMaxHeight().width(82.dp).background(Color.White).statusBarsPadding().navigationBarsPadding()) {
+        PESTANAS.indices.forEach { Pestana(app, it, 28.dp, Modifier.weight(1f)) }
+    }
+    Column(Modifier.weight(1f).fillMaxHeight()) {
         Column(Modifier.fillMaxWidth().background(Tinta).statusBarsPadding().background(Color.White)) {
         Row(
-            Modifier.fillMaxWidth().height(62.dp).padding(horizontal = 18.dp),
+            Modifier.fillMaxWidth().height(if (baja) 46.dp else 62.dp).padding(horizontal = 18.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Image(painterResource(R.drawable.logo_color), "Placeta Junior", Modifier.height(40.dp))
+            Image(painterResource(R.drawable.logo_color), "Placeta Junior", Modifier.height(if (baja) 32.dp else 40.dp))
             Spacer(Modifier.weight(1f))
             if (app.sesion?.rol == "junior") Box(Modifier.padding(end = 10.dp).size(44.dp).pulsable { app.pantalla = Pantalla.AVISOS }) {
                 Box(Modifier.size(40.dp).align(Alignment.Center).clip(Roseta).background(Azul), contentAlignment = Alignment.Center) {
@@ -136,19 +143,24 @@ fun Principal(app: MainActivity) {
                 else -> Centrado(480.dp) { Perfil(app) }
             }
         }
-        Row(Modifier.fillMaxWidth().background(Color.White).navigationBarsPadding().padding(vertical = 8.dp)) {
-            PESTANAS.forEachIndexed { i, (nombre, trazo, color) ->
-                val activa = app.pestana == i
-                val alto by animateDpAsState(if (activa) 40.dp else 34.dp, label = "alto")
-                Column(Modifier.weight(1f).pulsable { app.pestana = i }, horizontalAlignment = Alignment.CenterHorizontally) {
-                    Box(
-                        Modifier.size(alto).clip(Roseta).background(if (activa) color else Color.Transparent),
-                        contentAlignment = Alignment.Center
-                    ) { Icono(trazo, if (activa) Color.White else Color(0xFF8A86A0), 22.dp) }
-                    Text(nombre, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = if (activa) Tinta else Color(0xFF8A86A0))
-                }
-            }
+        if (!baja) Row(Modifier.fillMaxWidth().background(Color.White).navigationBarsPadding().padding(vertical = 8.dp)) {
+            PESTANAS.indices.forEach { Pestana(app, it, 34.dp, Modifier.weight(1f)) }
         }
+    }
+    }
+}
+
+@Composable
+private fun Pestana(app: MainActivity, i: Int, tam: Dp, modifier: Modifier) {
+    val (nombre, trazo, color) = PESTANAS[i]
+    val activa = app.pestana == i
+    val alto by animateDpAsState(if (activa) tam + 6.dp else tam, label = "alto")
+    Column(modifier.fillMaxWidth().pulsable { app.pestana = i }, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+        Box(
+            Modifier.size(alto).clip(Roseta).background(if (activa) color else Color.Transparent),
+            contentAlignment = Alignment.Center
+        ) { Icono(trazo, if (activa) Color.White else Color(0xFF8A86A0), 22.dp) }
+        Text(nombre, fontSize = 12.sp, lineHeight = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, color = if (activa) Tinta else Color(0xFF8A86A0))
     }
 }
 
@@ -246,9 +258,10 @@ fun Cartel(app: MainActivity, conFondo: Boolean = true, alCambiar: (Color) -> Un
     LaunchedEffect(color) { alCambiar(color) }
     val fondo by animateColorAsState(color, tween(600), label = "fondo")
     Column(Modifier.fillMaxWidth().background(if (conFondo) fondo else Color.Transparent).padding(vertical = 14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        HorizontalPager(pagina, contentPadding = PaddingValues(horizontal = if (conFondo) margenPara(460.dp, 18.dp) else 18.dp), pageSpacing = 10.dp) { i ->
+        val medida = if (esBaja()) 270.dp else 460.dp
+        BoxWithConstraints { HorizontalPager(pagina, contentPadding = PaddingValues(horizontal = if (conFondo) margenPara(maxWidth, medida, 18.dp) else 18.dp), pageSpacing = 10.dp) { i ->
             ImagenWeb(diapos[i].imagen, diapos[i].color, Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(RoundedCornerShape(22.dp))) { Puntos(tam = 9.dp) }
-        }
+        } }
         Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
             diapos.indices.forEach { i ->
                 val ancho by animateDpAsState(if (i == pagina.currentPage) 26.dp else 9.dp, label = "punto")
@@ -384,7 +397,8 @@ private fun Biblioteca(app: MainActivity) {
             ) {
                 Text("Biblioteca", color = Tinta, fontSize = 30.sp, fontWeight = FontWeight.Bold)
                 Text("Desliza y elige tu cuadernillo", color = Tinta)
-                HorizontalPager(pagina, contentPadding = PaddingValues(horizontal = margenPara(300.dp, 56.dp)), pageSpacing = 8.dp) { i ->
+                val medida = if (esBaja()) 170.dp else 300.dp
+                BoxWithConstraints { HorizontalPager(pagina, contentPadding = PaddingValues(horizontal = margenPara(maxWidth, medida, 56.dp)), pageSpacing = 8.dp) { i ->
                     val lejos = kotlin.math.abs(pagina.currentPage - i + pagina.currentPageOffsetFraction).coerceIn(0f, 1f)
                     Image(
                         painterResource(LIBROS[i].portada), LIBROS[i].titulo,
@@ -395,7 +409,7 @@ private fun Biblioteca(app: MainActivity) {
                         }.pulsable { app.abrirLibro(LIBROS[i]) }.clip(RoundedCornerShape(24.dp)),
                         contentScale = ContentScale.Crop
                     )
-                }
+                } }
                 Row(horizontalArrangement = Arrangement.spacedBy(7.dp)) {
                     LIBROS.indices.forEach { i ->
                         val ancho by animateDpAsState(if (i == actual) 26.dp else 9.dp, label = "punto")
@@ -405,7 +419,7 @@ private fun Biblioteca(app: MainActivity) {
             }
         }
         item {
-            Column(Modifier.padding(horizontal = margenPara(520.dp, 20.dp)), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            BoxWithConstraints { Column(Modifier.padding(horizontal = margenPara(maxWidth, 520.dp, 20.dp)), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 Text(LIBROS[actual].titulo, fontSize = 23.sp, lineHeight = 27.sp, fontWeight = FontWeight.Bold)
                 Row(Modifier.fillMaxWidth()) {
                     juegos[actual].forEach { (nombre, color) ->
@@ -419,7 +433,7 @@ private fun Biblioteca(app: MainActivity) {
                 }
                 Boton("Jugar con este cuadernillo") { app.abrirLibro(LIBROS[actual]) }
                 Tarjeta { Text("El cuadernillo en papel", fontWeight = FontWeight.Bold); Text(if (LIBROS[actual].id in A_LA_VENTA) "A la venta en Amazon." else "Próximamente a la venta.", color = Color(0xFF5E5A74)) }
-            }
+            } }
         }
     }
 }

@@ -69,6 +69,7 @@ fun muestra(app: MainActivity, intent: Intent?) {
         "catala" -> { app.pantalla = Pantalla.INICIO; app.recargar() }
         "code" -> { app.nivelesHechos = setOf("pjw-paso-1", "pjw-paso-2"); app.abrirCode() }
         "nivel" -> app.abrirJuego("pjw-paso-4", "Rodea la roca")
+        "si" -> app.abrirJuego("pjw-si-2", "Dos rocas")
         "pagina" -> app.abrirJuego("pjw-WEB-001", "Mi animal favorito")
         "preparada" -> app.abrirJuego("pja-puertas-logicas", "Puertas lógicas")
         "libro" -> app.abrirLibro(LIBROS[5])
