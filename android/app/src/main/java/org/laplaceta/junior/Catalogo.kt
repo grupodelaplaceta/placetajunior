@@ -35,8 +35,14 @@ val LIBROS = listOf(
     Libro("logica-3", "Lógica y patrones · 3 años", R.drawable.libro_logica_3),
     Libro("logica-4", "Lógica y patrones · 4 años", R.drawable.libro_logica_4),
     Libro("logica-5", "Lógica y patrones · 5 años", R.drawable.libro_logica_5),
-    Libro("letra-1", "Mi Letra Mola · 1.º de Primaria", R.drawable.libro_letra_1)
+    Libro("letra-1", "Mi Letra Mola · 1.º de Primaria", R.drawable.libro_letra_1),
+    Libro("botxifra-inicial", "BOTXIFRA. Cervell On · 6 a 8 años", R.drawable.libro_botxifra_inicial),
+    Libro("botxifra-mitja", "BOTXIFRA. Cervell Turbo · 8 a 10 años", R.drawable.libro_botxifra_mitja),
+    Libro("botxifra-superior", "BOTXIFRA. Cervell Pro · 10 a 12 años", R.drawable.libro_botxifra_superior)
 )
+
+/** Los que ya se pueden comprar en papel. La app solo lo dice: no lleva a la tienda. */
+val A_LA_VENTA = setOf("logica-3", "logica-4", "botxifra-inicial", "botxifra-mitja")
 
 private fun direccionImagen(x: String): String = when {
     x.isEmpty() || x.startsWith("data:") || x.startsWith("https://") -> x
@@ -78,8 +84,10 @@ private fun miniaturaPublicada(id: String, ajuste: JSONObject?): String {
 suspend fun actividades(copia: File): List<Actividad> {
     val lista = pedir("/api/junior/actividades?solo_publicas=1").optJSONArray("actividades") ?: return emptyList()
     // Las preparadas viven en la web, no en el servidor del catálogo; si fallan, el resto sigue igual
-    runCatching { pedir("/data/actividades-preparadas.json").optJSONArray("actividades") }.getOrNull()
-        ?.let { propias -> (0 until propias.length()).forEach { lista.put(propias.getJSONObject(it)) } }
+    for (archivo in listOf("actividades-preparadas", "niveles-code")) {
+        runCatching { pedir("/data/$archivo.json").optJSONArray("actividades") }.getOrNull()
+            ?.let { propias -> (0 until propias.length()).forEach { lista.put(propias.getJSONObject(it)) } }
+    }
     if (!copia.exists()) refrescarAjustes(copia)
     val ajustes = ajustesGuardados(copia)
     return (0 until lista.length()).mapNotNull { i ->

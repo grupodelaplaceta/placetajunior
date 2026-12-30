@@ -1,0 +1,441 @@
+{
+ "actividades": [
+  {
+   "id": "pjw-paso-1",
+   "titulo": "Dos pasos",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "6-10",
+   "miniatura_url": "/img/code/paso-1.webp?v=1",
+   "url": "/code/camino/paso-1",
+   "traducciones": {
+    "ca": {
+     "titulo": "Dos passos"
+    },
+    "eu": {
+     "titulo": "Bi urrats"
+    },
+    "en": {
+     "titulo": "Two steps"
+    }
+   }
+  },
+  {
+   "id": "pjw-paso-2",
+   "titulo": "Una esquina",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "6-10",
+   "miniatura_url": "/img/code/paso-2.webp?v=1",
+   "url": "/code/camino/paso-2",
+   "traducciones": {
+    "ca": {
+     "titulo": "Una cantonada"
+    },
+    "eu": {
+     "titulo": "Izkina bat"
+    },
+    "en": {
+     "titulo": "A corner"
+    }
+   }
+  },
+  {
+   "id": "pjw-paso-3",
+   "titulo": "Hacia arriba",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "6-10",
+   "miniatura_url": "/img/code/paso-3.webp?v=1",
+   "url": "/code/camino/paso-3",
+   "traducciones": {
+    "ca": {
+     "titulo": "Cap amunt"
+    },
+    "eu": {
+     "titulo": "Gorantz"
+    },
+    "en": {
+     "titulo": "Going up"
+    }
+   }
+  },
+  {
+   "id": "pjw-paso-4",
+   "titulo": "Rodea la roca",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "6-10",
+   "miniatura_url": "/img/code/paso-4.webp?v=1",
+   "url": "/code/camino/paso-4",
+   "traducciones": {
+    "ca": {
+     "titulo": "Envolta la roca"
+    },
+    "eu": {
+     "titulo": "Inguratu harkaitza"
+    },
+    "en": {
+     "titulo": "Around the rock"
+    }
+   }
+  },
+  {
+   "id": "pjw-paso-5",
+   "titulo": "Las dos monedas",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "6-10",
+   "miniatura_url": "/img/code/paso-5.webp?v=1",
+   "url": "/code/camino/paso-5",
+   "traducciones": {
+    "ca": {
+     "titulo": "Les dues monedes"
+    },
+    "eu": {
+     "titulo": "Bi txanponak"
+    },
+    "en": {
+     "titulo": "Two coins"
+    }
+   }
+  },
+  {
+   "id": "pjw-fallo-1",
+   "titulo": "Sobra un paso",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "6-10",
+   "miniatura_url": "/img/code/fallo-1.webp?v=1",
+   "url": "/code/camino/fallo-1",
+   "traducciones": {
+    "ca": {
+     "titulo": "Sobra un pas"
+    },
+    "eu": {
+     "titulo": "Urrats bat soberan"
+    },
+    "en": {
+     "titulo": "One step too many"
+    }
+   }
+  },
+  {
+   "id": "pjw-fallo-2",
+   "titulo": "La flecha equivocada",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "6-10",
+   "miniatura_url": "/img/code/fallo-2.webp?v=1",
+   "url": "/code/camino/fallo-2",
+   "traducciones": {
+    "ca": {
+     "titulo": "La fletxa equivocada"
+    },
+    "eu": {
+     "titulo": "Gezi okerra"
+    },
+    "en": {
+     "titulo": "The wrong arrow"
+    }
+   }
+  },
+  {
+   "id": "pjw-fallo-3",
+   "titulo": "Todo cambiado",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "6-10",
+   "miniatura_url": "/img/code/fallo-3.webp?v=1",
+   "url": "/code/camino/fallo-3",
+   "traducciones": {
+    "ca": {
+     "titulo": "Tot canviat"
+    },
+    "eu": {
+     "titulo": "Dena nahastuta"
+    },
+    "en": {
+     "titulo": "All mixed up"
+    }
+   }
+  },
+  {
+   "id": "pjw-WEB-002",
+   "titulo": "Título, dibujo y color",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "7-11",
+   "miniatura_url": "/img/code/web-002.webp?v=1",
+   "url": "/code/retos/WEB-002",
+   "traducciones": {
+    "ca": {
+     "titulo": "Títol, dibuix i color"
+    },
+    "eu": {
+     "titulo": "Izenburua, marrazkia eta kolorea"
+    },
+    "en": {
+     "titulo": "Title, picture and colour"
+    }
+   }
+  },
+  {
+   "id": "pjw-WEB-001",
+   "titulo": "Mi animal favorito",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "7-11",
+   "miniatura_url": "/img/code/web-001.webp?v=1",
+   "url": "/code/retos/WEB-001",
+   "traducciones": {
+    "ca": {
+     "titulo": "El meu animal preferit"
+    },
+    "eu": {
+     "titulo": "Nire animalia gogokoena"
+    },
+    "en": {
+     "titulo": "My favourite animal"
+    }
+   }
+  },
+  {
+   "id": "pjw-WEB-003",
+   "titulo": "Una tarjeta",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "7-11",
+   "miniatura_url": "/img/code/web-003.webp?v=1",
+   "url": "/code/retos/WEB-003",
+   "traducciones": {
+    "ca": {
+     "titulo": "Una targeta"
+    },
+    "eu": {
+     "titulo": "Txartel bat"
+    },
+    "en": {
+     "titulo": "A card"
+    }
+   }
+  },
+  {
+   "id": "pjw-repite-1",
+   "titulo": "¿Cuántas veces?",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "7-11",
+   "miniatura_url": "/img/code/repite-1.webp?v=1",
+   "url": "/code/camino/repite-1",
+   "traducciones": {
+    "ca": {
+     "titulo": "Quantes vegades?"
+    },
+    "eu": {
+     "titulo": "Zenbat aldiz?"
+    },
+    "en": {
+     "titulo": "How many times?"
+    }
+   }
+  },
+  {
+   "id": "pjw-repite-2",
+   "titulo": "La escalera",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "7-11",
+   "miniatura_url": "/img/code/repite-2.webp?v=1",
+   "url": "/code/camino/repite-2",
+   "traducciones": {
+    "ca": {
+     "titulo": "L’escala"
+    },
+    "eu": {
+     "titulo": "Eskailera"
+    },
+    "en": {
+     "titulo": "The stairs"
+    }
+   }
+  },
+  {
+   "id": "pjw-repite-3",
+   "titulo": "Monedas en fila",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "7-11",
+   "miniatura_url": "/img/code/repite-3.webp?v=1",
+   "url": "/code/camino/repite-3",
+   "traducciones": {
+    "ca": {
+     "titulo": "Monedes en fila"
+    },
+    "eu": {
+     "titulo": "Txanponak ilaran"
+    },
+    "en": {
+     "titulo": "Coins in a row"
+    }
+   }
+  },
+  {
+   "id": "pjw-repite-4",
+   "titulo": "Dos repeticiones",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "7-11",
+   "miniatura_url": "/img/code/repite-4.webp?v=1",
+   "url": "/code/camino/repite-4",
+   "traducciones": {
+    "ca": {
+     "titulo": "Dues repeticions"
+    },
+    "eu": {
+     "titulo": "Bi errepikapen"
+    },
+    "en": {
+     "titulo": "Two repeats"
+    }
+   }
+  },
+  {
+   "id": "pjw-WEB-004",
+   "titulo": "Botón sorpresa",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "8-12",
+   "miniatura_url": "/img/code/web-004.webp?v=1",
+   "url": "/code/retos/WEB-004",
+   "traducciones": {
+    "ca": {
+     "titulo": "Botó sorpresa"
+    },
+    "eu": {
+     "titulo": "Ustekabeko botoia"
+    },
+    "en": {
+     "titulo": "Surprise button"
+    }
+   }
+  },
+  {
+   "id": "pjw-WEB-005",
+   "titulo": "Un dibujo que se mueve",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "8-12",
+   "miniatura_url": "/img/code/web-005.webp?v=1",
+   "url": "/code/retos/WEB-005",
+   "traducciones": {
+    "ca": {
+     "titulo": "Un dibuix que es mou"
+    },
+    "eu": {
+     "titulo": "Mugitzen den marrazkia"
+    },
+    "en": {
+     "titulo": "A moving picture"
+    }
+   }
+  },
+  {
+   "id": "pjw-WEB-006",
+   "titulo": "¡Magia! El dibujo cambia",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "8-12",
+   "miniatura_url": "/img/code/web-006.webp?v=1",
+   "url": "/code/retos/WEB-006",
+   "traducciones": {
+    "ca": {
+     "titulo": "Màgia! El dibuix canvia"
+    },
+    "eu": {
+     "titulo": "Magia! Marrazkia aldatzen da"
+    },
+    "en": {
+     "titulo": "Magic! The picture changes"
+    }
+   }
+  },
+  {
+   "id": "pjw-si-1",
+   "titulo": "Salta la roca",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "8-12",
+   "miniatura_url": "/img/code/si-1.webp?v=1",
+   "url": "/code/camino/si-1",
+   "traducciones": {
+    "ca": {
+     "titulo": "Salta la roca"
+    },
+    "eu": {
+     "titulo": "Egin salto harkaitzari"
+    },
+    "en": {
+     "titulo": "Jump the rock"
+    }
+   }
+  },
+  {
+   "id": "pjw-si-2",
+   "titulo": "Dos rocas",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "8-12",
+   "miniatura_url": "/img/code/si-2.webp?v=1",
+   "url": "/code/camino/si-2",
+   "traducciones": {
+    "ca": {
+     "titulo": "Dues roques"
+    },
+    "eu": {
+     "titulo": "Bi harkaitz"
+    },
+    "en": {
+     "titulo": "Two rocks"
+    }
+   }
+  },
+  {
+   "id": "pjw-si-3",
+   "titulo": "Sin saltar",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "8-12",
+   "miniatura_url": "/img/code/si-3.webp?v=1",
+   "url": "/code/camino/si-3",
+   "traducciones": {
+    "ca": {
+     "titulo": "Sense saltar"
+    },
+    "eu": {
+     "titulo": "Salto egin gabe"
+    },
+    "en": {
+     "titulo": "No jumping"
+    }
+   }
+  },
+  {
+   "id": "pjw-WEB-007",
+   "titulo": "El cuento que cambia",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "9-13",
+   "miniatura_url": "/img/code/web-007.webp?v=1",
+   "url": "/code/retos/WEB-007",
+   "traducciones": {
+    "ca": {
+     "titulo": "El conte que canvia"
+    },
+    "eu": {
+     "titulo": "Aldatzen den ipuina"
+    },
+    "en": {
+     "titulo": "The story that changes"
+    }
+   }
+  },
+  {
+   "id": "pjw-crear",
+   "titulo": "Crea lo que quieras",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "9-13",
+   "miniatura_url": "/img/code/crear.webp?v=1",
+   "url": "/code/camino/crear",
+   "traducciones": {
+    "ca": {
+     "titulo": "Crea el que vulguis"
+    },
+    "eu": {
+     "titulo": "Sortu nahi duzuna"
+    },
+    "en": {
+     "titulo": "Create anything"
+    }
+   }
+  }
+ ]
+}

@@ -67,6 +67,8 @@ fun muestra(app: MainActivity, intent: Intent?) {
         "paso3" -> { app.etapa = INFANTIL; app.anios = 4; app.paso = 3 }
         "perfiles" -> { app.perfiles = listOf(Perfil("a", "Laia", 0, 3, false, "es"), Perfil("b", "Pol", 5, 1, true, "ca"), Perfil("c", "Nil", 3, 4, true, "es")); app.pantalla = Pantalla.PERFILES }
         "catala" -> { app.pantalla = Pantalla.INICIO; app.recargar() }
+        "code" -> app.abrirWeb("$WEB/app/android/code", "Code")
+        "nivel" -> app.abrirJuego("pjw-paso-1", "Code")
         "placetaid" -> app.abrirWeb("$PLACETAID/", "PlacetaID")
     }
     // El catálogo trae los títulos en el idioma elegido

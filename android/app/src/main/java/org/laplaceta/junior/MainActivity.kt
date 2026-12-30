@@ -238,6 +238,13 @@ class MainActivity : ComponentActivity() {
             val web = { abrirWeb("$WEB/app/android/actividades/$id", titulo); antesDeWeb = Pantalla.INICIO }
             // Las actividades preparadas (pja-) no están en el servidor: se juegan siempre en la web
             if (id.startsWith("pja-")) { web(); return@launch }
+            // Los niveles de Code (pjw-) tienen su propia página
+            if (id.startsWith("pjw-")) {
+                val nivel = id.removePrefix("pjw-")
+                abrirWeb("$WEB/code/${if (nivel.startsWith("WEB-")) "retos" else "camino"}/$nivel?app=android", titulo)
+                antesDeWeb = Pantalla.INICIO
+                return@launch
+            }
             try {
                 val actividad = pedir("/api/junior/actividades/$id", espera = 30000).getJSONObject("actividad")
                 val precio = precioDe(actividad)

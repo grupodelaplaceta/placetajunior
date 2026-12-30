@@ -192,7 +192,7 @@ private fun Ficha(texto: String, color: Color, activa: Boolean, alPulsar: () -> 
 }
 
 /** La voz de las instrucciones: el navegador interno de Android no trae la suya. */
-private class Voz(c: Context) {
+class Voz(c: Context) {
     private var lista = false
     private var pendiente: Pair<String, String>? = null
     private val motor: TextToSpeech = TextToSpeech(c.applicationContext) { estado ->
