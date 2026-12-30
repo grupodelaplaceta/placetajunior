@@ -1,12 +1,14 @@
 /* Biblioteca de Placeta Junior: actividades de ampliación de los cuadernillos en papel.
    Forman parte del catálogo normal (ids «pjb-…»), usan los colores del cuadernillo y no tienen PDF.
-   Para anunciar la compra: poner la dirección de Amazon en «amazon». */
+   Para anunciar la compra: añadir el ASIN de Amazon en «ASIN». */
 (function (g) {
   'use strict';
   const serie = (patron, huecos) => ({ serie: patron.split(' '), huecos: huecos || 1 });
   const fuera = (igual, distinto, total) => ({ igual, distinto, total });
   const vuelta = (igual, total) => ({ igual, espejo: true, total });
   const botxifra = (ciclo, edad, color, paginas, nombre, ids) => ({ id: 'botxifra-' + ciclo, edad, color, tinta: '#1E1845', paginas, titulo: 'BOTXIFRA. Cervell ' + nombre, coleccion: 'BotXifra · Primaria', lema: 'lema_bx_' + ciclo, desc: 'desc_bx', actividades: ids.map((id) => [id, '', 'preparada', 'pja-' + id]) });
+  // ASIN de Amazon de cada cuaderno a la venta; sin él sale «Próximamente»
+  const ASIN = { 'logica-3': 'B0HXTHRMDJ', 'logica-4': 'B0HXT37PWV', 'botxifra-inicial': 'B0HYBNGN6R', 'botxifra-mitja': 'B0HYBS8F1Q' };
   const LIBROS = [
     { id: 'logica-3', edad: 3, color: '#FFC500', tinta: '#1E1845', actividades: [
       ['patrones', 'Patrones', 'series_dibujos', { series: [serie('GATO PATO GATO PATO'), serie('SOL LUNA SOL LUNA'), serie('MANZANA PERA MANZANA PERA'), serie('PEZ RANA PEZ RANA'), serie('GLOBO FLOR GLOBO FLOR'), serie('COCHE TREN COCHE TREN')] }],
@@ -41,7 +43,7 @@
     botxifra('superior', '10-12', '#0C9462', 172, 'Pro', ['programas-con-variables', 'bucles-con-candela', 'puertas-logicas', 'numeros-con-ingenio', 'mensajes-secretos', 'viaje-por-internet', 'media-mediana-moda', 'seguro-en-internet', 'trucos-de-pantalla', 'entrena-una-ia'])
   ];
   LIBROS.forEach((l) => {
-    l.titulo = l.titulo || 'Lógica y patrones'; l.coleccion = l.coleccion || 'Piensa y juega · Educación Infantil'; l.paginas = l.paginas || 110; l.amazon = '';
+    l.titulo = l.titulo || 'Lógica y patrones'; l.coleccion = l.coleccion || 'Piensa y juega · Educación Infantil'; l.paginas = l.paginas || 110; l.amazon = ASIN[l.id] ? 'https://www.amazon.es/dp/' + ASIN[l.id] : '';
     l.portada = '/img/biblioteca/' + l.id + '.webp';
     l.tema = { fondo: '#FAEBC0', principal: '#7C3AED', tinta: l.tinta, acento: l.color };
   });

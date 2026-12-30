@@ -21,7 +21,8 @@ test('biblioteca: cuadernillos con sus actividades, miniaturas y colores', () =>
     assert.ok(a.contenido.tema.fondo && a.cuadernillo);
     assert.equal(B.get(a.id).id, a.id);
   });
-  assert.match(B.promo('logica-3'), /Próximamente/);
+  assert.match(B.promo('logica-3'), /href="https:\/\/www\.amazon\.es\/dp\/B0[A-Z0-9]{8}"/);
+  assert.match(B.promo('logica-5'), /Próximamente/);
 });
 
 test('biblioteca: los juegos de un cuadernillo existen en la web y tienen miniatura', () => {

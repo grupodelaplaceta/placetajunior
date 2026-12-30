@@ -134,7 +134,7 @@ El programa instalable vive en el repositorio `grupodelaplaceta/pjio` y usa la A
 
 ## Biblioteca de cuadernillos
 
-`/biblioteca`: actividades que amplían los cuadernillos en papel, sin PDF. Se definen en `public/js/pj-biblioteca.js` (cuadernillos, colores y actividades); cuando haya enlace de compra, se pone en `amazon`. Los tipos de lógica están en `public/js/actividades/logica.js`.
+`/biblioteca`: actividades que amplían los cuadernillos en papel, sin PDF. Se definen en `public/js/pj-biblioteca.js` (cuadernillos, colores y actividades); cuando un cuadernillo esté a la venta, se añade su ASIN en `ASIN`. Los tipos de lógica están en `public/js/actividades/logica.js`.
 
 Los cuadernos BotXifra (Cervell On, Turbo y Pro) enlazan diez actividades preparadas cada uno, una por tema (tipo `preparada` en `pj-biblioteca.js`).
 
