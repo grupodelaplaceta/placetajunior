@@ -7,6 +7,7 @@ Formato Keep a Changelog; versionado semantico.
 - 18 actividades preparadas nuevas (30 en total), en castellano, catalán, euskera e inglés, para cubrir los diez temas en los tres ciclos. Las 12 anteriores no cambian.
 - Categoría «Pensamiento computacional» (BOTXIFRA en catalán) en las actividades preparadas.
 - Biblioteca: los cuadernos Cervell On, Turbo y Pro, con diez actividades enlazadas cada uno, y sus páginas para buscadores.
+- Biblioteca: botón de compra en Amazon para Cervell On, Cervell Turbo y los cuadernos de lógica de 3 y 4 años.
 
 ## 2026-12-29 · App 26.12.5: eliminar la cuenta
 
