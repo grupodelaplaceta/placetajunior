@@ -70,3 +70,14 @@ Estas modalidades están implementadas en el repositorio principal; no dependen 
 El Studio ofrece controles visuales para los ajustes y los ejercicios de las modalidades. En el reloj, las horas se introducen en formato de 24 horas (`16:30`) y el docente elige la representación analógica, digital o combinada. La medición geométrica muestra rectángulos cuadriculados con dimensiones en centímetros. El tipo de dados admite retos con caras propias y las monedas/billetes de euros se dibujan con recursos SVG locales. El mapa del tesoro permite seleccionar casillas, usar flechas o trazar la ruta arrastrando con ratón o pantalla táctil.
 
 Para añadir una modalidad nueva, sigue la guía de [`public/js/actividades/README.md`](../../public/js/actividades/README.md), registra tipo y opciones en el Studio, añade traducciones y actualización de catálogo/DevAI/PDF/offline, y comprueba reproducción, vista previa y publicación con pruebas.
+
+## 4. Tipos de los cuadernos BotXifra — `public/js/actividades/juegos-lc.js`
+
+| `tipo` | Qué trabaja | `ejercicios` |
+|---|---|---|
+| `bx_bucle` | Bucles | `{pregunta, cols, filas, inicio:[c,f], meta:[c,f], bloques:[["R",3],["U",2]]}`: flechas y veces que se repiten |
+| `bx_binario` | Código binario | `{pregunta, numero, bits}` |
+| `bx_cifra` | Mensajes cifrados | `{pregunta, clave:[["▲","S"],…], mensaje:["▲",…]}` |
+| `bx_puertas` | Lógica | `{pregunta, puerta:"Y"\|"O"\|"NO"\|"YNO"\|"XO"}` |
+
+Los ejercicios están en `public/js/pj-demos-botxifra.js` (B28–B47), se agrupan en actividades en `public/js/pj-junior.js` y se enlazan con cada cuaderno en `public/js/pj-biblioteca.js` (tipo `preparada`). Después: `node tools/catalogo-preparadas.cjs`, `python3 tools/miniaturas-preparadas.py <slug>`, `lib/seo/paginas.json` y `npm test`.

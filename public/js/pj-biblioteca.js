@@ -6,6 +6,7 @@
   const serie = (patron, huecos) => ({ serie: patron.split(' '), huecos: huecos || 1 });
   const fuera = (igual, distinto, total) => ({ igual, distinto, total });
   const vuelta = (igual, total) => ({ igual, espejo: true, total });
+  const botxifra = (ciclo, edad, color, paginas, nombre, ids) => ({ id: 'botxifra-' + ciclo, edad, color, tinta: '#1E1845', paginas, titulo: 'BOTXIFRA. Cervell ' + nombre, coleccion: 'BotXifra · Primaria', lema: 'lema_bx_' + ciclo, desc: 'desc_bx', actividades: ids.map((id) => [id, '', 'preparada', 'pja-' + id]) });
   const LIBROS = [
     { id: 'logica-3', edad: 3, color: '#FFC500', tinta: '#1E1845', actividades: [
       ['patrones', 'Patrones', 'series_dibujos', { series: [serie('GATO PATO GATO PATO'), serie('SOL LUNA SOL LUNA'), serie('MANZANA PERA MANZANA PERA'), serie('PEZ RANA PEZ RANA'), serie('GLOBO FLOR GLOBO FLOR'), serie('COCHE TREN COCHE TREN')] }],
@@ -33,10 +34,14 @@
       ['palabras', 'Traza palabras', 'juego', 'Traça paraules'],
       ['nombre', 'Escribe el nombre', 'juego', 'Escriu el nom'],
       ['frases', 'Ordena la frase', 'juego', 'Ordena la frase']
-    ] }
+    ] },
+    // BotXifra: una actividad por tema, en el orden del cuaderno (tipo «preparada»: su ficha está en pj-junior.js)
+    botxifra('inicial', '6-8', '#1288EA', 152, 'On', ['primeros-algoritmos', 'candela-programadora', 'patrones-y-repeticiones', 'quien-es', 'numeros-traviesos', 'mensajes-de-figuras', 'maquinas-de-cada-dia', 'mis-primeros-datos', 'pantallas-con-cabeza', 'ensena-a-la-maquina']),
+    botxifra('mitja', '8-10', '#6A37E8', 192, 'Turbo', ['pensar-como-una-maquina', 'candela-programadora', 'bucles-con-candela', 'cada-cosa-en-su-sitio', 'calculo-y-medidas', 'codigo-binario', 'archivos-y-ordenadores', 'detectives-de-datos', 'detectives-noticias', 'entrena-una-ia']),
+    botxifra('superior', '10-12', '#0C9462', 172, 'Pro', ['programas-con-variables', 'bucles-con-candela', 'puertas-logicas', 'numeros-con-ingenio', 'mensajes-secretos', 'viaje-por-internet', 'media-mediana-moda', 'seguro-en-internet', 'trucos-de-pantalla', 'entrena-una-ia'])
   ];
   LIBROS.forEach((l) => {
-    l.titulo = l.titulo || 'Lógica y patrones'; l.coleccion = l.coleccion || 'Piensa y juega · Educación Infantil'; l.paginas = 110; l.amazon = '';
+    l.titulo = l.titulo || 'Lógica y patrones'; l.coleccion = l.coleccion || 'Piensa y juega · Educación Infantil'; l.paginas = l.paginas || 110; l.amazon = '';
     l.portada = '/img/biblioteca/' + l.id + '.webp';
     l.tema = { fondo: '#FAEBC0', principal: '#7C3AED', tinta: l.tinta, acento: l.color };
   });
@@ -71,6 +76,10 @@
     d_laberintos: ['Busca el camino de salida', 'Busca el camí de sortida', 'Bilatu irteerako bidea', 'Find the way out'],
     lema_letra: ['Mi Letra Mola', 'Mi Letra Mola', 'Mi Letra Mola', 'Mi Letra Mola'],
     desc_letra: ['Del cuadernillo «Mi Letra Mola» (1.º de Primaria) de Placeta Junior: trazos, letras, palabras y frases.', 'Del quadern «Mi Letra Mola» (1r de Primària) de Placeta Junior: traços, lletres, paraules i frases.', 'Placeta Junior-en «Mi Letra Mola» koadernotik (Lehen Hezkuntzako 1. maila): trazuak, letrak, hitzak eta esaldiak.', 'From the Placeta Junior workbook “Mi Letra Mola” (Year 1): strokes, letters, words and sentences.'],
+    lema_bx_inicial: ['BOTXIFRA. Cervell On', 'BOTXIFRA. Cervell On', 'BOTXIFRA. Cervell On', 'BOTXIFRA. Cervell On'],
+    lema_bx_mitja: ['BOTXIFRA. Cervell Turbo', 'BOTXIFRA. Cervell Turbo', 'BOTXIFRA. Cervell Turbo', 'BOTXIFRA. Cervell Turbo'],
+    lema_bx_superior: ['BOTXIFRA. Cervell Pro', 'BOTXIFRA. Cervell Pro', 'BOTXIFRA. Cervell Pro', 'BOTXIFRA. Cervell Pro'],
+    desc_bx: ['Lógica, robots y mundo digital para {n} años. El cuaderno está en catalán; las actividades, en cuatro idiomas.', 'Lògica, robots i món digital per a {n} anys. El quadern és en català; les activitats, en quatre idiomes.', 'Logika, robotak eta mundu digitala, {n} urte. Koadernoa katalanez dago; jarduerak, lau hizkuntzatan.', 'Logic, robots and the digital world, ages {n}. The workbook is in Catalan; the activities, in four languages.'],
     rectas: ['Rectas y bucles', 'Rectes i bucles', 'Zuzenak eta kiribilak', 'Lines and loops'],
     ondas: ['Ondas y zigzags', 'Ones i zigzags', 'Uhinak eta sigi-sagak', 'Waves and zigzags'],
     abecedario: ['El abecedario', 'L’abecedari', 'Alfabetoa', 'The alphabet'],
@@ -102,8 +111,8 @@
       cuadernillo: l.id, contenido: { tema: l.tema, cuadernillo: l.id, bloques: [{ tipo, datos }] }
     };
   }
-  // Los juegos de trazos ya están en la sección de juegos: no se repiten en el catálogo de actividades
-  const catalogables = (l) => l.actividades.filter((a) => a[2] !== 'juego').map((a) => actividad(l, a));
+  // Los juegos de trazos y las actividades preparadas ya salen en su sección: no se repiten en el catálogo
+  const catalogables = (l) => l.actividades.filter((a) => a[2] !== 'juego' && a[2] !== 'preparada').map((a) => actividad(l, a));
   const todas = () => LIBROS.flatMap(catalogables);
   // Sin PDF: en su lugar se anuncia el cuadernillo en papel
   function promo(id) {

@@ -1,6 +1,6 @@
 """Miniaturas 16:9 de las actividades preparadas (public/img/actividades/pja-*.webp).
-Uso: python3 tools/miniaturas-preparadas.py   (necesita Playwright y Pillow)"""
-import base64, io, pathlib
+Uso: python3 tools/miniaturas-preparadas.py [slug…]   (sin slugs, todas; necesita Playwright y Pillow)"""
+import base64, io, pathlib, sys
 from PIL import Image
 from playwright.sync_api import sync_playwright
 
@@ -126,10 +126,79 @@ def disena():
         for c, v in enumerate(fila): h += caja(790 + c * 72, 140 + f * 72, 64, 64, fondo='#F04F6E' if v == 'R' else '#fff', radio=12, extra='box-shadow:none')
     return h
 
+# ---------- cuadernos BotXifra ----------
+def bombilla(x, y, w, on):
+    return svg(x, y, w, w, f'<path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" fill="{"#FFC400" if on else "#E4E0F0"}" stroke="#1D1744" stroke-width="1.3" stroke-linejoin="round"/><path d="M9 20h6M10.5 22.5h3" stroke="#1D1744" stroke-width="1.6" stroke-linecap="round"/>', '0 0 24 24')
+def robot(x, y, w, col='#12C894'):
+    return svg(x, y, w, w * 1.18, f'<path d="M50 16V6" stroke="#1D1744" stroke-width="4"/><circle cx="50" cy="6" r="6" fill="#FF8A00"/><rect x="12" y="18" width="76" height="60" rx="16" fill="#fff" stroke="#1D1744" stroke-width="4"/><circle cx="34" cy="44" r="9" fill="#2F7BFF"/><circle cx="66" cy="44" r="9" fill="#2F7BFF"/><path d="M36 62q14 9 28 0" fill="none" stroke="#1D1744" stroke-width="4" stroke-linecap="round"/><rect x="26" y="84" width="48" height="30" rx="8" fill="{col}" stroke="#1D1744" stroke-width="4"/>', '0 0 100 118')
+SI, NO = 'M4 12l5 5L20 6', 'M6 6l12 12M18 6L6 18'
+def pasos():
+    h = ''
+    for i, (c, d) in enumerate((('#2F7BFF', 'grifo'), ('#FFC400', 'mano'), ('#12C894', 'sol'))):
+        h += caja(90 + i * 360, 170, 300, 300, fondo='#fff') + dib(d, 190, 145 + i * 360, 235, 0, False) + caja(70 + i * 360, 110, 110, 110, str(i + 1), c, fs=70, r=-6, radio=55)
+    return h
+def patrones():
+    h = ''.join(dib(d, 190, 70 + i * 220, 90) for i, d in enumerate(('sol', 'luna', 'sol', 'luna'))) + caja(950, 90, 190, 190, '?', '#FFC400', fs=120, r=5)
+    return h + caja(230, 360, 420, 170, '3 ×', '#FF8A00', '#fff', -3, 110) + caja(690, 360, 170, 170, icono(FLECHA['r'], '#fff', 11), '#2F7BFF', r=4)
+def traviesos():
+    return dib('gato', 260, 90, 70, -6) + dib('gato', 260, 380, 110, 5) + caja(720, 90, 400, 180, '7 + ?', fs=110, r=4) + caja(760, 330, 220, 220, '10', '#FFC400', fs=130, r=-7) + dib('globo', 200, 480, 370, 8, False)
+def figuras():
+    h = ''
+    for i, (f, l, c) in enumerate((('▲', 'S', '#F04F6E'), ('●', 'O', '#2F7BFF'), ('■', 'L', '#12C894'))):
+        h += caja(170 + i * 300, 70, 240, 200, f, col=c, fs=140) + caja(190 + i * 300, 340, 200, 200, l, '#FFC400', fs=130, r=(-4, 3, -3)[i])
+    return h
+def aparatos():
+    return robot(110, 70, 360) + dib('lampara', 230, 560, 80, -5) + dib('libro', 230, 860, 90, 6) + caja(600, 370, 150, 150, icono(SI, '#fff', 12), '#12C894') + caja(900, 380, 150, 150, icono(NO, '#fff', 12), '#F04F6E')
+def primeros():
+    h = caja(90, 60, 620, 490, fondo='#fff')
+    for i, (al, c, d) in enumerate(((170, '#12C894', 'pera'), (290, '#7C3AED', 'uva'), (110, '#FFC400', 'limon'))): h += caja(150 + i * 185, 410 - al, 130, al, fondo=c, radio=18, extra='box-shadow:none') + dib(d, 100, 165 + i * 185, 425, 0, False)
+    return h + dib('dado', 300, 800, 150, 10)
+def pantallas():
+    h = caja(110, 90, 660, 430, fondo='#1D1744', radio=44) + caja(145, 125, 590, 360, fondo='#fff', radio=20, extra='box-shadow:none') + dib('helado', 230, 180, 190, -5, False) + caja(450, 190, 230, 100, '3 €', '#FFC400', fs=64, r=5) + caja(450, 340, 230, 80, '', '#F04F6E', radio=40)
+    return h + dib('ojo', 270, 840, 170, 8)
+def ensena():
+    return robot(90, 70, 360, '#FF8A00') + dib('perro', 210, 530, 60, -5) + dib('pera', 210, 780, 60, 5) + dib('rana', 210, 530, 330, 5) + dib('fresa', 210, 780, 330, -5) + caja(1020, 220, 130, 130, '?', '#FFC400', fs=90, r=8, radio=65)
+def bucles():
+    h = caja(80, 150, 480, 270, fondo='#FFF3C4') + caja(110, 180, 180, 210, '4 ×', '#FF8A00', '#fff', fs=90) + caja(330, 200, 190, 170, icono(FLECHA['r'], '#fff', 11), '#2F7BFF')
+    for f in range(3):
+        for c in range(4): h += caja(630 + c * 130, 90 + f * 130, 116, 116, fondo='#fff' if (c + f) % 2 else '#EEF0FF', radio=22, extra='box-shadow:none')
+    return h + svg(630, 350, 506, 116, '<path d="M60 58H400" stroke="#2F7BFF" stroke-width="16" stroke-linecap="round" stroke-dasharray="2 34"/>', '0 0 506 116') + caja(1020, 350, 116, 116, icono(ESTRELLA, '#FF8A00', 9), '#FFF3C4', radio=22)
+def ingenio():
+    return caja(110, 80, 190, 190, '2', fs=120, r=-6) + caja(340, 100, 190, 190, '3', fs=120, r=5) + caja(570, 80, 190, 190, '4', fs=120, r=-3) + caja(300, 350, 270, 190, '24', '#FFC400', fs=130, r=4) + caja(700, 350, 200, 200, '×', '#12C894', '#fff', 6, 140) + caja(930, 180, 190, 190, '?', '#F04F6E', '#fff', 9, 130, 95)
+def binario():
+    h = ''
+    for i, (n, v) in enumerate(((8, 1), (4, 0), (2, 0), (1, 1))): h += caja(80 + i * 200, 100, 180, 420, fondo='#FFF3C4' if v else '#fff') + bombilla(100 + i * 200, 120, 140, v) + caja(100 + i * 200, 285, 140, 90, str(n), 'none', extra='box-shadow:none') + caja(100 + i * 200, 385, 140, 100, str(v), 'none', '#7C3AED', fs=80, extra='box-shadow:none')
+    return h + caja(920, 200, 210, 210, '9', '#1D1744', '#FFC400', 6, 150)
+def secretos():
+    h = ''.join(caja(90 + i * 180, 80, 160, 160, l, '#1D1744', '#FFC400', fs=100) + caja(90 + i * 180, 350, 160, 160, m, fs=100) for i, (l, m) in enumerate(zip('OXQD', 'LUNA')))
+    return h + svg(840, 110, 300, 380, '<path d="M28 50V34a22 22 0 0144 0v16" fill="none" stroke="#1D1744" stroke-width="10"/><rect x="12" y="50" width="76" height="62" rx="14" fill="#FFC400" stroke="#1D1744" stroke-width="5"/><circle cx="50" cy="76" r="9" fill="#1D1744"/><path d="M50 78v16" stroke="#1D1744" stroke-width="8" stroke-linecap="round"/>', '0 0 100 125')
+def internet():
+    h = caja(90, 80, 470, 330, fondo='#1D1744', radio=34) + caja(120, 110, 410, 270, fondo='#fff', radio=16, extra='box-shadow:none') + dib('castillo', 200, 225, 145, 0, False) + caja(250, 430, 150, 70, '', '#1D1744', radio=16)
+    for i in range(3): h += caja(840, 90 + i * 150, 280, 125, '', '#fff', radio=22) + caja(875, 130 + i * 150, 44, 44, '', ('#12C894', '#FFC400', '#F04F6E')[i], radio=22, extra='box-shadow:none') + caja(945, 140 + i * 150, 140, 24, '', '#D9D4EE', radio=12, extra='box-shadow:none')
+    return h + svg(575, 170, 250, 220, '<path d="M10 30H215M190 10l28 20-28 20M240 110H35M60 90l-28 20 28 20" fill="none" stroke="#FFC400" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>', '0 0 250 140')
+def entrena():
+    return robot(820, 80, 320, '#7C3AED') + ''.join(caja(x, y, 220, 220, fondo=c, r=r) + dib('gato', 160, x + 30, y + 30, r, False) for x, y, c, r in ((80, 60, '#fff', -5), (330, 80, '#FFE3C2', 4), (80, 330, '#DDF7EC', 4), (330, 340, '#EAF4FF', -4))) + caja(610, 230, 160, 160, icono(FLECHA['r'], '#fff', 11), '#FF8A00')
+def variables():
+    return svg(100, 120, 420, 400, '<path d="M8 34h84v56H8z" fill="#FFC400" stroke="#1D1744" stroke-width="4" stroke-linejoin="round"/><path d="M8 34L20 14h60l12 20z" fill="#FFE08A" stroke="#1D1744" stroke-width="4" stroke-linejoin="round"/>') + caja(200, 290, 220, 170, 'x', 'none', fs=150, extra='box-shadow:none') + caja(620, 90, 480, 130, 'x = 1', fs=84, r=-2) + caja(620, 270, 480, 130, 'x = x × 2', col='#7C3AED', fs=76, r=2) + caja(780, 440, 170, 120, '?', '#F04F6E', '#fff', -5, 90)
+def puertas():
+    def inter(y, on, n): return caja(90, y, 110, 130, n, 'none', '#fff', fs=100, extra='box-shadow:none') + caja(220, y + 15, 210, 105, '', '#12C894' if on else '#8A84A8', radio=52) + caja(330 if on else 232, y + 25, 85, 85, '', '#fff', radio=43, extra='box-shadow:none')
+    return inter(110, True, 'A') + inter(350, True, 'B') + svg(440, 100, 480, 400, '<path d="M0 72H130M0 312H130M320 192H470" stroke="#fff" stroke-width="16" stroke-linecap="round"/><path d="M120 20h80a172 172 0 010 344h-80z" fill="#fff" stroke="#1D1744" stroke-width="14" stroke-linejoin="round"/>', '0 0 480 400') + caja(585, 220, 170, 150, 'AND', 'none', fs=70, extra='box-shadow:none') + bombilla(870, 130, 290, 1)
+def media():
+    h = ''
+    for i, v in enumerate((3, 3, 5, 8, 11)): h += caja(90 + i * 155, 460 - v * 32, 130, v * 32, '', ('#F04F6E', '#F04F6E', '#FFC400', '#2F7BFF', '#12C894')[i], radio=16) + caja(90 + i * 155, 475, 130, 80, str(v), 'none', '#fff', fs=62, extra='box-shadow:none')
+    return h + svg(80, 255, 800, 30, '<path d="M8 15H790" stroke="#fff" stroke-width="10" stroke-dasharray="22 20" stroke-linecap="round"/>', '0 0 800 30') + caja(910, 170, 210, 210, '6', '#fff', '#7C3AED', 6, 150)
+def trucos():
+    return caja(90, 80, 560, 280, '', '#fff', r=-3) + caja(140, 130, 460, 34, '', '#D9D4EE', r=-3, radio=17, extra='box-shadow:none') + caja(140, 205, 330, 34, '', '#D9D4EE', r=-3, radio=17, extra='box-shadow:none') + caja(150, 265, 330, 60, '● ● ● ●', '#FFF3C4', '#7C3AED', -3, 34, 16, 'box-shadow:none') + caja(120, 410, 390, 130, 'OK!', '#12C894', '#fff', 0, 86, 65) + caja(550, 450, 90, 46, 'no', '#8A84A8', '#fff', 0, 28, 23, 'box-shadow:none') + svg(740, 90, 400, 400, '<path d="M50 8L95 88H5z" fill="#FFC400" stroke="#1D1744" stroke-width="5" stroke-linejoin="round"/><path d="M50 36v26M50 74v1" stroke="#1D1744" stroke-width="9" stroke-linecap="round"/>')
+
 LISTA = [('candela-programadora', candela, '#5B3FD6'), ('detectives-noticias', noticias, '#2F7BFF'), ('seguro-en-internet', seguro, '#7C3AED'),
          ('archivos-y-ordenadores', archivos, '#1F5FD0'), ('cada-cosa-en-su-sitio', sitio, '#FF8A00'), ('detectives-de-datos', datos, '#0FA87C'),
          ('calculo-y-medidas', calculo, '#128C69'), ('palabras-en-forma', palabras, '#F04F6E'), ('letras-y-frases', letras, '#D93A5B'),
-         ('pensar-como-una-maquina', maquina, '#3D2AA8'), ('quien-es', quien, '#E67600'), ('disena-y-presenta', disena, '#4B2FC4')]
+         ('pensar-como-una-maquina', maquina, '#3D2AA8'), ('quien-es', quien, '#E67600'), ('disena-y-presenta', disena, '#4B2FC4'),
+         ('primeros-algoritmos', pasos, '#1288EA'), ('patrones-y-repeticiones', patrones, '#5B3FD6'), ('numeros-traviesos', traviesos, '#128C69'), ('mensajes-de-figuras', figuras, '#7C3AED'),
+         ('maquinas-de-cada-dia', aparatos, '#1F5FD0'), ('mis-primeros-datos', primeros, '#E67600'), ('pantallas-con-cabeza', pantallas, '#D93A5B'), ('ensena-a-la-maquina', ensena, '#3D2AA8'),
+         ('bucles-con-candela', bucles, '#6A37E8'), ('numeros-con-ingenio', ingenio, '#2456A6'), ('codigo-binario', binario, '#4B2FC4'), ('mensajes-secretos', secretos, '#6D28D9'),
+         ('viaje-por-internet', internet, '#2F7BFF'), ('entrena-una-ia', entrena, '#0C9462'), ('programas-con-variables', variables, '#08613F'), ('puertas-logicas', puertas, '#B0244A'),
+         ('media-mediana-moda', media, '#3D2AA8'), ('trucos-de-pantalla', trucos, '#C2560A')]
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
@@ -137,6 +206,7 @@ def main():
     with sync_playwright() as p:
         b = p.chromium.launch(); pg = b.new_page(viewport={'width': 1200, 'height': 675})
         for slug, hacer, color in LISTA:
+            if sys.argv[1:] and slug not in sys.argv[1:]: continue
             fondo = (f'<div style="position:absolute;left:-160px;top:-220px;width:620px;height:620px;border-radius:50%;background:rgba(255,255,255,.10)"></div>'
                      f'<div style="position:absolute;right:-180px;bottom:-280px;width:720px;height:720px;border-radius:50%;background:rgba(29,23,68,.14)"></div>')
             franja = ''.join(f'<i style="flex:1;background:{c}"></i>' for c in ('#F04F6E', '#FF8A00', '#FFC400', '#12C894', '#2F7BFF', '#7C3AED'))

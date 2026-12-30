@@ -14,7 +14,7 @@ function motor() {
 }
 
 test('biblioteca: cuadernillos con sus actividades, miniaturas y colores', () => {
-  assert.deepEqual(B.libros.map((l) => l.edad), [3, 4, 5, 6]);
+  assert.deepEqual(B.libros.map((l) => l.edad), [3, 4, 5, 6, '6-8', '8-10', '10-12']);
   assert.equal(new Set(B.todas().map((a) => a.id)).size, 12);
   B.todas().forEach((a) => {
     assert.ok(fs.existsSync('public' + a.miniatura_url.split('?')[0]), a.miniatura_url);
@@ -30,6 +30,17 @@ test('biblioteca: los juegos de un cuadernillo existen en la web y tienen miniat
   const juegos = B.libros.flatMap((l) => l.actividades).filter((a) => a[2] === 'juego');
   assert.equal(juegos.length, 6);
   juegos.forEach((a) => { assert.ok(window.PJ_JUEGOS_ID.includes(a[3]), a[3]); assert.ok(window.PJ_GIMG[a[3]], a[3]); });
+});
+
+test('biblioteca: cada cuaderno BotXifra enlaza diez actividades preparadas que existen', () => {
+  const J = require('../public/js/pj-junior.js');
+  const libros = B.libros.filter((l) => l.id.startsWith('botxifra-'));
+  assert.equal(libros.length, 3);
+  libros.forEach((l) => {
+    assert.ok(fs.existsSync('public' + l.portada), l.portada);
+    assert.equal(new Set(l.actividades.map((a) => a[3])).size, 10, l.id);
+    l.actividades.forEach((a) => assert.ok(J.get(a[3]), a[3]));
+  });
 });
 
 test('biblioteca: todas las actividades generan pantallas y sus dibujos existen', () => {

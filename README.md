@@ -136,6 +136,8 @@ El programa instalable vive en el repositorio `grupodelaplaceta/pjio` y usa la A
 
 `/biblioteca`: actividades que amplían los cuadernillos en papel, sin PDF. Se definen en `public/js/pj-biblioteca.js` (cuadernillos, colores y actividades); cuando haya enlace de compra, se pone en `amazon`. Los tipos de lógica están en `public/js/actividades/logica.js`.
 
+Los cuadernos BotXifra (Cervell On, Turbo y Pro) enlazan diez actividades preparadas cada uno, una por tema (tipo `preparada` en `pj-biblioteca.js`).
+
 ## Tipos de actividad de Lengua
 
 `letras`, `silabas`, `frases` y `lectura` (`public/js/actividades/lengua.js`). Para añadir palabras, frases o cuentos, edita `public/js/lengua-datos.js`.
