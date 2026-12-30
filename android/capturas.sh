@@ -71,15 +71,18 @@ PY
 echo "===TABLETA==="; base64 -w 4000 capturas/tableta.jpg; echo "===FINT==="
 # En horizontal: móvil y tableta
 "$ADB" shell settings put system accelerometer_rotation 0
-H="inicio actividades biblioteca perfil code nivel si pagina preparada infantil-pintar juego:act-1786221946302-a5f06d:Eleccion t-inicio t-biblioteca t-code t-nivel"
+H="inicio actividades biblioteca perfil code nivel si pagina preparada infantil-pintar juego:act-1786221946302-a5f06d:Eleccion libro juego:43d212ee-debf-4ae9-9f39-b79a22eba44c:Eleccion t-inicio t-biblioteca"
 for m in $H; do
   [ "$m" = t-inicio ] && { "$ADB" shell wm size 1600x2560; "$ADB" shell wm density 320; sleep 8; }
   "$ADB" shell am force-stop org.laplaceta.junior
   "$ADB" shell settings put system user_rotation 1
   "$ADB" shell am start -W -n org.laplaceta.junior/.MainActivity --es muestra "${m#t-}" >/dev/null
-  case "$m" in *nivel|si|pagina|preparada) sleep 25 ;; *) sleep 12 ;; esac
+  # A veces el sistema vuelve solo a vertical al cerrar la app: se fija otra vez con ella abierta
+  "$ADB" shell cmd window user-rotation lock 1 || true
+  case "$m" in *nivel|si|pagina|preparada|libro) sleep 25 ;; *) sleep 12 ;; esac
   "$ADB" exec-out screencap -p > "capturas/horizontal-${m//:/_}.png"
 done
+"$ADB" shell cmd window user-rotation free || true
 "$ADB" shell settings put system user_rotation 0; "$ADB" shell wm size reset; "$ADB" shell wm density reset
 H="$H" python3 - <<'PY'
 import os

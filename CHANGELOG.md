@@ -8,7 +8,7 @@ Formato Keep a Changelog; versionado semantico.
 - Sin conexión, el inicio enseña lo que va dentro; el resto se suma al volver la red.
 - Barra superior más baja (62 en vez de 100 en el inicio y 54 en vez de 76 en el resto); las actividades y Code ya no llevan dos barras seguidas.
 - Tableta: carteles, portadas, botones y ejercicios con una anchura cómoda y centrados, y las puertas de Infantil y Code juntas.
-- Móvil en horizontal: el menú pasa a un lado, las barras y carteles bajan de altura y los niveles de Code caben enteros, con «¡Probar!» a la vista. Nada queda debajo de la cámara.
+- Móvil en horizontal: el menú pasa a un lado, las barras y carteles bajan de altura y los niveles de Code caben enteros, con «¡Probar!» a la vista. Nada queda debajo de la cámara. Las respuestas de los tests se ven todas a la vez y las instrucciones de Infantil caben enteras.
 - Edades: los juegos de Infantil muestran la suya en la app y en la web, y ninguna actividad se queda sin clasificar (6-12 si no la trae).
 
 ## 2026-12-30 · App 26.12.6: Code y los cuadernos BotXifra
