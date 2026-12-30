@@ -2,6 +2,7 @@ package org.laplaceta.junior
 
 import android.annotation.SuppressLint
 import android.net.Uri
+import android.view.ViewGroup
 import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceError
@@ -65,6 +66,8 @@ fun VistaWeb(app: MainActivity) {
             modifier = Modifier.fillMaxSize(),
             factory = { contexto ->
                 WebView(contexto).apply {
+                    // Sin esto la página cree que mide cero de alto y lo que va a pantalla completa sale aplastado
+                    layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
                     settings.javaScriptEnabled = true
                     settings.domStorageEnabled = true
                     settings.mediaPlaybackRequiresUserGesture = false

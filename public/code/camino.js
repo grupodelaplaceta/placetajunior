@@ -87,6 +87,16 @@
   };
   function dibujoBloque(b) { return C.picto(b); }
 
+  /* El visor web de la app de Android hasta la 26.12.5 dice que la pantalla mide cero de alto: se calcula con la del móvil */
+  function medir() {
+    var r = document.documentElement, v = document.createElement('div');
+    v.style.cssText = 'position:absolute;visibility:hidden;height:100dvh'; document.body.appendChild(v);
+    var alto = v.offsetHeight; v.remove();
+    if (alto < 200 && /PJPremio/.test(navigator.userAgent)) r.style.setProperty('--dvh', Math.max(320, screen.height - 150) / 100 + 'px');
+    else r.style.removeProperty('--dvh');
+  }
+  medir(); window.addEventListener('resize', medir);
+
   /* En la app de Android (26.12.6 o posterior, «PJVoz») lee la voz del móvil: su visor web no tiene la suya */
   /* ── Voz: lee en alto lo que pide Candela, si el aparato tiene voz en ese idioma ── */
   var LOC = { es: 'es-ES', ca: 'ca-ES', eu: 'eu-ES', en: 'en-GB' }, enApp = /PJVoz/.test(navigator.userAgent), synth = !enApp && window.speechSynthesis || null, vozOn = leer('pj-code-voz') !== false && (leer('junior_acc_web') || {}).sonido !== false;
