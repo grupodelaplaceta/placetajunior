@@ -6,7 +6,7 @@
    ═══════════════════════════════════════════════════════════════════ */
 // Versionar la caché fuerza la actualización del reproductor y estilos en
 // dispositivos que ya visitaron la web.
-const CACHE = 'placetajunior-assets-v79';
+const CACHE = 'placetajunior-assets-v80';
 
 const ASSETS = [
   '/js/lengua-datos.js',
@@ -54,6 +54,10 @@ const ASSETS = [
   '/code/iconos.js',
   '/code/efectos.js',
   '/code/conceptos.js',
+  '/code/camino.js',
+  '/code/camino-niveles.js',
+  '/code/camino.css',
+  '/code/retos-base.js',
   '/js/pj-icons-ready.js',
   '/img/roseta.png',
   '/js/juegos-ids.js',

@@ -118,18 +118,30 @@
     botonesHistorial(); FX.sonar('mover'); cambiado(true);
   }
 
+  /* «Al abrir la página» se pone solo: es donde cuelga todo y no aporta nada tener que buscarlo */
+  function conInicio(p) { if (!p.bloques.some(function (b) { return b.tipo === 'inicio'; })) p.bloques.unshift(W.bloqueNuevo('inicio', idiomaWeb())); return p; }
+  /* Dónde cae un bloque que se toca: en el último sitio donde cabe; si falta el bloque que lo contiene, se pone también */
+  function sitioPara(tipo, puestos) {
+    var d = W.BLOQUES[tipo], ult = null;
+    if (!d.soloEn) return conInicio(prog).bloques.filter(function (b) { return b.tipo === 'inicio'; })[0];
+    (function rec(l) { l.forEach(function (b) { if (puedeContener(b, tipo)) ult = b; rec(b.hijos || []); }); })(prog.bloques);
+    if (ult) return ult;
+    var q = d.soloEn[0], p = sitioPara(q, puestos), n = W.bloqueNuevo(q, idiomaWeb());
+    p.hijos.push(n); puestos.push(W.BLOQUES[q].etiqueta); return n;
+  }
   function añadir(tipo, padreId, indice) {
     if (contar(prog.bloques) >= W.MAX_BLOQUES) return toast('Has llegado al máximo de bloques.');
     var padre = padreId ? (buscarNodo(padreId) || {}).nodo : null, d = W.BLOQUES[tipo];
+    var puestos = [], hecho = false;
     if (padreId === undefined) {
       var dd = destino ? (buscarNodo(destino) || {}).nodo : null;
       if (dd && puedeContener(dd, tipo)) padre = dd;
-      else if (d.soloEn) return toast('«' + d.etiqueta + '» va dentro de ' + d.soloEn.map(function (t) { return '«' + W.BLOQUES[t].etiqueta + '»'; }).join(' o ') + '. Elige ese bloque con «Añadir aquí».');
-      else if (dd && tipo !== 'inicio') { var raiz = prog.bloques.filter(function (b) { return b.tipo === 'inicio'; })[0]; padre = raiz || null; }
-      else padre = null;
+      else if (tipo !== 'inicio') { snapshot(); hecho = true; padre = sitioPara(tipo, puestos); }
+      else return toast('Ya está puesto.');
     } else if (padre && !puedeContener(padre, tipo)) return toast('Ese bloque no cabe ahí.');
     else if (!padre && padreId === null && d.soloEn) return toast('«' + d.etiqueta + '» necesita estar dentro de otro bloque.');
-    snapshot();
+    if (!hecho) snapshot();
+    if (puestos.length) toast('También he puesto «' + puestos.join('» y «') + '».');
     var nuevo = W.bloqueNuevo(tipo, idiomaWeb()), lista = padre ? padre.hijos : prog.bloques;
     lista.splice(indice == null ? lista.length : indice, 0, nuevo);
     if (d.hijos) destino = nuevo.id;
@@ -366,7 +378,7 @@
   }
   function pintarBloque(b, hermanos, i) {
     var d = W.BLOQUES[b.tipo], abierto = !!abiertos[b.id];
-    var card = el('div', { class: 'bl cat-' + d.cat + (destino === b.id ? ' destino' : '') + (abierto ? ' abierto' : ''), 'data-id': b.id });
+    var card = el('div', { class: 'bl cat-' + d.cat + (destino === b.id ? ' destino' : '') + (abierto ? ' abierto' : ''), 'data-id': b.id, 'data-tipo': b.tipo });
     var basicos = d.params.filter(function (p) { return !p.av; }), avanz = d.params.filter(function (p) { return p.av; });
     var nombre = [el('span', { class: 'bl-ico' }, [IC.nodo(b.tipo)]), el('span', { class: 'bl-textos' }, [el('span', { class: 'bl-tit', text: d.etiqueta }), el('span', { class: 'bl-resumen', text: resumenDe(b) })])];
     var titulo = d.params.length
@@ -494,8 +506,8 @@
      Así todos los retos guían a la niña o al niño de uno en uno, aunque el reto no traiga pasos escritos a mano. */
   var EFECTO_BLOQUE = { mensaje: 'mostrar_mensaje', sonido: 'sonido' };
   function pasosAutomaticos(requisitos) {
-    var pasos0 = [], conInicio = requisitos.some(function (q) { return q.tipo === 'bloque' && q.bloque === 'inicio'; });
-    if (!conInicio) pasos0.push({ titulo: 'Paso 1 · Empieza', instruccion: 'Busca «Al abrir la página» en «Eventos» y ponlo en tu programa. Todo lo demás va dentro.', requisitos: [],
+    var pasos0 = [], pideInicio = requisitos.some(function (q) { return q.tipo === 'bloque' && q.bloque === 'inicio'; });
+    if (!pideInicio && !prog.bloques.some(function (b) { return b.tipo === 'inicio'; })) pasos0.push({ titulo: 'Paso 1 · Empieza', instruccion: 'Busca «Al abrir la página» en «Eventos» y ponlo en tu programa. Todo lo demás va dentro.', requisitos: [],
       ya: function () { return prog.bloques.some(function (b) { return b.tipo === 'inicio'; }); } });
     return pasos0.concat(requisitos.map(function (q, i) {
       var txt = '', d = q.bloque && W.BLOQUES[q.bloque];
@@ -514,8 +526,15 @@
         txt = de ? 'Añade «' + de.etiqueta + '» dentro de «Al pulsar». Después pulsa «Ver paso a paso» para comprobarlo.' : 'Mira cómo queda tu página y cambia lo que haga falta. Pulsa «Ver paso a paso» para comprobarlo.';
       }
       if (q.pista) txt = q.pista;
-      return { titulo: 'Paso ' + (i + 1 + pasos0.length) + ' · ' + reqEtiqueta(q), instruccion: txt || 'Cumple este requisito con tus bloques.', requisitos: [q.id] };
+      return { auto: !q.pista, titulo: 'Paso ' + (i + 1 + pasos0.length) + ' · ' + reqEtiqueta(q), instruccion: txt || 'Cumple este requisito con tus bloques.', requisitos: [q.id] };
     }));
+  }
+
+  /* Bloque con el que se cumple un requisito (para señalarlo, sin depender del idioma) */
+  var DE_EFECTO = { mensaje: 'mostrar_mensaje', sonido: 'sonido', animar: 'animar', texto: 'cambiar_texto', imagen: 'cambiar_imagen', fondo: 'cambiar_fondo', color: 'cambiar_color', ocultar: 'mostrar_ocultar', variable: 'sumar' };
+  function bloqueDe(q) {
+    if (q.id === '__inicio') return 'inicio';
+    return q.bloque || DE_EFECTO[q.efecto] || q.tipo_nodo || { fondo_cambiado: 'fondo', boton_responde: 'mostrar_mensaje' }[q.resultado] || null;
   }
 
   /* ── Requisitos y pasos ── */
@@ -531,7 +550,7 @@
       var hechos = guia.map(function (p) { if (p.ya) return p.ya(); return p.requisitos.every(function (id) { return res[id] && res[id].ok; }); });
       actual = hechos.indexOf(false); if (actual < 0) actual = guia.length;
       guia.forEach(function (p, i) {
-        pasos.appendChild(el('div', { class: 'rt-paso ' + (i < actual ? 'hecho' : i === actual ? 'actual' : '') }, [el('span', { class: 'n', text: i < actual ? '✓' : String(i + 1) }), el('div', {}, [el('b', { text: p.titulo }), i <= actual ? el('span', { text: p.instruccion }) : null])]));
+        pasos.appendChild(el('div', { class: 'rt-paso ' + (p.auto ? 'auto ' : '') + (i < actual ? 'hecho' : i === actual ? 'actual' : '') }, [el('span', { class: 'n', text: i < actual ? '✓' : String(i + 1) }), el('div', {}, [el('b', { text: p.titulo }), i <= actual ? el('span', { text: p.instruccion }) : null])]));
       });
       var vis = {}; guia.forEach(function (p, i) { if (i <= actual) p.requisitos.forEach(function (id) { vis[id] = true; }); });
       visibles = norm.requisitos.filter(function (q) { return vis[q.id]; });
@@ -540,10 +559,10 @@
     var oculto = modal === 'evaluacion';
     visibles.forEach(function (q) {
       var r = res[q.id] || { ok: false, detalle: '' };
-      lista.appendChild(el('li', { class: !oculto && r.ok ? 'ok' : '' }, [el('span', { class: 'caja', 'aria-hidden': 'true', text: '✓' }), el('div', { class: 'txt' }, [
+      lista.appendChild(el('li', { class: !oculto && r.ok ? 'ok' : '', 'data-bloque': bloqueDe(q) }, [el('span', { class: 'caja', 'aria-hidden': 'true', text: '✓' }), el('div', { class: 'txt' }, [
         el('b', { text: reqEtiqueta(q) }), !oculto && r.ok ? el('span', { class: 'pjs-oculto', text: 'Cumplido' }) : null,
-        !oculto && !r.ok && r.detalle && prog.bloques.length ? el('small', { class: 'pista', text: r.detalle }) : null,
-        !oculto && !r.ok && q.pista && !prog.bloques.length ? el('small', { text: q.pista }) : null])]));
+        !oculto && !r.ok && r.detalle && contar(prog.bloques) > 1 ? el('small', { class: 'pista', text: r.detalle }) : null,
+        !oculto && !r.ok && q.pista && contar(prog.bloques) < 2 ? el('small', { text: q.pista }) : null])]));
     });
     ['min_bloques', 'bloques_no_permitidos'].forEach(function (id) {
       var r = res[id]; if (!r || oculto) return;
@@ -718,6 +737,7 @@
   function abrirProyecto(id) {
     proyectoId = id; var p = proyectoActual(); if (!p) return;
     prog = W.sanear(p.prog).programa; historial = []; rehechos = []; abiertos = {}; cumplidosAntes = null; botonesHistorial();
+    conInicio(prog);
     var primero = prog.bloques.filter(function (b) { return b.tipo === 'inicio'; })[0]; destino = primero ? primero.id : null;
     guardar('l', 'pj-code-taller-actual', proyectoId);
     pintarProyectos(); pintarPaleta(); cambiado(true);
@@ -729,12 +749,16 @@
   function exportarHTML() {
     var p = proyectoActual(); if (!p) return;
     var safe = function (s) { return s.replace(/<\/script/gi, '<\\/script'); };
-    Promise.all([fetch('/code/web-engine.js').then(function (r) { return r.text(); }), fetch('/code/vista.js').then(function (r) { return r.text(); })]).then(function (a) {
+    var texto = function (u) { return fetch(u).then(function (r) { return r.text(); }); }, usados = {};
+    JSON.stringify(ev.salida, function (k, v) { if (k === 'fuente' && typeof v === 'string' && W.IMAGENES[W.imgClave(v)]) usados[W.imgClave(v)] = 1; else if (v && v.t === 'cambiar_imagen') usados[W.imgClave(v.fuente || v.v)] = 1; return v; });
+    var claves = Object.keys(usados);
+    Promise.all([texto('/code/web-engine.js'), texto('/code/vista.js')].concat(claves.map(function (k) { return texto(W.imgSrc(k)); }))).then(function (a) {
+      var dibujos = {}; claves.forEach(function (k, i) { dibujos[k] = 'data:image/svg+xml,' + encodeURIComponent(a[i + 2]); });
       var datos = JSON.stringify(W.traducirSalida ? W.traducirSalida(ev.salida, idiomaWeb()) : ev.salida).replace(/</g, '\\u003c');
       var titulo = p.nombre.replace(/[<>&"]/g, '');
       var html = '<!doctype html><html lang="' + idiomaWeb() + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + titulo + '</title></head><body>' +
         '<script>' + safe(a[0]) + '<\/script><script>' + safe(a[1]) + '<\/script><script type="application/json" id="pj-datos">' + datos + '<\/script>' +
-        '<script>PJVista.montar(document, JSON.parse(document.getElementById("pj-datos").textContent));<\/script></body></html>';
+        '<script>Object.assign(PJWeb.datosImg, ' + JSON.stringify(dibujos) + ');PJVista.montar(document, JSON.parse(document.getElementById("pj-datos").textContent));<\/script></body></html>';
       descargar(nombreArchivo(p) + '.html', 'text/html;charset=utf-8', html);
       toast('Página descargada: ábrela con tu navegador.');
     }).catch(function () { toast('No se pudo preparar la descarga.'); });
@@ -807,8 +831,8 @@
       t.addEventListener('click', function () { mostrarVista(t.getAttribute('data-vista')); });
     });
     $('#rt-reiniciar').addEventListener('click', function () {
-      if (!prog.bloques.length || confirm('¿Empezar de nuevo? Se borrará tu programa.')) {
-        snapshot(); prog = { bloques: [] }; destino = null;
+      if (contar(prog.bloques) < 2 || confirm('¿Empezar de nuevo? Se borrará tu programa.')) {
+        snapshot(); prog = conInicio({ bloques: [] }); destino = prog.bloques[0].id;
         if (!taller) { intento = nuevoIntento(); guardar('s', 'pj-code-intento-' + reto.codigo, intento); guardar('l', 'pj-code-prog-' + reto.codigo, null); }
         cambiado(true);
       }
@@ -858,6 +882,7 @@
     var ck = 'pj-code-intento-' + reto.codigo;
     intento = leer('s', ck) || nuevoIntento(); guardar('s', ck, intento);
     try { var g = JSON.parse(leer('l', 'pj-code-prog-' + reto.codigo) || 'null'); if (g && Array.isArray(g.bloques)) prog = W.sanear(g).programa; } catch (e) { prog = { bloques: [] }; }
+    conInicio(prog);
     var primero = prog.bloques.filter(function (b) { return b.tipo === 'inicio'; })[0]; destino = primero ? primero.id : null;
     pintarPaleta(); montarComun();
     $('#rt-entregar').addEventListener('click', terminar);

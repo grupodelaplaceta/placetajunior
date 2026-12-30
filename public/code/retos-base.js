@@ -9,9 +9,8 @@
   var BASE = [
     {
       codigo: 'WEB-001', etapa: 'kids', modalidad: 'proyecto', dificultad: 'basica', origen: 'oficial',
-      nombre: 'Crea tu primera página web',
-      objetivo: 'Construye una página sobre tu animal favorito.',
-      instrucciones: 'Empieza con «Al abrir la página» y cuelga de él los demás bloques. Los bloques sueltos no cuentan.',
+      nombre: 'Mi animal favorito',
+      objetivo: 'Haz una página sobre tu animal favorito.',
       bloques_permitidos: ['titulo', 'parrafo', 'imagen', 'boton', 'fondo'],
       requisitos: [
         { id: 'r1', tipo: 'bloque', bloque: 'inicio', etiqueta: 'Utilizar un bloque de inicio', pista: 'Arrastra «Al abrir la página» al programa.' },
@@ -23,83 +22,71 @@
       ]
     },
     {
-      codigo: 'WEB-002', etapa: 'kids', modalidad: 'guiado', dificultad: 'basica', origen: 'oficial',
-      nombre: 'Mi página paso a paso',
-      objetivo: 'Sigue las instrucciones y tendrás una página con título, dibujo y mensaje.',
-      instrucciones: 'Cada paso se abre cuando terminas el anterior.',
-      pasos: [
-        { titulo: 'Paso 1 · Empieza', instruccion: 'Arrastra «Al abrir la página» a tu programa.', requisitos: ['r1'] },
-        { titulo: 'Paso 2 · Pon un título', instruccion: 'Cuelga un «Título» y escribe algo dentro.', requisitos: ['r2'] },
-        { titulo: 'Paso 3 · Un dibujo', instruccion: 'Cuelga una «Imagen» y elige tu dibujo favorito.', requisitos: ['r3'] },
-        { titulo: 'Paso 4 · Color', instruccion: 'Cambia el color de fondo.', requisitos: ['r4'] }
-      ],
+      codigo: 'WEB-002', etapa: 'kids', modalidad: 'libre', dificultad: 'basica', origen: 'oficial',
+      nombre: 'Título, dibujo y color',
+      objetivo: 'Haz tu primera página: un título, un dibujo y un color.',
+      bloques_permitidos: ['titulo', 'imagen', 'fondo'],
       requisitos: [
-        { id: 'r1', tipo: 'bloque', bloque: 'inicio', etiqueta: 'Empezar con «Al abrir la página»' },
-        { id: 'r2', tipo: 'bloque', bloque: 'titulo', params: { texto: 'noVacio' }, etiqueta: 'Poner un título' },
-        { id: 'r3', tipo: 'bloque', bloque: 'imagen', etiqueta: 'Poner una imagen' },
-        { id: 'r4', tipo: 'bloque', bloque: 'fondo', params: { color: { distintoDe: '#FFFFFF' } }, etiqueta: 'Cambiar el color de fondo' }
+        { id: 'r2', tipo: 'bloque', bloque: 'titulo', params: { texto: 'noVacio' }, etiqueta: 'Pon un título' },
+        { id: 'r3', tipo: 'bloque', bloque: 'imagen', etiqueta: 'Pon un dibujo' },
+        { id: 'r4', tipo: 'bloque', bloque: 'fondo', params: { color: { distintoDe: '#FFFFFF' } }, etiqueta: 'Elige un color' }
       ]
     },
     {
       codigo: 'WEB-003', etapa: 'kids', modalidad: 'libre', dificultad: 'basica', origen: 'oficial',
-      nombre: 'Tarjeta para alguien especial',
-      objetivo: 'Diseña una tarjeta como quieras. Solo tiene que cumplir los objetivos.',
-      instrucciones: 'Tú decides cómo. Mira los objetivos para saber cuándo has terminado.',
+      nombre: 'Una tarjeta',
+      objetivo: 'Haz una tarjeta para alguien especial: un dibujo, dos textos y un color.',
+      bloques_permitidos: ['titulo', 'imagen', 'parrafo', 'fondo'],
       requisitos: [
-        { id: 'r1', tipo: 'resultado', resultado: 'min_nodos', tipo_nodo: 'parrafo', etiqueta: 'Escribe al menos 2 textos', min: 2 },
-        { id: 'r2', tipo: 'resultado', resultado: 'fondo_cambiado', etiqueta: 'Elige un color de fondo' },
+        { id: 'r1', tipo: 'resultado', resultado: 'min_nodos', tipo_nodo: 'parrafo', etiqueta: 'Escribe dos textos', min: 2 },
+        { id: 'r2', tipo: 'resultado', resultado: 'fondo_cambiado', etiqueta: 'Elige un color' },
         { id: 'r3', tipo: 'resultado', resultado: 'contraste_legible', etiqueta: 'Que el texto se lea bien' },
-        { id: 'r4', tipo: 'bloque', bloque: 'imagen', etiqueta: 'Añade un dibujo' }
+        { id: 'r4', tipo: 'bloque', bloque: 'imagen', etiqueta: 'Pon un dibujo' }
       ]
     },
     {
-      codigo: 'WEB-004', etapa: 'kids', modalidad: 'proyecto', dificultad: 'basica', origen: 'oficial',
+      codigo: 'WEB-004', etapa: 'kids', modalidad: 'libre', dificultad: 'basica', origen: 'oficial',
       nombre: 'Botón sorpresa',
-      objetivo: 'Haz un botón que, al pulsarlo, enseñe un mensaje y haga un sonido.',
-      instrucciones: 'Dentro del botón pon «Al pulsar» y, dentro de ese, las cosas que quieres que pasen.',
-      bloques_permitidos: ['titulo', 'imagen', 'boton', 'fondo', 'mostrar_mensaje', 'sonido', 'cambiar_fondo'],
+      objetivo: 'Haz un botón que, al tocarlo, diga algo y suene.',
+      bloques_permitidos: ['titulo', 'imagen', 'boton', 'fondo', 'mostrar_mensaje', 'sonido'],
       requisitos: [
         { id: 'r1', tipo: 'bloque', bloque: 'titulo', params: { texto: 'noVacio' }, etiqueta: 'Pon un título' },
-        { id: 'r2', tipo: 'bloque', bloque: 'boton', etiqueta: 'Crea un botón' },
-        { id: 'r3', tipo: 'resultado', resultado: 'efecto', efecto: 'mensaje', etiqueta: 'Al pulsar aparece un mensaje' },
-        { id: 'r4', tipo: 'resultado', resultado: 'efecto', efecto: 'sonido', etiqueta: 'Al pulsar suena algo' }
+        { id: 'r2', tipo: 'bloque', bloque: 'boton', etiqueta: 'Pon un botón' },
+        { id: 'r3', tipo: 'resultado', resultado: 'efecto', efecto: 'mensaje', etiqueta: 'El botón dice algo' },
+        { id: 'r4', tipo: 'resultado', resultado: 'efecto', efecto: 'sonido', etiqueta: 'El botón suena' }
       ]
     },
     {
       codigo: 'WEB-005', etapa: 'kids', modalidad: 'libre', dificultad: 'media', origen: 'oficial',
-      nombre: 'Mi animal en movimiento',
-      objetivo: 'Pon un animal que se mueva y un botón que lo haga botar.',
-      instrucciones: 'Ponle un nombre a la imagen (en «Más opciones») para poder animarla desde un botón.',
-      bloques_permitidos: ['titulo', 'imagen', 'boton', 'fondo', 'animar', 'mostrar_ocultar'],
+      nombre: 'Un dibujo que se mueve',
+      objetivo: 'Pon un dibujo y un botón que lo mueva.',
+      bloques_permitidos: ['titulo', 'imagen', 'boton', 'fondo', 'animar', 'sonido', 'mostrar_mensaje'],
       requisitos: [
-        { id: 'r1', tipo: 'bloque', bloque: 'imagen', params: { animacion: { distintoDe: 'ninguna' } }, etiqueta: 'Una imagen con animación', pista: 'Elige una animación en «Más opciones».' },
-        { id: 'r2', tipo: 'resultado', resultado: 'efecto', efecto: 'animar', etiqueta: 'Un botón anima algo al pulsarlo' },
-        { id: 'r3', tipo: 'resultado', resultado: 'fondo_cambiado', etiqueta: 'Elige un color de fondo' }
+        { id: 'r1', tipo: 'bloque', bloque: 'imagen', etiqueta: 'Pon un dibujo' },
+        { id: 'r2', tipo: 'resultado', resultado: 'efecto', efecto: 'animar', etiqueta: 'El botón mueve el dibujo' },
+        { id: 'r3', tipo: 'resultado', resultado: 'fondo_cambiado', etiqueta: 'Elige un color' }
       ]
     },
     {
-      codigo: 'WEB-006', etapa: 'kids', modalidad: 'proyecto', dificultad: 'media', origen: 'oficial',
-      nombre: 'Botones con iconos',
-      objetivo: 'Pon un icono grande y un botón con icono que cambie un dibujo.',
-      instrucciones: 'Ponle nombre al dibujo («Más opciones») y usa «Cambiar dibujo de…» dentro de «Al pulsar».',
+      codigo: 'WEB-006', etapa: 'kids', modalidad: 'libre', dificultad: 'media', origen: 'oficial',
+      nombre: '¡Magia! El dibujo cambia',
+      objetivo: 'Haz un botón que cambie un dibujo por otro.',
+      bloques_permitidos: ['titulo', 'imagen', 'boton', 'fondo', 'cambiar_imagen', 'cambiar_fondo', 'sonido', 'mostrar_mensaje'],
       requisitos: [
-        { id: 'r1', tipo: 'bloque', bloque: 'icono', etiqueta: 'Pon un icono de la biblioteca' },
-        { id: 'r2', tipo: 'bloque', bloque: 'boton', params: { icono: { distintoDe: '' } }, etiqueta: 'Un botón con icono', pista: 'Elige un icono en el bloque «Botón».' },
-        { id: 'r3', tipo: 'bloque', bloque: 'cambiar_imagen', etiqueta: 'Usa «Cambiar dibujo de…»' },
-        { id: 'r4', tipo: 'resultado', resultado: 'efecto', efecto: 'imagen', etiqueta: 'Al pulsar cambia el dibujo' }
+        { id: 'r1', tipo: 'bloque', bloque: 'imagen', etiqueta: 'Pon un dibujo' },
+        { id: 'r2', tipo: 'resultado', resultado: 'efecto', efecto: 'imagen', etiqueta: 'El botón cambia el dibujo' }
       ]
     },
     {
-      codigo: 'WEB-007', etapa: 'kids', modalidad: 'proyecto', dificultad: 'media', origen: 'oficial',
-      nombre: 'Cuento que cambia',
-      objetivo: 'Haz un cuento corto: al pulsar, cambia el texto, cambia el dibujo y aparece un final escondido.',
-      instrucciones: 'Pon nombre a los elementos para poder cambiarlos. Usa «Mostrar u ocultar…» para el final.',
-      min_bloques: 8,
+      codigo: 'WEB-007', etapa: 'kids', modalidad: 'libre', dificultad: 'media', origen: 'oficial',
+      nombre: 'El cuento que cambia',
+      objetivo: 'Cuenta un cuento: al tocar el botón cambian el texto y el dibujo.',
+      bloques_permitidos: ['titulo', 'imagen', 'parrafo', 'boton', 'fondo', 'cambiar_texto', 'cambiar_imagen', 'cambiar_fondo', 'sonido'],
       requisitos: [
-        { id: 'r1', tipo: 'bloque', bloque: 'cambiar_texto', etiqueta: 'Cambia un texto' },
-        { id: 'r2', tipo: 'bloque', bloque: 'cambiar_imagen', etiqueta: 'Cambia un dibujo' },
-        { id: 'r3', tipo: 'bloque', bloque: 'mostrar_ocultar', etiqueta: 'Muestra u oculta algo' },
-        { id: 'r4', tipo: 'resultado', resultado: 'efecto', efecto: 'texto', etiqueta: 'Al pulsar cambia el cuento' }
+        { id: 'r1', tipo: 'bloque', bloque: 'imagen', etiqueta: 'Pon a tu personaje' },
+        { id: 'r2', tipo: 'bloque', bloque: 'parrafo', etiqueta: 'Escribe cómo empieza' },
+        { id: 'r3', tipo: 'resultado', resultado: 'efecto', efecto: 'texto', etiqueta: 'El botón cambia el texto' },
+        { id: 'r4', tipo: 'resultado', resultado: 'efecto', efecto: 'imagen', etiqueta: 'El botón cambia el dibujo' }
       ]
     },
     {

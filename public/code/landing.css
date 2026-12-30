@@ -67,3 +67,30 @@ body.pjs .pjc2-codigo input{color:#1D1744!important}
 .pjc2-card{min-width:0}
 .pjc2-card .pjc2-meta span{white-space:normal}
 .pjc2-card h3{overflow-wrap:break-word;hyphens:manual}
+
+/* ── Camino ── */
+.cp-hero{background:#5B21B6;color:#fff;padding:18px 16px 26px}
+.cp-hero-in{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:22px}
+.cp-cara{display:block;width:clamp(96px,20vw,170px);height:auto}
+.cp-hola{flex:1;min-width:0}.cp-hola h1{margin:0;font:700 16px/1.2 "Plus Jakarta Sans",sans-serif;color:#fff}
+.cp-hola p{margin:6px 0 16px;font:400 clamp(23px,4vw,34px)/1.15 "Fredoka One",Fredoka,sans-serif;color:#fff}
+.cp-seguir,.cp-seguir:visited{display:inline-grid;place-items:center;min-height:68px;padding:0 40px;border-radius:24px;background:#FFC400;color:#1D1744;text-decoration:none;font:400 28px/1 "Fredoka One",Fredoka,sans-serif}
+.cp-camino{max-width:860px;margin:0 auto;padding:22px 16px 6px;display:grid;gap:16px}
+.cp-mundo{background:#fff;border-radius:26px;padding:14px 16px 16px;box-shadow:inset 0 0 0 3px var(--mundo)}
+.cp-cab{display:flex;align-items:center;gap:12px;margin-bottom:12px}.cp-cab h2{flex:1;margin:0;font:400 24px/1.1 "Fredoka One",Fredoka,sans-serif;color:var(--mundo)}
+.cp-num{display:grid;place-items:center;width:40px;height:40px;border-radius:14px;background:var(--mundo);color:#fff;font:400 22px "Fredoka One",Fredoka,sans-serif}
+.cp-edad{font:800 15px "Plus Jakarta Sans",sans-serif;color:#4A4270}
+.cp-niveles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.cp-niveles a{display:block;border-radius:20px;color:#1D1744;text-decoration:none;font:800 16px/1.2 "Plus Jakarta Sans",sans-serif}
+.cp-portada{position:relative;display:block}.cp-portada img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:18px}
+.cp-nom{display:flex;align-items:center;gap:8px;padding:8px 2px 2px}
+.cp-bola{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#EFEAFC;color:var(--mundo);font:400 21px "Fredoka One",Fredoka,sans-serif}.cp-bola svg{width:22px;height:22px}
+.cp-niveles .hecho .cp-bola{background:#1D1744;color:#FFC400}.cp-niveles .ahora .cp-portada img{box-shadow:0 0 0 5px #FFC400}.cp-niveles .ahora .cp-bola{background:#FFC400;color:#1D1744;animation:cp-late 1.3s infinite}
+@keyframes cp-late{0%,100%{box-shadow:0 0 0 3px rgba(255,196,0,.5)}50%{box-shadow:0 0 0 9px rgba(255,196,0,.3)}}
+.cp-crear,.cp-crear:visited{display:flex;align-items:center;gap:18px;max-width:828px;margin:14px auto;padding:12px;border-radius:26px;background:#0B7A52;color:#fff;text-decoration:none;font:400 clamp(22px,4vw,30px)/1.1 "Fredoka One",Fredoka,sans-serif}.cp-crear b{font-weight:400}.cp-crear img{width:42%;max-width:260px;height:auto;border-radius:18px}
+.cp-mas{max-width:828px;margin:12px auto;background:#fff;border-radius:22px;padding:4px 16px}.cp-mas summary{cursor:pointer;padding:14px 0;font:800 17px "Plus Jakarta Sans",sans-serif;color:#1D1744}.cp-mas[open]{padding-bottom:16px}.cp-taller{margin-bottom:14px}
+.cp-plano,.cp-plano:visited{display:inline-grid;place-items:center;min-height:50px;padding:0 20px;border:0;border-radius:16px;background:#EDE7FF;color:#4B2FA0;text-decoration:none;font:800 16px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.cp-codigo{max-width:828px;margin:12px auto;padding:14px 16px;background:#fff;border-radius:22px;font:800 17px "Plus Jakarta Sans",sans-serif;color:#1D1744}.cp-codigo div{display:flex;gap:8px;margin-top:8px}.cp-codigo input{flex:1;min-width:0;max-width:260px;min-height:50px;border:3px solid #B9A8E8;border-radius:16px;padding:0 14px;font:700 17px "Plus Jakarta Sans",sans-serif}.cp-codigo p{margin:8px 0 0;color:#B0244A}
+@media (max-width:860px){.cp-crear,.cp-mas,.cp-codigo{margin-inline:16px}}
+@media (max-width:480px){.cp-hero-in{gap:12px}.cp-seguir{padding:0 26px;font-size:24px}.cp-camino{padding-inline:10px;gap:12px}.cp-mundo{padding:12px 10px;border-radius:22px}.cp-niveles{grid-template-columns:1fr 1fr;gap:12px 10px}.cp-niveles a{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.cp-niveles .ahora .cp-bola{animation:none}}

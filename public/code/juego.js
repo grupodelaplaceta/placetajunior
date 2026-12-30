@@ -52,7 +52,13 @@
   var insignia = el('div', { class: 'jg-insignia', 'aria-hidden': 'true' }, [ic(D.estrella)]);
   var pasos = el('ol', { class: 'jg-como', 'aria-label': 'Cómo se juega' }, [
     el('li', { text: 'Toca un bloque' }), el('li', { text: 'Cae en tu programa' }), el('li', { text: 'Mira tu página' })]);
-  var mision = el('section', { class: 'jg-mision', 'aria-live': 'polite' }, [insignia, el('div', { class: 'jg-m-c' }, [mEt, mTit, mPista, puntos, pasos])]);
+  /* La misión también se puede escuchar */
+  var synth = window.speechSynthesis || null, oir = boton('jg-oir', 'M4 9v6h4l4 4V5L8 9zM16 9a4 4 0 010 6M18 6a8 8 0 010 12', '', 'Escuchar la misión'); oir.hidden = !synth;
+  oir.addEventListener('click', function () {
+    var i = (document.documentElement.lang || 'es').slice(0, 2), v = synth.getVoices().filter(function (x) { return x.lang.toLowerCase().indexOf(i) === 0; })[0];
+    synth.cancel(); var u = new SpeechSynthesisUtterance((mTit.textContent + '. ' + mPista.textContent).replace(/[«»]/g, '')); u.lang = v ? v.lang : i; if (v) u.voice = v; u.rate = 0.9; synth.speak(u);
+  });
+  var mision = el('section', { class: 'jg-mision', 'aria-live': 'polite' }, [insignia, el('div', { class: 'jg-m-c' }, [mEt, mTit, mPista, puntos, pasos]), oir]);
 
   /* --- Tu página: ampliable --- */
   var escena = $('.rt-vis .pjs-card');
@@ -90,57 +96,22 @@
   app.insertBefore(mision, grid.parentNode === app ? grid : $('.rt-cab', app).nextSibling);
   document.body.appendChild(velo);
 
-  /* --- Qué bloque toca ahora: se marca en el menú y se abre su apartado --- */
-  var MAPA = [
-    [/inicio|abrir la pagina/, 'evento', 'Al abrir la página'], [/titulo/, 'texto', 'Título'], [/parrafo|texto/, 'texto', 'Párrafo'],
-    [/imagen|dibujo|foto/, 'media', 'Imagen'], [/boton/, 'accion', 'Botón'], [/color de fondo|fondo/, 'estilo', 'Fondo de la página'],
-    [/mensaje/, 'accion', 'Mostrar mensaje'], [/sonido/, 'accion', 'Hacer sonido'], [/animar|animacion/, 'accion', 'Animar…'],
-    [/pulsar|clic/, 'evento', 'Al pulsar']];
-  function norm(t) { return (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  /* --- Qué bloque toca ahora: se marca en el menú y se abre su apartado. Va por tipo de bloque, no por su texto --- */
   var ultimo = '';
-  var CATN = { evento: 'Eventos', texto: 'Texto', media: 'Imágenes y enlaces', estilo: 'Estilo', accion: 'Acciones' };
-  function busca(txt) {
-    var W = window.PJWeb, m = /«([^»]+)»/.exec(txt || ''); if (!W || !m) return null;
-    var e = norm(m[1]);
-    for (var t in W.BLOQUES) if (norm(W.BLOQUES[t].etiqueta) === e) return [W.BLOQUES[t].cat, W.BLOQUES[t].etiqueta, t];
-    return null;
-  }
-  function hay(progs, et) { var e = norm(et); return progs.some(function (n) { return norm(n.textContent).indexOf(e) === 0; }); }
-  /* Si el bloque solo cabe dentro de otro (p. ej. «Al pulsar» dentro de «Botón»), se sugiere antes el que falta. */
-  function cadena(t, progs) {
-    var W = window.PJWeb, d = W && W.BLOQUES[t], guard = 0, previo = false, dentro = '';
-    while (d && d.soloEn && guard++ < 5) {
-      var ex = d.soloEn.filter(function (x) { return hay(progs, W.BLOQUES[x].etiqueta); })[0];
-      if (ex) { dentro = W.BLOQUES[ex].etiqueta; break; }
-      t = d.soloEn[0]; d = W.BLOQUES[t]; previo = true;
-    }
-    return d ? { cual: [d.cat, d.etiqueta, t], previo: previo, dentro: dentro } : null;
-  }
-  function sugiere(tituloMision, pendiente) {
-    var cual = null, yaEsta = false;
-    var progs = [].slice.call(document.querySelectorAll('#rt-programa .bl'));
-    var tieneInicio = progs.some(function (n) { return /al abrir la pagina/.test(norm(n.textContent)); });
-    if (tituloMision !== null && !tieneInicio) cual = MAPA[0].slice(1).concat(['inicio']);
-    else if (tituloMision) {
-      cual = busca(pendiente && pendiente.textContent) || busca(tituloMision);
-      if (!cual) { var t = norm(tituloMision); for (var i = 0; i < MAPA.length; i += 1) if (MAPA[i][0].test(t)) { cual = MAPA[i].slice(1); break; } }
-      if (cual) yaEsta = progs.some(function (n) { return n.getAttribute('data-tipo') === cual[2] || norm(n.textContent).indexOf(norm(cual[1])) >= 0; });
-    }
-    var extra = null;
-    if (cual && !yaEsta) {
-      var W2 = window.PJWeb, tipo = cual[2];
-      if (!tipo && W2) for (var k in W2.BLOQUES) if (norm(W2.BLOQUES[k].etiqueta) === norm(cual[1])) tipo = k;
-      extra = tipo && tipo !== 'inicio' ? cadena(tipo, progs) : null;
-      if (extra) { if (extra.previo) cual = extra.cual; }
-    }
-    var pinta_ = cual && !yaEsta;
-    [].forEach.call(document.querySelectorAll('.rt-apartado'), function (a) { a.classList.toggle('jg-sug', !!pinta_ && a.getAttribute('data-cat') === cual[0]); });
-    [].forEach.call(document.querySelectorAll('.rt-pieza'), function (z) { z.classList.toggle('jg-sug', !!pinta_ && norm(z.textContent).indexOf(norm(cual[1])) === 0); });
-    if (pinta_) {
-      var clave = cual[0] + cual[1] + (tieneInicio ? '1' : '0');
-      if (clave !== ultimo) { ultimo = clave; var ap = $('.rt-apartado[data-cat="' + cual[0] + '"]'); if (ap && ap.getAttribute('aria-pressed') !== 'true') ap.click(); }
-    }
-    return cual ? { cual: cual, yaEsta: yaEsta, extra: extra } : null;
+  var IDI = { ca: 1, eu: 2, en: 3 }[(document.documentElement.lang || 'es').slice(0, 2)] || 0;
+  var FR = { toca: ['Toca el bloque «#».', 'Toca el bloc «#».', 'Ukitu «#» blokea.', 'Tap the “#” block.'], cambia: ['Toca «#» en tu programa y cámbialo.', 'Toca «#» al teu programa i canvia’l.', 'Ukitu «#» zure programan eta aldatu.', 'Tap “#” in your program and change it.'] };
+  function sugiere(tipo) {
+    var W = window.PJWeb, ya = false, clave = tipo || '';
+    var hay = function (t) { return !!document.querySelector('#rt-programa .bl[data-tipo="' + t + '"]'); };
+    if (tipo && !hay('inicio')) tipo = 'inicio';
+    if (tipo && W && W.BLOQUES[tipo]) ya = hay(tipo); else tipo = '';
+    var senal = tipo && !ya ? tipo : '', cat = senal ? W.BLOQUES[senal].cat : '';
+    [].forEach.call(document.querySelectorAll('.rt-apartado'), function (a) { a.classList.toggle('jg-sug', !!cat && a.getAttribute('data-cat') === cat); });
+    [].forEach.call(document.querySelectorAll('.rt-pieza'), function (z) { z.classList.toggle('jg-sug', !!senal && z.getAttribute('data-tipo') === senal); });
+    if (senal && clave + senal !== ultimo) { ultimo = clave + senal; var ap = $('.rt-apartado[data-cat="' + cat + '"]'); if (ap && ap.getAttribute('aria-pressed') !== 'true') ap.click(); }
+    if (!tipo) return '';
+    var v = ya ? $('#rt-programa .bl[data-tipo="' + tipo + '"] .bl-tit') : $('.rt-pieza[data-tipo="' + tipo + '"] .rt-pieza-txt');
+    return FR[ya ? 'cambia' : 'toca'][IDI].replace('#', (v && v.textContent) || W.BLOQUES[tipo].etiqueta);
   }
   function pinta() {
     var items = [].slice.call(document.querySelectorAll('#rt-lista > li'));
@@ -149,7 +120,7 @@
     bPro.hidden = !taller; bMis.hidden = taller;
     var fin = $('#rt-entregar'); bFin.hidden = taller || !!(fin && fin.hidden);
     mision.hidden = taller;
-    var vacio = !document.querySelector('#rt-programa .bl');
+    var vacio = document.querySelectorAll('#rt-programa .bl').length < 2;
     body.classList.toggle('jg-vacio', vacio);
     pasos.hidden = !vacio;
     var cont = ($('#rt-contador') || {}).textContent || '';
@@ -175,8 +146,8 @@
     mEt.textContent = (window.PJIdioma?PJIdioma.t('Misión ' + (ok + 1) + ' de ' + total):'Misión ' + (ok + 1) + ' de ' + total);
     mTit.textContent = (b && b.textContent) || 'Sigue construyendo';
     mPista.textContent = (pasoAct && pasoAct.textContent) || (s && s.textContent) || '';
-    var sg = sugiere(mTit.textContent, sig), cual = sg && sg.cual;
-    if (cual) mPista.textContent = sg.yaEsta ? 'Ya tienes «' + cual[1] + '». Ahora ábrelo y rellénalo. ' + mPista.textContent : (sg.extra && sg.extra.previo ? 'Primero pon «' + cual[1] + '» (' + CATN[cual[0]] + '). ' : 'Usa este bloque: «' + cual[1] + '» (' + CATN[cual[0]] + ')' + (sg.extra && sg.extra.dentro ? ', dentro de «' + sg.extra.dentro + '»' : '') + '. ') + mPista.textContent;
+    var auto = !!$('#rt-pasos .rt-paso.actual.auto'), propia = auto ? '' : mPista.textContent, dice = sugiere(sig && sig.getAttribute('data-bloque')); // una sola indicación
+    if (dice) mPista.textContent = dice + (propia ? ' ' + propia : '');
   }
 
   var pend = 0;

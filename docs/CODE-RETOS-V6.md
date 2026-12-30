@@ -4,6 +4,11 @@
 - **Placeta Junior Code** (`/code`, `/code/retos/<CÓDIGO>`, `/code/taller`): sin cuentas. KIDS (Primaria) y PRO (ESO).
 - **Placeta Junior Centros** (`/edu`, `/edu/centros`, `/edu/centros/retos`): única zona con cuentas (Google). Administradores y docentes **crean retos**, los publican y ven resultados.
 
+## El camino (Primaria)
+`/code/camino/<nivel>` y `/code/retos/WEB-001…007` abren `camino.html`. Los mundos, los niveles, sus textos en cuatro idiomas y el motor del tablero están en `public/code/camino-niveles.js`; la pantalla, en `camino.js`. Los niveles de página se guardan como carriles («En mi página» y «Al tocar el botón») y se convierten al programa del motor web, con «Al abrir la página» y «Al pulsar» puestos solos.
+
+Para añadir un nivel: dato en `NIVELES` (con `sol`, y `n` si repite), `python3 tools/miniaturas-code.py <nivel>` para la portada y `npm test`, que comprueba que se resuelve y que la ayuda lleva a la solución. El catálogo lo recoge solo (`pj-code-oficiales.js`). Los textos piden una sola cosa, en 13 palabras como máximo.
+
 ## Diseño unificado
 `public/css/pj-system.css` + `public/js/pj-shell.js`: cabecera, pie, botones, tarjetas, pestañas y checklist idénticos al inicio en Code, Centros, Studio y administración.
 
@@ -28,4 +33,4 @@ Al superar un reto el alumno recibe una felicitación y su progreso se guarda **
 
 ## API (función `api/centros.js`)
 Públicas: `GET /api/code/retos/:codigo`, `POST /api/code/retos/:codigo/entregas` (solo retos de centro). Centros: `GET|POST /api/centros/:org/retos`, `POST .../retos/:id/publicar`, `GET .../retos/:id/resultados`.
-Retos oficiales: `WEB-001`…`WEB-005` (KIDS) y `WEB-101`…`WEB-106` (PRO) en `public/code/retos-base.js`.
+Retos oficiales: `WEB-001`…`WEB-007` (camino) y `WEB-101`…`WEB-115` (PRO) en `public/code/retos-base.js`.

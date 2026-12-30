@@ -136,24 +136,27 @@
   };
   var ICO_LBL = (function () { var o = { '': 'Sin icono' }; Object.keys(ICONOS).forEach(function (k) { o[k] = k.replace(/_/g, ' '); }); return o; })();
   /* ── Biblioteca de dibujos: iconos de la web sobre ficha de color (sin emojis ni direcciones externas) ── */
+  /* clave: [archivo de /img/dibujos, nombre]. Son los mismos dibujos de los cuadernillos y de las actividades */
   var IMAGENES = {
-    gato: ['gato', 'Un gato', '#FF8A00'], perro: ['perro', 'Un perro', '#B5651D'], pez: ['pez', 'Un pez', '#2E7BE6'], pajaro: ['pajaro', 'Un pájaro', '#1FA535'],
-    flor: ['flor', 'Una flor', '#E0388A'], arbol: ['arbol', 'Un árbol', '#1FA535'], sol: ['sol', 'El sol', '#F2A900'], luna: ['luna', 'La luna', '#6D28D9'],
-    nube: ['nube', 'Una nube', '#2E7BE6'], estrella: ['estrella', 'Una estrella', '#F2A900'], corazon: ['corazon', 'Un corazón', '#D4263D'],
-    casa: ['inicio', 'Una casa', '#E8590C'], coche: ['coche', 'Un coche', '#D4263D'], cohete: ['cohete', 'Un cohete', '#6D28D9'],
-    robot: ['robot', 'Un robot', '#2E7BE6'], alien: ['alien', 'Un extraterrestre', '#1FA535'], mago: ['mago', 'Un mago', '#6D28D9'],
-    monstruo: ['monstruo', 'Un monstruo', '#E0388A'], pizza: ['pizza', 'Una pizza', '#E8590C'], manzana: ['fruta', 'Una fruta', '#D4263D'],
-    caramelo: ['caramelo', 'Un caramelo', '#E0388A'], pan: ['pan', 'Pan', '#B5651D'], regalo: ['regalo', 'Un regalo', '#D4263D'],
-    trofeo: ['trofeo', 'Un trofeo', '#F2A900'], balon: ['punto', 'Una pelota', '#2E7BE6'], dado: ['dado', 'Un dado', '#6D28D9'],
-    juguete: ['juguete', 'Un juguete', '#FF8A00'], libro: ['libro', 'Un libro', '#2E7BE6'], musica: ['musica', 'Música', '#E0388A'],
-    mundo: ['mundo', 'El mundo', '#1FA535'], mapa: ['mapa', 'Un mapa', '#E8590C'], fuego: ['fuego', 'Fuego', '#E8590C'],
-    ciencia: ['ciencia', 'Ciencia', '#1FA535'], pincel: ['pincel', 'Un pincel', '#E0388A'], fiesta: ['fiesta', 'Una fiesta', '#6D28D9'],
-    reloj: ['reloj', 'Un reloj', '#2E7BE6'], moneda: ['moneda', 'Una moneda', '#F2A900'], bandera: ['bandera', 'Una bandera', '#D4263D']
+    gato: ['gato', 'Un gato'], perro: ['perro', 'Un perro'], conejo: ['conejo', 'Un conejo'], leon: ['leon', 'Un león'], tigre: ['tigre', 'Un tigre'],
+    oso: ['oso', 'Un oso'], elefante: ['elefante', 'Un elefante'], jirafa: ['jirafa', 'Una jirafa'], mono: ['mono', 'Un mono'],
+    zorro: ['zorro', 'Un zorro'], caballo: ['caballo', 'Un caballo'], vaca: ['vaca', 'Una vaca'], pajaro: ['paloma', 'Un pájaro'],
+    pato: ['pato', 'Un pato'], buho: ['buho', 'Un búho'], pez: ['pez', 'Un pez'], delfin: ['delfin', 'Un delfín'],
+    ballena: ['ballena', 'Una ballena'], tortuga: ['tortuga', 'Una tortuga'], rana: ['rana', 'Una rana'], mariposa: ['mariposa', 'Una mariposa'],
+    dinosaurio: ['dinosaurio', 'Un dinosaurio'], dragon: ['dragon', 'Un dragón'], unicornio: ['unicornio', 'Un unicornio'],
+    robot: ['robot', 'Un robot'], alien: ['alien', 'Un extraterrestre'], mago: ['mago', 'Un mago'], monstruo: ['monstruo', 'Un monstruo'],
+    flor: ['flor', 'Una flor'], arbol: ['arbol', 'Un árbol'], sol: ['sol', 'El sol'], luna: ['luna', 'La luna'], nube: ['nube', 'Una nube'],
+    estrella: ['estrella', 'Una estrella'], fuego: ['fuego', 'Fuego'], mundo: ['mundo', 'El mundo'], corazon: ['corazon', 'Un corazón'],
+    regalo: ['regalo', 'Un regalo'], fiesta: ['globo', 'Un globo'], trofeo: ['trofeo', 'Un trofeo'], casa: ['casa', 'Una casa'],
+    castillo: ['castillo', 'Un castillo'], coche: ['coche', 'Un coche'], tren: ['tren', 'Un tren'], barco: ['barco', 'Un barco'],
+    avion: ['avion', 'Un avión'], bici: ['bici', 'Una bici'], cohete: ['cohete', 'Un cohete'], pizza: ['pizza', 'Una pizza'],
+    manzana: ['manzana', 'Una manzana'], helado: ['helado', 'Un helado'], tarta: ['tarta', 'Una tarta'], caramelo: ['caramelo', 'Un caramelo'],
+    pan: ['pan', 'Pan'], balon: ['pelota', 'Una pelota'], dado: ['dado', 'Un dado'], juguete: ['cometa', 'Una cometa'], libro: ['libro', 'Un libro'],
+    musica: ['guitarra', 'Una guitarra'], pincel: ['lapiz', 'Un lápiz'], ciencia: ['frasco', 'Un frasco'], mapa: ['mapa', 'Un mapa'],
+    reloj: ['reloj', 'Un reloj'], moneda: ['moneda', 'Una moneda'], bandera: ['bandera', 'Una bandera']
   };
-  /* Dibujos que existían antes con emoji: se cambian por el más parecido */
-  var IMG_ANTIGUAS = { leon: 'gato', tortuga: 'pez', conejo: 'gato', panda: 'perro', zorro: 'perro', mono: 'perro', elefante: 'perro', mariposa: 'flor',
-    delfin: 'pez', pulpo: 'pez', dinosaurio: 'monstruo', unicornio: 'mago', arcoiris: 'nube', avion: 'cohete', barco: 'coche', bici: 'coche', tren: 'coche',
-    helado: 'caramelo', tarta: 'regalo', guitarra: 'musica', globo: 'fiesta' };
+  var IMG_ANTIGUAS = { panda: 'oso', pulpo: 'pez', arcoiris: 'nube', guitarra: 'musica', globo: 'fiesta' };
+  var datosImg = {}; // solo en la página descargada: dibujos incluidos para que funcione sin conexión
   /* Textos que ponen los bloques por defecto, en los idiomas de la web. Lo que escribe el alumnado no se toca. */
   var DEF_IDIOMAS = {
     '¡Hola!': { ca: 'Hola!', eu: 'Kaixo!', en: 'Hello!' },
@@ -590,7 +593,7 @@
     '.pv-t-peque{font-size:.85em}.pv-t-grande{font-size:1.4em}.pv-t-enorme{font-size:2.2em;line-height:1.2}' +
     '.pv-negrita{font-weight:700}.pv-cursiva{font-style:italic}' +
     'h1,h2,h3,p,ul,ol{margin:0}h1,h2,h3{font-weight:800;letter-spacing:-.01em;text-wrap:balance}h1{font-size:clamp(1.7em,8vw,2.4em);line-height:1.15}h2{font-size:1.7em;line-height:1.2}h3{font-size:1.3em}' +
-    '.pv-img{width:140px;height:140px;border-radius:24px;display:block;box-shadow:0 8px 20px rgba(29,23,68,.16)}.pv-forma-sin_marco.pv-img{box-shadow:none}.pv-img.pv-t-peque{width:70px;height:70px}.pv-img.pv-t-grande{width:200px;height:200px}.pv-img.pv-t-enorme{width:320px;height:320px;max-width:100%}' +
+    '.pv-img{width:140px;height:140px;border-radius:24px;display:block;background:#fff;padding:12px;box-sizing:border-box;box-shadow:0 8px 20px rgba(29,23,68,.16)}.pv-forma-sin_marco.pv-img{box-shadow:none;background:none;padding:0}.pv-img.pv-t-peque{width:70px;height:70px}.pv-img.pv-t-grande{width:200px;height:200px}.pv-img.pv-t-enorme{width:320px;height:320px;max-width:100%}' +
     '.pv-forma-redonda{border-radius:50%}.pv-forma-sin_marco{border-radius:0}.pv-img.pv-a-centro{margin-inline:auto}.pv-img.pv-a-derecha{margin-left:auto}' +
     '.pv-boton{font:inherit;font-weight:700;color:#fff;border:0;border-radius:99px;padding:12px 26px;min-height:48px;cursor:pointer;align-self:flex-start;box-shadow:none;transition:transform .12s,filter .12s,box-shadow .12s}.pv-boton:hover{filter:brightness(1.08);transform:translateY(-2px)}.pv-boton:active{transform:translateY(4px);box-shadow:none}.pv-boton:focus-visible{outline:4px solid #FFC400;outline-offset:3px}.pv-a-centro>.pv-boton,.pv-boton.pv-a-centro{align-self:center}.pv-a-derecha>.pv-boton,.pv-boton.pv-a-derecha{align-self:flex-end}' +
     '.pv-boton.pv-forma-cuadrado{border-radius:8px}.pv-boton.pv-t-peque{padding:6px 14px}.pv-boton.pv-t-grande{padding:14px 30px}.pv-boton.pv-t-enorme{padding:20px 40px}' +
@@ -614,12 +617,8 @@
     var c = HEX.test(color || '') ? color : '#6D28D9';
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="' + c + '" stroke-width="' + (ancho || 2.2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '" fill="' + c + '" fill-opacity=".18"/></svg>';
   }
-  function imgSrc(clave) {
-    var e = IMAGENES[clave] || IMAGENES[IMG_ANTIGUAS[clave]] || IMAGENES.gato;
-    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160"><rect width="160" height="160" rx="28" fill="#ffffff" fill-opacity=".7"/><circle cx="80" cy="80" r="62" fill="' + e[2] + '" fill-opacity=".14"/>' +
-      '<g transform="translate(24 24) scale(4.667)" fill="none" stroke="' + e[2] + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + ICONOS[e[0]] + '" fill="' + e[2] + '" fill-opacity=".22"/></g></svg>';
-    return 'data:image/svg+xml,' + encodeURIComponent(svg);
-  }
+  function imgClave(clave) { return IMAGENES[clave] ? clave : IMG_ANTIGUAS[clave] || 'gato'; }
+  function imgSrc(clave) { var k = imgClave(clave); return datosImg[k] || '/img/dibujos/' + IMAGENES[k][0] + '.svg'; }
   function icoSrc(nombre, color) { var t = icoSVG(nombre, color); return t ? 'data:image/svg+xml,' + encodeURIComponent(t) : ''; }
 
   /* ── Contraste (WCAG) ── */
@@ -774,7 +773,7 @@
 
   return {
     permitido: permitido, textoDef: textoDef, traducirSalida: traducirSalida, BLOQUES: BLOQUES, IMAGENES: IMAGENES, ICONOS: ICONOS, icoSVG: icoSVG, icoSrc: icoSrc, COLORES: COLORES, OPC: OPC, MAX_BLOQUES: MAX_BLOQUES, CSS_PAGINA: CSS_PAGINA, ACCIONES: ACCIONES,
-    catalogo: catalogo, sanear: sanear, analizar: analizar, simular: simular, imgSrc: imgSrc, fondoCSS: fondoCSS, motor: motor,
+    catalogo: catalogo, sanear: sanear, analizar: analizar, simular: simular, imgSrc: imgSrc, imgClave: imgClave, datosImg: datosImg, fondoCSS: fondoCSS, motor: motor,
     evaluar: evaluar, normalizarReto: normalizarReto, huella: huella, bloqueNuevo: bloqueNuevo, contraste: contraste, paramValido: paramValido, SLUG: SLUG
   };
 });

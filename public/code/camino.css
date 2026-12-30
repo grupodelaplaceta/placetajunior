@@ -1,0 +1,98 @@
+/* Placeta Junior Code · pantalla de juego del camino: todo cabe en la pantalla y «¡Probar!» siempre está a la vista */
+.cm{margin:0;height:100dvh;overflow:hidden;background:#F3F0FF;color:#1D1744;font:700 17px/1.35 "Plus Jakarta Sans",PJLetra,sans-serif}
+.cm *{box-sizing:border-box}.cm [hidden]{display:none!important}.cm button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+.cm :focus-visible{outline:4px solid #1D1744;outline-offset:2px}
+#cm-app{height:100dvh;display:flex;flex-direction:column;gap:10px;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+.cm-ic{display:grid;place-items:center;width:26px;height:26px}.cm-ic svg{width:100%;height:100%}
+.cm-top{display:flex;align-items:center;gap:10px;padding:max(8px,env(safe-area-inset-top)) 12px 8px;background:var(--mundo);color:#fff}
+.cm-donde{flex:1;min-width:0}.cm-donde small{display:block;font-size:13px;font-weight:700}.cm-donde h1{margin:0;font:400 21px/1.1 "Fredoka One",Fredoka,sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm-ico{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:48px;height:48px;padding:0 11px;border:0;border-radius:16px;background:rgba(255,255,255,.2);color:#fff;text-decoration:none}
+.cm-bolas{display:flex;gap:6px}.cm-bolas i{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.35)}.cm-bolas i.on{background:#FFC400}.cm-bolas i.ya{box-shadow:0 0 0 3px #fff}
+/* Candela pide una cosa */
+.cm-globo{position:relative;display:flex;align-items:center;gap:12px;margin:0 12px;padding:8px 10px 8px 8px;background:#fff;border-radius:22px;border:3px solid #D9CCFF}
+.cm-globo .cm-cara{flex:none;width:62px;height:66px}.cm-candela{width:100%;height:100%}
+.cm-frase{flex:1;margin:0;font:400 clamp(19px,2.6vw,26px)/1.2 "Fredoka One",Fredoka,sans-serif}
+.cm-globo .cm-ico{background:#6D28D9;color:#fff!important;height:54px;min-width:54px}
+.cm-globo.ojo{background:#FFF3C4;border-color:#FFC400}.cm-globo.bien{background:#DDF7EC;border-color:#12A974}
+.cm-tareas{position:absolute;left:84px;bottom:-9px;display:flex;gap:6px}.cm-tareas i{width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid #B9A8E8}.cm-tareas i.ya{border-color:#FF8A00}.cm-tareas i.on{background:#12A974;border-color:#12A974}
+/* Mesa de trabajo */
+.cm-mesa{flex:1;min-height:0;display:grid;gap:10px;padding:0 12px;grid-template-rows:minmax(130px,1fr) auto}
+.cm-escena{min-height:0;display:grid;place-items:center}
+#cm-tablero{width:100%;height:100%;min-height:0;display:grid;place-items:center}#cm-tablero svg{width:100%;height:100%;display:block}
+.cm-escena.pagina{background:#fff;border-radius:20px;border:3px solid #D9CCFF;overflow:hidden}.cm-escena iframe{width:100%;height:100%;border:0;display:block}
+.cm-manos{min-height:0;max-height:62dvh;display:flex;flex-direction:column;gap:10px}
+.cm-trabajo{min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.cm-carril{background:#fff;border-radius:20px;border:3px solid #D9CCFF;padding:8px 10px}.cm-carril.on{border-color:#FF8A00}.cm-carril.espera{opacity:.55}
+.cm-carril.repite,.cm-carril.si{background:#FFF8E1}.cm-carril.toque{background:#FFF1E6}
+.cm-carril-t{display:block;font-size:14px;margin-bottom:4px;color:#4A4270}.cm-hasta{margin:0;font-size:15px;color:#4A4270}
+.cm-fila{display:flex;flex-wrap:wrap;gap:7px;min-height:52px;align-items:center}
+.cm-ficha{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:52px;height:52px;padding:0 10px;border:0;border-radius:14px;color:#fff}
+.cm button.cm-ficha{color:#fff}.cm-ficha:disabled{opacity:.75;cursor:default}
+.cm-ficha-ic{display:grid;place-items:center;width:30px;height:30px;flex:none}.cm-ficha-ic svg{width:100%;height:100%}
+.cm-quita{position:absolute;right:-5px;top:-5px;width:20px;height:20px;padding:3px;border-radius:50%;background:#fff;color:#1D1744;border:2px solid #B9A8E8;display:grid}.cm-quita svg{width:100%;height:100%}
+.cm-ficha.ancha{max-width:100%}.cm-ficha.ancha b{font-size:15px;white-space:nowrap}.cm-ficha.ancha small{font-size:14px;font-weight:700;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:rgba(255,255,255,.22);border-radius:8px;padding:2px 8px}
+.cm-ficha img{background:#fff;border-radius:8px;padding:2px}.cm-muestra{width:28px;height:28px;border-radius:50%;border:3px solid #fff}
+.cm-ficha.va{box-shadow:0 0 0 5px #FFC400;transform:scale(1.12)}.cm-ficha.mal{box-shadow:0 0 0 5px #D4263D}
+.cm-hueco{width:52px;height:52px;border-radius:14px;border:3px dashed #B9A8E8;animation:cm-hueco 1.4s infinite}
+@keyframes cm-hueco{50%{border-color:#FF8A00;background:#FFF3E0}}
+.cm-rep{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:17px;border-radius:14px}.cm-rep output{min-width:34px;text-align:center;font:400 30px "Fredoka One",Fredoka,sans-serif}
+.cm-mas{width:48px;height:48px;border:0;border-radius:14px;background:#6D28D9;color:#fff!important;font:400 28px/1 "Fredoka One",Fredoka,sans-serif!important}.cm-mas:disabled{opacity:.35}
+/* Bloques para tocar: el dibujo cuenta lo que hace */
+.cm-paleta{padding:3px}.cm-trabajo,.cm-pie,.cm-paleta{flex-shrink:0}
+.cm-piezas{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:9px}
+.cm-pieza{min-width:0;max-width:170px;width:100%;min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:0;border-radius:18px;padding:5px 5px 8px;color:#fff!important;box-shadow:inset 0 -5px 0 rgba(0,0,0,.18);text-align:center;font-size:15px;line-height:1.05}
+.cm-pieza .cm-ficha-ic{width:100%;flex:1;min-height:46px}.cm-pieza:active{transform:translateY(2px)}
+.cm-pieza .cm-flecha{width:42px;height:42px}
+.cm-picto{background:#fff;border-radius:12px;display:block}.cm-pieza .cm-picto{width:100%;height:100%;max-height:62px}
+.cm-ficha .cm-picto{width:46px;height:36px;border-radius:9px}.cm-ficha .cm-ficha-ic{width:auto;height:auto;min-width:30px}.cm-ficha .cm-flecha{width:30px;height:30px}.cm-hoja-cab .cm-picto{width:62px;height:42px}
+.cm-carril-t.con-dedo,.cm-carril-t.con-roca{display:flex;align-items:center;gap:6px}.con-dedo::before,.con-roca::before{content:"";width:24px;height:24px;background:url(/img/dibujos/dedo.svg) center/contain no-repeat}.con-roca::before{background-image:url(/img/dibujos/piedra.svg)}
+.brilla{animation:cm-brilla 1.1s infinite}@keyframes cm-brilla{0%,100%{box-shadow:0 0 0 4px #FFC400}50%{box-shadow:0 0 0 9px rgba(255,196,0,.55)}}
+.cm-pie{display:flex;gap:10px;align-items:stretch}
+.cm .cm-ayuda.cm-ico{background:#fff!important;color:#1D1744!important;border:3px solid #D9CCFF}.cm-pie .cm-ico{height:60px}.cm .cm-ayuda.late{background:#FFC400!important;border-color:#FFC400!important}
+.cm-probar{flex:1;min-height:60px;display:flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:20px;background:#0B7A52;color:#fff!important;font:400 24px "Fredoka One",Fredoka,sans-serif!important}.cm-probar:disabled{opacity:.6}
+/* Ventanas */
+.cm dialog{border:0;color:#1D1744;padding:20px;max-height:92dvh;overflow:auto}.cm dialog::backdrop{background:rgba(29,23,68,.72)}
+.cm-premio{border-radius:30px;width:min(460px,92vw);text-align:center}.cm-premio .cm-cara{display:block;width:120px;height:130px;margin:0 auto}
+.cm-premio h2{margin:4px 0;font:400 30px/1.1 "Fredoka One",Fredoka,sans-serif}.cm-premio p{margin:6px 0 14px;font-size:19px}
+.cm-estrellas{display:flex;justify-content:center;gap:10px;margin:0 0 16px}.cm-estrellas i{width:26px;height:26px;border-radius:50%;background:#E4DDFA}.cm-estrellas i.on{background:#FFC400}
+.cm-boton{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:62px;border:0;border-radius:20px;background:#0B7A52;color:#fff!important;text-decoration:none;font:400 24px "Fredoka One",Fredoka,sans-serif!important}
+.cm-dos{display:flex;gap:10px;margin-top:12px}.cm-dos>*{flex:1}.cm-plano{display:grid;place-items:center;min-height:52px;border:3px solid #D9CCFF;border-radius:18px;background:#fff;color:#1D1744;text-decoration:none;font-weight:800;font-size:17px}
+.cm-idea .cm-mundo{margin:0 0 10px;font:400 28px/1.1 "Fredoka One",Fredoka,sans-serif;color:var(--mundo,#6D28D9)}
+.cm-demo{display:flex;align-items:center;justify-content:center;gap:10px}.cm-demo>svg{width:100%;max-height:34dvh}
+.cm-demo-orden{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:12px 0 0}
+.cm-idea .oir{margin:0 auto 12px;background:#EDE7FF;color:#4B2FA0;display:flex}
+.cm-hoja{border-radius:28px 28px 0 0;width:100%;max-width:640px;margin:auto auto 0}
+.cm-hoja-cab{display:flex;align-items:center;gap:12px;margin-bottom:12px}.cm-hoja-cab h2{margin:0;font:400 24px "Fredoka One",Fredoka,sans-serif}.cm-hoja-cab .cm-ficha-ic{width:auto;height:auto;border-radius:14px;padding:6px;color:#fff}
+.cm-opc{display:flex;flex-wrap:wrap;gap:10px}.cm-op{border:3px solid #D9CCFF;background:#fff;border-radius:18px;padding:8px;min-width:66px;min-height:66px;display:grid;place-items:center}.cm-op[aria-pressed=true]{border-color:#0B7A52;background:#DDF7EC}
+.cm-op.frase{padding:10px 16px;min-height:56px;font-size:18px;font-weight:800}.cm-op.color i{width:46px;height:46px;border-radius:50%;border:2px solid rgba(29,23,68,.25)}
+.cm-hoja label{display:block;margin:14px 0 6px;font-size:15px}.cm-hoja input{width:100%;min-height:54px;border:3px solid #B9A8E8;border-radius:16px;padding:0 14px;font:700 19px "Plus Jakarta Sans",PJLetra,sans-serif;color:#1D1744}
+.cm-nada{padding:40px 20px;text-align:center;max-width:420px;margin:0 auto}
+/* Accesibilidad: en la cabecera, para que no tape los bloques */
+.cm #juniorAccBtn{position:fixed!important;top:max(8px,env(safe-area-inset-top))!important;right:12px!important;bottom:auto!important;left:auto!important;width:48px!important;height:48px!important;margin:0!important}
+.cm-top{padding-right:70px}
+@media (min-width:760px){
+  #cm-app{gap:14px}.cm-top{padding-left:20px}.cm-globo{margin:0 20px;padding:10px 14px}.cm-globo .cm-cara{width:78px;height:82px}.cm-tareas{left:108px}
+  .cm-mesa{padding:0 20px 14px;grid-template-rows:none;grid-template-columns:minmax(0,1.15fr) minmax(360px,1fr);gap:18px}
+  .cm-manos{max-height:none;gap:14px}.cm-piezas{grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:12px}.cm-pieza{min-height:112px;font-size:17px;max-width:200px}.cm-pieza .cm-picto{max-height:76px}.cm-pieza .cm-flecha{width:58px;height:58px}
+  .cm-ficha{height:60px;min-width:60px}.cm-fila{min-height:60px}.cm-hueco{width:60px;height:60px}
+  .cm-hoja{border-radius:28px;margin:auto}
+}
+/* Móvil: la página o el tablero arriba, los bloques abajo, al alcance del pulgar */
+@media (max-width:759px){
+  #cm-app{gap:8px}.cm-bolas{display:none}.cm-top{gap:6px;padding-left:8px}.cm-donde h1{font-size:17px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.cm-top .cm-ico{min-width:44px;height:44px;padding:0 9px}
+  .cm-globo{gap:8px;padding:6px 8px 6px 6px;margin:0 10px}.cm-globo .cm-cara{width:50px;height:56px}.cm-frase{font-size:19px}.cm-tareas{left:66px}.cm-globo .cm-ico{min-width:46px;height:46px;padding:0 8px}
+  .cm-ayuda span:last-child{display:none}.cm-mesa{gap:8px;padding:0 10px;grid-template-rows:minmax(0,1fr) auto}.cm-manos{max-height:none;gap:8px}
+  .cm-carril{padding:6px 8px;border-radius:16px}.cm-trabajo{gap:6px}.cm-carril-t{font-size:13px;margin-bottom:3px}
+  .cm-ficha.ancha{height:44px;padding:0 7px;gap:5px}.cm-ficha.ancha b{display:none}.cm-ficha.ancha small{max-width:92px;font-size:13px;padding:2px 6px}.cm-ficha.ancha .cm-picto{width:40px;height:30px}.cm-ficha.ancha img{width:28px;height:28px}
+  .cm-carril.pagina .cm-fila,.cm-carril.toque .cm-fila{min-height:44px;gap:5px}.cm-carril.pagina .cm-hueco,.cm-carril.toque .cm-hueco{height:40px;width:44px}
+  .cm-piezas{grid-template-columns:repeat(auto-fit,minmax(61px,1fr));gap:6px}.cm-pieza{min-height:76px;font-size:14px;padding-inline:4px}.cm-pieza .cm-ficha-ic{min-height:38px}.cm-pie .cm-ico{height:56px}.cm-probar{min-height:56px}
+}
+@media (max-width:759px) and (max-height:700px){
+  .cm-top{padding-top:5px;padding-bottom:5px}.cm-donde small{display:none}.cm-globo .cm-cara{width:42px;height:46px}.cm-frase{font-size:17px}.cm-tareas{left:58px}.cm-tareas i{width:15px;height:15px}
+  .cm-carril{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.cm-carril-t{margin:0;max-width:78px;line-height:1.1}.cm-fila{flex:1;min-height:44px}.cm-ficha{height:44px;min-width:44px;padding:0 7px}.cm-hueco{width:44px;height:44px}.cm-ficha .cm-flecha{width:26px;height:26px}
+  .cm-rep{margin:0;gap:5px;font-size:15px}.cm-mas{width:42px;height:42px}.cm-rep output{min-width:24px;font-size:24px}.cm-pieza{min-height:66px}.cm-pie .cm-ico,.cm-probar{min-height:50px;height:50px}.cm-hasta{display:none}
+}
+/* Los iconos de bloque son de línea: el estilo general los rellenaba y no se veían */
+.pji,.pji *,.cm-flecha *{fill:none!important}.pji *{stroke:currentColor!important}
+@media (prefers-reduced-motion:reduce){.cm *{animation:none!important;transition:none!important}.brilla{box-shadow:0 0 0 6px #FFC400}}
+.cm-demo .cm-pieza{flex:1 1 0;min-width:0;max-width:120px}

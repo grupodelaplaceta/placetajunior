@@ -5298,6 +5298,11 @@ body .kp-screen.kp-code > .code-explica { width: 100% !important; justify-self: 
   .kp-code .code-acciones > [hidden] { display: none !important; }
 }
 
+/* Tablero más sencillo: «Probar» siempre a la vista, menos botones y los iconos de línea sin rellenar */
+.kp-code .pji,.kp-code .pji *{fill:none!important;stroke:currentColor!important}
+.kp-code .code-acciones{position:sticky!important;bottom:0;z-index:5;background:#F6F3FF;border-radius:18px;padding:8px 0!important}
+.kp-code .code-speed-btn,.kp-code .code-path-btn,.kp-code .code-topline,.kp-code .code-chips{display:none!important}
+
 /* ==== css/player-compacto.css ==== */
 /* Reproductor compacto: vale para todos los tipos de actividad */
 .kp-screen{padding:12px clamp(10px,2vw,22px)!important;gap:8px}
