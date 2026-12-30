@@ -104,21 +104,21 @@ fun Principal(app: MainActivity) {
     Column(Modifier.fillMaxSize().background(Fondo)) {
         Column(Modifier.fillMaxWidth().background(Tinta).statusBarsPadding().background(Color.White)) {
         Row(
-            Modifier.fillMaxWidth().height(100.dp).padding(horizontal = 22.dp),
+            Modifier.fillMaxWidth().height(62.dp).padding(horizontal = 18.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Image(painterResource(R.drawable.logo_color), "Placeta Junior", Modifier.height(62.dp))
+            Image(painterResource(R.drawable.logo_color), "Placeta Junior", Modifier.height(40.dp))
             Spacer(Modifier.weight(1f))
-            if (app.sesion?.rol == "junior") Box(Modifier.padding(end = 10.dp).size(48.dp).pulsable { app.pantalla = Pantalla.AVISOS }) {
-                Box(Modifier.size(42.dp).align(Alignment.Center).clip(Roseta).background(Azul), contentAlignment = Alignment.Center) {
+            if (app.sesion?.rol == "junior") Box(Modifier.padding(end = 10.dp).size(44.dp).pulsable { app.pantalla = Pantalla.AVISOS }) {
+                Box(Modifier.size(40.dp).align(Alignment.Center).clip(Roseta).background(Azul), contentAlignment = Alignment.Center) {
                     Icono("M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z M10 21h4", Color.White, 22.dp)
                 }
                 if (app.sinLeer > 0) Box(Modifier.size(14.dp).align(Alignment.TopEnd).clip(CircleShape).background(Rosa))
             }
             Box(
-                Modifier.size(48.dp).pulsable { app.pestana = 4 }.clip(Roseta).background(Amarillo),
+                Modifier.size(44.dp).pulsable { app.pestana = 4 }.clip(Roseta).background(Amarillo),
                 contentAlignment = Alignment.BottomCenter
-            ) { Image(painterResource(AVATARES[app.avatar % AVATARES.size]), "Mi perfil", Modifier.size(32.dp).align(Alignment.Center)) }
+            ) { Image(painterResource(AVATARES[app.avatar % AVATARES.size]), "Mi perfil", Modifier.size(29.dp).align(Alignment.Center)) }
         }
         CintaMarca()
         }
@@ -131,9 +131,9 @@ fun Principal(app: MainActivity) {
             when (pestana) {
                 0 -> Portada(app)
                 1 -> Catalogo(app)
-                2 -> Placetas(app)
+                2 -> Centrado { Placetas(app) }
                 3 -> Biblioteca(app)
-                else -> Perfil(app)
+                else -> Centrado(480.dp) { Perfil(app) }
             }
         }
         Row(Modifier.fillMaxWidth().background(Color.White).navigationBarsPadding().padding(vertical = 8.dp)) {
@@ -156,6 +156,7 @@ fun Principal(app: MainActivity) {
 private fun Portada(app: MainActivity) {
     val anios = app.anios
     val infantil = app.etapa == INFANTIL
+    val ancha = esAncha()
     // Dentro de cada asignatura y entre asignaturas, primero lo de su edad
     val grupos = app.catalogo.groupBy { it.asignatura }.toList().sortedBy { it.first.ordinal }
         .map { it.first to paraSuEdad(it.second, anios) }.sortedBy { encaje(it.second.first().edad, anios) >= 100 }
@@ -173,6 +174,13 @@ private fun Portada(app: MainActivity) {
             }
         }
         if (infantil) item { FilaInfantil(app, anios) }
+        else if (ancha) item {
+            // En tableta las dos puertas van juntas y dejan ver las actividades
+            Row(Modifier.padding(horizontal = 20.dp).entra(2), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                PuertaInfantil(app, Modifier.weight(1f))
+                PuertaCode(app, Modifier.weight(1f))
+            }
+        }
         else if (app.etapa != PRIMARIA) item { PuertaInfantil(app, Modifier.padding(horizontal = 20.dp).entra(2)) }
         if (paraTi.isNotEmpty()) item {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -182,7 +190,7 @@ private fun Portada(app: MainActivity) {
                 }
             }
         }
-        if (!infantil) item { PuertaCode(app, Modifier.padding(horizontal = 20.dp)) }
+        if (!infantil && !ancha) item { PuertaCode(app, Modifier.padding(horizontal = 20.dp)) }
         if (app.cargando && grupos.isEmpty()) items(2) { Esqueleto() }
         if (!app.cargando && grupos.isEmpty()) item {
             Fallo(R.drawable.d_nube, "No llegan las actividades", "Revisa la conexión y vuelve a probar.", "Probar otra vez") { app.recargar() }
@@ -199,7 +207,7 @@ private fun Portada(app: MainActivity) {
             Fallo(R.drawable.d_nube, "Faltan actividades por llegar", "Sin conexión puedes jugar a las que ya van en la app.", "Probar otra vez") { app.recargar() }
         }
         // En primaria, infantil queda a mano pero después de lo suyo
-        if (app.etapa == PRIMARIA) item { PuertaInfantil(app, Modifier.padding(horizontal = 20.dp)) }
+        if (app.etapa == PRIMARIA && !ancha) item { PuertaInfantil(app, Modifier.padding(horizontal = 20.dp)) }
         // La biblioteca va siempre al final
         item {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -238,7 +246,7 @@ fun Cartel(app: MainActivity, conFondo: Boolean = true, alCambiar: (Color) -> Un
     LaunchedEffect(color) { alCambiar(color) }
     val fondo by animateColorAsState(color, tween(600), label = "fondo")
     Column(Modifier.fillMaxWidth().background(if (conFondo) fondo else Color.Transparent).padding(vertical = 14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        HorizontalPager(pagina, contentPadding = PaddingValues(horizontal = 18.dp), pageSpacing = 10.dp) { i ->
+        HorizontalPager(pagina, contentPadding = PaddingValues(horizontal = if (conFondo) margenPara(460.dp, 18.dp) else 18.dp), pageSpacing = 10.dp) { i ->
             ImagenWeb(diapos[i].imagen, diapos[i].color, Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(RoundedCornerShape(22.dp))) { Puntos(tam = 9.dp) }
         }
         Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
@@ -376,7 +384,7 @@ private fun Biblioteca(app: MainActivity) {
             ) {
                 Text("Biblioteca", color = Tinta, fontSize = 30.sp, fontWeight = FontWeight.Bold)
                 Text("Desliza y elige tu cuadernillo", color = Tinta)
-                HorizontalPager(pagina, contentPadding = PaddingValues(horizontal = 56.dp), pageSpacing = 8.dp) { i ->
+                HorizontalPager(pagina, contentPadding = PaddingValues(horizontal = margenPara(300.dp, 56.dp)), pageSpacing = 8.dp) { i ->
                     val lejos = kotlin.math.abs(pagina.currentPage - i + pagina.currentPageOffsetFraction).coerceIn(0f, 1f)
                     Image(
                         painterResource(LIBROS[i].portada), LIBROS[i].titulo,
@@ -397,7 +405,7 @@ private fun Biblioteca(app: MainActivity) {
             }
         }
         item {
-            Column(Modifier.padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            Column(Modifier.padding(horizontal = margenPara(520.dp, 20.dp)), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 Text(LIBROS[actual].titulo, fontSize = 23.sp, lineHeight = 27.sp, fontWeight = FontWeight.Bold)
                 Row(Modifier.fillMaxWidth()) {
                     juegos[actual].forEach { (nombre, color) ->

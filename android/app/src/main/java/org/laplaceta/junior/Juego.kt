@@ -78,7 +78,7 @@ fun imagenDe(o: JSONObject): String {
 @Composable
 fun Enunciado(texto: String, imagen: String = "") {
     if (texto.isNotBlank()) Text(limpio(texto), Modifier.fillMaxWidth(), fontSize = 22.sp, lineHeight = 28.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
-    if (imagen.isNotEmpty()) ImagenWeb(imagen, Color.White, Modifier.fillMaxWidth().aspectRatio(16f / 10f).clip(RoundedCornerShape(22.dp))) { Puntos() }
+    if (imagen.isNotEmpty()) ImagenWeb(imagen, Color.White, Modifier.widthIn(max = 460.dp).fillMaxWidth().aspectRatio(16f / 10f).clip(RoundedCornerShape(22.dp))) { Puntos() }
 }
 
 /** Una respuesta que se toca. */
@@ -235,7 +235,7 @@ fun Jugando(app: MainActivity) {
         return
     }
     val reto = partida.retos[indice]
-    Column(Modifier.fillMaxSize()) {
+    Centrado(640.dp) { Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Box(Modifier.weight(1f)) { Medidor((indice + 1f) / partida.retos.size, partida.color) }
             Marca(j.verdes, Verde)
@@ -263,7 +263,7 @@ fun Jugando(app: MainActivity) {
             // Nadie se queda atascado: se puede pasar de largo
             else Boton("Saltar", Modifier.weight(1f), color = Color.White) { partida.seguir() }
         }
-    }
+    } }
 }
 
 @Composable
@@ -282,7 +282,7 @@ private fun Final(app: MainActivity, partida: Partida) {
         // Solo se premia si se ha contestado algo (o la actividad es de leer)
         if (j.verdes > 0 || partida.retos.all { it.libre }) app.premiar(partida)
     }
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    Centrado(480.dp) { Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Spacer(Modifier.height(24.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             repeat(3) { i ->
@@ -300,5 +300,5 @@ private fun Final(app: MainActivity, partida: Partida) {
         Spacer(Modifier.height(8.dp))
         Boton("Jugar otra vez", color = Amarillo) { app.repetir() }
         Boton("Volver al menú") { app.atras() }
-    }
+    } }
 }

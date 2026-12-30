@@ -6,6 +6,8 @@ Formato Keep a Changelog; versionado semantico.
 - El reproductor con todos los tipos de actividad, las 30 actividades preparadas, los niveles de Code y la Biblioteca van empaquetados en la app y se juegan sin conexión (`tools/web-app.mjs`, `Integrada.kt`). Antes se abrían en la web.
 - Pantalla propia de Code: los 7 mundos con su edad, los niveles superados, un botón para seguir y los retos de Secundaria.
 - Sin conexión, el inicio enseña lo que va dentro; el resto se suma al volver la red.
+- Barra superior más baja (62 en vez de 100 en el inicio y 54 en vez de 76 en el resto); las actividades y Code ya no llevan dos barras seguidas.
+- Tableta: carteles, portadas, botones y ejercicios con una anchura cómoda y centrados, y las puertas de Infantil y Code juntas.
 - Edades: los juegos de Infantil muestran la suya en la app y en la web, y ninguna actividad se queda sin clasificar (6-12 si no la trae).
 
 ## 2026-12-30 · App 26.12.6: Code y los cuadernos BotXifra

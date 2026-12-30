@@ -48,6 +48,8 @@ class MainActivity : ComponentActivity() {
     var direccionWeb = WEB
     /** La página que se abre va empaquetada en la app (Incluido): no necesita conexión. */
     var webDentro = false
+    /** La página ya se ve y tiene su propia barra; mientras carga, manda la de la app para poder volver. */
+    var webSinBarra by mutableStateOf(false)
     /** No ha llegado el catálogo del servidor: solo está lo que va dentro de la app. */
     var faltan by mutableStateOf(false)
     /** Niveles de Code superados en este dispositivo. */
@@ -233,6 +235,7 @@ class MainActivity : ComponentActivity() {
 
     fun abrirWeb(direccion: String, titulo: String = "", dentro: Boolean = false) {
         webDentro = dentro
+        webSinBarra = false
         direccionWeb = direccion
         tituloWeb = titulo
         if (pantalla != Pantalla.WEB) antesDeWeb = pantalla

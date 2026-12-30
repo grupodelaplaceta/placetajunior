@@ -175,10 +175,10 @@ fun Boton(
 ) {
     val tinta = if (color == Amarillo || color == Naranja || color == Color.White || color == Fondo) Tinta else Color.White
     Box(
-        modifier.fillMaxWidth().heightIn(min = 58.dp)
+        modifier.fillMaxWidth().heightIn(min = 54.dp)
             .pulsable(activo && !ocupado, alPulsar)
             .graphicsLayer { alpha = if (activo || ocupado) 1f else 0.45f }
-            .clip(RoundedCornerShape(20.dp)).background(color).padding(horizontal = 18.dp, vertical = 14.dp),
+            .clip(RoundedCornerShape(20.dp)).background(color).padding(horizontal = 18.dp, vertical = 12.dp),
         contentAlignment = Alignment.Center
     ) {
         if (ocupado) Puntos(tam = 9.dp, colores = List(3) { tinta })

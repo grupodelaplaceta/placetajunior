@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -144,10 +145,10 @@ fun CaminoCode(app: MainActivity) {
             horizontalArrangement = Arrangement.spacedBy(14.dp), verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             if (pendiente != null) item(span = { GridItemSpan(maxLineSpan) }) {
-                Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(MoradoOscuro).padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(MoradoOscuro).padding(18.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text("Programa con Candela, paso a paso", fontSize = 22.sp, lineHeight = 26.sp, fontWeight = FontWeight.Bold, color = Color.White)
                     if (hechos.isNotEmpty()) Text(pendiente.nombre, color = Color.White)
-                    Boton(if (hechos.isEmpty()) "¡Empezar!" else "¡Seguir!", color = Amarillo) { app.abrirNivel(pendiente.id, pendiente.nombre) }
+                    Boton(if (hechos.isEmpty()) "¡Empezar!" else "¡Seguir!", Modifier.widthIn(max = 420.dp), color = Amarillo) { app.abrirNivel(pendiente.id, pendiente.nombre) }
                 }
             }
             mundos.forEachIndexed { i, mundo ->
@@ -160,7 +161,9 @@ fun CaminoCode(app: MainActivity) {
                 }
                 items(mundo.niveles, key = { it.id }) { nivel -> TarjetaNivel(app, nivel, mundo.niveles.indexOf(nivel) + 1, mundo.color, nivel.id in hechos, nivel == pendiente) }
             }
-            item(span = { GridItemSpan(maxLineSpan) }) { Boton("Taller con todos los bloques", color = Color.White) { app.abrirWeb("$WEB/code/taller", "Code", dentro = true) } }
+            item(span = { GridItemSpan(maxLineSpan) }) {
+                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { Boton("Taller con todos los bloques", Modifier.widthIn(max = 420.dp), color = Color.White) { app.abrirWeb("$WEB/code/taller", "Code", dentro = true) } }
+            }
         }
     }
 }

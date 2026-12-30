@@ -130,6 +130,7 @@ fun VistaWeb(app: MainActivity) {
                         override fun onRenderProcessGone(view: WebView, detalle: RenderProcessGoneDetail): Boolean { app.atras(); return true }
                         override fun onPageFinished(view: WebView, url: String) {
                             cargando = false
+                            app.webSinBarra = dentro && !rota && Regex("^/(jugar|code/.+)").containsMatchIn(Uri.parse(url).path.orEmpty())
                             if (BuildConfig.DEBUG) Log.i("DENTRO", "lista en ${SystemClock.elapsedRealtime() - inicio} ms: $url")
                             if (Uri.parse(url).host == Uri.parse(WEB).host) view.evaluateJavascript(ajustesParaLaWeb(), null)
                         }

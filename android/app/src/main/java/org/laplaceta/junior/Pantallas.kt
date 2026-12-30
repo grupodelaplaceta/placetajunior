@@ -99,7 +99,8 @@ fun App(app: MainActivity) {
                             Box(Modifier.weight(1f).navigationBarsPadding()) { Jugando(app) }
                         }
                         Pantalla.WEB -> Column(Modifier.fillMaxSize().imePadding()) {
-                            Barra(app, app.tituloWeb)
+                            // Las actividades y los niveles traen su propia barra con salida: dos seguidas quitaban sitio al juego
+                            if (app.webSinBarra) Box(Modifier.fillMaxWidth().background(Tinta).statusBarsPadding()) else Barra(app, app.tituloWeb)
                             Box(Modifier.weight(1f).navigationBarsPadding()) { VistaWeb(app) }
                         }
                     }
@@ -143,16 +144,16 @@ fun App(app: MainActivity) {
 fun Barra(app: MainActivity, titulo: String = "") {
     Column(Modifier.fillMaxWidth().background(Tinta).statusBarsPadding().background(Color.White)) {
     Row(
-        Modifier.fillMaxWidth().height(76.dp).padding(horizontal = 20.dp),
+        Modifier.fillMaxWidth().height(54.dp).padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(
-            Modifier.size(42.dp).pulsable { app.atras() }.clip(CircleShape).background(Fondo),
+            Modifier.size(40.dp).pulsable { app.atras() }.clip(CircleShape).background(Fondo),
             contentAlignment = Alignment.Center
         ) { Text("←", color = Tinta, fontSize = 22.sp, fontWeight = FontWeight.Bold) }
-        Text(titulo, Modifier.weight(1f).padding(horizontal = 14.dp), color = Tinta, fontSize = if (titulo.length > 32) 16.sp else 20.sp, lineHeight = if (titulo.length > 32) 19.sp else 23.sp,
+        Text(titulo, Modifier.weight(1f).padding(horizontal = 12.dp), color = Tinta, fontSize = if (titulo.length > 32) 15.sp else 18.sp, lineHeight = if (titulo.length > 32) 18.sp else 21.sp,
             fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
-        Image(painterResource(R.drawable.logo_color), "Placeta Junior", Modifier.height(42.dp))
+        Image(painterResource(R.drawable.logo_color), "Placeta Junior", Modifier.height(30.dp))
     }
     CintaMarca()
     }

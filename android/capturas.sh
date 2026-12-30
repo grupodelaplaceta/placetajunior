@@ -49,6 +49,26 @@ for i, n in enumerate(nombres):
     d.text((x + 4, y + h + 8), n, fill="#1d1744")
 hoja.save("capturas/hoja.jpg", quality=80)
 PY
+# Tableta de 10 pulgadas (800 dp): que nada salga gigante
+"$ADB" shell wm size 1600x2560; "$ADB" shell wm density 320; sleep 8
+T="inicio inicio-primaria actividades biblioteca perfil code nivel preparada infantil enviar juego:act-1786221946302-a5f06d:Lectura juego:act-1786221946302-a5f06d:final"
+for m in $T; do
+  "$ADB" shell am force-stop org.laplaceta.junior
+  "$ADB" shell am start -W -n org.laplaceta.junior/.MainActivity --es muestra "$m" >/dev/null
+  case "$m" in nivel|preparada) sleep 25 ;; *) sleep 12 ;; esac
+  "$ADB" exec-out screencap -p > "capturas/tableta-${m//:/_}.png"
+done
+"$ADB" shell wm size reset; "$ADB" shell wm density reset
+T="$T" python3 - <<'PY'
+import os
+from PIL import Image
+n = os.environ["T"].replace(":", "_").split()
+hoja = Image.new("RGB", (6 * 414 + 14, 2 * 654 + 14), "#d9d6e8")
+for i, x in enumerate(n):
+    hoja.paste(Image.open(f"capturas/tableta-{x}.png").convert("RGB").resize((400, 640), Image.LANCZOS), (14 + i % 6 * 414, 14 + i // 6 * 654))
+hoja.save("capturas/tableta.jpg", quality=80)
+PY
+echo "===TABLETA==="; base64 -w 4000 capturas/tableta.jpg; echo "===FINT==="
 # La hoja también va al registro, para poder revisarla sin descargar nada
 echo "===HOJA==="; base64 -w 4000 capturas/hoja.jpg; echo "===FIN==="
 
