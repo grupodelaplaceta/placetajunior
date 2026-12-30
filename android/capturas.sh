@@ -30,10 +30,12 @@ for m in intro bienvenida inicio actividades placetas inicio-primaria biblioteca
   # Las que empiezan por «sin-» se fotografían sin conexión: tienen que verse igual
   [ "$m" = sin-inicio ] && { "$ADB" shell cmd connectivity airplane-mode enable; sleep 3; }
   "$ADB" shell am start -W -n org.laplaceta.junior/.MainActivity --es muestra "${m#sin-}" >/dev/null
-  sleep 9
+  # Las páginas que van dentro tardan más en el móvil virtual, que no tiene gráfica
+  case "$m" in *nivel|*pagina|*preparada|*libro) sleep 30 ;; *) sleep 9 ;; esac
   "$ADB" exec-out screencap -p > "capturas/$m.png"
 done
 "$ADB" shell cmd connectivity airplane-mode disable
+"$ADB" logcat -d -s DENTRO:I | tail -150 || true
 "$ADB" logcat -d -s AndroidRuntime:E | tail -40 || true
 python3 - <<'PY'
 from PIL import Image, ImageDraw

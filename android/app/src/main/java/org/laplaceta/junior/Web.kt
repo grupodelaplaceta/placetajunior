@@ -2,7 +2,10 @@ package org.laplaceta.junior
 
 import android.annotation.SuppressLint
 import android.net.Uri
+import android.os.SystemClock
+import android.util.Log
 import android.view.ViewGroup
+import android.webkit.ConsoleMessage
 import android.webkit.JavascriptInterface
 import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebChromeClient
@@ -61,6 +64,7 @@ fun VistaWeb(app: MainActivity) {
     var rota by remember { mutableStateOf(false) }
     BackHandler { val v = vista; if (v != null && v.canGoBack()) v.goBack() else app.atras() }
     val dentro = remember { app.webDentro }
+    val inicio = remember { SystemClock.elapsedRealtime() }
     val contextoVoz = LocalContext.current
     val voz = remember { Voz(contextoVoz) }
     DisposableEffect(Unit) {
@@ -80,12 +84,16 @@ fun VistaWeb(app: MainActivity) {
                     settings.allowFileAccess = false
                     settings.allowContentAccess = false
                     settings.userAgentString = settings.userAgentString + " PJPremio PJVoz"
-                    webChromeClient = WebChromeClient()
+                    webChromeClient = object : WebChromeClient() {
+                        override fun onConsoleMessage(m: ConsoleMessage): Boolean { if (BuildConfig.DEBUG) Log.i("DENTRO", "${m.messageLevel()} ${m.message()} (${m.sourceId()}:${m.lineNumber()})"); return true }
+                    }
                     if (dentro) addJavascriptInterface(PuenteCode(app), "PJApp")
                     webViewClient = object : WebViewClient() {
                         // Actividades, Code y Biblioteca salen de la propia app; null deja pasar a la red
                         override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? =
-                            if (dentro) Incluido.responder(request, ajustesParaLaWeb(recargar = false)) else null
+                            if (!dentro) null else Incluido.responder(request, ajustesParaLaWeb(recargar = false)).also {
+                                if (BuildConfig.DEBUG && it == null) Log.i("DENTRO", "a la red ${request.method} ${request.url}")
+                            }
                         override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                             val destino = request.url
                             // Actividad terminada en la web: solo se atiende si lo pide una página de Placeta Junior
@@ -122,6 +130,7 @@ fun VistaWeb(app: MainActivity) {
                         override fun onRenderProcessGone(view: WebView, detalle: RenderProcessGoneDetail): Boolean { app.atras(); return true }
                         override fun onPageFinished(view: WebView, url: String) {
                             cargando = false
+                            if (BuildConfig.DEBUG) Log.i("DENTRO", "lista en ${SystemClock.elapsedRealtime() - inicio} ms: $url")
                             if (Uri.parse(url).host == Uri.parse(WEB).host) view.evaluateJavascript(ajustesParaLaWeb(), null)
                         }
                     }
