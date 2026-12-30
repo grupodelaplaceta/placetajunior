@@ -23,6 +23,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
 
 /** Solo se navega por las páginas del Grupo; cualquier otro destino se queda sin abrir. */
@@ -53,9 +54,11 @@ fun VistaWeb(app: MainActivity) {
     var vista by remember { mutableStateOf<WebView?>(null) }
     var rota by remember { mutableStateOf(false) }
     BackHandler { val v = vista; if (v != null && v.canGoBack()) v.goBack() else app.atras() }
+    val contextoVoz = LocalContext.current
+    val voz = remember { Voz(contextoVoz) }
     DisposableEffect(Unit) {
         Sonido.web(true)
-        onDispose { vista?.destroy(); vista = null; Sonido.web(false) }
+        onDispose { voz.cerrar(); vista?.destroy(); vista = null; Sonido.web(false) }
     }
     Box(Modifier.fillMaxSize().background(Color.White)) {
         AndroidView(
@@ -67,7 +70,7 @@ fun VistaWeb(app: MainActivity) {
                     settings.mediaPlaybackRequiresUserGesture = false
                     settings.allowFileAccess = false
                     settings.allowContentAccess = false
-                    settings.userAgentString = settings.userAgentString + " PJPremio"
+                    settings.userAgentString = settings.userAgentString + " PJPremio PJVoz"
                     webChromeClient = WebChromeClient()
                     webViewClient = object : WebViewClient() {
                         override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
@@ -75,6 +78,14 @@ fun VistaWeb(app: MainActivity) {
                             // Actividad terminada en la web: solo se atiende si lo pide una página de Placeta Junior
                             if (destino.scheme == "placetajunior" && destino.host == "premiar") {
                                 if (Uri.parse(view.url.orEmpty()).host == Uri.parse(WEB).host) app.premiarWeb(destino.getQueryParameter("actividad").orEmpty())
+                                return true
+                            }
+                            // Candela lee en voz alta lo que pide (Code): el visor web no tiene voz propia
+                            if (destino.scheme == "placetajunior" && (destino.host == "decir" || destino.host == "callar")) {
+                                if (Uri.parse(view.url.orEmpty()).host == Uri.parse(WEB).host) {
+                                    if (destino.host == "callar") voz.callar()
+                                    else voz.decir(destino.getQueryParameter("texto").orEmpty(), destino.getQueryParameter("idioma").orEmpty())
+                                }
                                 return true
                             }
                             // Vuelta de PlacetaID: la recoge la app sin salir a ningún sitio

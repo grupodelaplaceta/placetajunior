@@ -15,7 +15,9 @@ test('las actividades preparadas tienen cuatro idiomas, miniatura y ficha SEO', 
 });
 
 test('la lista de la app está al día (node tools/catalogo-preparadas.cjs)', () => {
-  assert.equal(fs.readFileSync(path.join(raiz, 'data', 'actividades-preparadas.json'), 'utf8'), require('../tools/catalogo-preparadas.cjs'));
+  const listas = require('../tools/catalogo-preparadas.cjs');
+  assert.equal(fs.readFileSync(path.join(raiz, 'data', 'actividades-preparadas.json'), 'utf8'), listas.json);
+  assert.equal(fs.readFileSync(path.join(raiz, 'data', 'niveles-code.json'), 'utf8'), listas.code);
 });
 
 test('los ejercicios de las preparadas se pueden crear, pintar y resolver en los cuatro idiomas', () => {

@@ -1,6 +1,12 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-30 · App 26.12.6: Code y los cuadernos BotXifra
+
+- La portada de Primaria tiene una puerta a Code, y cada nivel sale en el catálogo con su portada (`/data/niveles-code.json`, que genera `tools/catalogo-preparadas.cjs`).
+- Dentro de la app, Candela lee en voz alta con la voz del móvil (`placetajunior://decir`): el visor web de Android no tiene la suya.
+- La Biblioteca suma los tres cuadernos BotXifra y dice cuáles están ya a la venta.
+
 ## 2026-12-30 · Code, rehecho para Primaria
 
 Motivo: en un colegio, el alumnado de 1.º a 4.º no entendía qué tenía que hacer.

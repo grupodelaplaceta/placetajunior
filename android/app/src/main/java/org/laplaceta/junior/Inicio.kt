@@ -182,6 +182,7 @@ private fun Portada(app: MainActivity) {
                 }
             }
         }
+        if (!infantil) item { PuertaCode(app, Modifier.padding(horizontal = 20.dp)) }
         if (app.cargando && grupos.isEmpty()) items(2) { Esqueleto() }
         if (!app.cargando && grupos.isEmpty()) item {
             Fallo(R.drawable.d_nube, "No llegan las actividades", "Revisa la conexión y vuelve a probar.", "Probar otra vez") { app.recargar() }
@@ -278,6 +279,28 @@ private fun Ficha(app: MainActivity, actividad: Actividad, modifier: Modifier) {
     }
 }
 
+/** El camino de Code: una sola puerta, y la web lleva al nivel que toca. */
+@Composable
+private fun PuertaCode(app: MainActivity, modifier: Modifier) {
+    Column(
+        modifier.fillMaxWidth().pulsable { app.abrirWeb("$WEB/app/android/code", "Code") }.clip(RoundedCornerShape(26.dp)).background(Morado).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text("Code", fontSize = 26.sp, lineHeight = 30.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                Text("Programa con Candela, paso a paso", color = Color.White)
+            }
+            Box(Modifier.size(52.dp).clip(Roseta).background(Amarillo), contentAlignment = Alignment.Center) { Icono("M9 6l8 6-8 6z", Tinta, 24.dp) }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            listOf("paso-4", "web-001").forEach {
+                ImagenWeb("$WEB/img/code/$it.webp?v=1", Morado, Modifier.weight(1f).aspectRatio(16f / 9f).clip(RoundedCornerShape(16.dp))) { Puntos(tam = 9.dp) }
+            }
+        }
+    }
+}
+
 /** Huecos que laten mientras llegan las actividades. */
 @Composable
 private fun Esqueleto() {
@@ -329,12 +352,15 @@ private fun Chip(texto: String, color: Color, activo: Boolean, alPulsar: () -> U
 /** Estantería: se pasa de cuadernillo deslizando y el fondo toma su color. */
 @Composable
 private fun Biblioteca(app: MainActivity) {
-    val tintes = listOf(Amarillo, Naranja, Verde, Rosa)
+    val tintes = listOf(Amarillo, Naranja, Verde, Rosa, Azul, Violeta, Verde)
     val juegos = listOf(
         listOf("Patrones" to Violeta, "Intruso" to Rosa, "Parejas" to Azul, "Laberintos" to Verde),
         listOf("Patrones" to Violeta, "Intruso" to Rosa, "Cuadrículas" to Azul, "Laberintos" to Verde),
         listOf("Patrones" to Violeta, "Intruso" to Rosa, "Contar" to Azul, "Laberintos" to Verde),
-        listOf("Trazos" to Violeta, "Letras" to Rosa, "Palabras" to Azul, "Frases" to Verde)
+        listOf("Trazos" to Violeta, "Letras" to Rosa, "Palabras" to Azul, "Frases" to Verde),
+        listOf("Patrones" to Violeta, "Robots" to Rosa, "Códigos" to Azul, "Datos" to Verde),
+        listOf("Bucles" to Violeta, "Binario" to Rosa, "Noticias" to Azul, "Máquinas" to Verde),
+        listOf("Variables" to Violeta, "Lógica" to Rosa, "Secretos" to Azul, "Internet" to Verde)
     )
     val pagina = rememberPagerState(pageCount = { LIBROS.size })
     val actual = pagina.currentPage.coerceIn(0, LIBROS.lastIndex)
@@ -381,7 +407,7 @@ private fun Biblioteca(app: MainActivity) {
                     }
                 }
                 Boton("Jugar con este cuadernillo") { app.abrirLibro(LIBROS[actual]) }
-                Tarjeta { Text("El cuadernillo en papel", fontWeight = FontWeight.Bold); Text("Próximamente a la venta.", color = Color(0xFF5E5A74)) }
+                Tarjeta { Text("El cuadernillo en papel", fontWeight = FontWeight.Bold); Text(if (LIBROS[actual].id in A_LA_VENTA) "A la venta en Amazon." else "Próximamente a la venta.", color = Color(0xFF5E5A74)) }
             }
         }
     }

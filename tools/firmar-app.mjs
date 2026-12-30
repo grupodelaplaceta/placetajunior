@@ -35,7 +35,7 @@ if (!existsSync(almacen)) {
   ejecutar('keytool', ['-genkeypair', '-keystore', almacen, '-alias', 'subida', '-keyalg', 'RSA', '-keysize', '4096', '-validity', '10000',
     '-dname', 'CN=Placeta Junior, O=Grupo de La Placeta, C=ES']);
 }
-const salida = resolve('placeta-junior-26.12.5-firmado.aab');
+const salida = resolve('placeta-junior-26.12.6-firmado.aab');
 copyFileSync(paquete, salida);
 ejecutar('jarsigner', ['-keystore', almacen, '-sigalg', 'SHA256withRSA', '-digestalg', 'SHA-256', salida, 'subida']);
 console.log(`\nListo para subir a Google Play: ${salida}`);
