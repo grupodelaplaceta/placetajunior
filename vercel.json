@@ -447,6 +447,14 @@
       "dest": "/public/code/reto.html"
     },
     {
+      "src": "/code/retos/[Ww][Ee][Bb]-00[1-7]/?$",
+      "dest": "/public/code/camino.html"
+    },
+    {
+      "src": "/code/camino/([^/]+)/?$",
+      "dest": "/public/code/camino.html"
+    },
+    {
       "src": "/code/retos/([^/]+)/?$",
       "dest": "/public/code/reto.html"
     },

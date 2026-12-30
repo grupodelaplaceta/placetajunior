@@ -741,6 +741,10 @@ pocos bloques, colores grandes y pasos guiados.|pocs blocs, colors grans i passo
 cajas, listas, repeticiones, variables y botones que responden.|caixes, llistes, repeticions, variables i botons que responen.|kutxak, zerrendak, errepikapenak, aldagaiak eta erantzuten duten botoiak.|boxes, lists, repeats, variables and buttons that respond.
 ¡Lo has conseguido!|Ho has aconseguit!|Lortu duzu!|You did it!
 Has hecho todas las misiones.|Has fet totes les missions.|Misio guztiak egin dituzu.|You have completed all the missions.
+Candela pide una cosa cada vez. Se puede leer o escuchar.|La Candela demana una cosa cada vegada. Es pot llegir o escoltar.|Candelak gauza bat eskatzen du aldiro. Irakurri edo entzun daiteke.|Candela asks for one thing at a time. You can read it or listen to it.
+Se tocan los bloques y se prueba el programa. Si falla, Candela explica qué ha pasado y hay un botón de ayuda.|Es toquen els blocs i es prova el programa. Si falla, la Candela explica què ha passat i hi ha un botó d'ajuda.|Blokeak ukitu eta programa probatzen da. Huts egiten badu, Candelak zer gertatu den azaltzen du eta laguntza-botoia dago.|Tap the blocks and try the program. If it goes wrong, Candela explains what happened and there is a help button.
+Primaria:|Primària:|Lehen Hezkuntza:|Primary:
+un camino de 7 mundos, de 6 a 12 años. Cada mundo enseña una idea.|un camí de 7 mons, de 6 a 12 anys. Cada món ensenya una idea.|7 munduko bidea, 6 urtetik 12ra. Mundu bakoitzak ideia bat irakasten du.|a path of 7 worlds, ages 6 to 12. Each world teaches one idea.
 Pulsa «¡Terminar!» arriba.|Prem «Acaba!» a dalt.|Sakatu goian «Amaitu!».|Press “Finish!” at the top.
 `;
   var T = { ca: {}, eu: {}, en: {} };

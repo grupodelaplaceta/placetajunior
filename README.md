@@ -79,7 +79,7 @@ Límites conocidos:
 
 
 ## Code y Centros (v6)
-Retos con requisitos comprobables, entregas anónimas y diseño unificado: ver `docs/CODE-RETOS-V6.md`. Ejecutar `supabase/migrations/0003_pj_retos.sql` para activar los retos de centro.
+Primaria sigue un camino por niveles (`public/code/camino-niveles.js`). Retos con requisitos comprobables, entregas anónimas y diseño unificado: ver `docs/CODE-RETOS-V6.md`. Ejecutar `supabase/migrations/0003_pj_retos.sql` para activar los retos de centro.
 
 
 ## Nivel DEVAI, responsables y seguridad

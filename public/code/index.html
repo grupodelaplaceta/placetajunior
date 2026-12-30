@@ -20,7 +20,7 @@
   <link rel="canonical" href="https://junior.laplaceta.org/code" />
   <link rel="icon" href="/favijunior.png" />
     <link rel="stylesheet" href="/css/pj.css?v=20261228e">
-  <link rel="stylesheet" href="/code/landing.css?v=20261228e" />
+  <link rel="stylesheet" href="/code/landing.css?v=20261230" />
 <link rel="preload" href="/fonts/fredoka_one.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/outfit_bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/outfit_regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -31,52 +31,45 @@
 <div class="pj-carga" role="status" aria-label="Cargando"><img src="/img/roseta-carga.svg" alt="" width="84" height="84"><span>Cargando</span></div>
   <script src="/js/pj-shell.js?v=16"></script>
   <main id="principal" class="pjs-main pjc2" tabindex="-1">
-    <section class="pjc2-hero">
-      <div class="pjs-wrap pjc2-hero-in">
-        <div>
-          <h1>Placeta Junior <em>Code</em></h1>
-          <p>Programa con bloques: guía a Candela y crea tus propias páginas web.</p>
-          <div class="pjc2-acciones">
-            <a class="pjs-btn or" href="/code/taller">Taller libre</a>
-            <form id="form-codigo" class="pjc2-codigo" novalidate>
-              <input type="text" id="codigo" maxlength="24" autocomplete="off" placeholder="¿Tienes un código? WEB-001" aria-label="Código del reto" />
-              <button class="pjs-btn mo" type="submit">Abrir</button>
-            </form>
-          </div>
-          <p id="codigo-error" class="pjs-aviso mal" role="alert" hidden>Escribe un código válido, por ejemplo WEB-001.</p>
+    <section class="cp-hero">
+      <div class="cp-hero-in">
+        <span id="cp-candela" aria-hidden="true"></span>
+        <div class="cp-hola">
+          <h1>Placeta Junior Code</h1>
+          <p id="cp-frase"></p>
+          <a class="cp-seguir" id="cp-seguir" href="/code/camino/paso-1"></a>
         </div>
       </div>
     </section>
-    <section class="pjs-sec pjc2-sec">
-      <div class="pjs-wrap">
-        <div class="pjc2-filtros">
-          <div class="pjc2-grupo-f" role="group" aria-label="Tipo de actividad">
-            <button type="button" class="pjc2-f on" data-f="todo" aria-pressed="true">Todo</button>
-            <button type="button" class="pjc2-f" data-f="candela" aria-pressed="false">Misiones de Candela</button>
-            <button type="button" class="pjc2-f" data-f="web" aria-pressed="false">Crea webs</button>
-          </div>
-          <label class="pjc2-origen">Creadas por
-            <select id="pjc2-origen"><option value="todas">Placeta Junior y la comunidad</option><option value="pj">Solo Placeta Junior</option><option value="comunidad">Solo la comunidad</option></select>
-          </label>
-        </div>
-        <p class="pjc2-progreso" id="retos-sub" hidden></p>
-        <section class="pjc2-etapa" data-etapa="Primaria"><h2>Primaria</h2><ul class="pjc2-grid"></ul></section>
-        <section class="pjc2-etapa" data-etapa="Secundaria"><h2>Secundaria (ESO)</h2><ul class="pjc2-grid"></ul></section>
-        <p class="pjc2-vacio" id="pjc2-vacio" hidden>No hay actividades con estos filtros.</p>
-        <div class="pjc2-proy" id="pjc2-proy" hidden><h2>Mis proyectos</h2><ul id="mis-proyectos"></ul></div>
-      </div>
-    </section>
+    <section class="cp-camino" id="retos" aria-label="Camino"></section>
+    <a class="cp-crear" id="cp-crear" href="/code/camino/crear"></a>
+    <details class="cp-mas" id="cp-mayores">
+      <summary></summary>
+      <div class="cp-taller"><a class="cp-plano" href="/code/taller" id="cp-taller"></a></div>
+      <ul class="pjc2-grid" id="cp-eso"></ul>
+      <div class="pjc2-proy" id="pjc2-proy" hidden><h2 id="cp-proy-t"></h2><ul id="mis-proyectos"></ul></div>
+    </details>
+    <details class="cp-mas" id="cp-comunidad" hidden>
+      <summary></summary>
+      <ul class="pjc2-grid" id="cp-otros"></ul>
+    </details>
+    <form id="form-codigo" class="cp-codigo" novalidate>
+      <label for="codigo" id="cp-codigo-t"></label>
+      <div><input type="text" id="codigo" maxlength="24" autocomplete="off" placeholder="WEB-001"><button class="cp-plano" type="submit" id="cp-abrir"></button></div>
+      <p id="codigo-error" role="alert" hidden></p>
+    </form>
     <p class="pjc2-info"><a href="/code/info.html">Información para familias y docentes</a></p>
   </main>
 
   <script src="/js/accesibilidad.js?v=20261129" defer></script>
 <script src="/js/pj-rapido.js?v=2" defer></script>
-  <script src="/code/retos-base.js?v=20261129n"></script>
-  <script src="/js/pj-code-oficiales.js?v=1"></script>
+  <script src="/code/retos-base.js?v=20261230"></script>
+  <script src="/code/camino-niveles.js?v=1"></script>
+  <script src="/js/pj-code-oficiales.js?v=20261230"></script>
   <script src="/code/candela.js?v=20261224q"></script>
   <script src="/js/pj-traducciones.js?v=20261129u"></script>
 <script src="/js/pj-code-miniatura.js?v=20261228"></script>
-  <script src="/code/landing.js?v=9"></script>
+  <script src="/code/landing.js?v=10"></script>
   <script src="/js/pj-traductor.js?v=3"></script>
 <script src="/js/pj-horario.js?v=20261224q" defer></script>
 </body>

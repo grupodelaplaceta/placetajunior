@@ -62,7 +62,7 @@
       });
       pintarVars();
     }
-    function lanzar(acciones) { var ef = []; M.aplicar(acciones, st, ef); efectos(ef); }
+    function lanzar(acciones) { var ef = []; M.aplicar(acciones, st, ef); efectos(ef); if (window.parent !== window) window.parent.postMessage({ pjPulsado: true }, '*'); }
 
     function construir(n) {
       var e, est = n.estilo || {};

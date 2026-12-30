@@ -1,6 +1,18 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-30 · Code, rehecho para Primaria
+
+Motivo: en un colegio, el alumnado de 1.º a 4.º no entendía qué tenía que hacer.
+
+- Un solo camino con 7 mundos y 22 niveles, más «Crea lo que quieras». Cada mundo enseña una idea y la presenta con una muestra animada.
+- Pantalla de juego nueva (`camino.js`): una petición corta que se puede escuchar, bloques grandes con dibujo, sin arrastrar y sin bloques dentro de bloques. Si falla, dice por qué y hay ayuda.
+- `WEB-001` a `WEB-007` conservan su código, con retos nuevos y más sencillos. `WEB-101` a `WEB-115` no cambian.
+- Cada nivel es una actividad del catálogo, con portada y en cuatro idiomas. Las misiones de Candela 1 a 3 pasan al camino.
+- Las páginas usan los dibujos de los cuadernillos (62, 13 de ellos nuevos) en lugar de iconos.
+- Editor de Secundaria y de los centros: «Al abrir la página» se pone solo, un bloque que se toca cae en su sitio, una sola indicación por misión y botón para escucharla. Arreglados los iconos que no se veían y la guía en catalán, euskera e inglés.
+- Tablero de Candela del reproductor: «Probar» siempre a la vista y menos botones.
+
 ## 2026-12-30 · Actividades de los cuadernos BotXifra
 
 - Cuatro tipos de ejercicio nuevos en `juegos-lc.js` y en el Studio: `bx_bucle` (repetir hasta la meta), `bx_binario` (bombillas), `bx_cifra` (mensaje con clave) y `bx_puertas` (puertas lógicas).
