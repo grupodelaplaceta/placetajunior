@@ -215,6 +215,330 @@
      "titulo": "Design and present"
     }
    }
+  },
+  {
+   "id": "pja-primeros-algoritmos",
+   "titulo": "Paso a paso",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "6-8",
+   "miniatura_url": "/img/actividades/pja-primeros-algoritmos.webp?v=1",
+   "traducciones": {
+    "ca": {
+     "titulo": "Pas a pas"
+    },
+    "eu": {
+     "titulo": "Urratsez urrats"
+    },
+    "en": {
+     "titulo": "Step by step"
+    }
+   }
+  },
+  {
+   "id": "pja-patrones-y-repeticiones",
+   "titulo": "Patrones que se repiten",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "6-8",
+   "miniatura_url": "/img/actividades/pja-patrones-y-repeticiones.webp?v=1",
+   "traducciones": {
+    "ca": {
+     "titulo": "Patrons que es repeteixen"
+    },
+    "eu": {
+     "titulo": "Errepikatzen diren patroiak"
+    },
+    "en": {
+     "titulo": "Repeating patterns"
+    }
+   }
+  },
+  {
+   "id": "pja-numeros-traviesos",
+   "titulo": "Números traviesos",
+   "categoria": "Matemáticas",
+   "edad_recomendada": "6-8",
+   "miniatura_url": "/img/actividades/pja-numeros-traviesos.webp?v=1",
+   "traducciones": {
+    "ca": {
+     "titulo": "Números trapelles"
+    },
+    "eu": {
+     "titulo": "Zenbaki bihurriak"
+    },
+    "en": {
+     "titulo": "Cheeky numbers"
+    }
+   }
+  },
+  {
+   "id": "pja-mensajes-de-figuras",
+   "titulo": "Mensajes de figuras",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "6-8",
+   "miniatura_url": "/img/actividades/pja-mensajes-de-figuras.webp?v=1",
+   "traducciones": {
+    "ca": {
+     "titulo": "Missatges de figures"
+    },
+    "eu": {
+     "titulo": "Irudi-mezuak"
+    },
+    "en": {
+     "titulo": "Shape messages"
+    }
+   }
+  },
+  {
+   "id": "pja-maquinas-de-cada-dia",
+   "titulo": "Máquinas de cada día",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "6-8",
+   "miniatura_url": "/img/actividades/pja-maquinas-de-cada-dia.webp?v=1",
+   "traducciones": {
+    "ca": {
+     "titulo": "Màquines de cada dia"
+    },
+    "eu": {
+     "titulo": "Eguneroko makinak"
+    },
+    "en": {
+     "titulo": "Everyday machines"
+    }
+   }
+  },
+  {
+   "id": "pja-mis-primeros-datos",
+   "titulo": "Mis primeros datos",
+   "categoria": "Matemáticas",
+   "edad_recomendada": "6-8",
+   "miniatura_url": "/img/actividades/pja-mis-primeros-datos.webp?v=1",
+   "traducciones": {
+    "ca": {
+     "titulo": "Les meves primeres dades"
+    },
+    "eu": {
+     "titulo": "Nire lehen datuak"
+    },
+    "en": {
+     "titulo": "My first data"
+    }
+   }
+  },
+  {
+   "id": "pja-pantallas-con-cabeza",
+   "titulo": "Pantallas con cabeza",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "6-8",
+   "miniatura_url": "/img/actividades/pja-pantallas-con-cabeza.webp?v=1",
+   "traducciones": {
+    "ca": {
+     "titulo": "Pantalles amb seny"
+    },
+    "eu": {
+     "titulo": "Pantailak buruz"
+    },
+    "en": {
+     "titulo": "Smart with screens"
+    }
+   }
+  },
+  {
+   "id": "pja-ensena-a-la-maquina",
+   "titulo": "Enseña a la máquina",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "6-8",
+   "miniatura_url": "/img/actividades/pja-ensena-a-la-maquina.webp?v=1",
+   "traducciones": {
+    "ca": {
+     "titulo": "Ensenya la màquina"
+    },
+    "eu": {
+     "titulo": "Irakatsi makinari"
+    },
+    "en": {
+     "titulo": "Teach the machine"
+    }
+   }
+  },
+  {
+   "id": "pja-bucles-con-candela",
+   "titulo": "Bucles con Candela",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "8-12",
+   "miniatura_url": "/img/actividades/pja-bucles-con-candela.webp?v=1",
+   "traducciones": {
+    "ca": {
+     "titulo": "Bucles amb la Candela"
+    },
+    "eu": {
+     "titulo": "Begiztak Candelarekin"
+    },
+    "en": {
+     "titulo": "Loops with Candela"
+    }
+   }
+  },
+  {
+   "id": "pja-numeros-con-ingenio",
+   "titulo": "Números con ingenio",
+   "categoria": "Matemáticas",
+   "edad_recomendada": "8-12",
+   "miniatura_url": "/img/actividades/pja-numeros-con-ingenio.webp?v=1",
+   "traducciones": {
+    "ca": {
+     "titulo": "Números amb enginy"
+    },
+    "eu": {
+     "titulo": "Zenbakiak burutsu"
+    },
+    "en": {
+     "titulo": "Clever numbers"
+    }
+   }
+  },
+  {
+   "id": "pja-codigo-binario",
+   "titulo": "Código binario",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "8-12",
+   "miniatura_url": "/img/actividades/pja-codigo-binario.webp?v=1",
+   "traducciones": {
+    "ca": {
+     "titulo": "Codi binari"
+    },
+    "eu": {
+     "titulo": "Kode bitarra"
+    },
+    "en": {
+     "titulo": "Binary code"
+    }
+   }
+  },
+  {
+   "id": "pja-mensajes-secretos",
+   "titulo": "Mensajes secretos",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "8-12",
+   "miniatura_url": "/img/actividades/pja-mensajes-secretos.webp?v=1",
+   "traducciones": {
+    "ca": {
+     "titulo": "Missatges secrets"
+    },
+    "eu": {
+     "titulo": "Mezu sekretuak"
+    },
+    "en": {
+     "titulo": "Secret messages"
+    }
+   }
+  },
+  {
+   "id": "pja-viaje-por-internet",
+   "titulo": "Viaje por internet",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "9-12",
+   "miniatura_url": "/img/actividades/pja-viaje-por-internet.webp?v=1",
+   "traducciones": {
+    "ca": {
+     "titulo": "Viatge per internet"
+    },
+    "eu": {
+     "titulo": "Bidaia Interneten"
+    },
+    "en": {
+     "titulo": "A trip through the internet"
+    }
+   }
+  },
+  {
+   "id": "pja-entrena-una-ia",
+   "titulo": "Entrena una IA",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "8-12",
+   "miniatura_url": "/img/actividades/pja-entrena-una-ia.webp?v=1",
+   "traducciones": {
+    "ca": {
+     "titulo": "Entrena una IA"
+    },
+    "eu": {
+     "titulo": "Entrenatu AA bat"
+    },
+    "en": {
+     "titulo": "Train an AI"
+    }
+   }
+  },
+  {
+   "id": "pja-programas-con-variables",
+   "titulo": "Variables y búsquedas",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "10-12",
+   "miniatura_url": "/img/actividades/pja-programas-con-variables.webp?v=1",
+   "traducciones": {
+    "ca": {
+     "titulo": "Variables i cerques"
+    },
+    "eu": {
+     "titulo": "Aldagaiak eta bilaketak"
+    },
+    "en": {
+     "titulo": "Variables and searches"
+    }
+   }
+  },
+  {
+   "id": "pja-puertas-logicas",
+   "titulo": "Puertas lógicas",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "10-12",
+   "miniatura_url": "/img/actividades/pja-puertas-logicas.webp?v=1",
+   "traducciones": {
+    "ca": {
+     "titulo": "Portes lògiques"
+    },
+    "eu": {
+     "titulo": "Ate logikoak"
+    },
+    "en": {
+     "titulo": "Logic gates"
+    }
+   }
+  },
+  {
+   "id": "pja-media-mediana-moda",
+   "titulo": "Media, mediana y moda",
+   "categoria": "Matemáticas",
+   "edad_recomendada": "10-12",
+   "miniatura_url": "/img/actividades/pja-media-mediana-moda.webp?v=1",
+   "traducciones": {
+    "ca": {
+     "titulo": "Mitjana, mediana i moda"
+    },
+    "eu": {
+     "titulo": "Batezbestekoa, mediana eta moda"
+    },
+    "en": {
+     "titulo": "Mean, median and mode"
+    }
+   }
+  },
+  {
+   "id": "pja-trucos-de-pantalla",
+   "titulo": "Trucos de pantalla",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "10-12",
+   "miniatura_url": "/img/actividades/pja-trucos-de-pantalla.webp?v=1",
+   "traducciones": {
+    "ca": {
+     "titulo": "Trucs de pantalla"
+    },
+    "eu": {
+     "titulo": "Pantailako trikimailuak"
+    },
+    "en": {
+     "titulo": "Screen tricks"
+    }
+   }
   }
  ]
 }

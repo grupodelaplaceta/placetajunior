@@ -1002,6 +1002,96 @@
    "titulo": "Diseña y presenta",
    "descripcion": "Monta diapositivas y dibuja píxel a píxel.",
    "miniatura_url": "https://junior.laplaceta.org/img/actividades/pja-disena-y-presenta.webp?v=1"
+  },
+  "pja-primeros-algoritmos": {
+   "titulo": "Paso a paso",
+   "descripcion": "Ordena los pasos y da órdenes que un robot pueda entender.",
+   "miniatura_url": "https://junior.laplaceta.org/img/actividades/pja-primeros-algoritmos.webp?v=1"
+  },
+  "pja-patrones-y-repeticiones": {
+   "titulo": "Patrones que se repiten",
+   "descripcion": "Descubre qué dibujo sigue y repite pasos hasta la estrella.",
+   "miniatura_url": "https://junior.laplaceta.org/img/actividades/pja-patrones-y-repeticiones.webp?v=1"
+  },
+  "pja-numeros-traviesos": {
+   "titulo": "Números traviesos",
+   "descripcion": "Cuenta patas, busca amigos del 10 y no pierdas los globos.",
+   "miniatura_url": "https://junior.laplaceta.org/img/actividades/pja-numeros-traviesos.webp?v=1"
+  },
+  "pja-mensajes-de-figuras": {
+   "titulo": "Mensajes de figuras",
+   "descripcion": "Cada figura esconde una letra. Descubre la palabra.",
+   "miniatura_url": "https://junior.laplaceta.org/img/actividades/pja-mensajes-de-figuras.webp?v=1"
+  },
+  "pja-maquinas-de-cada-dia": {
+   "titulo": "Máquinas de cada día",
+   "descripcion": "¿Qué cosas siguen un programa? ¿Para qué sirve cada pieza?",
+   "miniatura_url": "https://junior.laplaceta.org/img/actividades/pja-maquinas-de-cada-dia.webp?v=1"
+  },
+  "pja-mis-primeros-datos": {
+   "titulo": "Mis primeros datos",
+   "descripcion": "Haz un gráfico, léelo y piensa si algo es seguro o imposible.",
+   "miniatura_url": "https://junior.laplaceta.org/img/actividades/pja-mis-primeros-datos.webp?v=1"
+  },
+  "pja-pantallas-con-cabeza": {
+   "titulo": "Pantallas con cabeza",
+   "descripcion": "Reconoce un anuncio, guarda tus datos y sabe cuándo parar.",
+   "miniatura_url": "https://junior.laplaceta.org/img/actividades/pja-pantallas-con-cabeza.webp?v=1"
+  },
+  "pja-ensena-a-la-maquina": {
+   "titulo": "Enseña a la máquina",
+   "descripcion": "Dale ejemplos y mira qué aprende y cuándo se equivoca.",
+   "miniatura_url": "https://junior.laplaceta.org/img/actividades/pja-ensena-a-la-maquina.webp?v=1"
+  },
+  "pja-bucles-con-candela": {
+   "titulo": "Bucles con Candela",
+   "descripcion": "Decide cuántas veces se repite cada bloque para llegar a la estrella.",
+   "miniatura_url": "https://junior.laplaceta.org/img/actividades/pja-bucles-con-candela.webp?v=1"
+  },
+  "pja-numeros-con-ingenio": {
+   "titulo": "Números con ingenio",
+   "descripcion": "Adivina el número pensado, sigue la serie y llega al 24.",
+   "miniatura_url": "https://junior.laplaceta.org/img/actividades/pja-numeros-con-ingenio.webp?v=1"
+  },
+  "pja-codigo-binario": {
+   "titulo": "Código binario",
+   "descripcion": "Escribe y lee números con bombillas encendidas y apagadas.",
+   "miniatura_url": "https://junior.laplaceta.org/img/actividades/pja-codigo-binario.webp?v=1"
+  },
+  "pja-mensajes-secretos": {
+   "titulo": "Mensajes secretos",
+   "descripcion": "Descifra números, la clave de César y el código morse.",
+   "miniatura_url": "https://junior.laplaceta.org/img/actividades/pja-mensajes-secretos.webp?v=1"
+  },
+  "pja-viaje-por-internet": {
+   "titulo": "Viaje por internet",
+   "descripcion": "Cómo llega una página a tu pantalla y qué dice su dirección.",
+   "miniatura_url": "https://junior.laplaceta.org/img/actividades/pja-viaje-por-internet.webp?v=1"
+  },
+  "pja-entrena-una-ia": {
+   "titulo": "Entrena una IA",
+   "descripcion": "Elige buenos ejemplos y descubre por qué una máquina falla.",
+   "miniatura_url": "https://junior.laplaceta.org/img/actividades/pja-entrena-una-ia.webp?v=1"
+  },
+  "pja-programas-con-variables": {
+   "titulo": "Variables y búsquedas",
+   "descripcion": "Sigue el valor de una variable y busca por mitades.",
+   "miniatura_url": "https://junior.laplaceta.org/img/actividades/pja-programas-con-variables.webp?v=1"
+  },
+  "pja-puertas-logicas": {
+   "titulo": "Puertas lógicas",
+   "descripcion": "Y, O y NO: averigua qué bombillas se encienden.",
+   "miniatura_url": "https://junior.laplaceta.org/img/actividades/pja-puertas-logicas.webp?v=1"
+  },
+  "pja-media-mediana-moda": {
+   "titulo": "Media, mediana y moda",
+   "descripcion": "Resume unos datos con un número y desconfía de las malas muestras.",
+   "miniatura_url": "https://junior.laplaceta.org/img/actividades/pja-media-mediana-moda.webp?v=1"
+  },
+  "pja-trucos-de-pantalla": {
+   "titulo": "Trucos de pantalla",
+   "descripcion": "Mensajes trampa, botones que empujan y gráficos que exageran.",
+   "miniatura_url": "https://junior.laplaceta.org/img/actividades/pja-trucos-de-pantalla.webp?v=1"
   }
  }
 }

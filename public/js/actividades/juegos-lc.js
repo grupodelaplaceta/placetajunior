@@ -1,4 +1,4 @@
-/* Placeta Junior · Motores de juego para T4–T6 y Botxifra (B1–B27).
+/* Placeta Junior · Motores de juego para T4–T6 y Botxifra (B1–B47).
    Se registran en PJCorreccion: mismas reglas de dos intentos, puntos, guía, voz y paso automático. */
 (function (g) {
   'use strict';
@@ -98,8 +98,10 @@
     const max = Math.max(1, ...datos.map((d) => d[1]));
     return `<div class="lc-grafica">${datos.map(([n, v], i) => `<div><b>${v}</b><i style="height:${Math.round(v / max * 110) + 4}px;background:${Object.values(COLORES)[i % 4]}"></i><span>${a.esc(n)}</span></div>`).join('')}</div>`;
   }
+  const bombilla = (on) => `<svg class="lc-luz" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" fill="${on ? '#FFC400' : '#E4E0F0'}" stroke="#1D1744" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 20h6M10.5 22.5h3" stroke="#1D1744" stroke-width="1.8" stroke-linecap="round"/></svg>`;
   function visual(a, v) {
     if (!v) return '';
+    if (v.bits) return `<div class="lc-bits">${v.bits.split('').map((b, i) => `<div class="bit${b === '1' ? ' on' : ''}">${bombilla(b === '1')}<b>${2 ** (v.bits.length - 1 - i)}</b><em>${b}</em></div>`).join('')}</div>`;
     if (v.msj) return `<div class="lc-mensajes">${[].concat(v.msj).map((m) => mensaje(a, m)).join('')}</div>`;
     if (v.grande) return `<div class="lc-palabra">${rotulo(a, v.grande)}</div>`;
     if (v.grafica) return grafica(a, v.grafica);
@@ -411,6 +413,96 @@
     }
   });
 
+  /* ---------- bucles: cuántas veces se repite cada bloque ---------- */
+  const desplegar = (bloques, veces) => bloques.map(([p], i) => p.repeat(veces[i])).join('');
+  const REPITE = G('Repite', 'Repeteix', 'Errepikatu', 'Repeat');
+  C.reg('bx_bucle', {
+    guia: G('1. Pon cuántas veces se repite. 2. Comprueba y mira a Candela.', '1. Posa quantes vegades es repeteix. 2. Comprova i mira la Candela.', '1. Jarri zenbat aldiz errepikatzen den. 2. Egiaztatu eta begiratu Candelari.', '1. Set how many times it repeats. 2. Check and watch Candela.'),
+    valido: (x) => Array.isArray(x.meta) && Array.isArray(x.bloques) && x.bloques.every((b) => /^[UDLR]+$/.test(b[0]) && b[1] > 0),
+    estado: (x) => ({ veces: x.bloques.map(() => 1) }),
+    espera: 5200,
+    cuerpo(s, e, a) {
+      const x = s.x, prog = desplegar(x.bloques, e.veces), ruta = recorre(x.inicio, prog), celdas = [];
+      for (let r = 0; r < x.filas; r++) for (let c = 0; c < x.cols; c++) celdas.push(`<i class="${e.ejecutado && ruta.some((p) => p[0] === c && p[1] === r) ? 'camino' : ''}">${x.meta[0] === c && x.meta[1] === r ? '⭐' : ''}</i>`);
+      const [p, d] = e.ejecutado ? andando(e, x, prog) : [x.inicio, prog[0]];
+      const dis = e.respondida ? 'disabled' : '';
+      return `<div class="lc-bucles">${x.bloques.map(([b], i) => `<div class="lc-bucle"><div><b>${REPITE[s.lang]}</b>${a.btn('veces', [i, -1], '−', '', `aria-label="− ${i + 1}" ${dis}`)}<output>${e.veces[i]}</output>${a.btn('veces', [i, 1], '+', '', `aria-label="+ ${i + 1}" ${dis}`)}</div><p>${b.split('').map((k) => ficha(s, k)).join('')}</p></div>`).join('')}</div>${marco(s, x, rejilla(x.cols, celdas.join(''), '', candela(x, p, d)))}${a.ok()}`;
+    },
+    comprobar(s, e) {
+      e.ejecutado = true; e.andado = null;
+      const r = recorre(s.x.inicio, desplegar(s.x.bloques, e.veces));
+      const dentro = r.every((p) => p[0] >= 0 && p[1] >= 0 && p[0] < s.x.cols && p[1] < s.x.filas), f = r[r.length - 1];
+      return [dentro && f[0] === s.x.meta[0] && f[1] === s.x.meta[1] ? 'bien' : 'mal', s.x.bloques.map(([b, n]) => n + ' × ' + b.split('').map((k) => FLECHA[k]).join('')).join(' · ')];
+    },
+    on: { veces(s, e, i, d) { e.veces[i] = Math.max(1, Math.min(6, e.veces[i] + d)); e.ejecutado = false; C.on.repintar(); } }
+  });
+
+  /* ---------- binario: encender bombillas que valen 8, 4, 2 y 1 ---------- */
+  C.reg('bx_binario', {
+    guia: G('1. Enciende bombillas hasta sumar el número. 2. Comprueba.', '1. Encén bombetes fins a sumar el número. 2. Comprova.', '1. Piztu bonbillak zenbakia osatu arte. 2. Egiaztatu.', '1. Turn on bulbs until they add up to the number. 2. Check.'),
+    valido: (x) => Number.isInteger(x.numero) && x.numero > 0 && x.numero < 2 ** (x.bits || 4),
+    estado: (x) => ({ luces: Array(x.bits || 4).fill(0) }),
+    cuerpo(s, e, a) {
+      return `<div class="lc-objetivo">${s.x.numero}</div><div class="lc-bits">${e.luces.map((v, i) => a.btn('luz', [i], `${bombilla(v)}<b>${2 ** (e.luces.length - 1 - i)}</b><em>${v}</em>`, 'bit' + (v ? ' on' : ''), `aria-pressed="${!!v}" ${e.respondida ? 'disabled' : ''}`)).join('')}</div>${a.ok()}`;
+    },
+    comprobar(s, e) {
+      if (e.luces.every((v) => !v)) return ['vacio', ''];
+      return [parseInt(e.luces.join(''), 2) === s.x.numero ? 'bien' : 'mal', s.x.numero.toString(2).padStart(e.luces.length, '0')];
+    },
+    on: { luz(s, e, i) { e.luces[i] = e.luces[i] ? 0 : 1; C.on.repintar(); } }
+  });
+
+  /* ---------- mensaje cifrado: cada símbolo es una letra de la clave ---------- */
+  const descifrar = (x) => x.mensaje.map((m) => (x.clave.find((k) => k[0] === m) || [])[1]);
+  C.reg('bx_cifra', {
+    guia: G('1. Busca cada símbolo en la clave. 2. Toca su letra. 3. Comprueba.', '1. Busca cada símbol a la clau. 2. Toca la seva lletra. 3. Comprova.', '1. Bilatu ikur bakoitza gakoan. 2. Ukitu bere letra. 3. Egiaztatu.', '1. Find each symbol in the key. 2. Tap its letter. 3. Check.'),
+    valido: (x) => Array.isArray(x.clave) && Array.isArray(x.mensaje) && x.mensaje.length > 0 && descifrar(x).every(Boolean),
+    estado: (x, barajar) => ({ puestas: [], teclas: barajar([...new Set(x.clave.map((k) => k[1]))]) }),
+    cuerpo(s, e, a) {
+      const x = s.x, dis = e.respondida ? 'disabled' : '', tono = (m) => TONOS[x.clave.findIndex((k) => k[0] === m) % 4];
+      return `<div class="lc-clave">${x.clave.map(([m, l]) => `<span><b style="color:${tono(m)}">${a.esc(m)}</b>${a.esc(l)}</span>`).join('')}</div>
+        <div class="lc-secreto">${x.mensaje.map((m, i) => `<span><b style="color:${tono(m)}">${a.esc(m)}</b><i>${a.esc(e.puestas[i] || '')}</i></span>`).join('')}</div>
+        <div class="lc-fila">${e.teclas.map((l, i) => a.btn('letra', [i], a.esc(l), 'grande', dis)).join('')}${a.btn('quitar', [], '⌫', 'grande', `${dis} aria-label="${a.t.borrar}"`)}</div>${a.ok()}`;
+    },
+    comprobar(s, e) {
+      if (e.puestas.length < s.x.mensaje.length) return ['vacio', ''];
+      const sol = descifrar(s.x).join('');
+      const bien = e.puestas.join('') === sol;
+      if (!bien) e.puestas = [];
+      return [bien ? 'bien' : 'mal', sol];
+    },
+    on: {
+      letra(s, e, i) { if (e.puestas.length < s.x.mensaje.length) e.puestas.push(e.teclas[i]); C.on.repintar(); },
+      quitar(s, e) { e.puestas.pop(); C.on.repintar(); }
+    }
+  });
+
+  /* ---------- puertas lógicas: qué bombillas se encienden ---------- */
+  const PUERTAS = {
+    Y: [G('A Y B', 'A I B', 'A ETA B', 'A AND B'), (p, q) => p && q],
+    O: [G('A O B', 'A O B', 'A EDO B', 'A OR B'), (p, q) => p || q],
+    NO: [G('NO A', 'NO A', 'EZ A', 'NOT A'), (p) => !p],
+    YNO: [G('A Y NO B', 'A I NO B', 'A ETA EZ B', 'A AND NOT B'), (p, q) => p && !q],
+    XO: [G('A O B, pero no los dos', 'A O B, però no tots dos', 'A EDO B, baina ez biak', 'A OR B, but not both'), (p, q) => p !== q]
+  };
+  const casosPuerta = (k) => (k === 'NO' ? [[0], [1]] : [[0, 0], [0, 1], [1, 0], [1, 1]]);
+  C.reg('bx_puertas', {
+    guia: G('1. Lee la regla. 2. Toca las bombillas que se encienden. 3. Comprueba.', '1. Llegeix la regla. 2. Toca les bombetes que s’encenen. 3. Comprova.', '1. Irakurri araua. 2. Ukitu pizten diren bonbillak. 3. Egiaztatu.', '1. Read the rule. 2. Tap the bulbs that light up. 3. Check.'),
+    valido: (x) => Object.prototype.hasOwnProperty.call(PUERTAS, x.puerta),
+    estado: (x) => ({ luces: casosPuerta(x.puerta).map(() => 0) }),
+    cuerpo(s, e, a) {
+      const [nombre, f] = PUERTAS[s.x.puerta], casos = casosPuerta(s.x.puerta);
+      const inter = (v, n) => `<span class="lc-inter${v ? ' on' : ''}"><b>${n}</b><i></i><em>${v}</em></span>`;
+      return `<div class="lc-regla">${nombre[s.lang]}</div><div class="lc-puertas">${casos.map((c, i) => `<div>${c.map((v, k) => inter(v, 'AB'[k])).join('')}<strong aria-hidden="true">→</strong>${a.btn('luz', [i], bombilla(e.luces[i]), 'luz' + (e.luces[i] ? ' on' : '') + (e.respondida && f(...c.map(Boolean)) ? ' buena' : ''), `aria-pressed="${!!e.luces[i]}" aria-label="${c.map((v, k) => 'AB'[k] + ' ' + v).join(', ')}" ${e.respondida ? 'disabled' : ''}`)}</div>`).join('')}</div>${a.ok()}`;
+    },
+    comprobar(s, e) {
+      if (e.luces.every((v) => !v)) return ['vacio', ''];
+      const f = PUERTAS[s.x.puerta][1], casos = casosPuerta(s.x.puerta);
+      return [casos.every((c, i) => !!f(...c.map(Boolean)) === !!e.luces[i]) ? 'bien' : 'mal', casos.filter((c) => f(...c.map(Boolean))).map((c) => c.map((v, k) => 'AB'[k] + ' = ' + v).join(', ')).join(' · ')];
+    },
+    on: { luz(s, e, i) { e.luces[i] = e.luces[i] ? 0 : 1; C.on.repintar(); } }
+  });
+
   C.on.repintar = () => renderPantalla();
   C.on.puntuarDirecto = (bien, solucion) => C.on.directo(bien ? 'bien' : 'mal', solucion);
 
@@ -514,6 +606,28 @@
 .lc-doc b{background:#1D1744;color:#fff;border-radius:6px;padding:3px 6px;font:900 16px PJLetra,system-ui}
 .lc-actual strong{background:#1D1744;color:#fff;border-radius:6px;padding:0 5px;margin-left:2px}
 .lc-actual .lc-ico{width:56px;height:56px;background:#fff;border-radius:12px;padding:8px}
+.lc-bucles~.lc-pauta{display:none}
+.lc-bucles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.lc-bucle{background:#FFF3C4;border-radius:18px;padding:10px 12px;box-shadow:inset 6px 0 0 #FF8A00;color:#1D1744;font:800 16px PJLetra,system-ui}
+.lc-bucle>div{display:flex;align-items:center;gap:8px;justify-content:center}.lc-bucle>p{display:flex;gap:6px;justify-content:center;margin:8px 0 0}
+.lc-bucle output{min-width:30px;text-align:center;font-size:30px;font-weight:900}.lc-bucle .lc-ficha{min-width:48px;min-height:48px;padding:4px}
+.lc-bucle .lc-dir{display:flex;flex-direction:column;align-items:center;gap:2px;width:72px;padding:8px 2px 6px;border-radius:14px;color:#fff;font:800 12px PJLetra,system-ui}
+.lc-objetivo{display:grid;place-items:center;min-width:96px;min-height:80px;padding:0 14px;border-radius:20px;background:#1D1744;color:#FFC400;font:900 48px PJLetra,system-ui}
+.lc-bits{display:flex;gap:8px;justify-content:center;width:100%;max-width:460px}
+.lc-bits .bit{flex:1 1 0;min-width:0;max-width:96px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:16px;background:#fff;box-shadow:0 0 0 3px #D9CCFF;color:#1D1744;opacity:1;font:900 24px PJLetra,system-ui}
+.lc-bits .bit.on{background:#FFF3C4;box-shadow:0 0 0 3px #FF8A00}.lc-bits .bit em{font:800 18px PJLetra,system-ui;font-style:normal;color:#4A4270}
+.lc-luz{width:44px;height:44px}
+.lc-clave,.lc-secreto{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:560px}
+.lc-clave{background:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 0 0 2px #D9CCFF}
+.lc-clave span{display:flex;flex-direction:column;align-items:center;min-width:44px;font:800 20px PJLetra,system-ui;color:#1D1744}.lc-clave span+span{border-left:2px solid #E9E2FF;padding-left:8px}
+.lc-clave b{font-size:22px;white-space:nowrap}
+.lc-secreto span{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:58px}.lc-secreto b{font:900 32px PJLetra,system-ui;white-space:nowrap}
+.lc-secreto i{display:grid;place-items:center;width:54px;height:58px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 3px #7C3AED;font:900 28px PJLetra,system-ui;font-style:normal;color:#1D1744}
+.lc-regla{background:#1D1744;color:#FFC400;border-radius:18px;padding:12px 22px;font:900 26px/1.2 PJLetra,system-ui;text-align:center}
+.lc-puertas{display:grid;gap:10px}.lc-puertas>div{display:flex;align-items:center;justify-content:center;gap:12px;background:#fff;border-radius:18px;padding:8px 14px;box-shadow:0 0 0 2px #D9CCFF;color:#1D1744}
+.lc-puertas strong{font-size:24px}.lc-puertas .luz{min-width:64px;min-height:60px;opacity:1;background:#F1ECFF;box-shadow:none}.lc-puertas .luz.on{background:#FFF3C4;box-shadow:0 0 0 3px #FF8A00}
+.lc-inter{display:flex;align-items:center;gap:6px;font:900 20px PJLetra,system-ui}.lc-inter i{position:relative;width:46px;height:26px;border-radius:13px;background:#8A84A8}.lc-inter i::after{content:'';position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff}
+.lc-inter.on i{background:#0B7A52}.lc-inter.on i::after{left:23px}.lc-inter em{font-style:normal}
 .lc-campo.corto{width:150px}.lc-unidad{font:900 24px PJLetra,system-ui;color:#1D1744}`;
     document.head.appendChild(st);
   }

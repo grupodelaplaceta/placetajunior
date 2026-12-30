@@ -222,4 +222,165 @@
     elegir(t('El pájaro es al nido como la abeja es a…', 'L’ocell és al niu com l’abella és a…', 'Txoria habiara bezala, erlea…', 'A bird is to a nest as a bee is to…'), t(['la colmena', 'el charco', 'la cueva'], ['el rusc', 'el bassal', 'la cova'], ['erlauntzara', 'putzura', 'kobazulora'], ['a hive', 'a puddle', 'a cave']), '', { grande: 'img:PALOMA+ABEJA|' }),
     elegir(t('Si dejas un helado al sol…', 'Si deixes un gelat al sol…', 'Izozki bat eguzkitan uzten baduzu…', 'If you leave an ice cream in the sun…'), t(['se derrite', 'se congela', 'crece'], ['es fon', 'es congela', 'creix'], ['urtu egiten da', 'izoztu egiten da', 'hazi egiten da'], ['it melts', 'it freezes', 'it grows']), '', { grande: 'img:HELADO+SOL|' })
   ]);
+
+  /* ---------- Cuadernos BotXifra: temas que faltaban en los tres ciclos ---------- */
+  const imgs = (...n) => 'img:' + n.join('+') + '|';
+  const bucle = (pregunta, cols, filas, inicio, meta, bloques) => ({ pregunta, cols, filas, inicio, meta, bloques, lee: pregunta });
+  // Clave de César: cada letra se corre k puestos. Solo salen las letras necesarias y dos de más
+  const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const clavePara = (palabra, simbolo) => {
+    const letras = [...new Set(palabra)];
+    for (const l of 'EROTB') if (letras.length < new Set(palabra).size + 2 && !letras.includes(l)) letras.push(l);
+    return { clave: letras.sort().map((l) => [simbolo(l), l]), mensaje: palabra.split('').map(simbolo) };
+  };
+  const cifra = (pregunta, palabra, simbolo) => Object.assign({ pregunta, lee: pregunta }, clavePara(palabra, simbolo));
+  const cesar = (k) => (l) => ABC[(ABC.indexOf(l) + k) % 26];
+  const enNumero = (l) => String(ABC.indexOf(l) + 1);
+
+  demo('B28', 'bx_elegir', ['¿Qué viene después?', 'Què ve després?', 'Zer dator gero?', 'What comes next?'], (t) => {
+    const p = t('¿Qué dibujo sigue?', 'Quin dibuix segueix?', 'Zein marrazki dator orain?', 'Which picture comes next?');
+    return [
+      elegir(p, [imgs('SOL'), imgs('LUNA'), imgs('FLOR')], '', { grande: imgs('SOL', 'LUNA', 'SOL', 'LUNA') }),
+      elegir(p, [imgs('PERA'), imgs('MANZANA'), imgs('GATO')], '', { grande: imgs('MANZANA', 'MANZANA', 'PERA', 'MANZANA', 'MANZANA') }),
+      elegir(p, [imgs('PATO'), imgs('RANA'), imgs('PEZ')], '', { grande: imgs('PEZ', 'RANA', 'PATO', 'PEZ', 'RANA') })
+    ];
+  });
+  demo('B29', 'bx_bucle', ['Repite hasta llegar', 'Repeteix fins arribar', 'Errepikatu iritsi arte', 'Repeat to get there'], (t) => {
+    const p = t('¿Cuántas veces se repite para llegar a la estrella?', 'Quantes vegades es repeteix per arribar a l’estrella?', 'Zenbat aldiz errepikatzen da izarrera iristeko?', 'How many times does it repeat to reach the star?');
+    return [bucle(p, 4, 2, [0, 1], [3, 1], [['R', 3]]), bucle(p, 3, 4, [1, 3], [1, 1], [['U', 2]]), bucle(p, 4, 3, [0, 2], [2, 0], [['R', 2], ['U', 2]])];
+  });
+  demo('B30', 'bx_bucle', ['Bucles con Candela', 'Bucles amb la Candela', 'Begiztak Candelarekin', 'Loops with Candela'], (t) => {
+    const p = t('Ajusta las repeticiones para que Candela llegue a la estrella.', 'Ajusta les repeticions perquè la Candela arribi a l’estrella.', 'Doitu errepikapenak Candela izarrera iristeko.', 'Set the repeats so that Candela reaches the star.');
+    return [bucle(p, 5, 4, [0, 3], [4, 1], [['R', 4], ['U', 2]]), bucle(p, 4, 4, [0, 3], [3, 0], [['RU', 3]]), bucle(p, 5, 5, [4, 0], [0, 4], [['LD', 2], ['D', 2], ['L', 2]])];
+  });
+  demo('B31', 'bx_numero', ['La caja que cambia', 'La capsa que canvia', 'Aldatzen den kutxa', 'The box that changes'], (t) => {
+    const lineas = (...v) => ({ visual: { lineas: v } });
+    const rep = t('repite 3 veces:', 'repeteix 3 vegades:', 'errepikatu 3 aldiz:', 'repeat 3 times:');
+    const p = (v) => t(`Al final, ¿cuánto vale ${v}?`, `Al final, quant val ${v}?`, `Amaieran, zenbat balio du ${v} aldagaiak?`, `At the end, what is ${v} worth?`);
+    const n = t('puntos', 'punts', 'puntuak', 'points');
+    return [numero(p(n), 9, lineas(`${n} = 5`, `${n} = ${n} + 4`)), numero(p('b'), 12, lineas('a = 6', 'b = a × 2', 'a = 1')), numero(p('x'), 8, lineas('x = 1', rep, '→ x = x × 2'))];
+  });
+  demo('B32', 'bx_elegir', ['Buscar por mitades', 'Cercar per meitats', 'Erdika bilatu', 'Search by halves'], (t) => ({ bloques: [
+    { tipo: 'bx_elegir', ejercicios: [
+      elegir(t('Pienso un número del 1 al 100. ¿Con qué pregunta descartas más?', 'Penso un número de l’1 al 100. Amb quina pregunta en descartes més?', '1etik 100erako zenbaki bat pentsatu dut. Zein galderak baztertzen ditu gehien?', 'I am thinking of a number from 1 to 100. Which question is sure to rule out most?'),
+        t(['¿Es mayor que 50?', '¿Es el 7?', '¿Es mayor que 95?'], ['És més gran que 50?', 'És el 7?', 'És més gran que 95?'], ['50 baino handiagoa da?', '7a da?', '95 baino handiagoa da?'], ['Is it greater than 50?', 'Is it 7?', 'Is it greater than 95?']),
+        t('Siempre quita la mitad de los números.', 'Sempre treu la meitat dels números.', 'Beti kentzen du zenbakien erdia.', 'It always removes half of the numbers.')),
+      elegir(t('Buscas el 20 en esta lista ordenada. El del medio es el 12. ¿Dónde sigues?', 'Busques el 20 en aquesta llista ordenada. El del mig és el 12. On continues?', '20a bilatzen duzu zerrenda ordenatu honetan. Erdikoa 12 da. Non jarraituko duzu?', 'You look for 20 in this sorted list. The middle one is 12. Where next?'),
+        t(['En la mitad derecha', 'En la mitad izquierda', 'Empiezo otra vez'], ['A la meitat dreta', 'A la meitat esquerra', 'Torno a començar'], ['Eskuineko erdian', 'Ezkerreko erdian', 'Berriro hasiko naiz'], ['In the right half', 'In the left half', 'I start again']), '', { lineas: ['3 · 8 · 12 · 20 · 31'] })
+    ] },
+    { tipo: 'bx_numero', ejercicios: [numero(t('Hay 8 números. Cada pregunta quita la mitad. ¿Cuántas preguntas hacen falta para que quede uno?', 'Hi ha 8 números. Cada pregunta en treu la meitat. Quantes preguntes calen perquè en quedi un?', '8 zenbaki daude. Galdera bakoitzak erdia kentzen du. Zenbat galdera behar dira bakarra gelditzeko?', 'There are 8 numbers. Each question removes half. How many questions until one is left?'), 3)] }
+  ] }));
+  demo('B33', 'bx_puertas', ['Puertas lógicas', 'Portes lògiques', 'Ate logikoak', 'Logic gates'], (t) => {
+    const p = t('¿Qué bombillas se encienden con esta regla?', 'Quines bombetes s’encenen amb aquesta regla?', 'Zein bonbilla pizten dira arau honekin?', 'Which bulbs light up with this rule?');
+    return ['Y', 'O', 'NO', 'YNO', 'XO'].map((puerta) => ({ pregunta: p, puerta, lee: p }));
+  });
+  demo('B34', 'bx_numero', ['Números traviesos', 'Números trapelles', 'Zenbaki bihurriak', 'Cheeky numbers'], (t) => [
+    numero(t('¿Cuántas patas tienen los dos gatos juntos?', 'Quantes potes tenen els dos gats junts?', 'Zenbat hanka dituzte bi katuek guztira?', 'How many legs do the two cats have together?'), 8, { visual: { grande: imgs('GATO', 'GATO') } }),
+    numero(t('¿Qué número falta para llegar a 10?', 'Quin número falta per arribar a 10?', 'Zein zenbaki falta da 10era iristeko?', 'Which number is missing to make 10?'), 3, { visual: { grande: '7 + ? = 10' } }),
+    numero(t('Tengo 6 globos y se escapan 2. ¿Cuántos quedan?', 'Tinc 6 globus i se n’escapen 2. Quants en queden?', '6 globo ditut eta 2k ihes egin dute. Zenbat gelditzen dira?', 'I have 6 balloons and 2 fly away. How many are left?'), 4, { visual: { grande: imgs('GLOBO') } })
+  ]);
+  demo('B35', 'bx_numero', ['Números con ingenio', 'Números amb enginy', 'Zenbakiak burutsu', 'Clever numbers'], (t) => ({ bloques: [
+    { tipo: 'bx_numero', ejercicios: [
+      numero(t('Pienso un número. Le sumo 4, lo multiplico por 2 y sale 20. ¿Cuál era?', 'Penso un número. Hi sumo 4, el multiplico per 2 i surt 20. Quin era?', 'Zenbaki bat pentsatu dut. 4 gehitu, bider 2 egin eta 20 atera da. Zein zen?', 'I think of a number. I add 4, multiply by 2 and get 20. What was it?'), 6, { explica: '20 : 2 = 10 · 10 − 4 = 6' }),
+      numero(t('Cada vez se suma uno más. ¿Qué número sigue?', 'Cada vegada se suma un més. Quin número segueix?', 'Aldi bakoitzean bat gehiago batzen da. Zein zenbaki dator gero?', 'Each time you add one more. Which number comes next?'), 15, { visual: { grande: '1 · 3 · 6 · 10 · ?' } })
+    ] },
+    { tipo: 'bx_elegir', ejercicios: [elegir(t('Con el 2, el 3 y el 4, ¿cómo llegas a 24?', 'Amb el 2, el 3 i el 4, com arribes a 24?', '2, 3 eta 4rekin, nola iritsiko zara 24ra?', 'With 2, 3 and 4, how do you make 24?'), ['2 × 3 × 4', '(2 + 3) × 4', '2 + 3 × 4'], '(2 + 3) × 4 = 20 · 2 + 3 × 4 = 14')] }
+  ] }));
+  demo('B36', 'bx_binario', ['Bombillas binarias', 'Bombetes binàries', 'Bonbilla bitarrak', 'Binary bulbs'], (t) => {
+    const b = (n) => { const p = t(`Enciende las bombillas que suman ${n}.`, `Encén les bombetes que sumen ${n}.`, `Piztu ${n} batzen duten bonbillak.`, `Turn on the bulbs that add up to ${n}.`); return { pregunta: p, numero: n, bits: 4, lee: p }; };
+    const lee = (n) => numero(t('Suma las bombillas encendidas. ¿Qué número es?', 'Suma les bombetes enceses. Quin número és?', 'Batu piztutako bonbillak. Zein zenbaki da?', 'Add the bulbs that are on. Which number is it?'), n, { visual: { bits: n.toString(2).padStart(4, '0') } });
+    return { bloques: [{ tipo: 'bx_binario', ejercicios: [b(5), b(9), b(14)] }, { tipo: 'bx_numero', ejercicios: [lee(6), lee(11)] }] };
+  });
+  demo('B37', 'bx_cifra', ['Mensajes de figuras', 'Missatges de figures', 'Irudi-mezuak', 'Shape messages'], (t) => {
+    const p = t('Cada figura es una letra. ¿Qué palabra es?', 'Cada figura és una lletra. Quina paraula és?', 'Irudi bakoitza letra bat da. Zein hitz da?', 'Each shape is a letter. What is the word?');
+    const con = (palabra) => { const { clave, mensaje } = clavePara(palabra, (l) => l), F = ['▲', '●', '■', '★', '♥', '◆', '✚']; const f = (l) => F[clave.findIndex((k) => k[1] === l)]; return { pregunta: p, clave: clave.map((k) => [f(k[1]), k[1]]), mensaje: mensaje.map(f), lee: p }; };
+    return t(['SOL', 'GATO'], ['SOL', 'GAT'], ['LORE', 'KATU'], ['SUN', 'CAT']).map(con);
+  });
+  demo('B38', 'bx_cifra', ['Mensajes secretos', 'Missatges secrets', 'Mezu sekretuak', 'Secret messages'], (t) => {
+    const MORSE = { S: '···', O: '−−−', E: '·', R: '·−·', T: '−' };
+    return [
+      cifra(t('Cada número es el puesto de la letra: A es 1, B es 2…', 'Cada número és el lloc de la lletra: A és 1, B és 2…', 'Zenbaki bakoitza letraren lekua da: A da 1, B da 2…', 'Each number is the place of the letter: A is 1, B is 2…'), t('CASA', 'CASA', 'ETXE', 'HOME'), enNumero),
+      cifra(t('Clave de César: cada letra avanza 3 puestos. Descifra la palabra.', 'Xifra de Cèsar: cada lletra avança 3 llocs. Desxifra la paraula.', 'Zesarren gakoa: letra bakoitzak 3 leku egiten du aurrera. Deszifratu hitza.', 'Caesar’s code: each letter moves 3 places on. Decode the word.'), t('LUNA', 'LLUM', 'ZUBI', 'MOON'), cesar(3)),
+      cifra(t('Código morse: puntos y rayas. ¿Qué mensaje es?', 'Codi Morse: punts i ratlles. Quin missatge és?', 'Morse kodea: puntuak eta marrak. Zein mezu da?', 'Morse code: dots and dashes. What is the message?'), 'SOS', (l) => MORSE[l])
+    ];
+  });
+  demo('B39', 'bx_colocar', ['Viaje por internet', 'Viatge per internet', 'Bidaia Interneten', 'A trip through the internet'], (t) => ({ bloques: [
+    { tipo: 'bx_colocar', ejercicios: [colocar(t('¿Cómo llega una página a tu pantalla? Ordena los pasos.', 'Com arriba una pàgina a la teva pantalla? Ordena els passos.', 'Nola iristen da orri bat zure pantailara? Ordenatu urratsak.', 'How does a page reach your screen? Order the steps.'), ['1', '2', '3', '4'],
+      [[t('Escribes la dirección', 'Escrius l’adreça', 'Helbidea idazten duzu', 'You type the address'), 0], [t('La petición viaja al servidor', 'La petició viatja al servidor', 'Eskaera zerbitzarira doa', 'The request travels to the server'), 1], [t('El servidor envía la página', 'El servidor envia la pàgina', 'Zerbitzariak orria bidaltzen du', 'The server sends the page'), 2], [t('Tu pantalla la muestra', 'La teva pantalla la mostra', 'Zure pantailak erakusten du', 'Your screen shows it'), 3]])] },
+    { tipo: 'bx_elegir', ejercicios: [
+      elegir(t('En esta dirección, ¿qué parte dice de qué sitio es la página?', 'En aquesta adreça, quina part diu de quin lloc és la pàgina?', 'Helbide honetan, zein zatik esaten du zein gunetakoa den orria?', 'In this address, which part tells you what site the page belongs to?'), ['museo.example', 'https://', '/horarios'], '', { lineas: ['https://museo.example/horarios'] }),
+      elegir(t('¿Qué quiere decir el candado de una página?', 'Què vol dir el cadenat d’una pàgina?', 'Zer esan nahi du orri baten giltzarrapoak?', 'What does the padlock on a page mean?'), t(['Que la conexión va cifrada', 'Que todo lo que dice es verdad', 'Que no tiene anuncios'], ['Que la connexió va xifrada', 'Que tot el que diu és veritat', 'Que no té anuncis'], ['Konexioa zifratuta doala', 'Dioen guztia egia dela', 'Iragarkirik ez duela'], ['That the connection is encrypted', 'That everything it says is true', 'That it has no adverts']), t('Una página falsa también puede tener candado.', 'Una pàgina falsa també pot tenir cadenat.', 'Orri faltsu batek ere izan dezake giltzarrapoa.', 'A fake page can have a padlock too.'))
+    ] }
+  ] }));
+  demo('B40', 'bx_colocar', ['Máquinas de cada día', 'Màquines de cada dia', 'Eguneroko makinak', 'Everyday machines'], (t) => ({ bloques: [
+    { tipo: 'bx_colocar', ejercicios: [colocar(t('¿Sigue un programa o no?', 'Segueix un programa o no?', 'Programa bati jarraitzen dio ala ez?', 'Does it follow a program or not?'), t(['Sí', 'No'], ['Sí', 'No'], ['Bai', 'Ez'], ['Yes', 'No']),
+      [[t('Lavadora', 'Rentadora', 'Garbigailua', 'Washing machine'), 0], [t('Piedra', 'Pedra', 'Harria', 'Stone'), 1], [t('Semáforo', 'Semàfor', 'Semaforoa', 'Traffic light'), 0], [t('Lápiz', 'Llapis', 'Arkatza', 'Pencil'), 1], [t('Robot aspirador', 'Robot aspirador', 'Robot xurgagailua', 'Robot vacuum'), 0]])] },
+    { tipo: 'bx_elegir', ejercicios: [
+      elegir(t('¿Con qué escribes en el ordenador?', 'Amb què escrius a l’ordinador?', 'Zerekin idazten duzu ordenagailuan?', 'What do you type with on a computer?'), t(['ico:teclado|Teclado', 'ico:altavoz|Altavoz', 'ico:pantalla|Pantalla'], ['ico:teclado|Teclat', 'ico:altavoz|Altaveu', 'ico:pantalla|Pantalla'], ['ico:teclado|Teklatua', 'ico:altavoz|Bozgorailua', 'ico:pantalla|Pantaila'], ['ico:teclado|Keyboard', 'ico:altavoz|Speaker', 'ico:pantalla|Screen'])),
+      elegir(t('¿Por dónde sale la música?', 'Per on surt la música?', 'Nondik ateratzen da musika?', 'Where does the music come out?'), t(['ico:altavoz|Altavoz', 'ico:raton|Ratón', 'ico:teclado|Teclado'], ['ico:altavoz|Altaveu', 'ico:raton|Ratolí', 'ico:teclado|Teclat'], ['ico:altavoz|Bozgorailua', 'ico:raton|Sagua', 'ico:teclado|Teklatua'], ['ico:altavoz|Speaker', 'ico:raton|Mouse', 'ico:teclado|Keyboard']))
+    ] }
+  ] }));
+  demo('B41', 'bx_barras', ['Mis primeros datos', 'Les meves primeres dades', 'Nire lehen datuak', 'My first data'], (t) => {
+    const datos = t([['Pera', 3], ['Uva', 5], ['Limón', 2]], [['Pera', 3], ['Raïm', 5], ['Llimona', 2]], [['Udarea', 3], ['Mahatsa', 5], ['Limoia', 2]], [['Pear', 3], ['Grape', 5], ['Lemon', 2]]);
+    const seguro = t(['Seguro', 'Puede ser', 'Imposible'], ['Segur', 'Pot ser', 'Impossible'], ['Ziur', 'Agian', 'Ezinezkoa'], ['Certain', 'Maybe', 'Impossible']);
+    const de = (i) => [seguro[i]].concat(seguro.filter((_, k) => k !== i));
+    return { bloques: [
+      { tipo: 'bx_barras', ejercicios: [{ pregunta: t('Haz el gráfico de las frutas.', 'Fes el gràfic de les fruites.', 'Egin fruten grafikoa.', 'Make the fruit chart.'), datos, lee: t('Haz el gráfico de las frutas.', 'Fes el gràfic de les fruites.', 'Egin fruten grafikoa.', 'Make the fruit chart.') }] },
+      { tipo: 'bx_elegir', ejercicios: [
+        elegir(t('¿Qué fruta gusta más?', 'Quina fruita agrada més?', 'Zein fruta da gustukoena?', 'Which fruit is liked most?'), [datos[1][0], datos[0][0], datos[2][0]], '', { grafica: datos }),
+        elegir(t('En la caja solo hay bolas rojas. ¿Sacarás una azul?', 'A la capsa només hi ha boles vermelles. En trauràs una de blava?', 'Kutxan bola gorriak baino ez daude. Urdin bat aterako duzu?', 'The box has only red balls. Will you take out a blue one?'), de(2)),
+        elegir(t('Tiras una moneda. ¿Saldrá cara?', 'Tires una moneda. Sortirà cara?', 'Txanpon bat bota duzu. Aurpegia aterako da?', 'You toss a coin. Will it be heads?'), de(1))
+      ] }
+    ] };
+  });
+  demo('B42', 'bx_numero', ['Media, mediana y moda', 'Mitjana, mediana i moda', 'Batezbestekoa, mediana eta moda', 'Mean, median and mode'], (t) => {
+    const v = { visual: { lineas: ['3 · 3 · 5 · 8 · 11'] } };
+    return { bloques: [
+      { tipo: 'bx_numero', ejercicios: [
+        numero(t('Moda: ¿qué número se repite más?', 'Moda: quin número es repeteix més?', 'Moda: zein zenbaki errepikatzen da gehien?', 'Mode: which number appears most?'), 3, v),
+        numero(t('Mediana: ¿qué número queda en el medio?', 'Mediana: quin número queda al mig?', 'Mediana: zein zenbaki dago erdian?', 'Median: which number is in the middle?'), 5, v),
+        numero(t('Media: súmalos y divide entre 5.', 'Mitjana: suma’ls i divideix entre 5.', 'Batezbestekoa: batu eta zati 5 egin.', 'Mean: add them and divide by 5.'), 6, Object.assign({ explica: '30 : 5 = 6' }, v))
+      ] },
+      { tipo: 'bx_elegir', ejercicios: [elegir(t('Quieres saber el deporte favorito del cole y solo preguntas a tu equipo de fútbol. ¿Qué pasa?', 'Vols saber l’esport preferit de l’escola i només preguntes al teu equip de futbol. Què passa?', 'Eskolako kirol gogokoena jakin nahi duzu eta zure futbol-taldeari bakarrik galdetu diozu. Zer gertatzen da?', 'You want to know the school’s favourite sport and only ask your football team. What happens?'), t(['No representa a todo el cole', 'Es una muestra perfecta', 'Da igual a quién preguntes'], ['No representa tota l’escola', 'És una mostra perfecta', 'Tant és a qui preguntis'], ['Ez du eskola osoa ordezkatzen', 'Lagin ezin hobea da', 'Berdin da nori galdetu'], ['It does not represent the school', 'It is a perfect sample', 'It does not matter who you ask']))] }
+    ] };
+  });
+  demo('B43', 'bx_elegir', ['Pantallas con cabeza', 'Pantalles amb seny', 'Pantailak buruz', 'Smart with screens'], (t) => [
+    elegir(t('Un juego te pregunta dónde vives. ¿Qué haces?', 'Un joc et pregunta on vius. Què fas?', 'Joko batek non bizi zaren galdetzen dizu. Zer egingo duzu?', 'A game asks where you live. What do you do?'), t(['Aviso a un adulto', 'Se lo escribo', 'Me lo invento y sigo'], ['Aviso una persona adulta', 'L’hi escric', 'M’ho invento i continuo'], ['Heldu bati esango diot', 'Idatzi egingo diot', 'Asmatu eta jarraituko dut'], ['I tell a grown-up', 'I type it in', 'I make it up and go on'])),
+    elegir(t('¿Qué quiere este mensaje?', 'Què vol aquest missatge?', 'Zer nahi du mezu honek?', 'What does this message want?'), t(['Que compre algo', 'Contarme un cuento', 'Enseñarme a sumar'], ['Que compri una cosa', 'Explicar-me un conte', 'Ensenyar-me a sumar'], ['Zerbait erostea', 'Ipuin bat kontatzea', 'Batuketak irakastea'], ['For me to buy something', 'To tell me a story', 'To teach me to add']), '', { msj: { m: 'anuncio', dibujo: 'HELADO', precio: '3 €', titular: t('¡El helado más rico!', 'El gelat més bo!', 'Izozkirik goxoena!', 'The tastiest ice cream!'), boton: t('¡Pídelo ya!', 'Demana’l ja!', 'Eskatu orain!', 'Order now!') } }),
+    elegir(t('Llevas mucho rato con la tableta. ¿Qué haces?', 'Fa molta estona que tens la tauleta. Què fas?', 'Denbora luzea daramazu tabletarekin. Zer egingo duzu?', 'You have been on the tablet for a long time. What do you do?'), t(['Paro y me muevo un rato', 'Sigo hasta la noche', 'Me acerco más a la pantalla'], ['Paro i em moc una estona', 'Continuo fins a la nit', 'M’acosto més a la pantalla'], ['Gelditu eta pixka bat mugitu', 'Gauera arte jarraitu', 'Pantailara gehiago hurbildu'], ['I stop and move about', 'I go on until night', 'I get closer to the screen']))
+  ]);
+  demo('B44', 'bx_elegir', ['Trucos de pantalla', 'Trucs de pantalla', 'Pantailako trikimailuak', 'Screen tricks'], (t) => {
+    const sms = { msj: { m: 'chat', avatar: '?', quien: '+00 000', texto: t('Tu cuenta se cierra HOY. Entra aquí y escribe tu contraseña.', 'El teu compte es tanca AVUI. Entra aquí i escriu la contrasenya.', 'Zure kontua GAUR itxiko da. Sartu hemen eta idatzi pasahitza.', 'Your account closes TODAY. Go here and type your password.') } };
+    return { bloques: [
+      { tipo: 'bx_marcar', ejercicios: [marcar(t('Toca las señales de que es un engaño.', 'Toca els senyals que és un engany.', 'Ukitu iruzurra dela erakusten duten seinaleak.', 'Tap the signs that it is a scam.'), t([['Mete prisa', 1], ['Pide la contraseña', 1], ['No sabes quién lo envía', 1], ['Es un mensaje corto', 0]], [['Fica pressa', 1], ['Demana la contrasenya', 1], ['No saps qui l’envia', 1], ['És un missatge curt', 0]], [['Presa sartzen du', 1], ['Pasahitza eskatzen du', 1], ['Ez dakizu nork bidali duen', 1], ['Mezu laburra da', 0]], [['It rushes you', 1], ['It asks for your password', 1], ['You do not know the sender', 1], ['It is a short message', 0]]), '', sms)] },
+      { tipo: 'bx_elegir', ejercicios: [
+        elegir(t('Para decir que no, el botón pone: «No, prefiero perderme lo mejor». ¿Por qué?', 'Per dir que no, el botó diu: «No, prefereixo perdre’m el millor». Per què?', 'Ezetz esateko, botoiak hau dio: «Ez, nahiago dut onena galdu». Zergatik?', 'To say no, the button reads: “No, I would rather miss the best”. Why?'), t(['Para que me sepa mal decir que no', 'Para darme más información', 'Porque es más fácil de leer'], ['Perquè em sàpiga greu dir que no', 'Per donar-me més informació', 'Perquè és més fàcil de llegir'], ['Ezetz esatean gaizki sentitzeko', 'Informazio gehiago emateko', 'Irakurtzeko errazagoa delako'], ['To make me feel bad about saying no', 'To give me more information', 'Because it is easier to read'])),
+        elegir(t('¿Qué contraseña es más fuerte?', 'Quina contrasenya és més forta?', 'Zein pasahitz da sendoena?', 'Which password is stronger?'), t(['tren-limon-7-nube-raro', 'candela2016', '12345678'], ['tren-llimona-7-nuvol-rar', 'candela2016', '12345678'], ['tren-limoi-7-hodei-arraro', 'candela2016', '12345678'], ['train-lemon-7-cloud-odd', 'candela2016', '12345678']), t('Es larga y no lleva datos tuyos.', 'És llarga i no porta dades teves.', 'Luzea da eta ez du zure daturik.', 'It is long and has none of your details.')),
+        elegir(t('Un gráfico empieza en 95 y no en 0. ¿Qué consigue?', 'Un gràfic comença en 95 i no en 0. Què aconsegueix?', 'Grafiko bat 95ean hasten da, ez 0an. Zer lortzen du?', 'A chart starts at 95, not at 0. What does that do?'), t(['Que la diferencia parezca mayor', 'Que los datos sean mejores', 'Nada, es igual'], ['Que la diferència sembli més gran', 'Que les dades siguin millors', 'Res, és igual'], ['Aldea handiagoa dirudiela', 'Datuak hobeak izatea', 'Ezer ez, berdin da'], ['It makes the difference look bigger', 'It makes the data better', 'Nothing, it is the same']))
+      ] }
+    ] };
+  });
+  demo('B45', 'bx_elegir', ['Entrena una IA', 'Entrena una IA', 'Entrenatu AA bat', 'Train an AI'], (t) => ({ bloques: [
+    { tipo: 'bx_colocar', ejercicios: [colocar(t('Quieres que una máquina reconozca gatos. Ordena los pasos.', 'Vols que una màquina reconegui gats. Ordena els passos.', 'Makina batek katuak ezagutzea nahi duzu. Ordenatu urratsak.', 'You want a machine to recognise cats. Order the steps.'), ['1', '2', '3', '4'],
+      [[t('Junto muchos ejemplos', 'Recullo molts exemples', 'Adibide asko bildu', 'Collect many examples'), 0], [t('La máquina aprende con ellos', 'La màquina n’aprèn', 'Makinak haiekin ikasi', 'The machine learns from them'), 1], [t('La pruebo con fotos nuevas', 'La provo amb fotos noves', 'Argazki berriekin probatu', 'Test it with new photos'), 2], [t('Corrijo los fallos de la prueba', 'Corregeixo els errors de la prova', 'Probako akatsak zuzendu', 'Fix the mistakes from the test'), 3]])] },
+    { tipo: 'bx_elegir', ejercicios: [elegir(t('Solo ha visto gatos naranjas. Ahora ve un gato negro. ¿Qué puede pasar?', 'Només ha vist gats taronja. Ara veu un gat negre. Què pot passar?', 'Katu laranjak bakarrik ikusi ditu. Orain katu beltz bat ikusi du. Zer gerta daiteke?', 'It has only seen orange cats. Now it sees a black cat. What may happen?'), t(['Que no lo reconozca', 'Que acierte seguro', 'Que se ponga triste'], ['Que no el reconegui', 'Que l’encerti segur', 'Que es posi trista'], ['Ez ezagutzea', 'Ziur asmatzea', 'Triste jartzea'], ['It may not recognise it', 'It is sure to get it right', 'It gets sad']), t('Aprende de los ejemplos que le das.', 'Aprèn dels exemples que li dones.', 'Ematen dizkiozun adibideetatik ikasten du.', 'It learns from the examples you give it.'), { grande: imgs('GATO') })] },
+    { tipo: 'bx_marcar', ejercicios: [marcar(t('¿Qué fotos añades para que aprenda mejor?', 'Quines fotos hi afegeixes perquè aprengui millor?', 'Zein argazki gehituko dituzu hobeto ikasteko?', 'Which photos do you add so it learns better?'), t([['Gatos negros', 1], ['Gatos grises', 1], ['Gatos dormidos', 1], ['La misma foto otra vez', 0]], [['Gats negres', 1], ['Gats grisos', 1], ['Gats adormits', 1], ['La mateixa foto un altre cop', 0]], [['Katu beltzak', 1], ['Katu grisak', 1], ['Lo dauden katuak', 1], ['Argazki bera berriro', 0]], [['Black cats', 1], ['Grey cats', 1], ['Sleeping cats', 1], ['The same photo again', 0]]))] },
+    { tipo: 'bx_elegir', ejercicios: [elegir(t('Una IA te da un dato para un trabajo. ¿Qué haces?', 'Una IA et dona una dada per a un treball. Què fas?', 'AA batek lan baterako datu bat eman dizu. Zer egingo duzu?', 'An AI gives you a fact for a project. What do you do?'), t(['Lo compruebo en otra fuente', 'Lo copio, nunca falla', 'Se lo pregunto otra vez y ya está'], ['El comprovo en una altra font', 'El copio, no falla mai', 'L’hi torno a preguntar i prou'], ['Beste iturri batean egiaztatu', 'Kopiatu, ez du inoiz huts egiten', 'Berriro galdetu eta kito'], ['I check it in another source', 'I copy it, it is never wrong', 'I just ask it again']))] }
+  ] }));
+  demo('B46', 'bx_colocar', ['Enseña a la máquina', 'Ensenya la màquina', 'Irakatsi makinari', 'Teach the machine'], (t) => ({ bloques: [
+    { tipo: 'bx_colocar', ejercicios: [colocar(t('Enseña a la máquina: ¿animal o fruta?', 'Ensenya la màquina: animal o fruita?', 'Irakatsi makinari: animalia ala fruta?', 'Teach the machine: animal or fruit?'), t(['Animal', 'Fruta'], ['Animal', 'Fruita'], ['Animalia', 'Fruta'], ['Animal', 'Fruit']),
+      [['PERRO', t('Perro', 'Gos', 'Txakurra', 'Dog'), 0], ['PERA', t('Pera', 'Pera', 'Udarea', 'Pear'), 1], ['RANA', t('Rana', 'Granota', 'Igela', 'Frog'), 0], ['FRESA', t('Fresa', 'Maduixa', 'Marrubia', 'Strawberry'), 1]].map(([d, n, j]) => [`img:${d}|${n}`, j]))] },
+    { tipo: 'bx_elegir', ejercicios: [
+      elegir(t('La máquina ya ha aprendido. ¿Qué dirá de la vaca?', 'La màquina ja n’ha après. Què dirà de la vaca?', 'Makinak ikasi du. Zer esango du behiari buruz?', 'The machine has learnt. What will it say about the cow?'), t(['Animal', 'Fruta'], ['Animal', 'Fruita'], ['Animalia', 'Fruta'], ['Animal', 'Fruit']), '', { grande: imgs('VACA') }),
+      elegir(t('Dice que la pelota es una fruta, porque es redonda. ¿Acierta?', 'Diu que la pilota és una fruita, perquè és rodona. L’encerta?', 'Pilota fruta dela dio, biribila delako. Asmatu du?', 'It says the ball is a fruit because it is round. Is it right?'), t(['No, se equivoca', 'Sí, acierta'], ['No, s’equivoca', 'Sí, l’encerta'], ['Ez, oker dago', 'Bai, asmatu du'], ['No, it is wrong', 'Yes, it is right']), t('Las máquinas también se equivocan.', 'Les màquines també s’equivoquen.', 'Makinak ere oker daitezke.', 'Machines make mistakes too.'), { grande: imgs('PELOTA') })
+    ] }
+  ] }));
+  demo('B47', 'bx_colocar', ['Paso a paso', 'Pas a pas', 'Urratsez urrats', 'Step by step'], (t) => ({ bloques: [
+    { tipo: 'bx_colocar', ejercicios: [colocar(t('Lávate las manos. ¿Qué va primero?', 'Renta’t les mans. Què va primer?', 'Garbitu eskuak. Zer doa lehenengo?', 'Wash your hands. What comes first?'), ['1', '2', '3', '4'],
+      [[t('Mojar las manos', 'Mullar les mans', 'Eskuak busti', 'Wet your hands'), 0], [t('Poner jabón', 'Posar sabó', 'Xaboia jarri', 'Add soap'), 1], [t('Aclarar con agua', 'Esbandir amb aigua', 'Urarekin garbitu', 'Rinse with water'), 2], [t('Secar', 'Eixugar', 'Lehortu', 'Dry'), 3]])] },
+    { tipo: 'bx_elegir', ejercicios: [
+      elegir(t('Para plantar falta un paso. ¿Cuál?', 'Per plantar falta un pas. Quin?', 'Landatzeko urrats bat falta da. Zein?', 'A step is missing to plant a seed. Which one?'), t(['Poner la semilla', 'Cortar la flor', 'Comer la tierra'], ['Posar la llavor', 'Tallar la flor', 'Menjar-se la terra'], ['Hazia jarri', 'Lorea moztu', 'Lurra jan'], ['Put in the seed', 'Cut the flower', 'Eat the soil']), '', { lineas: t(['1. Hacer un agujero', '2. ???', '3. Tapar y regar'], ['1. Fer un forat', '2. ???', '3. Tapar i regar'], ['1. Zuloa egin', '2. ???', '3. Estali eta ureztatu'], ['1. Dig a hole', '2. ???', '3. Cover and water']) }),
+      elegir(t('¿Qué orden entiende mejor un robot?', 'Quina ordre entén millor un robot?', 'Zein agindu ulertzen du hobeto robot batek?', 'Which order does a robot understand best?'), t(['Avanza 3 pasos', 'Ve un poco hacia allí', 'Camina bien'], ['Avança 3 passos', 'Vés una mica cap allà', 'Camina bé'], ['Egin 3 urrats aurrera', 'Joan pixka bat hara', 'Ibili ondo'], ['Move 3 steps forward', 'Go a bit over there', 'Walk nicely']))
+    ] }
+  ] }));
 })(typeof window !== 'undefined' ? window : globalThis);

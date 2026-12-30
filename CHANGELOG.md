@@ -1,6 +1,13 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-30 · Actividades de los cuadernos BotXifra
+
+- Cuatro tipos de ejercicio nuevos en `juegos-lc.js` y en el Studio: `bx_bucle` (repetir hasta la meta), `bx_binario` (bombillas), `bx_cifra` (mensaje con clave) y `bx_puertas` (puertas lógicas).
+- 18 actividades preparadas nuevas (30 en total), en castellano, catalán, euskera e inglés, para cubrir los diez temas en los tres ciclos. Las 12 anteriores no cambian.
+- Categoría «Pensamiento computacional» (BOTXIFRA en catalán) en las actividades preparadas.
+- Biblioteca: los cuadernos Cervell On, Turbo y Pro, con diez actividades enlazadas cada uno, y sus páginas para buscadores.
+
 ## 2026-12-29 · App 26.12.5: eliminar la cuenta
 
 - Página pública `/eliminar-cuenta` con los pasos que ya recoge la política de privacidad.
