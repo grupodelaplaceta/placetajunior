@@ -1,6 +1,13 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2026-12-30 · App 26.12.7: todo dentro de la app
+
+- El reproductor con todos los tipos de actividad, las 30 actividades preparadas, los niveles de Code y la Biblioteca van empaquetados en la app y se juegan sin conexión (`tools/web-app.mjs`, `Integrada.kt`). Antes se abrían en la web.
+- Pantalla propia de Code: los 7 mundos con su edad, los niveles superados, un botón para seguir y los retos de Secundaria.
+- Sin conexión, el inicio enseña lo que va dentro; el resto se suma al volver la red.
+- Edades: los juegos de Infantil muestran la suya en la app y en la web, y ninguna actividad se queda sin clasificar (6-12 si no la trae).
+
 ## 2026-12-30 · App 26.12.6: Code y los cuadernos BotXifra
 
 - La portada de Primaria tiene una puerta a Code, y cada nivel sale en el catálogo con su portada (`/data/niveles-code.json`, que genera `tools/catalogo-preparadas.cjs`).

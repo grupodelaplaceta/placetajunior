@@ -40,6 +40,6 @@ La contraseña se cifra en el móvil y solo la puede leer PlacetaID.
 - [ ] Publicar la política de privacidad de la app y la página de eliminación de cuenta.
 - [x] Añadir en la app un acceso a la eliminación de cuenta (Google lo exige si se pueden crear cuentas).
 - [ ] Crear la clave de subida y firmar el paquete `.aab` (`tools/firmar-app.mjs`; CI genera el paquete sin firmar).
-- [x] Poner la versión definitiva (26.12.6, 261209).
+- [x] Poner la versión definitiva (26.12.7, 261210).
 - [ ] Probar la app en un móvil real con la configuración de producción.
 - [ ] Revisar las traducciones, sobre todo el euskera.

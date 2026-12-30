@@ -92,6 +92,7 @@ fun App(app: MainActivity) {
                         Pantalla.PERFILES -> QuienJuega(app)
                         Pantalla.INICIO -> Principal(app)
                         Pantalla.INFANTIL -> GaleriaInfantil(app)
+                        Pantalla.CODE -> CaminoCode(app)
                         Pantalla.INFANTIL_JUEGO -> JuegoDeInfantil(app)
                         Pantalla.JUEGO -> Column(Modifier.fillMaxSize()) {
                             Barra(app, app.tituloJuego)

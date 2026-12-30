@@ -31,7 +31,7 @@ private suspend fun cargar(direccion: String): ImageBitmap? = withContext(Dispat
     memoria.get(direccion) ?: try {
         val bytes = if (direccion.startsWith("data:")) {
             Base64.decode(direccion.substringAfter("base64,", ""), Base64.DEFAULT)
-        } else {
+        } else (if (direccion.startsWith("$WEB/img/")) Incluido.leer(direccion.removePrefix(WEB).substringBefore('?')) else null) ?: run {
             val c = URL(direccion).openConnection() as HttpURLConnection
             c.connectTimeout = 10000
             c.readTimeout = 15000

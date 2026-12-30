@@ -131,7 +131,7 @@
       }
       window.ocultarCarga = function () {}; window.ocultarIntroInicial = function () {};
       setTimeout(quitarSplash, 7000);
-      function cerrar() { if (enviado) return; enviado = true; if (/[?&]jugar=demo-/.test(location.search)) { location.href = '/demos'; return; } try { parent.postMessage({ pjClose: 1 }, location.origin); } catch (e) { location.href = '/'; } }
+      function cerrar() { if (enviado) return; enviado = true; if (/[?&]jugar=demo-/.test(location.search)) { location.href = '/demos'; return; } if (parent === window && /PJPremio/.test(navigator.userAgent)) { location.href = '/'; return; } try { parent.postMessage({ pjClose: 1 }, location.origin); } catch (e) { location.href = '/'; } }
       document.getElementById('pj-back').addEventListener('click', cerrar);
       var abierto = false;
       new MutationObserver(function () {

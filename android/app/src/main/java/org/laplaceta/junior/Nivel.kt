@@ -29,10 +29,13 @@ fun encaje(franja: String, edad: Int): Int {
 /** Los primeros, los de su edad; el resto conserva su orden. */
 fun paraSuEdad(lista: List<Actividad>, edad: Int): List<Actividad> = lista.sortedBy { encaje(it.edad, edad) }
 
+/** La edad de cada grupo de juegos de infantil, en el orden de GRUPOS. La web usa la misma lista (juegos-ids.js). */
+val EDAD_GRUPO = listOf("3-5", "3-5", "3-5", "4-5", "4-5", "5+", "4-5", "5+", "5+", "4-5")
+
 /** Qué grupos de juegos de infantil van antes según los años. */
 fun gruposPara(edad: Int): List<Int> = when (edad) {
     3 -> listOf(0, 1, 2)
-    4 -> listOf(3, 4, 6)
+    4 -> listOf(3, 9, 4, 6)
     else -> listOf(8, 5, 7)
 }
 

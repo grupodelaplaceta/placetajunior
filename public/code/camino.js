@@ -279,6 +279,7 @@
   function ganar() {
     var l = leer('pj-code-logros') || {}, sig = C.NIVELES[indice + 1], ultimo = hermanos[hermanos.length - 1] === niv || (sig && sig.libre), finMundo = !sig || sig.mundo !== niv.mundo || sig.libre;
     l[niv.id] = Object.assign({}, l[niv.id], { fecha: new Date().toISOString(), superado: true }); guardar('pj-code-logros', l);
+    if (window.PJApp && window.PJApp.nivel) window.PJApp.nivel(niv.id); // la app pinta la estrella en su pantalla de Code
     FX.fiesta();
     var txt = finMundo ? t(mundo.aprende) : t(niv.nombre), titulo = sig ? t(TX.bien) : t(TX.acabado);
     var dlg = el('dialog', { class: 'cm-premio' }, [

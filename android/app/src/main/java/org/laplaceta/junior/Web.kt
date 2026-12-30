@@ -3,6 +3,7 @@ package org.laplaceta.junior
 import android.annotation.SuppressLint
 import android.net.Uri
 import android.view.ViewGroup
+import android.webkit.JavascriptInterface
 import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceError
@@ -30,8 +31,13 @@ import androidx.compose.ui.viewinterop.AndroidView
 /** Solo se navega por las páginas del Grupo; cualquier otro destino se queda sin abrir. */
 private val DOMINIOS = listOf("laplaceta.org", "junior.laplaceta.org", "www.laplaceta.org", "rsp.laplaceta.org", "id.laplaceta.org", Uri.parse(PLACETAID).host)
 
+/** Lo que habla la página con la app cuando va dentro de ella. */
+private class PuenteCode(val app: MainActivity) {
+    @JavascriptInterface fun nivel(id: String) { app.runOnUiThread { app.nivelHecho(id) } }
+}
+
 /** Deja en la web el idioma y las letras elegidos en la app; recarga una sola vez si no coincidían. */
-private fun ajustesParaLaWeb(): String {
+private fun ajustesParaLaWeb(recargar: Boolean = true): String {
     val idioma = IDIOMAS.map { it.first }.firstOrNull { it == Ajustes.idioma } ?: "es"
     val mayus = Ajustes.mayusculas
     return """(function(){try{
@@ -39,11 +45,10 @@ private fun ajustesParaLaWeb(): String {
         var a=JSON.parse(localStorage.getItem('junior_acc_web')||'{}')||{},p=JSON.parse(localStorage.getItem('pj2')||'null');
         var l='$idioma',m=$mayus,c=m?'uc':'lc';
         if(a.idioma===l&&a.mayus===m&&p&&p.l===l&&p.c===c)return;
-        if(sessionStorage.getItem('pj-app-ajustes')===l+c)return;
-        sessionStorage.setItem('pj-app-ajustes',l+c);
+        ${if (recargar) "if(sessionStorage.getItem('pj-app-ajustes')===l+c)return;sessionStorage.setItem('pj-app-ajustes',l+c);" else ""}
         a.idioma=l;a.mayus=m;p=p||{s:1};p.l=l;p.c=c;
         localStorage.setItem('junior_acc_web',JSON.stringify(a));localStorage.setItem('pj2',JSON.stringify(p));
-        location.reload();
+        ${if (recargar) "location.reload();" else ""}
     }catch(e){}})()"""
 }
 
@@ -55,6 +60,7 @@ fun VistaWeb(app: MainActivity) {
     var vista by remember { mutableStateOf<WebView?>(null) }
     var rota by remember { mutableStateOf(false) }
     BackHandler { val v = vista; if (v != null && v.canGoBack()) v.goBack() else app.atras() }
+    val dentro = remember { app.webDentro }
     val contextoVoz = LocalContext.current
     val voz = remember { Voz(contextoVoz) }
     DisposableEffect(Unit) {
@@ -75,7 +81,11 @@ fun VistaWeb(app: MainActivity) {
                     settings.allowContentAccess = false
                     settings.userAgentString = settings.userAgentString + " PJPremio PJVoz"
                     webChromeClient = WebChromeClient()
+                    if (dentro) addJavascriptInterface(PuenteCode(app), "PJApp")
                     webViewClient = object : WebViewClient() {
+                        // Actividades, Code y Biblioteca salen de la propia app; null deja pasar a la red
+                        override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? =
+                            if (dentro) Incluido.responder(request, ajustesParaLaWeb(recargar = false)) else null
                         override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                             val destino = request.url
                             // Actividad terminada en la web: solo se atiende si lo pide una página de Placeta Junior
@@ -93,6 +103,13 @@ fun VistaWeb(app: MainActivity) {
                             }
                             // Vuelta de PlacetaID: la recoge la app sin salir a ningún sitio
                             if (destino.scheme == "placetajunior") { app.volverDePlacetaID(destino); return true }
+                            // Desde lo que va dentro, el inicio y el camino de Code son pantallas de la app
+                            if (dentro && request.isForMainFrame && destino.host == Uri.parse(WEB).host) {
+                                when (destino.path.orEmpty().trimEnd('/')) {
+                                    "" -> { app.salirDeWeb(); return true }
+                                    "/code" -> { app.abrirCode(); return true }
+                                }
+                            }
                             return destino.scheme != "https" || destino.host !in DOMINIOS
                         }
                         override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {

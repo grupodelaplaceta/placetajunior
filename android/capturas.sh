@@ -25,18 +25,21 @@ sleep 25
 python3 -m pip install -q --break-system-packages pillow
 if [[ "${GITHUB_HEAD_REF:-}" != *play* ]]; then
 mkdir -p capturas
-for m in intro bienvenida inicio actividades placetas inicio-primaria biblioteca perfil menor tutor confirmar enviada familia code nivel placetaid paso1 paso2 paso3 perfiles catala; do
+for m in intro bienvenida inicio actividades placetas inicio-primaria biblioteca perfil menor tutor confirmar enviada familia code nivel placetaid paso1 paso2 paso3 perfiles catala infantil sin-inicio sin-code sin-nivel sin-pagina sin-preparada sin-libro; do
   "$ADB" shell am force-stop org.laplaceta.junior
-  "$ADB" shell am start -W -n org.laplaceta.junior/.MainActivity --es muestra "$m" >/dev/null
+  # Las que empiezan por «sin-» se fotografían sin conexión: tienen que verse igual
+  [ "$m" = sin-inicio ] && { "$ADB" shell cmd connectivity airplane-mode enable; sleep 3; }
+  "$ADB" shell am start -W -n org.laplaceta.junior/.MainActivity --es muestra "${m#sin-}" >/dev/null
   sleep 9
   "$ADB" exec-out screencap -p > "capturas/$m.png"
 done
+"$ADB" shell cmd connectivity airplane-mode disable
 "$ADB" logcat -d -s AndroidRuntime:E | tail -40 || true
 python3 - <<'PY'
 from PIL import Image, ImageDraw
-nombres = "intro bienvenida inicio actividades placetas inicio-primaria biblioteca perfil menor tutor confirmar enviada familia code nivel placetaid paso1 paso2 paso3 perfiles catala".split()
+nombres = "intro bienvenida inicio actividades placetas inicio-primaria biblioteca perfil menor tutor confirmar enviada familia code nivel placetaid paso1 paso2 paso3 perfiles catala infantil sin-inicio sin-code sin-nivel sin-pagina sin-preparada sin-libro".split()
 w, h, m = 360, 800, 14
-hoja = Image.new("RGB", (7 * (w + m) + m, 3 * (h + 30 + m) + m), "#d9d6e8")
+hoja = Image.new("RGB", (7 * (w + m) + m, 4 * (h + 30 + m) + m), "#d9d6e8")
 d = ImageDraw.Draw(hoja)
 for i, n in enumerate(nombres):
     x, y = m + i % 7 * (w + m), m + i // 7 * (h + 30 + m)

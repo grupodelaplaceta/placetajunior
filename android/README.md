@@ -12,7 +12,8 @@ Primera versión en desarrollo. Kotlin y Jetpack Compose; solo dependencias Andr
 - **Primera vez**: se pregunta el idioma. La configuración por pasos (idioma, letras, animal) está en «Yo» y en la entrada.
 - **Dispositivo compartido**: un perfil por hermano (hasta 6) con su animal, letras e idioma; el tutor elige las letras al añadirlo. El dispositivo guarda el nombre de pila y un identificador opaco, nunca el DIP. Al cambiar de jugador se cierra la sesión: las placetas piden la contraseña de cada uno.
 - **Idioma y letras**: castellano, catalán, euskera e inglés; mayúsculas o minúsculas. Los textos fijos están en `Textos.kt` (la clave es el texto en castellano) y la app pasa el ajuste a las actividades web.
-- **Inicio**: actividades por asignatura; se juegan en la web.
+- **Inicio**: actividades por asignatura, cada una con su edad.
+- **Todo dentro de la app** (26.12.7): el reproductor con todos los tipos de actividad, las actividades preparadas, los niveles de Code y la Biblioteca se empaquetan de `public/` al compilar (`tools/web-app.mjs`) y funcionan sin conexión. El visor pide su dirección de siempre y responde la app (`Integrada.kt`). A la red solo salen el catálogo del servidor, los premios, las cuentas y los textos legales. Un cambio en esas páginas llega a la app con la siguiente versión.
 
 ## Qué falta para que funcione de verdad
 1. En PlacetaID: fusionar Control Parental (`feat/control-parental`), aplicar la migración `20261225_placetaid_v27_parental.sql` y registrar y autorizar la integración «Placeta Junior» (callback `https://junior.laplaceta.org/api/app/callback`, DIP «Obligatorio»).

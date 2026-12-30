@@ -195,6 +195,9 @@ private fun Portada(app: MainActivity) {
                 }
             }
         }
+        if (!app.cargando && app.faltan) item {
+            Fallo(R.drawable.d_nube, "Faltan actividades por llegar", "Sin conexión puedes jugar a las que ya van en la app.", "Probar otra vez") { app.recargar() }
+        }
         // En primaria, infantil queda a mano pero después de lo suyo
         if (app.etapa == PRIMARIA) item { PuertaInfantil(app, Modifier.padding(horizontal = 20.dp)) }
         // La biblioteca va siempre al final
@@ -279,11 +282,11 @@ private fun Ficha(app: MainActivity, actividad: Actividad, modifier: Modifier) {
     }
 }
 
-/** El camino de Code: una sola puerta, y la web lleva al nivel que toca. */
+/** El camino de Code: una sola puerta a la pantalla con todos los niveles. */
 @Composable
 private fun PuertaCode(app: MainActivity, modifier: Modifier) {
     Column(
-        modifier.fillMaxWidth().pulsable { app.abrirWeb("$WEB/app/android/code", "Code") }.clip(RoundedCornerShape(26.dp)).background(Morado).padding(16.dp),
+        modifier.fillMaxWidth().pulsable { app.abrirCode() }.clip(RoundedCornerShape(26.dp)).background(Morado).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
