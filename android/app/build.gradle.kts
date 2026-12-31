@@ -11,8 +11,8 @@ android {
         applicationId = "org.laplaceta.junior"
         minSdk = 26
         targetSdk = 36
-        versionCode = 261208
-        versionName = "26.12.5"
+        versionCode = 261210
+        versionName = "26.12.7"
     }
     // La música y los sonidos son los mismos archivos que usa la web
     sourceSets { getByName("main") { assets.srcDir("../../public/sounds") } }
@@ -38,7 +38,18 @@ val juegosInfantiles = tasks.register<Exec>("juegosInfantiles") {
     outputs.dir(carpetaInfantil)
 }
 android.sourceSets.getByName("main").assets.srcDir(carpetaInfantil.get().asFile)
-tasks.named("preBuild") { dependsOn(juegosInfantiles) }
+
+// El reproductor, Code y la Biblioteca, igual: se empaquetan de public/ en cada compilación
+val carpetaWeb = layout.buildDirectory.dir("generated/web")
+val webIncluida = tasks.register<Exec>("webIncluida") {
+    workingDir = rootDir.parentFile
+    commandLine("node", "tools/web-app.mjs", carpetaWeb.get().asFile.absolutePath)
+    listOf("code", "css", "js", "fonts", "data", "img").forEach { inputs.dir("../../public/$it") }
+    inputs.files("../../public/index.html", "../../public/jugar.html", "../../tools/web-app.mjs")
+    outputs.dir(carpetaWeb)
+}
+android.sourceSets.getByName("main").assets.srcDir(carpetaWeb.get().asFile)
+tasks.named("preBuild") { dependsOn(juegosInfantiles, webIncluida) }
 
 // Todas AndroidX (Google, licencia Apache 2.0). Sin librerías de terceros, analítica ni publicidad.
 dependencies {

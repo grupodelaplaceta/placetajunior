@@ -1,0 +1,859 @@
+{
+ "mundos": [
+  {
+   "id": "pasos",
+   "color": "#1F6FE0",
+   "edad": "6+",
+   "titulo": "Paso a paso",
+   "traducciones": {
+    "ca": {
+     "titulo": "Pas a pas"
+    },
+    "eu": {
+     "titulo": "Urratsez urrats"
+    },
+    "en": {
+     "titulo": "Step by step"
+    }
+   }
+  },
+  {
+   "id": "fallo",
+   "color": "#C2410C",
+   "edad": "6+",
+   "titulo": "Busca el fallo",
+   "traducciones": {
+    "ca": {
+     "titulo": "Busca l’error"
+    },
+    "eu": {
+     "titulo": "Bilatu akatsa"
+    },
+    "en": {
+     "titulo": "Find the mistake"
+    }
+   }
+  },
+  {
+   "id": "pagina",
+   "color": "#0B7A52",
+   "edad": "7+",
+   "titulo": "Mi primera página",
+   "traducciones": {
+    "ca": {
+     "titulo": "La meva primera pàgina"
+    },
+    "eu": {
+     "titulo": "Nire lehen orria"
+    },
+    "en": {
+     "titulo": "My first page"
+    }
+   }
+  },
+  {
+   "id": "repite",
+   "color": "#6D28D9",
+   "edad": "7+",
+   "titulo": "Repetir",
+   "traducciones": {
+    "ca": {
+     "titulo": "Repetir"
+    },
+    "eu": {
+     "titulo": "Errepikatu"
+    },
+    "en": {
+     "titulo": "Repeat"
+    }
+   }
+  },
+  {
+   "id": "boton",
+   "color": "#B4236B",
+   "edad": "8+",
+   "titulo": "Botones con vida",
+   "traducciones": {
+    "ca": {
+     "titulo": "Botons amb vida"
+    },
+    "eu": {
+     "titulo": "Botoi biziak"
+    },
+    "en": {
+     "titulo": "Buttons that do things"
+    }
+   }
+  },
+  {
+   "id": "si",
+   "color": "#8A5A00",
+   "edad": "8+",
+   "titulo": "¿Y si hay una roca?",
+   "traducciones": {
+    "ca": {
+     "titulo": "I si hi ha una roca?"
+    },
+    "eu": {
+     "titulo": "Eta harkaitz bat badago?"
+    },
+    "en": {
+     "titulo": "What if there is a rock?"
+    }
+   }
+  },
+  {
+   "id": "cuento",
+   "color": "#0E7490",
+   "edad": "9+",
+   "titulo": "Mi cuento",
+   "traducciones": {
+    "ca": {
+     "titulo": "El meu conte"
+    },
+    "eu": {
+     "titulo": "Nire ipuina"
+    },
+    "en": {
+     "titulo": "My story"
+    }
+   }
+  },
+  {
+   "id": "mayores",
+   "color": "#0E7490",
+   "edad": "12-16",
+   "titulo": "Para Secundaria (ESO)",
+   "traducciones": {
+    "ca": {
+     "titulo": "Per a Secundària (ESO)"
+    },
+    "eu": {
+     "titulo": "Bigarren Hezkuntzarako (DBH)"
+    },
+    "en": {
+     "titulo": "For secondary school"
+    }
+   }
+  }
+ ],
+ "actividades": [
+  {
+   "id": "pjw-paso-1",
+   "mundo": "pasos",
+   "titulo": "Dos pasos",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "6-10",
+   "miniatura_url": "/img/code/paso-1.webp?v=1",
+   "url": "/code/camino/paso-1",
+   "traducciones": {
+    "ca": {
+     "titulo": "Dos passos"
+    },
+    "eu": {
+     "titulo": "Bi urrats"
+    },
+    "en": {
+     "titulo": "Two steps"
+    }
+   }
+  },
+  {
+   "id": "pjw-paso-2",
+   "mundo": "pasos",
+   "titulo": "Una esquina",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "6-10",
+   "miniatura_url": "/img/code/paso-2.webp?v=1",
+   "url": "/code/camino/paso-2",
+   "traducciones": {
+    "ca": {
+     "titulo": "Una cantonada"
+    },
+    "eu": {
+     "titulo": "Izkina bat"
+    },
+    "en": {
+     "titulo": "A corner"
+    }
+   }
+  },
+  {
+   "id": "pjw-paso-3",
+   "mundo": "pasos",
+   "titulo": "Hacia arriba",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "6-10",
+   "miniatura_url": "/img/code/paso-3.webp?v=1",
+   "url": "/code/camino/paso-3",
+   "traducciones": {
+    "ca": {
+     "titulo": "Cap amunt"
+    },
+    "eu": {
+     "titulo": "Gorantz"
+    },
+    "en": {
+     "titulo": "Going up"
+    }
+   }
+  },
+  {
+   "id": "pjw-paso-4",
+   "mundo": "pasos",
+   "titulo": "Rodea la roca",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "6-10",
+   "miniatura_url": "/img/code/paso-4.webp?v=1",
+   "url": "/code/camino/paso-4",
+   "traducciones": {
+    "ca": {
+     "titulo": "Envolta la roca"
+    },
+    "eu": {
+     "titulo": "Inguratu harkaitza"
+    },
+    "en": {
+     "titulo": "Around the rock"
+    }
+   }
+  },
+  {
+   "id": "pjw-paso-5",
+   "mundo": "pasos",
+   "titulo": "Las dos monedas",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "6-10",
+   "miniatura_url": "/img/code/paso-5.webp?v=1",
+   "url": "/code/camino/paso-5",
+   "traducciones": {
+    "ca": {
+     "titulo": "Les dues monedes"
+    },
+    "eu": {
+     "titulo": "Bi txanponak"
+    },
+    "en": {
+     "titulo": "Two coins"
+    }
+   }
+  },
+  {
+   "id": "pjw-fallo-1",
+   "mundo": "fallo",
+   "titulo": "Sobra un paso",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "6-10",
+   "miniatura_url": "/img/code/fallo-1.webp?v=1",
+   "url": "/code/camino/fallo-1",
+   "traducciones": {
+    "ca": {
+     "titulo": "Sobra un pas"
+    },
+    "eu": {
+     "titulo": "Urrats bat soberan"
+    },
+    "en": {
+     "titulo": "One step too many"
+    }
+   }
+  },
+  {
+   "id": "pjw-fallo-2",
+   "mundo": "fallo",
+   "titulo": "La flecha equivocada",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "6-10",
+   "miniatura_url": "/img/code/fallo-2.webp?v=1",
+   "url": "/code/camino/fallo-2",
+   "traducciones": {
+    "ca": {
+     "titulo": "La fletxa equivocada"
+    },
+    "eu": {
+     "titulo": "Gezi okerra"
+    },
+    "en": {
+     "titulo": "The wrong arrow"
+    }
+   }
+  },
+  {
+   "id": "pjw-fallo-3",
+   "mundo": "fallo",
+   "titulo": "Todo cambiado",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "6-10",
+   "miniatura_url": "/img/code/fallo-3.webp?v=1",
+   "url": "/code/camino/fallo-3",
+   "traducciones": {
+    "ca": {
+     "titulo": "Tot canviat"
+    },
+    "eu": {
+     "titulo": "Dena nahastuta"
+    },
+    "en": {
+     "titulo": "All mixed up"
+    }
+   }
+  },
+  {
+   "id": "pjw-WEB-002",
+   "mundo": "pagina",
+   "titulo": "Título, dibujo y color",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "7-11",
+   "miniatura_url": "/img/code/web-002.webp?v=1",
+   "url": "/code/retos/WEB-002",
+   "traducciones": {
+    "ca": {
+     "titulo": "Títol, dibuix i color"
+    },
+    "eu": {
+     "titulo": "Izenburua, marrazkia eta kolorea"
+    },
+    "en": {
+     "titulo": "Title, picture and colour"
+    }
+   }
+  },
+  {
+   "id": "pjw-WEB-001",
+   "mundo": "pagina",
+   "titulo": "Mi animal favorito",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "7-11",
+   "miniatura_url": "/img/code/web-001.webp?v=1",
+   "url": "/code/retos/WEB-001",
+   "traducciones": {
+    "ca": {
+     "titulo": "El meu animal preferit"
+    },
+    "eu": {
+     "titulo": "Nire animalia gogokoena"
+    },
+    "en": {
+     "titulo": "My favourite animal"
+    }
+   }
+  },
+  {
+   "id": "pjw-WEB-003",
+   "mundo": "pagina",
+   "titulo": "Una tarjeta",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "7-11",
+   "miniatura_url": "/img/code/web-003.webp?v=1",
+   "url": "/code/retos/WEB-003",
+   "traducciones": {
+    "ca": {
+     "titulo": "Una targeta"
+    },
+    "eu": {
+     "titulo": "Txartel bat"
+    },
+    "en": {
+     "titulo": "A card"
+    }
+   }
+  },
+  {
+   "id": "pjw-repite-1",
+   "mundo": "repite",
+   "titulo": "¿Cuántas veces?",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "7-11",
+   "miniatura_url": "/img/code/repite-1.webp?v=1",
+   "url": "/code/camino/repite-1",
+   "traducciones": {
+    "ca": {
+     "titulo": "Quantes vegades?"
+    },
+    "eu": {
+     "titulo": "Zenbat aldiz?"
+    },
+    "en": {
+     "titulo": "How many times?"
+    }
+   }
+  },
+  {
+   "id": "pjw-repite-2",
+   "mundo": "repite",
+   "titulo": "La escalera",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "7-11",
+   "miniatura_url": "/img/code/repite-2.webp?v=1",
+   "url": "/code/camino/repite-2",
+   "traducciones": {
+    "ca": {
+     "titulo": "L’escala"
+    },
+    "eu": {
+     "titulo": "Eskailera"
+    },
+    "en": {
+     "titulo": "The stairs"
+    }
+   }
+  },
+  {
+   "id": "pjw-repite-3",
+   "mundo": "repite",
+   "titulo": "Monedas en fila",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "7-11",
+   "miniatura_url": "/img/code/repite-3.webp?v=1",
+   "url": "/code/camino/repite-3",
+   "traducciones": {
+    "ca": {
+     "titulo": "Monedes en fila"
+    },
+    "eu": {
+     "titulo": "Txanponak ilaran"
+    },
+    "en": {
+     "titulo": "Coins in a row"
+    }
+   }
+  },
+  {
+   "id": "pjw-repite-4",
+   "mundo": "repite",
+   "titulo": "Dos repeticiones",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "7-11",
+   "miniatura_url": "/img/code/repite-4.webp?v=1",
+   "url": "/code/camino/repite-4",
+   "traducciones": {
+    "ca": {
+     "titulo": "Dues repeticions"
+    },
+    "eu": {
+     "titulo": "Bi errepikapen"
+    },
+    "en": {
+     "titulo": "Two repeats"
+    }
+   }
+  },
+  {
+   "id": "pjw-WEB-004",
+   "mundo": "boton",
+   "titulo": "Botón sorpresa",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "8-12",
+   "miniatura_url": "/img/code/web-004.webp?v=1",
+   "url": "/code/retos/WEB-004",
+   "traducciones": {
+    "ca": {
+     "titulo": "Botó sorpresa"
+    },
+    "eu": {
+     "titulo": "Ustekabeko botoia"
+    },
+    "en": {
+     "titulo": "Surprise button"
+    }
+   }
+  },
+  {
+   "id": "pjw-WEB-005",
+   "mundo": "boton",
+   "titulo": "Un dibujo que se mueve",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "8-12",
+   "miniatura_url": "/img/code/web-005.webp?v=1",
+   "url": "/code/retos/WEB-005",
+   "traducciones": {
+    "ca": {
+     "titulo": "Un dibuix que es mou"
+    },
+    "eu": {
+     "titulo": "Mugitzen den marrazkia"
+    },
+    "en": {
+     "titulo": "A moving picture"
+    }
+   }
+  },
+  {
+   "id": "pjw-WEB-006",
+   "mundo": "boton",
+   "titulo": "¡Magia! El dibujo cambia",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "8-12",
+   "miniatura_url": "/img/code/web-006.webp?v=1",
+   "url": "/code/retos/WEB-006",
+   "traducciones": {
+    "ca": {
+     "titulo": "Màgia! El dibuix canvia"
+    },
+    "eu": {
+     "titulo": "Magia! Marrazkia aldatzen da"
+    },
+    "en": {
+     "titulo": "Magic! The picture changes"
+    }
+   }
+  },
+  {
+   "id": "pjw-si-1",
+   "mundo": "si",
+   "titulo": "Salta la roca",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "8-12",
+   "miniatura_url": "/img/code/si-1.webp?v=1",
+   "url": "/code/camino/si-1",
+   "traducciones": {
+    "ca": {
+     "titulo": "Salta la roca"
+    },
+    "eu": {
+     "titulo": "Egin salto harkaitzari"
+    },
+    "en": {
+     "titulo": "Jump the rock"
+    }
+   }
+  },
+  {
+   "id": "pjw-si-2",
+   "mundo": "si",
+   "titulo": "Dos rocas",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "8-12",
+   "miniatura_url": "/img/code/si-2.webp?v=1",
+   "url": "/code/camino/si-2",
+   "traducciones": {
+    "ca": {
+     "titulo": "Dues roques"
+    },
+    "eu": {
+     "titulo": "Bi harkaitz"
+    },
+    "en": {
+     "titulo": "Two rocks"
+    }
+   }
+  },
+  {
+   "id": "pjw-si-3",
+   "mundo": "si",
+   "titulo": "Sin saltar",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "8-12",
+   "miniatura_url": "/img/code/si-3.webp?v=1",
+   "url": "/code/camino/si-3",
+   "traducciones": {
+    "ca": {
+     "titulo": "Sense saltar"
+    },
+    "eu": {
+     "titulo": "Salto egin gabe"
+    },
+    "en": {
+     "titulo": "No jumping"
+    }
+   }
+  },
+  {
+   "id": "pjw-WEB-007",
+   "mundo": "cuento",
+   "titulo": "El cuento que cambia",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "9-13",
+   "miniatura_url": "/img/code/web-007.webp?v=1",
+   "url": "/code/retos/WEB-007",
+   "traducciones": {
+    "ca": {
+     "titulo": "El conte que canvia"
+    },
+    "eu": {
+     "titulo": "Aldatzen den ipuina"
+    },
+    "en": {
+     "titulo": "The story that changes"
+    }
+   }
+  },
+  {
+   "id": "pjw-crear",
+   "mundo": "cuento",
+   "titulo": "Crea lo que quieras",
+   "categoria": "Pensamiento computacional",
+   "edad_recomendada": "9-13",
+   "miniatura_url": "/img/code/crear.webp?v=1",
+   "url": "/code/camino/crear",
+   "traducciones": {
+    "ca": {
+     "titulo": "Crea el que vulguis"
+    },
+    "eu": {
+     "titulo": "Sortu nahi duzuna"
+    },
+    "en": {
+     "titulo": "Create anything"
+    }
+   }
+  }
+ ],
+ "mayores": [
+  {
+   "id": "pjw-WEB-101",
+   "mundo": "mayores",
+   "titulo": "Un botón que responde",
+   "edad_recomendada": "12-16",
+   "traducciones": {
+    "ca": {
+     "titulo": "Un botó que respon"
+    },
+    "eu": {
+     "titulo": "Erantzuten duen botoia"
+    },
+    "en": {
+     "titulo": "A button that answers"
+    }
+   }
+  },
+  {
+   "id": "pjw-WEB-102",
+   "mundo": "mayores",
+   "titulo": "Mi ficha de personaje",
+   "edad_recomendada": "12-16",
+   "traducciones": {
+    "ca": {
+     "titulo": "La meva fitxa de personatge"
+    },
+    "eu": {
+     "titulo": "Nire pertsonaiaren fitxa"
+    },
+    "en": {
+     "titulo": "My character card"
+    }
+   }
+  },
+  {
+   "id": "pjw-WEB-103",
+   "mundo": "mayores",
+   "titulo": "Evaluación: portada ordenada",
+   "edad_recomendada": "12-16",
+   "traducciones": {
+    "ca": {
+     "titulo": "Avaluació: portada endreçada"
+    },
+    "eu": {
+     "titulo": "Ebaluazioa: azal ordenatua"
+    },
+    "en": {
+     "titulo": "Test: a tidy front page"
+    }
+   }
+  },
+  {
+   "id": "pjw-WEB-104",
+   "mundo": "mayores",
+   "titulo": "Contador de clics",
+   "edad_recomendada": "12-16",
+   "traducciones": {
+    "ca": {
+     "titulo": "Comptador de clics"
+    },
+    "eu": {
+     "titulo": "Klik-kontagailua"
+    },
+    "en": {
+     "titulo": "Click counter"
+    }
+   }
+  },
+  {
+   "id": "pjw-WEB-105",
+   "mundo": "mayores",
+   "titulo": "Saludador",
+   "edad_recomendada": "12-16",
+   "traducciones": {
+    "ca": {
+     "titulo": "Saludador"
+    },
+    "eu": {
+     "titulo": "Agurtzailea"
+    },
+    "en": {
+     "titulo": "Greeter"
+    }
+   }
+  },
+  {
+   "id": "pjw-WEB-106",
+   "mundo": "mayores",
+   "titulo": "Portada con estilo",
+   "edad_recomendada": "12-16",
+   "traducciones": {
+    "ca": {
+     "titulo": "Portada amb estil"
+    },
+    "eu": {
+     "titulo": "Estilodun azala"
+    },
+    "en": {
+     "titulo": "A stylish front page"
+    }
+   }
+  },
+  {
+   "id": "pjw-WEB-107",
+   "mundo": "mayores",
+   "titulo": "Dado mágico",
+   "edad_recomendada": "12-16",
+   "traducciones": {
+    "ca": {
+     "titulo": "Dau màgic"
+    },
+    "eu": {
+     "titulo": "Dado magikoa"
+    },
+    "en": {
+     "titulo": "Magic dice"
+    }
+   }
+  },
+  {
+   "id": "pjw-WEB-108",
+   "mundo": "mayores",
+   "titulo": "Semáforo automático",
+   "edad_recomendada": "12-16",
+   "traducciones": {
+    "ca": {
+     "titulo": "Semàfor automàtic"
+    },
+    "eu": {
+     "titulo": "Semaforo automatikoa"
+    },
+    "en": {
+     "titulo": "Automatic traffic light"
+    }
+   }
+  },
+  {
+   "id": "pjw-WEB-109",
+   "mundo": "mayores",
+   "titulo": "Evaluación: mini quiz",
+   "edad_recomendada": "12-16",
+   "traducciones": {
+    "ca": {
+     "titulo": "Avaluació: mini qüestionari"
+    },
+    "eu": {
+     "titulo": "Ebaluazioa: galdetegi txikia"
+    },
+    "en": {
+     "titulo": "Test: mini quiz"
+    }
+   }
+  },
+  {
+   "id": "pjw-WEB-110",
+   "mundo": "mayores",
+   "titulo": "Calculadora de la compra",
+   "edad_recomendada": "12-16",
+   "traducciones": {
+    "ca": {
+     "titulo": "Calculadora de la compra"
+    },
+    "eu": {
+     "titulo": "Erosketen kalkulagailua"
+    },
+    "en": {
+     "titulo": "Shopping calculator"
+    }
+   }
+  },
+  {
+   "id": "pjw-WEB-111",
+   "mundo": "mayores",
+   "titulo": "Adivina el número",
+   "edad_recomendada": "12-16",
+   "traducciones": {
+    "ca": {
+     "titulo": "Endevina el número"
+    },
+    "eu": {
+     "titulo": "Asmatu zenbakia"
+    },
+    "en": {
+     "titulo": "Guess the number"
+    }
+   }
+  },
+  {
+   "id": "pjw-WEB-112",
+   "mundo": "mayores",
+   "titulo": "Cuenta atrás",
+   "edad_recomendada": "12-16",
+   "traducciones": {
+    "ca": {
+     "titulo": "Compte enrere"
+    },
+    "eu": {
+     "titulo": "Atzerako kontaketa"
+    },
+    "en": {
+     "titulo": "Countdown"
+    }
+   }
+  },
+  {
+   "id": "pjw-WEB-113",
+   "mundo": "mayores",
+   "titulo": "Piedra, papel o tijera",
+   "edad_recomendada": "12-16",
+   "traducciones": {
+    "ca": {
+     "titulo": "Pedra, paper o tisores"
+    },
+    "eu": {
+     "titulo": "Harria, papera ala guraizeak"
+    },
+    "en": {
+     "titulo": "Rock, paper, scissors"
+    }
+   }
+  },
+  {
+   "id": "pjw-WEB-114",
+   "mundo": "mayores",
+   "titulo": "Tabla de multiplicar",
+   "edad_recomendada": "12-16",
+   "traducciones": {
+    "ca": {
+     "titulo": "Taula de multiplicar"
+    },
+    "eu": {
+     "titulo": "Biderketa-taula"
+    },
+    "en": {
+     "titulo": "Times table"
+    }
+   }
+  },
+  {
+   "id": "pjw-WEB-115",
+   "mundo": "mayores",
+   "titulo": "Evaluación: marcador del partido",
+   "edad_recomendada": "12-16",
+   "traducciones": {
+    "ca": {
+     "titulo": "Avaluació: marcador del partit"
+    },
+    "eu": {
+     "titulo": "Ebaluazioa: partidaren markagailua"
+    },
+    "en": {
+     "titulo": "Test: match scoreboard"
+    }
+   }
+  }
+ ]
+}

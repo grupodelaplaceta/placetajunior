@@ -18,8 +18,8 @@ import androidx.compose.ui.unit.dp
 
 /** La cinta con los colores de las letras de «Junior». */
 @Composable
-fun CintaMarca(modifier: Modifier = Modifier) = Row(modifier.fillMaxWidth().height(6.dp)) {
-    Paleta.forEach { Box(Modifier.weight(1f).height(6.dp).background(it)) }
+fun CintaMarca(modifier: Modifier = Modifier) = Row(modifier.fillMaxWidth().height(4.dp)) {
+    Paleta.forEach { Box(Modifier.weight(1f).height(4.dp).background(it)) }
 }
 
 /** El logotipo a color sobre una placa blanca, para los fondos de color. */

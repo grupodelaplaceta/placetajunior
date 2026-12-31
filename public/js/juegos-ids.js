@@ -94,3 +94,5 @@ window.PJ_JUEGOS_ID = [
   "Escriu el nom",
   "Ordena la frase"
 ];
+/* La edad de cada grupo de juegos (0 Pintar … 9 Agarra y desliza). La app usa la misma lista (Nivel.kt). */
+window.PJ_EDAD_GRUPO = ['3-5', '3-5', '3-5', '4-5', '4-5', '5+', '4-5', '5+', '5+', '4-5'];

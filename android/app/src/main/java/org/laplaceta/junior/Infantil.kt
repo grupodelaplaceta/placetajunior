@@ -152,6 +152,7 @@ private fun TarjetaInfantil(app: MainActivity, juego: JuegoInfantil, modifier: M
             juego.nombre, Modifier.fillMaxWidth().height(52.dp).padding(horizontal = 10.dp, vertical = 6.dp),
             fontSize = 15.sp, lineHeight = 19.sp, fontWeight = FontWeight.SemiBold, color = Tinta, maxLines = 2, overflow = TextOverflow.Ellipsis
         )
+        Text("${EDAD_GRUPO[juego.grupo.coerceIn(0, EDAD_GRUPO.lastIndex)]} años", Modifier.padding(start = 10.dp, end = 10.dp, bottom = 10.dp), fontSize = 13.sp, color = Color(0xFF777487))
     }
 }
 
@@ -192,7 +193,7 @@ private fun Ficha(texto: String, color: Color, activa: Boolean, alPulsar: () -> 
 }
 
 /** La voz de las instrucciones: el navegador interno de Android no trae la suya. */
-private class Voz(c: Context) {
+class Voz(c: Context) {
     private var lista = false
     private var pendiente: Pair<String, String>? = null
     private val motor: TextToSpeech = TextToSpeech(c.applicationContext) { estado ->

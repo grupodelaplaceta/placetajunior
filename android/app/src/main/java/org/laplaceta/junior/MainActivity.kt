@@ -19,7 +19,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import org.json.JSONObject
 
-enum class Pantalla { BIENVENIDA, JUNIOR, MENOR, TUTOR, CONFIRMAR, ENVIADA, SOLICITUDES, AVISOS, PERFILES, INICIO, INFANTIL, INFANTIL_JUEGO, WEB, JUEGO }
+enum class Pantalla { BIENVENIDA, JUNIOR, MENOR, TUTOR, CONFIRMAR, ENVIADA, SOLICITUDES, AVISOS, PERFILES, INICIO, INFANTIL, INFANTIL_JUEGO, CODE, WEB, JUEGO }
 
 data class Solicitud(val nombre: String, val estado: String, val dip: String, val perfil: String = "")
 
@@ -46,6 +46,14 @@ class MainActivity : ComponentActivity() {
     var pestana by mutableStateOf(0)
     var filtro by mutableStateOf<Asignatura?>(null)
     var direccionWeb = WEB
+    /** La página que se abre va empaquetada en la app (Incluido): no necesita conexión. */
+    var webDentro = false
+    /** La página ya se ve y tiene su propia barra; mientras carga, manda la de la app para poder volver. */
+    var webSinBarra by mutableStateOf(false)
+    /** No ha llegado el catálogo del servidor: solo está lo que va dentro de la app. */
+    var faltan by mutableStateOf(false)
+    /** Niveles de Code superados en este dispositivo. */
+    var nivelesHechos by mutableStateOf<Set<String>>(emptySet())
     var tituloWeb by mutableStateOf("")
     private var antesDeWeb = Pantalla.BIENVENIDA
     /** La actividad que se está jugando; null mientras llega. */
@@ -93,6 +101,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(0), navigationBarStyle = SystemBarStyle.light(0, 0))
         caja = Caja(this)
+        Incluido.assets = assets
+        nivelesHechos = caja.leer("code").orEmpty().split(',').filter { it.isNotEmpty() }.toSet()
         Sonido.preparar(this, musica = caja.leer("musica") != "0", efectos = caja.leer("efectos") != "0")
         Ajustes.idioma = caja.leer("idioma") ?: idiomaDelMovil()
         Ajustes.mayusculas = caja.leer("mayus") == "1"
@@ -150,11 +160,17 @@ class MainActivity : ComponentActivity() {
             val copia = java.io.File(filesDir, "publicado.json")
             val habia = copia.exists()
             lifecycleScope.launch { diapos = lista.await() }
-            catalogo = actividades(copia)
+            // Lo que va dentro se ve enseguida, también sin conexión; el resto se suma al llegar
+            if (catalogo.isEmpty()) catalogo = actividades(copia, emptyList())
+            val servidor = delServidor(copia)
+            faltan = servidor == null
+            catalogo = actividades(copia, servidor.orEmpty())
             // Con la copia ya se ve todo; si el equipo ha publicado algo nuevo, se pone al llegar
-            if (habia) lifecycleScope.launch { if (refrescarAjustes(copia)) catalogo = actividades(copia) }
+            if (habia) lifecycleScope.launch { if (refrescarAjustes(copia)) catalogo = actividades(copia, servidor.orEmpty()) }
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
         } catch (e: Exception) {
-            catalogo = emptyList()
+            faltan = true
         } finally {
             cargando = false
         }
@@ -217,7 +233,9 @@ class MainActivity : ComponentActivity() {
         lifecycleScope.launch { cargarCatalogo() }
     }
 
-    fun abrirWeb(direccion: String, titulo: String = "") {
+    fun abrirWeb(direccion: String, titulo: String = "", dentro: Boolean = false) {
+        webDentro = dentro
+        webSinBarra = false
         direccionWeb = direccion
         tituloWeb = titulo
         if (pantalla != Pantalla.WEB) antesDeWeb = pantalla
@@ -225,7 +243,23 @@ class MainActivity : ComponentActivity() {
         pantalla = Pantalla.WEB
     }
 
-    /** Las actividades se juegan dentro de la app; solo lo que aún no sepa jugar se abre en la web. */
+    fun abrirCode() { aviso = null; pantalla = Pantalla.CODE }
+
+    fun abrirNivel(id: String, titulo: String) {
+        val nivel = id.removePrefix("pjw-")
+        abrirWeb("$WEB/code/${if (nivel.startsWith("WEB-")) "retos" else "camino"}/$nivel", titulo, dentro = true)
+    }
+
+    fun nivelHecho(id: String) {
+        if (!Regex("[A-Za-z0-9-]{1,40}").matches(id)) return
+        nivelesHechos = nivelesHechos + "pjw-$id"
+        caja.guardar("code", nivelesHechos.joinToString(","))
+    }
+
+    /** La página ha pedido volver al inicio: se vuelve a la pantalla desde la que se abrió. */
+    fun salirDeWeb() { if (pantalla == Pantalla.WEB) atras() }
+
+    /** Las actividades se juegan con pantallas nativas o, si su tipo no las tiene, con el reproductor incluido en la app. */
     fun abrirJuego(id: String, titulo: String) {
         aviso = null
         cobro = null
@@ -235,9 +269,15 @@ class MainActivity : ComponentActivity() {
         pantalla = Pantalla.JUEGO
         pidiendo?.cancel()
         pidiendo = lifecycleScope.launch {
-            val web = { abrirWeb("$WEB/app/android/actividades/$id", titulo); antesDeWeb = Pantalla.INICIO }
-            // Las actividades preparadas (pja-) no están en el servidor: se juegan siempre en la web
+            val web = { abrirWeb("$WEB/jugar?jugar=$id", titulo, dentro = true); antesDeWeb = Pantalla.INICIO }
+            // Las actividades preparadas (pja-) no están en el servidor: van enteras dentro de la app
             if (id.startsWith("pja-")) { web(); return@launch }
+            // Los niveles de Code (pjw-) tienen su propia página
+            if (id.startsWith("pjw-")) {
+                abrirNivel(id, titulo)
+                antesDeWeb = Pantalla.INICIO
+                return@launch
+            }
             try {
                 val actividad = pedir("/api/junior/actividades/$id", espera = 30000).getJSONObject("actividad")
                 val precio = precioDe(actividad)
@@ -301,7 +341,7 @@ class MainActivity : ComponentActivity() {
         partida = jugada?.let { montarPartida(it) } ?: return
     }
 
-    fun abrirLibro(libro: Libro) = abrirWeb("$WEB/biblioteca/${libro.id}", libro.titulo)
+    fun abrirLibro(libro: Libro) = abrirWeb("$WEB/biblioteca/${libro.id}", libro.titulo, dentro = true)
 
     /** Vuelta desde PlacetaID: placetajunior://acceso?vale=… (o ?error=…). */
     fun volverDePlacetaID(datos: Uri) {
@@ -594,7 +634,7 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         Sonido.alPrimerPlano()
         refrescar()
-        sincronizarDiapositivas()
+        if (faltan && !cargando) recargar() else sincronizarDiapositivas()
     }
 
     private fun recibir(m: Monedero) {
@@ -674,7 +714,7 @@ class MainActivity : ComponentActivity() {
             Pantalla.WEB -> antesDeWeb
             Pantalla.JUEGO -> { pidiendo?.cancel(); partida = null; Pantalla.INICIO }
             Pantalla.TUTOR -> Pantalla.MENOR
-            Pantalla.INFANTIL -> Pantalla.INICIO
+            Pantalla.INFANTIL, Pantalla.CODE -> Pantalla.INICIO
             Pantalla.INFANTIL_JUEGO -> Pantalla.INFANTIL
             Pantalla.JUNIOR -> { olvidarEspera(); antesDeJunior }
             Pantalla.AVISOS -> Pantalla.INICIO

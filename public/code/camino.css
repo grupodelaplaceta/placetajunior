@@ -92,6 +92,18 @@
   .cm-carril{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.cm-carril-t{margin:0;max-width:78px;line-height:1.1}.cm-fila{flex:1;min-height:44px}.cm-ficha{height:44px;min-width:44px;padding:0 7px}.cm-hueco{width:44px;height:44px}.cm-ficha .cm-flecha{width:26px;height:26px}
   .cm-rep{margin:0;gap:5px;font-size:15px}.cm-mas{width:42px;height:42px}.cm-rep output{min-width:24px;font-size:24px}.cm-pieza{min-height:66px}.cm-pie .cm-ico,.cm-probar{min-height:50px;height:50px}.cm-hasta{display:none}
 }
+/* Móvil tumbado: poca altura, así que todo en una fila y el tablero al lado */
+@media (orientation:landscape) and (max-height:500px) and (min-width:560px){
+  #cm-app{gap:6px;padding-bottom:6px}.cm-top{padding-top:3px;padding-bottom:3px;gap:8px}.cm-top .cm-ico{min-width:40px;height:40px;padding:0 8px}.cm-donde small{display:none}.cm-donde h1{font-size:18px;white-space:nowrap;display:block}
+  .cm #juniorAccBtn{top:3px!important;width:40px!important;height:40px!important}
+  .cm-globo{margin:0 10px;padding:3px 8px;border-radius:16px}.cm-globo .cm-cara{width:36px;height:40px}.cm-globo .cm-ico{height:40px;min-width:40px;padding:0 8px}.cm-frase{font-size:18px}.cm-tareas{left:56px;bottom:-7px}.cm-tareas i{width:13px;height:13px;border-width:2px}
+  .cm-mesa{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr) minmax(330px,1.15fr);gap:10px;padding:0 10px}.cm-escena{height:100%}
+  .cm-manos{max-height:none;height:100%;gap:6px}.cm-trabajo{flex:1 1 0;min-height:52px;gap:5px}.cm-hasta{display:none}
+  .cm-carril{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:3px 8px;border-radius:14px}.cm-carril-t{margin:0;font-size:13px;max-width:84px;line-height:1.1}.cm-fila,.cm-carril.pagina .cm-fila,.cm-carril.toque .cm-fila{flex:1;min-height:40px;gap:5px}
+  .cm-ficha,.cm-ficha.ancha{height:40px;min-width:40px;padding:0 6px}.cm-ficha .cm-flecha{width:24px;height:24px}.cm-hueco,.cm-carril.pagina .cm-hueco,.cm-carril.toque .cm-hueco{width:40px;height:38px}.cm-rep{margin:0;gap:5px;font-size:15px}.cm-mas{width:40px;height:40px}.cm-rep output{min-width:22px;font-size:24px}
+  .cm-paleta{padding:3px}.cm-piezas{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}.cm-pieza{min-height:62px;max-width:none;font-size:13px;gap:2px;padding:4px 3px 6px;border-radius:14px}.cm-pieza .cm-ficha-ic{min-height:30px}.cm-pieza .cm-flecha{width:30px;height:30px}.cm-pieza .cm-picto{max-height:36px}
+  .cm-pie .cm-ico,.cm-probar{height:44px;min-height:44px;border-radius:14px}.cm-probar{font-size:20px!important}
+}
 /* Los iconos de bloque son de línea: el estilo general los rellenaba y no se veían */
 .pji,.pji *,.cm-flecha *{fill:none!important}.pji *{stroke:currentColor!important}
 @media (prefers-reduced-motion:reduce){.cm *{animation:none!important;transition:none!important}.brilla{box-shadow:0 0 0 6px #FFC400}}

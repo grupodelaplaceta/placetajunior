@@ -35,8 +35,14 @@ val LIBROS = listOf(
     Libro("logica-3", "Lógica y patrones · 3 años", R.drawable.libro_logica_3),
     Libro("logica-4", "Lógica y patrones · 4 años", R.drawable.libro_logica_4),
     Libro("logica-5", "Lógica y patrones · 5 años", R.drawable.libro_logica_5),
-    Libro("letra-1", "Mi Letra Mola · 1.º de Primaria", R.drawable.libro_letra_1)
+    Libro("letra-1", "Mi Letra Mola · 1.º de Primaria", R.drawable.libro_letra_1),
+    Libro("botxifra-inicial", "BOTXIFRA. Cervell On · 6 a 8 años", R.drawable.libro_botxifra_inicial),
+    Libro("botxifra-mitja", "BOTXIFRA. Cervell Turbo · 8 a 10 años", R.drawable.libro_botxifra_mitja),
+    Libro("botxifra-superior", "BOTXIFRA. Cervell Pro · 10 a 12 años", R.drawable.libro_botxifra_superior)
 )
+
+/** Los que ya se pueden comprar en papel. La app solo lo dice: no lleva a la tienda. */
+val A_LA_VENTA = setOf("logica-3", "logica-4", "botxifra-inicial", "botxifra-mitja")
 
 private fun direccionImagen(x: String): String = when {
     x.isEmpty() || x.startsWith("data:") || x.startsWith("https://") -> x
@@ -75,15 +81,24 @@ private fun miniaturaPublicada(id: String, ajuste: JSONObject?): String {
     return "/api/contenido/miniatura?id=$id&l=$idioma&v=${versiones.optString(idioma)}"
 }
 
-suspend fun actividades(copia: File): List<Actividad> {
-    val lista = pedir("/api/junior/actividades?solo_publicas=1").optJSONArray("actividades") ?: return emptyList()
-    // Las preparadas viven en la web, no en el servidor del catálogo; si fallan, el resto sigue igual
-    runCatching { pedir("/data/actividades-preparadas.json").optJSONArray("actividades") }.getOrNull()
-        ?.let { propias -> (0 until propias.length()).forEach { lista.put(propias.getJSONObject(it)) } }
+/** Las actividades publicadas en el servidor, o null si no responde. */
+suspend fun delServidor(copia: File): List<JSONObject>? {
+    val lista = try { pedir("/api/junior/actividades?solo_publicas=1").optJSONArray("actividades") }
+        catch (e: kotlinx.coroutines.CancellationException) { throw e }
+        catch (e: Exception) { null } ?: return null
     if (!copia.exists()) refrescarAjustes(copia)
+    return (0 until lista.length()).mapNotNull { lista.optJSONObject(it) }
+}
+
+/** Las del servidor más las que van dentro de la app: preparadas y niveles de Code. */
+suspend fun actividades(copia: File, servidor: List<JSONObject>): List<Actividad> {
+    val incluidas = withContext(Dispatchers.IO) {
+        listOf("actividades-preparadas", "niveles-code").flatMap { archivo ->
+            Incluido.json(archivo)?.optJSONArray("actividades")?.let { x -> (0 until x.length()).mapNotNull { x.optJSONObject(it) } }.orEmpty()
+        }
+    }
     val ajustes = ajustesGuardados(copia)
-    return (0 until lista.length()).mapNotNull { i ->
-        val a = lista.optJSONObject(i) ?: return@mapNotNull null
+    return (servidor + incluidas).distinctBy { it.optString("id") }.mapNotNull { a ->
         val id = a.primera("id")
         val ajuste = ajustes[id]
         if (ajuste?.optBoolean("eliminada") == true) return@mapNotNull null
@@ -101,7 +116,8 @@ suspend fun actividades(copia: File): List<Actividad> {
             .ifEmpty { a.optJSONObject("contenido")?.primera("__rspPortadaUrl", "__rsp_portada_url").orEmpty() }
         val categoria = ajuste?.primera("categoria").orEmpty().ifEmpty { a.primera("categoria") }
         val cifras = Regex("\\d+").findAll(ajuste?.primera("edad").orEmpty().ifEmpty { a.primera("edad_recomendada") }).map { it.value }.toList()
-        val edad = when (cifras.size) { 0 -> ""; 1 -> "${cifras[0]}+ años"; else -> "${cifras[0]}-${cifras[1]} años" }
+        // Ninguna se queda sin edad: la que no la trae se clasifica como el resto de Primaria (igual que en la web)
+        val edad = when (cifras.size) { 0 -> "6-12 años"; 1 -> "${cifras[0]}+ años"; else -> "${cifras[0]}-${cifras[1]} años" }
         Actividad(id, titulo, asignatura(categoria), edad, direccionImagen(imagen))
     }
 }

@@ -77,16 +77,16 @@ fun imagenDe(o: JSONObject): String {
 
 @Composable
 fun Enunciado(texto: String, imagen: String = "") {
-    if (texto.isNotBlank()) Text(limpio(texto), Modifier.fillMaxWidth(), fontSize = 22.sp, lineHeight = 28.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
-    if (imagen.isNotEmpty()) ImagenWeb(imagen, Color.White, Modifier.fillMaxWidth().aspectRatio(16f / 10f).clip(RoundedCornerShape(22.dp))) { Puntos() }
+    if (texto.isNotBlank()) Text(limpio(texto), Modifier.fillMaxWidth(), fontSize = if (esBaja()) 19.sp else 22.sp, lineHeight = if (esBaja()) 23.sp else 28.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+    if (imagen.isNotEmpty()) ImagenWeb(imagen, Color.White, Modifier.widthIn(max = 460.dp).fillMaxWidth().aspectRatio(16f / 10f).clip(RoundedCornerShape(22.dp))) { Puntos() }
 }
 
 /** Una respuesta que se toca. */
 @Composable
 fun Opcion(texto: String, modifier: Modifier = Modifier, fondo: Color = Color.White, borde: Color = Color(0xFFE3DEF5), activa: Boolean = true, alPulsar: () -> Unit) {
     Box(
-        modifier.fillMaxWidth().heightIn(min = 56.dp).pulsable(activa, alPulsar).clip(RoundedCornerShape(18.dp))
-            .background(fondo).border(BorderStroke(3.dp, borde), RoundedCornerShape(18.dp)).padding(horizontal = 16.dp, vertical = 12.dp),
+        modifier.fillMaxWidth().heightIn(min = if (esBaja()) 48.dp else 56.dp).pulsable(activa, alPulsar).clip(RoundedCornerShape(18.dp))
+            .background(fondo).border(BorderStroke(3.dp, borde), RoundedCornerShape(18.dp)).padding(horizontal = 16.dp, vertical = if (esBaja()) 8.dp else 12.dp),
         contentAlignment = Alignment.Center
     ) {
         Text(limpio(texto), fontSize = 18.sp, lineHeight = 23.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center,
@@ -119,22 +119,51 @@ class Eleccion(
             elegida = -1
             j.resolver(this@Eleccion, false, opciones.getOrElse(correcta) { "" })
         }
-        Enunciado(pregunta, imagen)
-        figura?.invoke()
-        if (segundos > 0) Medidor(quedan.toFloat() / segundos, if (quedan <= 5) Rojo else Verde)
-        orden.forEach { i ->
-            val buena = hecho && i == correcta
-            val mala = i in malas || hecho && i == elegida && i != correcta
-            Opcion(
-                opciones[i], fondo = if (buena) Verde else if (mala) Rojo else Color.White,
-                borde = if (buena) Verde else if (mala) Rojo else Color(0xFFE3DEF5), activa = !hecho && i !in malas
-            ) {
-                elegida = i
-                when {
-                    i == correcta -> { alAcertar(); j.resolver(this@Eleccion, true) }
-                    reintentar -> { malas = malas + i; j.fallo() }
-                    else -> j.resolver(this@Eleccion, false, limpio(opciones.getOrElse(correcta) { "" }))
+        val reloj: @Composable () -> Unit = { if (segundos > 0) Medidor(quedan.toFloat() / segundos, if (quedan <= 5) Rojo else Verde) }
+        if (!esBaja()) {
+            Enunciado(pregunta, imagen)
+            figura?.invoke()
+            reloj()
+            orden.forEach { Respuesta(it, j) }
+        } else if (imagen.isNotEmpty() || figura != null) {
+            // Móvil tumbado: lo que se mira a un lado y las respuestas al otro
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                    if (imagen.isNotEmpty()) Enunciado("", imagen)
+                    figura?.invoke()
                 }
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Enunciado(pregunta)
+                    reloj()
+                    orden.forEach { Respuesta(it, j) }
+                }
+            }
+        } else {
+            // Sin dibujo, las respuestas van de dos en dos para verlas todas a la vez
+            Enunciado(pregunta)
+            reloj()
+            orden.chunked(2).forEach { fila ->
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    fila.forEach { Box(Modifier.weight(1f)) { Respuesta(it, j) } }
+                    if (fila.size == 1) Spacer(Modifier.weight(1f))
+                }
+            }
+        }
+    }
+
+    @Composable
+    private fun Respuesta(i: Int, j: Juez) {
+        val buena = hecho && i == correcta
+        val mala = i in malas || hecho && i == elegida && i != correcta
+        Opcion(
+            opciones[i], fondo = if (buena) Verde else if (mala) Rojo else Color.White,
+            borde = if (buena) Verde else if (mala) Rojo else Color(0xFFE3DEF5), activa = !hecho && i !in malas
+        ) {
+            elegida = i
+            when {
+                i == correcta -> { alAcertar(); j.resolver(this, true) }
+                reintentar -> { malas = malas + i; j.fallo() }
+                else -> j.resolver(this, false, limpio(opciones.getOrElse(correcta) { "" }))
             }
         }
     }
@@ -235,16 +264,16 @@ fun Jugando(app: MainActivity) {
         return
     }
     val reto = partida.retos[indice]
-    Column(Modifier.fillMaxSize()) {
-        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+    Centrado(if (esBaja()) 780.dp else 640.dp) { Column(Modifier.fillMaxSize()) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = if (esBaja()) 4.dp else 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Box(Modifier.weight(1f)) { Medidor((indice + 1f) / partida.retos.size, partida.color) }
             Marca(j.verdes, Verde)
             Marca(j.rojos, Rojo)
         }
         key(indice) {
             Column(
-                Modifier.weight(1f).imePadding().verticalScroll(rememberScrollState()).padding(horizontal = 18.dp, vertical = 8.dp),
-                verticalArrangement = Arrangement.spacedBy(14.dp), horizontalAlignment = Alignment.CenterHorizontally
+                Modifier.weight(1f).imePadding().verticalScroll(rememberScrollState()).padding(horizontal = 18.dp, vertical = if (esBaja()) 2.dp else 8.dp),
+                verticalArrangement = Arrangement.spacedBy(if (esBaja()) 8.dp else 14.dp), horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(reto.rotulo, color = partida.color, fontWeight = FontWeight.Bold, fontSize = 15.sp)
                 reto.Cuerpo(j)
@@ -257,13 +286,13 @@ fun Jugando(app: MainActivity) {
                 if (!aviso.first && aviso.second.isNotBlank()) Text(tr("La respuesta era: %s", aviso.second), color = Color.White, fontSize = 17.sp)
                 Boton("Continuar", color = Color.White) { partida.seguir() }
             }
-        } else Row(Modifier.fillMaxWidth().padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        } else Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = if (esBaja()) 6.dp else 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             if (indice > 0) Boton("Atrás", Modifier.weight(1f), color = Color.White) { partida.indice-- }
             if (reto.libre || reto.hecho) Boton("Continuar", Modifier.weight(2f)) { partida.seguir() }
             // Nadie se queda atascado: se puede pasar de largo
             else Boton("Saltar", Modifier.weight(1f), color = Color.White) { partida.seguir() }
         }
-    }
+    } }
 }
 
 @Composable
@@ -282,7 +311,7 @@ private fun Final(app: MainActivity, partida: Partida) {
         // Solo se premia si se ha contestado algo (o la actividad es de leer)
         if (j.verdes > 0 || partida.retos.all { it.libre }) app.premiar(partida)
     }
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    Centrado(480.dp) { Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Spacer(Modifier.height(24.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             repeat(3) { i ->
@@ -300,5 +329,5 @@ private fun Final(app: MainActivity, partida: Partida) {
         Spacer(Modifier.height(8.dp))
         Boton("Jugar otra vez", color = Amarillo) { app.repetir() }
         Boton("Volver al menú") { app.atras() }
-    }
+    } }
 }
