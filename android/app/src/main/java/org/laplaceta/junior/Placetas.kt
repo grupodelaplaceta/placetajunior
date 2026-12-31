@@ -44,7 +44,9 @@ import org.json.JSONObject
 
 data class Movimiento(val id: Long, val concepto: String, val fecha: String, val entra: Boolean, val importe: Double)
 data class Amigo(val id: String, val alias: String, val nombre: String, val estado: String)
-data class Monedero(val codigo: String, val disponible: Double, val movimientos: List<Movimiento>, val amigos: List<Amigo>)
+/** Puntos guardados sin cambiar todavía y las placetas que dan (10 puntos = 1 Pz). */
+data class PuntosGuardados(val verdes: Int, val rojos: Int, val cambiables: Int)
+data class Monedero(val codigo: String, val disponible: Double, val movimientos: List<Movimiento>, val amigos: List<Amigo>, val puntos: PuntosGuardados? = null, val estrellas: Map<String, Int> = emptyMap())
 private fun <T> JSONArray?.lista(de: (JSONObject) -> T): List<T> = (0 until (this?.length() ?: 0)).mapNotNull { this?.optJSONObject(it)?.let(de) }
 private fun amigo(j: JSONObject) = Amigo(j.optString("id"), j.optString("alias"), j.optString("nombre"), j.optString("estado"))
 
@@ -55,7 +57,9 @@ fun leerMonedero(j: JSONObject): Monedero {
         j.optJSONArray("movimientos").lista {
             Movimiento(it.optLong("id"), it.optString("concepto"), it.optString("fecha").take(10).split("-").reversed().joinToString("/"), it.optBoolean("entra"), it.optDouble("importe", 0.0))
         },
-        j.optJSONArray("amigos").lista(::amigo)
+        j.optJSONArray("amigos").lista(::amigo),
+        j.optJSONObject("puntos")?.let { PuntosGuardados(it.optInt("verdes"), it.optInt("rojos"), it.optInt("cambiables")) },
+        j.optJSONObject("puntos")?.optJSONObject("estrellas")?.let { e -> e.keys().asSequence().associateWith { e.optInt(it) } }.orEmpty()
     )
 }
 
@@ -114,7 +118,7 @@ private fun Cartera(app: MainActivity) {
     if (m == null || m.codigo.isEmpty()) {
         if (app.ocupado) Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Puntos() }
         else if (m == null) Fallo(R.drawable.d_nube, "No llegan tus placetas", "Están a salvo. Revisa la conexión y vuelve a probar.", "Probar otra vez", Modifier.fillMaxSize()) { app.cargarMonedero() }
-        else Fallo(R.drawable.d_cofre, "Tu cofre aún no está abierto", "Pide a tu madre, padre o tutor que lo mire en PlacetaID.", "Probar otra vez", Modifier.fillMaxSize()) { app.cargarMonedero() }
+        else Fallo(R.drawable.d_cofre, "Tu cofre aún no está abierto", "Tus puntos y estrellas se guardan. Pide a tu madre, padre o tutor que revise tu alta en PlacetaID.", "Probar otra vez", Modifier.fillMaxSize()) { app.cargarMonedero() }
         return
     }
     val saldo by animateFloatAsState(m.disponible.toFloat(), tween(900), label = "saldo")
@@ -125,6 +129,18 @@ private fun Cartera(app: MainActivity) {
                 Column(Modifier.padding(22.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text("Tienes", color = Color.White)
                     Text("${pz(if (saldo == m.disponible.toFloat()) m.disponible else Math.floor(saldo.toDouble()))} Pz", color = Color.White, fontSize = 52.sp, fontWeight = FontWeight.Bold)
+                }
+            }
+        }
+        m.puntos?.let { p ->
+            item {
+                Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(Color.White).padding(18.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text("Tus puntos", fontSize = 22.sp, fontWeight = FontWeight.SemiBold)
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Marca(p.verdes, Verde); Text("verdes"); Marca(p.rojos, Rojo); Text("rojos")
+                    }
+                    Text("Cada 10 puntos del mismo color son 1 Pz.", color = Gris, textAlign = TextAlign.Center)
+                    if (p.cambiables > 0) Boton(tr("Cambiar por %s Pz", p.cambiables), color = Amarillo, ocupado = app.ocupado) { app.canjearPuntos() }
                 }
             }
         }

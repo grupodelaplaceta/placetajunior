@@ -2112,6 +2112,7 @@ function pjEstrellasFinal(verdes, rojos) {
     const primera = lc.filter((e) => e.acierto && !e.intentos).length / lc.length;
     n = primera >= 0.85 ? 3 : primera >= 0.6 ? 2 : 1;
   }
+  pjEstrellasUltimas = n;
   if (window.PJEfectos) setTimeout(() => { if (document.querySelector('.kp-final-estrellas:not(.vista)')) { document.querySelector('.kp-final-estrellas').classList.add('vista'); PJEfectos.fiesta(); PJEfectos.sonar('victoria'); } }, 150);
   const forma = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l6 12.600 13.600 1.800-10 9.500 2.600 13.600L24 34.800 11.800 41.500l2.600-13.600-10-9.500L18 16.600z"/></svg>';
   return `<div class="kp-final-estrellas" role="img" aria-label="${n} de 3 estrellas">${[1, 2, 3].map(i => `<span class="${i <= n ? 'si' : 'no'}">${forma}</span>`).join('')}</div>`;
@@ -2120,10 +2121,11 @@ function pjEstrellasFinal(verdes, rojos) {
 /* Dentro de la app (26.12.4 o posterior, que se anuncia con «PJPremio») se avisa de que la actividad
    está terminada para que la app pida el premio. El servidor decide el importe y solo paga una vez. */
 let pjPremiada = '';
+let pjEstrellasUltimas = 0;
 function pjPremioApp(id) {
   if (!id || pjPremiada === id || !/PJPremio/.test(navigator.userAgent)) return;
   pjPremiada = id;
-  setTimeout(() => { location.href = 'placetajunior://premiar?actividad=' + encodeURIComponent(id); }, 400);
+  setTimeout(() => { location.href = 'placetajunior://premiar?actividad=' + encodeURIComponent(id) + `&verdes=${kpScore.verdes || 0}&rojos=${kpScore.rojos || 0}&estrellas=${pjEstrellasUltimas || (kpScore.verdes ? 1 : 3)}`; }, 400);
 }
 
 function screenFinal(s) {

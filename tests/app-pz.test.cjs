@@ -61,6 +61,10 @@ test('sin configuración no hay placetas', () => {
   assert.throws(() => configPz({}), /placetas_no_configuradas/);
 });
 
+function bdFalsa(respuestas = {}) {
+  const llamadas = [];
+  return { llamadas, rpc: async (n, a) => { llamadas.push([n, a]); const r = respuestas[n]; return typeof r === 'function' ? r(a) : r; } };
+}
 const CAT = 'https://rsp.laplaceta.org/api/junior/actividades/act-1';
 function tienda(actividad, compras = []) {
   const llamadas = [];
@@ -72,7 +76,7 @@ function tienda(actividad, compras = []) {
   };
   return { f, llamadas };
 }
-const pedirTienda = async (body, t) => { const r = res(); await placetas({ method: 'POST', body }, r, junior, t.f); return r.j; };
+const pedirTienda = async (body, t) => { const r = res(); await placetas({ method: 'POST', body }, r, junior, t.f, t.bd || bdFalsa(), 'menor-opaco-0001'); return r.j; };
 
 test('el precio y el premio salen del catálogo, no de la app', async () => {
   const t = tienda({ titulo: 'Ordenador', precio_licencia: 75, recompensa: 100 });
@@ -84,10 +88,10 @@ test('el precio y el premio salen del catálogo, no de la app', async () => {
 test('no se premia una actividad de pago sin comprar, y sí una comprada', async () => {
   const a = { titulo: 'Ordenador', precio_licencia: 75, recompensa: 100 };
   const sin = tienda(a);
-  assert.deepEqual(await pedirTienda({ accion: 'premiar', actividad: 'act-1', importe: 9999 }, sin), { premiado: false, importe: 0 });
+  assert.deepEqual(await pedirTienda({ accion: 'premiar', actividad: 'act-1', importe: 9999 }, sin), { premiado: false, importe: 0, puntos: true });
   assert.ok(!sin.llamadas.some((l) => l.url.endsWith('/premios')));
   const con = tienda(a, [{ ref: 'act-1', estado: 'pagada' }]);
-  assert.deepEqual(await pedirTienda({ accion: 'premiar', actividad: 'act-1' }, con), { premiado: true, importe: 100 });
+  assert.deepEqual(await pedirTienda({ accion: 'premiar', actividad: 'act-1' }, con), { premiado: true, importe: 100, puntos: true });
 });
 
 test('una actividad gratis no pasa por caja y el identificador se valida', async () => {
@@ -99,6 +103,36 @@ test('una actividad gratis no pasa por caja y el identificador se valida', async
 
 test('una actividad preparada premia con 50 Pz sin consultar el catálogo', async () => {
   const t = tienda({});
-  assert.deepEqual(await pedirTienda({ accion: 'premiar', actividad: 'pja-quien-es', importe: 9999 }, t), { premiado: true, importe: 50 });
+  assert.deepEqual(await pedirTienda({ accion: 'premiar', actividad: 'pja-quien-es', importe: 9999 }, t), { premiado: true, importe: 50, puntos: true });
   await assert.rejects(pedirTienda({ accion: 'premiar', actividad: 'pja-no-existe' }, t), /no_encontrado/);
+});
+
+test('los puntos se guardan con un identificador opaco y con topes, también si el banco no paga', async () => {
+  const bd = bdFalsa();
+  const t = { ...tienda({}), bd };
+  const f = t.f;
+  t.f = async (u, o) => (u.endsWith('/premios') ? { ok: false, status: 422, json: async () => ({ error: 'Sin fondos' }) } : f(u, o));
+  const r = await pedirTienda({ accion: 'premiar', actividad: 'pja-quien-es', verdes: 9999, rojos: -4, estrellas: 7 }, t);
+  assert.deepEqual(r, { premiado: false, importe: 0, puntos: true, espera: true });
+  assert.deepEqual(bd.llamadas, [['pj_puntos_guardar', { p_menor: 'menor-opaco-0001', p_actividad: 'pja-quien-es', p_verdes: 60, p_rojos: 0, p_estrellas: 3 }]]);
+  assert.doesNotMatch(JSON.stringify(bd.llamadas), /12345678/);
+});
+
+test('un nivel de Code guarda puntos sin pedir premio', async () => {
+  const id = require('../public/data/niveles-code.json').actividades[0].id;
+  const t = { ...tienda({}), bd: bdFalsa() };
+  assert.deepEqual(await pedirTienda({ accion: 'premiar', actividad: id, verdes: 1, estrellas: 3 }, t), { premiado: false, importe: 0, puntos: true });
+  assert.equal(t.llamadas.length, 0);
+  assert.equal(t.bd.llamadas.length, 1);
+});
+
+test('cambiar puntos: la app no decide el importe y un cambio a medias repite la misma referencia', async () => {
+  const bd = bdFalsa({ pj_canje_empezar: (a) => (a.p_tipo === 'verdes' ? { desde: 2, hasta: 5 } : { desde: 1, hasta: 1 }) });
+  const t = { ...tienda({}), bd };
+  assert.deepEqual(await pedirTienda({ accion: 'canjear', importe: 9999 }, t), { importe: 3, espera: false });
+  assert.deepEqual(t.llamadas.map((l) => l.body), [{ dip: junior.d, ref: 'canje-verdes-2-5', importe: 3 }]);
+  assert.ok(bd.llamadas.some(([n, a]) => n === 'pj_canje_acabar' && a.p_hasta === 5));
+  const mal = { bd: bdFalsa({ pj_canje_empezar: () => ({ desde: 2, hasta: 5 }) }), f: async () => ({ ok: false, status: 422, json: async () => ({ error: 'Sin fondos' }) }) };
+  assert.deepEqual(await pedirTienda({ accion: 'canjear' }, mal), { importe: 0, espera: true });
+  assert.ok(!mal.bd.llamadas.some(([n]) => n === 'pj_canje_acabar'));
 });

@@ -54,6 +54,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
@@ -297,6 +299,9 @@ private fun Ficha(app: MainActivity, actividad: Actividad, modifier: Modifier) {
             Text(actividad.titulo, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, lineHeight = 20.sp, minLines = 2, maxLines = 2, overflow = TextOverflow.Ellipsis)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(actividad.edad, Modifier.weight(1f), fontSize = 13.sp, color = Color(0xFF777487))
+                app.estrellas[actividad.id]?.takeIf { it > 0 }?.let { n ->
+                    Row(Modifier.padding(end = 6.dp).semantics { contentDescription = tr("%s estrellas", n) }) { repeat(n) { Icono(ESTRELLA, Color(0xFFE6A800), 16.dp) } }
+                }
                 Text("▶ Jugar", Modifier.clip(CircleShape).background(color).padding(horizontal = 12.dp, vertical = 5.dp), color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
             }
         }

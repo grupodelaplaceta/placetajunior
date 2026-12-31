@@ -17,6 +17,7 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
+import org.json.JSONArray
 import org.json.JSONObject
 
 enum class Pantalla { BIENVENIDA, JUNIOR, MENOR, TUTOR, CONFIRMAR, ENVIADA, SOLICITUDES, AVISOS, PERFILES, INICIO, INFANTIL, INFANTIL_JUEGO, CODE, WEB, JUEGO }
@@ -111,6 +112,7 @@ class MainActivity : ComponentActivity() {
         avisos = avisosDeTexto(caja.leer("avisos"))
         sinLeer = caja.leer("sinLeer")?.toIntOrNull() ?: 0
         visto = caja.leer("visto")?.let { t -> runCatching { JSONObject(t).let { j -> Visto(j.getLong("m"), j.getString("a").split(",").filter { it.isNotEmpty() }.toSet()) } }.getOrNull() }
+        leerProgreso()
         etapa = caja.leer("etapa").orEmpty()
         anios = caja.leer("anios")?.toIntOrNull() ?: 0
         avatar = caja.leer("avatar")?.toIntOrNull() ?: 0
@@ -252,7 +254,9 @@ class MainActivity : ComponentActivity() {
 
     fun nivelHecho(id: String) {
         if (!Regex("[A-Za-z0-9-]{1,40}").matches(id)) return
+        val nuevo = "pjw-$id" !in nivelesHechos
         nivelesHechos = nivelesHechos + "pjw-$id"
+        if (nuevo || sesion != null) terminada("pjw-$id", 1, 0, 3) {}
         caja.guardar("code", nivelesHechos.joinToString(","))
     }
 
@@ -313,27 +317,108 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    /** El servidor decide cuánto y solo paga una vez, así que se puede reintentar sin miedo. */
-    fun premiar(partida: Partida) = pedirPremio(partida.id) { premio = it }
+    /** Estrellas de cada actividad: se guardan en el dispositivo, por perfil, aunque no haya cuenta ni conexión. */
+    var estrellas by mutableStateOf<Map<String, Int>>(emptyMap())
+    private var enviando = false
+    private val dueno get() = perfil ?: "local"
 
-    /** Premio de las actividades que se juegan en la web dentro de la app. */
-    fun premiarWeb(id: String) {
-        if (!Regex("[A-Za-z0-9_.-]{1,80}").matches(id)) return
-        pedirPremio(id) { android.widget.Toast.makeText(this, tr("Has ganado %s Pz", it), android.widget.Toast.LENGTH_LONG).show() }
+    private fun leerProgreso() {
+        estrellas = caja.leer("estrellas-$dueno")?.let { t -> runCatching { JSONObject(t).let { j -> j.keys().asSequence().associateWith { j.optInt(it) } } }.getOrNull() }.orEmpty()
     }
 
-    /** Si falla la conexión se reintenta: el premio no se puede perder por un corte. */
-    private fun pedirPremio(id: String, ganado: (Int) -> Unit) {
-        val actual = sesion?.takeIf { it.rol == "junior" } ?: return
+    private fun sumarEstrellas(nuevas: Map<String, Int>) {
+        val todas = estrellas + nuevas.filter { (id, n) -> n > (estrellas[id] ?: 0) }
+        if (todas == estrellas) return
+        estrellas = todas
+        caja.guardar("estrellas-$dueno", JSONObject(todas).toString())
+    }
+
+    /** El servidor decide cuánto y solo paga una vez, así que se puede reintentar sin miedo. */
+    fun premiar(partida: Partida, conseguidas: Int) = terminada(partida.id, partida.juez.verdes, partida.juez.rojos, conseguidas) { premio = it }
+
+    /** Actividades que se juegan con el reproductor de la web dentro de la app. */
+    fun premiarWeb(id: String, verdes: Int, rojos: Int, conseguidas: Int) =
+        terminada(id, verdes, rojos, conseguidas) { android.widget.Toast.makeText(this, tr("Has ganado %s Pz", it), android.widget.Toast.LENGTH_LONG).show() }
+
+    private fun pendientes(de: String): List<JSONObject> =
+        caja.leer("pendientes-$de")?.let { t -> runCatching { JSONArray(t).let { l -> (0 until l.length()).map { l.getJSONObject(it) } } }.getOrNull() }.orEmpty()
+
+    private fun guardarPendientes(de: String, lista: List<JSONObject>) =
+        caja.guardar("pendientes-$de", if (lista.isEmpty()) null else JSONArray(lista.takeLast(200)).toString())
+
+    /** Una sola entrada por actividad, con el mejor resultado. */
+    private fun apuntar(de: String, nuevo: JSONObject) {
+        val lista = pendientes(de)
+        val id = nuevo.optString("actividad")
+        val antes = lista.firstOrNull { it.optString("actividad") == id }
+        if (antes != null) listOf("verdes", "rojos", "estrellas").forEach { nuevo.put(it, maxOf(nuevo.optInt(it), antes.optInt(it))) }
+        guardarPendientes(de, lista.filterNot { it.optString("actividad") == id } + nuevo)
+    }
+
+    /** Apunta el resultado antes de enviarlo: si el banco o la conexión fallan, no se pierde y se envía más tarde. */
+    private fun terminada(id: String, verdes: Int, rojos: Int, conseguidas: Int, ganado: (Int) -> Unit) {
+        if (!Regex("[A-Za-z0-9_.-]{1,80}").matches(id)) return
+        sumarEstrellas(mapOf(id to conseguidas.coerceIn(0, 3)))
+        if (sesion?.rol == "tutor" || sesion?.vale == "muestra") return
+        apuntar(dueno, JSONObject().put("actividad", id).put("verdes", verdes).put("rojos", rojos).put("estrellas", conseguidas))
+        enviarPendientes(id, ganado)
+    }
+
+    /** Lo jugado en este dispositivo antes de tener cuenta pasa al primer menor que entra. */
+    private fun recogerLocal() {
+        if (dueno == "local") return
+        pendientes("local").forEach { apuntar(dueno, it) }
+        guardarPendientes("local", emptyList())
+        caja.leer("estrellas-local")?.let { t ->
+            runCatching { JSONObject(t) }.getOrNull()?.let { e -> sumarEstrellas(e.keys().asSequence().associateWith { e.optInt(it) }) }
+            caja.guardar("estrellas-local", null)
+        }
+    }
+
+    private fun enviarPendientes(actual: String = "", ganado: (Int) -> Unit = {}) {
+        val con = sesion?.takeIf { it.rol == "junior" && it.vale != "muestra" } ?: return
+        if (enviando) return
+        val de = dueno
+        enviando = true
         lifecycleScope.launch {
-            for (espera in listOf(0L, 3000L, 10000L, 30000L)) {
-                kotlinx.coroutines.delay(espera)
-                if (sesion != actual) return@launch
-                val r = runCatching { pedir("/api/app/pz", JSONObject().put("accion", "premiar").put("actividad", id), actual.vale, espera = 30000) }
-                val datos = r.getOrNull() ?: continue
-                if (datos.optBoolean("premiado")) { ganado(datos.optInt("importe")); cargarMonedero() }
-                return@launch
-            }
+            var cobrado = false
+            val vistos = mutableSetOf<String>()
+            try {
+                // Se vuelve a leer en cada vuelta: puede terminar otra actividad mientras tanto.
+                // Primero lo que aún no tiene los puntos guardados; lo que solo espera al banco, después.
+                while (sesion == con) {
+                    val uno = pendientes(de).filter { it.toString() !in vistos }.sortedBy { it.optBoolean("espera") }.firstOrNull() ?: break
+                    val texto = uno.toString()
+                    vistos += texto
+                    val quitar = { guardarPendientes(de, pendientes(de).filterNot { it.toString() == texto }) }
+                    try {
+                        val r = pedir("/api/app/pz", JSONObject(texto).put("accion", "premiar"), con.vale, espera = 30000)
+                        if (r.optBoolean("premiado")) { cobrado = true; if (uno.optString("actividad") == actual) ganado(r.optInt("importe")) }
+                        if (!r.optBoolean("puntos", true)) continue
+                        if (!r.optBoolean("espera")) quitar()
+                        else if (uno.optBoolean("espera")) break // el banco sigue sin pagar: otro día
+                        else JSONObject(texto).put("espera", true).let { marcado ->
+                            vistos += marcado.toString()
+                            guardarPendientes(de, pendientes(de).map { if (it.toString() == texto) marcado else it })
+                        }
+                    } catch (e: ErrorApi) {
+                        if (e.estado == 400 || e.estado == 404) quitar() // esa actividad ya no existe
+                        else if (e.estado == 401 || e.estado == 429) break
+                    } catch (e: java.io.IOException) { break }
+                }
+            } finally { enviando = false }
+            if (cobrado && sesion == con) refrescar()
+        }
+    }
+
+    /** Puntos verdes y rojos por placetas. */
+    fun canjearPuntos() {
+        val actual = sesion?.takeIf { it.vale != "muestra" } ?: return
+        lanzar {
+            val r = pedir("/api/app/pz", JSONObject().put("accion", "canjear"), actual.vale, espera = 30000)
+            recibir(leerMonedero(pedir("/api/app/pz", sesion = actual.vale)))
+            if (r.optInt("importe") > 0) { Sonido.efecto("victoria"); aviso = tr("Has ganado %s Pz", r.optInt("importe")) }
+            else if (r.optBoolean("espera")) aviso = "El banco de las placetas no responde ahora. Tus puntos están guardados."
         }
     }
 
@@ -373,6 +458,8 @@ class MainActivity : ComponentActivity() {
             pantalla = Pantalla.INICIO
             pestana = 0
             lanzar { pedir("/api/app/yo", sesion = nueva.vale) }
+            recogerLocal()
+            enviarPendientes()
         }
     }
 
@@ -565,6 +652,7 @@ class MainActivity : ComponentActivity() {
     fun quitarPerfil(id: String) {
         perfiles = perfiles.filter { it.id != id }
         caja.guardar("perfiles", perfilesATexto(perfiles))
+        listOf("estrellas-$id", "pendientes-$id").forEach { caja.guardar(it, null) }
     }
 
     private fun cambiarPerfil(cambio: (Perfil) -> Perfil): Boolean {
@@ -575,6 +663,7 @@ class MainActivity : ComponentActivity() {
 
     private fun usar(p: Perfil) {
         perfil = p.id
+        leerProgreso()
         avatar = p.avatar
         etapa = p.etapa
         anios = p.anios
@@ -585,6 +674,7 @@ class MainActivity : ComponentActivity() {
     /** Sin perfil, mandan los ajustes del dispositivo. */
     private fun soltarPerfil() {
         perfil = null
+        leerProgreso()
         etapa = caja.leer("etapa").orEmpty()
         anios = caja.leer("anios")?.toIntOrNull() ?: 0
         avatar = caja.leer("avatar")?.toIntOrNull() ?: 0
@@ -634,11 +724,13 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         Sonido.alPrimerPlano()
         refrescar()
+        enviarPendientes()
         if (faltan && !cargando) recargar() else sincronizarDiapositivas()
     }
 
     private fun recibir(m: Monedero) {
         monedero = m
+        sumarEstrellas(m.estrellas)
         val (nuevos, ahora) = novedades(visto, m)
         visto = ahora
         caja.guardar("visto", JSONObject().put("m", ahora.movimiento).put("a", ahora.amigos.joinToString(",")).toString())

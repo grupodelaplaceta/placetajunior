@@ -129,7 +129,7 @@ fun mundosCode(): List<MundoCode> {
     }
 }
 
-private const val ESTRELLA = "M12 3l2.6 5.6l6 .7l-4.5 4.2l1.2 6l-5.3-3l-5.3 3l1.2-6L3.4 9.3l6-.7z"
+const val ESTRELLA = "M12 3l2.6 5.6l6 .7l-4.5 4.2l1.2 6l-5.3-3l-5.3 3l1.2-6L3.4 9.3l6-.7z"
 
 /** El camino de Code: los mundos con su edad, los niveles superados y un botón para seguir por donde iba. */
 @Composable
