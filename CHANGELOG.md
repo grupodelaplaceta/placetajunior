@@ -6,6 +6,7 @@ Formato Keep a Changelog; versionado semantico.
 - Estrellas de cada actividad guardadas por perfil en el dispositivo y, con cuenta, también en el servidor (`supabase/migrations/0008_pj_puntos.sql`).
 - Los puntos verdes y rojos se acumulan y se cambian por placetas en «Tus placetas»: 10 del mismo color = 1 Pz. Pide sesión, cuenta el mejor resultado de cada actividad y no paga dos veces.
 - Si el banco no responde, no hay fondos o el menor aún no tiene cuenta, el resultado queda apuntado y se cobra más tarde.
+- La cuenta del banco la abre Placeta Junior al dar el alta o al entrar el menor, con los datos que firma PlacetaID, que ya no necesita clave del banco para eso.
 - Requiere en Vercel `PLACETAONE_URL`, `PLACETAONE_API_KEY` y `PLACETAONE_SIGNING_SECRET`, y una clave del banco con `junior:tienda`.
 
 ## 2026-12-30 · App 26.12.7: todo dentro de la app

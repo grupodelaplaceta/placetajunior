@@ -136,3 +136,20 @@ test('cambiar puntos: la app no decide el importe y un cambio a medias repite la
   assert.deepEqual(await pedirTienda({ accion: 'canjear' }, mal), { importe: 0, espera: true });
   assert.ok(!mal.bd.llamadas.some(([n]) => n === 'pj_canje_acabar'));
 });
+
+test('si falta la cuenta, se abre con los datos de PlacetaID y se vuelve a mirar', async () => {
+  for (const primera of [[200, { cuentas: [] }], [422, { error: 'Persona desconocida' }]]) {
+    let abierta = null;
+    const f = async (url, o) => {
+      const ruta = url.replace('https://pz.test/api/v1/', '').split('?')[0];
+      if (ruta === 'bk/junior') abierta = JSON.parse(o.body);
+      const [status, j] = ruta === 'me/accounts' ? (abierta ? [200, { cuentas: [{ iban: 'PZ-0002-0001', tipo: 'junior', rol: 'holder', saldo: '0', disponible: '0' }] }] : primera)
+        : [200, { token: 'x', movimientos: [], amigos: [] }];
+      return { ok: status < 300, status, json: async () => j };
+    };
+    const r = res();
+    await placetas({ method: 'GET' }, r, { ...junior, a: { t: '87654321A', n: 'Laia Puig', b: '2018-03-02' } }, f, bdFalsa(), 'menor-opaco-0001');
+    assert.equal(r.j.cuenta.codigo, 'PZ-0002-0001');
+    assert.deepEqual(abierta, { dip: junior.d, tutor_dip: '87654321A', nombre: 'Laia Puig', nacimiento: '2018-03-02' });
+  }
+});
