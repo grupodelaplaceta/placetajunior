@@ -1352,7 +1352,9 @@ function actualizarContadorEdad() {
 }
 
 function esPago(a) { return (a.precio_licencia > 0 || a.precio_intento > 0); }
-function esBloqueada(a) { return esPago(a) && !a.subvencionada; }
+// La app cobra antes de abrir la actividad: allí solo se abre la que ha pedido, no el resto de las de pago
+const PJ_PAGADA = /PJPremio/.test(navigator.userAgent) ? new URLSearchParams(location.search).get('jugar') : null;
+function esBloqueada(a) { return esPago(a) && !a.subvencionada && String(a.id) !== PJ_PAGADA; }
 const PJ_APP_DOWNLOAD_URL = 'https://play.google.com/store/apps/details?id=org.laplaceta.junior';
 
 function cerrarBloqueoPlacetas() {

@@ -296,8 +296,8 @@ fun Jugando(app: MainActivity) {
 }
 
 @Composable
-private fun Marca(n: Int, color: Color) {
-    Box(Modifier.size(34.dp).clip(Roseta).background(color), contentAlignment = Alignment.Center) { Text("$n", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 15.sp) }
+fun Marca(n: Int, color: Color) {
+    Box(Modifier.size(if (n > 99) 42.dp else 34.dp).clip(Roseta).background(color), contentAlignment = Alignment.Center) { Text("$n", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 15.sp) }
 }
 
 @Composable
@@ -309,7 +309,7 @@ private fun Final(app: MainActivity, partida: Partida) {
     LaunchedEffect(partida) {
         Sonido.efecto("victoria")
         // Solo se premia si se ha contestado algo (o la actividad es de leer)
-        if (j.verdes > 0 || partida.retos.all { it.libre }) app.premiar(partida)
+        if (j.verdes > 0 || partida.retos.all { it.libre }) app.premiar(partida, estrellas)
     }
     Centrado(480.dp) { Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Spacer(Modifier.height(24.dp))
@@ -325,6 +325,7 @@ private fun Final(app: MainActivity, partida: Partida) {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             Marca(j.verdes, Verde); Text("puntos verdes"); Marca(j.rojos, Rojo); Text("puntos rojos")
         }
+        if (app.sesion?.rol == "junior") Text("Tus puntos se guardan para cambiarlos por placetas.", fontSize = 15.sp, textAlign = TextAlign.Center)
         if (app.premio > 0) Text(tr("Has ganado %s Pz", app.premio), fontSize = 24.sp, fontWeight = FontWeight.Bold, color = Morado)
         Spacer(Modifier.height(8.dp))
         Boton("Jugar otra vez", color = Amarillo) { app.repetir() }

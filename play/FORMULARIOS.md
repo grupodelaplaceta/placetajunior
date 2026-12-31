@@ -31,6 +31,7 @@ Borrador para quien publica. Lo marcado con **(DPO)** necesita su visto bueno an
 | Identificador de usuario (DIP) | Gestión de la cuenta, seguridad | Solo con cuenta |
 | Otra información financiera (movimientos de placetas) | Funciones de la app | Solo con cuenta |
 | Otros mensajes en la app (mensaje del envío) | Funciones de la app | No |
+| Actividad en la app (puntos y estrellas de cada actividad, con un identificador opaco) | Funciones de la app | Solo con cuenta |
 | Actividad en la app (aperturas de actividades, sin identificar) | Analíticas propias | Sí |
 
 La contraseña se cifra en el móvil y solo la puede leer PlacetaID.
@@ -40,6 +41,6 @@ La contraseña se cifra en el móvil y solo la puede leer PlacetaID.
 - [ ] Publicar la política de privacidad de la app y la página de eliminación de cuenta.
 - [x] Añadir en la app un acceso a la eliminación de cuenta (Google lo exige si se pueden crear cuentas).
 - [ ] Crear la clave de subida y firmar el paquete `.aab` (`tools/firmar-app.mjs`; CI genera el paquete sin firmar).
-- [x] Poner la versión definitiva (26.12.7, 261210).
+- [x] Poner la versión definitiva (26.12.8, 261211).
 - [ ] Probar la app en un móvil real con la configuración de producción.
 - [ ] Revisar las traducciones, sobre todo el euskera.

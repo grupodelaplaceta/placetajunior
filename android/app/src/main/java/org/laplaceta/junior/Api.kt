@@ -86,7 +86,7 @@ fun mensaje(codigo: String): String = when (codigo) {
     "fecha_no_valida" -> "Revisa la fecha de nacimiento."
     "ya_no_es_junior" -> "Con 16 años o más ya no es una cuenta Junior."
     "ya_solicitada" -> "Esta vinculación ya se había pedido."
-    "placetas_no_configuradas" -> "Las placetas todavía no están abiertas."
+    "placetas_no_configuradas" -> "El banco de las placetas no responde ahora. Tus puntos están guardados."
     "codigo_no_valido" -> "El código es como PZ-0000-0000."
     "importe_no_valido" -> "Revisa la cantidad."
     "demasiadas_solicitudes", "demasiadas_peticiones" -> "Demasiados intentos. Espera un poco."

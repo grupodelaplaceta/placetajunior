@@ -22,7 +22,8 @@ fun muestra(app: MainActivity, intent: Intent?) {
         app.monedero = Monedero(
             "PZ-0002-0001", 35.0,
             listOf(Movimiento(2, texto("Placetas para ti", "Placetes per a tu", "Zuretzako placetak", "Placetas for you"), "24/12/2026", false, 5.0), Movimiento(1, texto("Por tu cumple", "Pel teu aniversari", "Zure urtebetetzeagatik", "For your birthday"), "20/12/2026", true, 20.0)),
-            listOf(Amigo("1", "Pau", "Pa***", "aprobado"), Amigo("2", "Jan", "Ja***", "pendiente"))
+            listOf(Amigo("1", "Pau", "Pa***", "aprobado"), Amigo("2", "Jan", "Ja***", "pendiente")),
+            PuntosGuardados(34, 12, 4)
         )
     }
     // Sin guardar: cada captura decide cómo se lee
@@ -53,7 +54,7 @@ fun muestra(app: MainActivity, intent: Intent?) {
         }
         "enviar" -> { junior(); app.pantalla = Pantalla.INICIO; app.pestana = 2; app.hoja = "enviar" }
         "inicio-infantil" -> { junior(); app.etapa = INFANTIL; app.anios = 4; app.pantalla = Pantalla.INICIO }
-        "inicio-primaria" -> { junior(); app.etapa = PRIMARIA; app.anios = 8; app.pantalla = Pantalla.INICIO }
+        "inicio-primaria" -> { junior(); app.estrellas = mapOf("eda91e3e-f3f5-438d-9c82-ee9eb3373b1e" to 3, "2c4ab6fd-9e62-4920-9bf9-5d3a0b144c55" to 2); app.etapa = PRIMARIA; app.anios = 8; app.pantalla = Pantalla.INICIO }
         "infantil" -> { app.pantalla = Pantalla.INFANTIL }
         "infantil-trazos" -> app.abrirInfantil("Traça les vocals")
         "infantil-pintar" -> app.abrirInfantil("Pinta el gat")

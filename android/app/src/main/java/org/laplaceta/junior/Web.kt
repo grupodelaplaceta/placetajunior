@@ -98,7 +98,10 @@ fun VistaWeb(app: MainActivity) {
                             val destino = request.url
                             // Actividad terminada en la web: solo se atiende si lo pide una página de Placeta Junior
                             if (destino.scheme == "placetajunior" && destino.host == "premiar") {
-                                if (Uri.parse(view.url.orEmpty()).host == Uri.parse(WEB).host) app.premiarWeb(destino.getQueryParameter("actividad").orEmpty())
+                                if (Uri.parse(view.url.orEmpty()).host == Uri.parse(WEB).host) destino.run {
+                                    fun n(campo: String) = getQueryParameter(campo)?.toIntOrNull() ?: 0
+                                    app.premiarWeb(getQueryParameter("actividad").orEmpty(), n("verdes"), n("rojos"), n("estrellas"))
+                                }
                                 return true
                             }
                             // Candela lee en voz alta lo que pide (Code): el visor web no tiene voz propia
