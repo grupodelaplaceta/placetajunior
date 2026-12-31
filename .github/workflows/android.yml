@@ -26,7 +26,7 @@ jobs:
         run: JAVA_HOME="$JAVA_HOME_17_X64" ./gradlew --no-daemon assembleDebug bundleRelease
       # Única acción externa: la oficial de GitHub (licencia MIT), fijada por SHA (v4.6.2)
       - name: Guardar el APK de pruebas
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: placeta-junior-pruebas
           path: repo/android/app/build/outputs/apk/debug/app-debug.apk
@@ -34,7 +34,7 @@ jobs:
           retention-days: 30
       # Sin firmar: la firma la pone la persona responsable con tools/firmar-app.mjs; aquí no hay claves
       - name: Guardar el paquete para Google Play
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: placeta-junior-26.12.8-play-sin-firmar
           path: repo/android/app/build/outputs/bundle/release/app-release.aab
@@ -44,7 +44,7 @@ jobs:
         working-directory: repo/android
         run: ./capturas.sh
       - name: Guardar las capturas
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: placeta-junior-capturas
           path: repo/android/capturas
