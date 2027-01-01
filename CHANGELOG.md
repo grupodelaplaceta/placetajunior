@@ -1,6 +1,10 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## 2027-01-01 · Año del copyright
+
+- El pie de la web, el menú, las fichas imprimibles y sus traducciones dicen © 2027. Sube la versión de la caché (`public/sw.js`) para que se vea al momento.
+
 ## 2026-12-31 · App 26.12.8: estrellas, puntos y placetas
 
 - Estrellas de cada actividad guardadas por perfil en el dispositivo y, con cuenta, también en el servidor (`supabase/migrations/0008_pj_puntos.sql`).

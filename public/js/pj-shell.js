@@ -184,7 +184,7 @@
   function montarPie() {
     if (document.querySelector('.pjs-pie')) return;
     var links = [['/actividades', 'Actividades'], ['/juegos', 'Juegos'], ['/code', 'Code'], ['/edu', 'Centros'], ['/familias', 'Familias']];
-    var legal = el('p', {}, [document.createTextNode('© 2026 Placeta Junior · Grupo de La Placeta · '),
+    var legal = el('p', {}, [document.createTextNode('© 2027 Placeta Junior · Grupo de La Placeta · '),
       enlace('/calidad', 'Calidad y seguridad'), document.createTextNode(' · '), enlace('/privacidad.html', 'Privacidad'), document.createTextNode(' · '), enlace('/aviso-legal.html', 'Aviso legal'), document.createTextNode(' · '), enlace('/terminos.html', 'Términos'), document.createTextNode(' · '), enlace('/cookies.html', 'Cookies'), document.createTextNode(' · '), el('a', { href: 'mailto:junior@laplaceta.org', text: 'junior@laplaceta.org' })]);
     b.appendChild(el('footer', { class: 'pjs-pie' }, [el('div', { class: 'pjs-wrap' }, [
       el('img', { src: '/img/PJ-BLANCO-LOGO.png', alt: 'Placeta Junior', width: '126', height: '54' }),
