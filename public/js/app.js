@@ -1215,7 +1215,7 @@ async function descargarPdf(id, pref = null) {
     ${portada}
     <div class="ws-meta"><span class="ws-campo">${esc(traducirFicha('Nombre y apellidos'))}<i></i></span><span class="ws-campo">${esc(traducirFicha('Fecha'))}<i></i></span><span class="ws-campo">${esc(traducirFicha('Curso'))}<i></i></span><span class="ws-campo pts">${esc(traducirFicha('Puntos'))}<i></i></span></div>
     ${cuerpo}
-    <footer class="ws-foot"><img src="/img/PJ-COLOR-LOGO.png" alt="" /><span>junior.laplaceta.org · © Placeta Junior 2026 · ${esc(traducirFicha('Prohibida su comercialización'))} · ${esc(traducirFicha('Solo para uso personal y docente'))}.</span></footer>`;
+    <footer class="ws-foot"><img src="/img/PJ-COLOR-LOGO.png" alt="" /><span>junior.laplaceta.org · © Placeta Junior 2027 · ${esc(traducirFicha('Prohibida su comercialización'))} · ${esc(traducirFicha('Solo para uso personal y docente'))}.</span></footer>`;
   const mapaEls = ws.querySelectorAll('[data-mapa="1"]');
   for (const el of mapaEls) {
     let paises = [];
